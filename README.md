@@ -63,8 +63,6 @@ model_reasoning_effort = "max"
 
 Use a trusted clone and verify the effective model and reasoning setting in the client before a project-assigned mathematical research run. Defaults alone do not establish the running configuration. Humans and explicitly authorized alternative tools can contribute under the same evidence rules. Maintenance and deterministic CI do not require an LLM. No global configuration change or machine-specific launcher is required.
 
-## Project design and reuse
+## License
 
-The collaboration design is inspired by [CrocSwap/integer-mult-bounds](https://github.com/CrocSwap/integer-mult-bounds): scoped research packages, preserved predecessor credit, reproducible checks and reviews tied to source revisions. This implementation is independent and scaled to this project's three tracks. [Design source record](docs/design-sources.md).
-
-No repository-wide reuse license has been selected. This setup does not grant a public license or publish private material; source-specific notices and attribution remain applicable. The maintainer will make licensing or visibility decisions explicitly.
+This project is licensed under the [MIT License](LICENSE). Copyright notices and applicable third-party notices must be preserved. The GitHub repository remains private; its access settings are separate from the permissions granted by the license.

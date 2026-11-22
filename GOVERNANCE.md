@@ -38,4 +38,4 @@ Rafael may document an exception for his own PR or infrastructure recovery when 
 
 ## Attribution and publication
 
-Maintain [CONTRIBUTORS.md](CONTRIBUTORS.md) for incorporated, archival and superseded work. Maintaining the project does not imply authorship of every proof. Preserve third-party notices and AI disclosures. No repository-wide reuse license is selected; a public release or publication is a separate maintainer decision.
+Maintain [CONTRIBUTORS.md](CONTRIBUTORS.md) for incorporated, archival and superseded work. Maintaining the project does not imply authorship of every proof. Preserve third-party notices and AI disclosures. The repository's original material is under the [MIT License](LICENSE), selected by Rafael. Official releases and GitHub visibility remain maintainer decisions; these governance rules do not restrict the reuse rights granted by MIT.

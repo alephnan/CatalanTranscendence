@@ -6,7 +6,7 @@ Canonical target: `alephnan/CatalanTranscendence`. Owner/maintainer: Rafael Guev
 
 Created on 2026-11-22 at [alephnan/CatalanTranscendence](https://github.com/alephnan/CatalanTranscendence). Private visibility and owner alephnan were verified in the browser and GitHub API. Default branch is main. Squash merging is enabled; merge commits, rebase merging and auto-merge are disabled. Automatic deletion of merged feature branches is enabled. Issues are enabled and the wiki is disabled. No collaborators were invited.
 
-**Provider limitation:** the branch-protection form states that rules will not be enforced on this private repository under the current account plan. A saved rule, if present, is configuration only; it must not be described as enforced. The project stays private and no account upgrade is made. Maintainer review remains the written policy, not a guaranteed GitHub gate under this plan.
+**Provider limitation:** the branch-protection form states that rules will not be enforced on this private repository under the current account plan, and its code-owner review option is disabled. A subsequent GitHub branch API read returned `protected: false` and status-check enforcement `off`; no active protection rule is claimed. The project stays private and no account upgrade is made. Maintainer review remains the written policy, not a guaranteed GitHub gate under this plan.
 
 The original 19-file research snapshot is preserved at commit `9478d0c40d45ecc2168cc81b63ea6ddce3b2b275`. Publication uses the connected GitHub API. Local Git metadata writes are blocked in this session, so the existing local working tree has no commits or origin configured by this setup. Link or clone it from an ordinary user terminal before future local pushes; do not overwrite the prepared files.
 
@@ -34,3 +34,13 @@ GitHub does not allow authors to approve their own PR. The maintainer may need a
 The workflow runs the existing baseline, a comparison with saved exact certificate output and local Markdown file-link checks on Linux/Python 3.10 and Windows/Python 3.12. Jobs have a 10-minute limit, read-only contents access and no persisted checkout credentials. It does not schedule research, call paid models, install Lean, grant AI merge authority or validate a new theorem.
 
 New package-specific tests must be supplied and actually run by the contributor/reviewer; the baseline does not discover every research package automatically. Expand the workflow only when the new checks and their cost are reviewed.
+
+The first hosted run, [44995415604](https://github.com/alephnan/CatalanTranscendence/actions/runs/44995415604), passed both jobs at commit `2de19a4fc449fb2f53c7ee91b8fbcff5f9edbe58`. This verifies that the baseline workflow executes on both systems; it is not a proof review.
+
+## Implementation references
+
+- [Protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) and [code owners](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners): provider-plan availability and review enforcement.
+- [Workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax) and [pull_request_target security](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target): ordinary PR triggers, read-only permissions and bounded jobs.
+- [MIT License text](https://opensource.org/license/mit): the standard license selected by the maintainer, included in [LICENSE](../LICENSE).
+
+Action refs were resolved before pinning: checkout v4 at `11d5960a326750d5838078e36cf38b85af677262`; setup-python v5 at `a26af69be951a213d495a4c3e4e4022e16d87065`. Pin updates require ordinary review.

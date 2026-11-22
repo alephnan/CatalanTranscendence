@@ -2,7 +2,7 @@
 
 The project aims to prove or disprove transcendence of Catalan's constant over $\mathbb Q$. A contribution can address one degree, establish a lemma, produce a finite certificate, audit a dependency, falsify a construction or identify a precise missing step. State that contribution without inflating it to the final goal.
 
-Rafael Guevara ([@alephnan](https://github.com/alephnan)) is the maintainer. See [GOVERNANCE.md](GOVERNANCE.md) for decision authority. The repository is private; use an authorized clone and do not republish its contents or create a public fork.
+Rafael Guevara ([@alephnan](https://github.com/alephnan)) is the maintainer. See [GOVERNANCE.md](GOVERNANCE.md) for decision authority. GitHub access is limited to authorized collaborators. The project uses the [MIT License](LICENSE); repository access settings are separate from the rights granted by that license.
 
 ## Choose and reserve work
 
@@ -59,4 +59,4 @@ The steward updates the registry, review ledger, credits and dated log on integr
 
 Credit actual contributors, predecessors, independent checkers and reviewers. Disclose substantial AI assistance with model/version and effort only when known. AI tools do not replace a responsible human contributor. Useful failed routes and superseded work retain attribution in [CONTRIBUTORS.md](CONTRIBUTORS.md).
 
-Critique arguments and evidence respectfully. Do not import third-party code or text without permission and attribution. No repository-wide license has been chosen; do not assume a public reuse grant. Invitations, public sharing and licensing changes require explicit maintainer authorization.
+Critique arguments and evidence respectfully. Submit original contributions under the [MIT License](LICENSE). Include applicable notices and compatible permission for third-party material. The maintainer controls repository invitations, visibility and official releases. Agents must stay within their assignment's publication authority; these workflow rules do not add restrictions to MIT-licensed reuse.
