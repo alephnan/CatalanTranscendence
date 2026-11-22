@@ -1,0 +1,105 @@
+Verification: 2026-11-22 UTC
+Python: 3.12.2 (tags/v3.12.2:6abddd9, Feb  6 2024, 21:26:36) [MSC v.1937 64 bit (AMD64)]
+Platform: win32
+Self-check only; no independent review or formal build.
+
+COMMAND: python -B scripts/verify.py
+Python 3.12.2; platform=win32
+RUN: python -B -m unittest -v shared.tests.test_catalan approaches.enclosures.tests.test_scan approaches.determinants.tests.test_lift
+test_decimal_certificate (shared.tests.test_catalan.EnclosureTests.test_decimal_certificate) ... ok
+test_independent_binomial_moments (shared.tests.test_catalan.EnclosureTests.test_independent_binomial_moments) ... ok
+test_initial_endpoints (shared.tests.test_catalan.EnclosureTests.test_initial_endpoints) ... ok
+test_invalid_indices (shared.tests.test_catalan.EnclosureTests.test_invalid_indices) ... ok
+test_nesting_and_width_bound (shared.tests.test_catalan.EnclosureTests.test_nesting_and_width_bound) ... ok
+test_original_alternating_series_brackets (shared.tests.test_catalan.EnclosureTests.test_original_alternating_series_brackets) ... ok
+test_shifted_tail_identity_at_55_offsets (shared.tests.test_catalan.EnclosureTests.test_shifted_tail_identity_at_55_offsets) ... ok
+test_invalid_inputs (shared.tests.test_catalan.PolynomialTests.test_invalid_inputs) ... ok
+test_signed_intervals_and_point_values (shared.tests.test_catalan.PolynomialTests.test_signed_intervals_and_point_values) ... ok
+test_finite_catalan_box (approaches.enclosures.tests.test_scan.ScanTests.test_finite_catalan_box) ... ok
+test_including_zero_is_unresolved (approaches.enclosures.tests.test_scan.ScanTests.test_including_zero_is_unresolved) ... ok
+test_primitive_triples_in_box (approaches.enclosures.tests.test_scan.ScanTests.test_primitive_triples_in_box) ... ok
+test_score_and_selection_at_exact_point (approaches.enclosures.tests.test_scan.ScanTests.test_score_and_selection_at_exact_point) ... ok
+test_base_polynomial (approaches.determinants.tests.test_lift.DeterminantTests.test_base_polynomial) ... ok
+test_polynomials_against_matrix_entries (approaches.determinants.tests.test_lift.DeterminantTests.test_polynomials_against_matrix_entries) ... ok
+test_primitive_height_and_score_obstruction (approaches.determinants.tests.test_lift.DeterminantTests.test_primitive_height_and_score_obstruction) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.051s
+
+OK
+RUN: python -B -m approaches.enclosures.scan --terms 64 --height 10
+terms=64 height=10 degree=2
+G lower = 1145439530048558200916889047666995075840838965214406639345402715620463128146371689711051323164878354437/1250526807262305391621320813782692775062643901884728949589051669936954178924640815388896509516235218750
+G upper = 538882862150141962258370629258643520511783917042045323908383128224150862631999731031016077695676905611679/588322165784187836539252200149063057716633578381283157445854659961961118717330342526338420031056931156250
+width = 64197140552270259505460158402827366538723921550508396430951203058221056/7007315105697311993717405165322674447926105098668997647575713365620454628321883730668546875
+tested=3617 certified_nonzero=3617 unresolved=0
+witness (constant, linear, quadratic) = (1, -2, 1)
+L1 norm = 4
+score lower = 5195441806245597676682695589392278682247494161589260980423497626131494227498794355052152635296433949556259139279205112002778862194964284346745941191307853299442988190452388789361188677367395036791388794723/183928159904936285602798500728108315631879712885237894136183580734313640017432337561214408016440371837738132069893146580110114252928863802831072021517424542432938038897153835241086587982753795100102294921875
+score upper = 5195441806245597690163079165506776676459562735726402975443700929958409995162127161605077096674668704645361255986596245186620544236878059630941752073255547844503780454683802789756284220504524483822172794723/183928159904936285602798500728108315631879712885237894136183580734313640017432337561214408016440371837738132069893146580110114252928863802831072021517424542432938038897153835241086587982753795100102294921875
+Saved ENC-0002 certificate: exact text match (line endings normalized)
+FAIL: Unresolved local Markdown file links:
+approaches\determinants\work\DET-proposal-alephnan-20261122-jshift\README.md -> verification.txt
+EXIT: 1
+
+COMMAND: python -B approaches\determinants\work\DET-proposal-alephnan-20261122-jshift\test_family.py
+test_exact_enclosures_against_quadratic_extrema (__main__.SecondFamilyTests.test_exact_enclosures_against_quadratic_extrema) ... ok
+test_invalid_input_and_leading_sign (__main__.SecondFamilyTests.test_invalid_input_and_leading_sign) ... ok
+test_k4_is_exception_to_uncorrected_valuation_argument (__main__.SecondFamilyTests.test_k4_is_exception_to_uncorrected_valuation_argument) ... ok
+test_matrix_recurrence_and_normalization (__main__.SecondFamilyTests.test_matrix_recurrence_and_normalization) ... ok
+test_negative_interval_uses_absolute_score (__main__.SecondFamilyTests.test_negative_interval_uses_absolute_score) ... ok
+test_prime_denominators_in_claimed_range (__main__.SecondFamilyTests.test_prime_denominators_in_claimed_range) ... ok
+test_replay_contains_all_indices_and_comparisons (__main__.SecondFamilyTests.test_replay_contains_all_indices_and_comparisons) ... ok
+test_zero_in_interval_is_unresolved (__main__.SecondFamilyTests.test_zero_in_interval_is_unresolved) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.031s
+
+OK
+EXIT: 0
+
+COMMAND: python -B approaches\determinants\work\DET-proposal-alephnan-20261122-jshift\replay.py --check
+PASS: saved certificate exactly matches replay
+{"comparison_unresolved": 0, "matrix_cross_checks": 27, "new_score_larger": 9, "new_score_smaller": 0, "polynomials": 18, "sign_certified": 18, "unresolved": 0}
+EXIT: 0
+
+The first baseline check preceded creation of this transcript and reported its missing link. Rechecked after creating the file.
+Git: 2.46.0.windows.1
+COMMAND: python -B scripts/verify.py
+Python 3.12.2; platform=win32
+RUN: python -B -m unittest -v shared.tests.test_catalan approaches.enclosures.tests.test_scan approaches.determinants.tests.test_lift
+test_decimal_certificate (shared.tests.test_catalan.EnclosureTests.test_decimal_certificate) ... ok
+test_independent_binomial_moments (shared.tests.test_catalan.EnclosureTests.test_independent_binomial_moments) ... ok
+test_initial_endpoints (shared.tests.test_catalan.EnclosureTests.test_initial_endpoints) ... ok
+test_invalid_indices (shared.tests.test_catalan.EnclosureTests.test_invalid_indices) ... ok
+test_nesting_and_width_bound (shared.tests.test_catalan.EnclosureTests.test_nesting_and_width_bound) ... ok
+test_original_alternating_series_brackets (shared.tests.test_catalan.EnclosureTests.test_original_alternating_series_brackets) ... ok
+test_shifted_tail_identity_at_55_offsets (shared.tests.test_catalan.EnclosureTests.test_shifted_tail_identity_at_55_offsets) ... ok
+test_invalid_inputs (shared.tests.test_catalan.PolynomialTests.test_invalid_inputs) ... ok
+test_signed_intervals_and_point_values (shared.tests.test_catalan.PolynomialTests.test_signed_intervals_and_point_values) ... ok
+test_finite_catalan_box (approaches.enclosures.tests.test_scan.ScanTests.test_finite_catalan_box) ... ok
+test_including_zero_is_unresolved (approaches.enclosures.tests.test_scan.ScanTests.test_including_zero_is_unresolved) ... ok
+test_primitive_triples_in_box (approaches.enclosures.tests.test_scan.ScanTests.test_primitive_triples_in_box) ... ok
+test_score_and_selection_at_exact_point (approaches.enclosures.tests.test_scan.ScanTests.test_score_and_selection_at_exact_point) ... ok
+test_base_polynomial (approaches.determinants.tests.test_lift.DeterminantTests.test_base_polynomial) ... ok
+test_polynomials_against_matrix_entries (approaches.determinants.tests.test_lift.DeterminantTests.test_polynomials_against_matrix_entries) ... ok
+test_primitive_height_and_score_obstruction (approaches.determinants.tests.test_lift.DeterminantTests.test_primitive_height_and_score_obstruction) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.051s
+
+OK
+RUN: python -B -m approaches.enclosures.scan --terms 64 --height 10
+terms=64 height=10 degree=2
+G lower = 1145439530048558200916889047666995075840838965214406639345402715620463128146371689711051323164878354437/1250526807262305391621320813782692775062643901884728949589051669936954178924640815388896509516235218750
+G upper = 538882862150141962258370629258643520511783917042045323908383128224150862631999731031016077695676905611679/588322165784187836539252200149063057716633578381283157445854659961961118717330342526338420031056931156250
+width = 64197140552270259505460158402827366538723921550508396430951203058221056/7007315105697311993717405165322674447926105098668997647575713365620454628321883730668546875
+tested=3617 certified_nonzero=3617 unresolved=0
+witness (constant, linear, quadratic) = (1, -2, 1)
+L1 norm = 4
+score lower = 5195441806245597676682695589392278682247494161589260980423497626131494227498794355052152635296433949556259139279205112002778862194964284346745941191307853299442988190452388789361188677367395036791388794723/183928159904936285602798500728108315631879712885237894136183580734313640017432337561214408016440371837738132069893146580110114252928863802831072021517424542432938038897153835241086587982753795100102294921875
+score upper = 5195441806245597690163079165506776676459562735726402975443700929958409995162127161605077096674668704645361255986596245186620544236878059630941752073255547844503780454683802789756284220504524483822172794723/183928159904936285602798500728108315631879712885237894136183580734313640017432337561214408016440371837738132069893146580110114252928863802831072021517424542432938038897153835241086587982753795100102294921875
+Saved ENC-0002 certificate: exact text match (line endings normalized)
+Local Markdown file links: 113 resolved
+PASS: baseline replay and local file links; no new theorem or formal build certified.
+EXIT: 0
