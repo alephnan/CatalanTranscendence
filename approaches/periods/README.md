@@ -1,0 +1,20 @@
+# Analytic identities and periods
+
+This track studies exact identities that could prove algebraicity of $G$ or transfer a transcendence theorem to $G$. It owns `approaches/periods/`. Its first target has an explicit relation to both possible outcomes.
+
+## PER-0001 � A period equivalent to the original question
+
+**Source statement checked, algebraic reduction derived here.** Let $\Delta=\{(x,y)\in\mathbb R^2\mid x,y\ge0,\ x+y\le1\}$ and put
+
+$$I=\int_{\Delta}\frac{x^2y^2}{1-x^2-y^2}\,dx\,dy.$$
+
+Eskandari, Murty and Nemoto give $I=-5/48+G/8$ after Theorem 1.1.1. Their theorem takes an integer $t\ge0$ and a rational polynomial $F$ invariant under $(x,y)\mapsto(-y,x)$ and divisible by $x^{2\lceil t/2\rceil}y^{2\lceil t/2\rceil}$. Under those hypotheses the integral of $F/(1-x^2-y^2)^{t+1}$ over $\Delta$ converges to an element of $\mathbb Q+\mathbb QG$. Here $F=x^2y^2$ and $t=0$. The explicit coefficients come from their displayed example. [Primary text, theorem and example](https://arxiv.org/html/2510.20648v1#S1.SS1)
+
+Since $G=8I+5/6$, one has $\mathbb Q(G)=\mathbb Q(I)$. In particular, a proof that $I$ is transcendental would prove the same for $G$. In the other direction, an exact nonzero $Q\in\mathbb Z[X]$ of degree $m$ with $Q(I)=0$ gives the nonzero integer polynomial $48^mQ((6X-5)/48)$ vanishing at $G$. The affine identity itself is compatible with both possibilities.
+
+**Next analytic step.** Expand $(1-x^2-y^2)^{-1}$ geometrically on the interior of $\Delta$. The terms are nonnegative, so monotone convergence and $\int_{\Delta}x^ry^s\,dx\,dy=r!s!/(r+s+2)!$ give
+
+$$I=\sum_{n\ge0}\sum_{j=0}^{n}\binom nj
+\frac{(2j+2)!(2n-2j+2)!}{(2n+6)!}.$$
+
+Try to derive the published affine identity directly from this sum or another integral substitution. Record where a proposed special-value theorem applies, including its independence hypotheses and the coefficient field. An algebraicity claim needs an exact vanishing identity. An assumption such as a period conjecture stays attached to each consequence that uses it. The identity above is the starting point for this track's investigation.
