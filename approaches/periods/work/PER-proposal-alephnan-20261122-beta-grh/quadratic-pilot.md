@@ -53,3 +53,5 @@ $$
 Among the odd integers $2j+1$ with $0\le j\le L$, only $2m+1=p$ is divisible by $p$. Remove exactly that summand from $F(w/(1-w))$ to obtain $V$. Also $2m=p-1>L$, so $U^2=0$ at this truncation. Squaring proves the congruence. The replay verifies the coefficient identities at every eligible prime for each of the six tested indices.
 
 The first remaining calculation is to carry these congruences through the maximal minors of the Padé coefficient matrix and the gcd of the **three specialized coefficients**. A large denominator of one matrix entry can disappear in that gcd. Comparing the surviving primitive height with a remainder estimate at $w=1/2$ would decide whether the resultant test is viable here. A proof that $\liminf S_n>0$ would retire this family. A subsequence with $S_n\to0$ and nonzero evaluations would exclude exact degree two. The formal symmetric-square description in the [research note](research.md) leaves this quantitative question open.
+
+The [prime-factor continuation](prime-factors.md) carries this calculation through specialization, tests the criterion through $n=24$ and identifies the remaining height contribution.
