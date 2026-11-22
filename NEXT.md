@@ -2,7 +2,7 @@
 
 ## DET-0003 · A second positive quadratic determinant
 
-Use this prompt from any authorized clone. For project-assigned Codex research, verify GPT-6.2 Astra and MAX are selected. Read [CONTRIBUTING.md](CONTRIBUTING.md), check open issues/PRs for overlap and record the assigned owner before starting. The registry reserves `approaches/determinants/work/DET-0003/`; it currently has no active writer. Use a scoped feature branch and submit the package through the PR workflow when submission is authorized.
+Use this prompt from any authorized clone. GPT-6.2 Astra with MAX effort is recommended; proceed with any suitable available model/effort without a confirmation or verification gate. Read [CONTRIBUTING.md](CONTRIBUTING.md), check open issues/PRs for overlap and record the assigned owner before starting. The registry reserves `approaches/determinants/work/DET-0003/`; it currently has no active writer. Use a scoped feature branch and submit the package through the PR workflow when submission is authorized.
 
 > Our ultimate goal is to prove or disprove transcendence of Catalan's constant over $\mathbb Q$. Investigate one route to excluding exact algebraic degree two. Read the master registry, DET-0001/0002 and ENC-0001. Use only the reserved work directory for new notes, code, tests and output.
 >

@@ -24,4 +24,4 @@ To register an approach, reserve a unique prefix and directory, copy the [approa
 
 | ID | Scope and status | Research implication |
 | --- | --- | --- |
-| [INFRA-0001](../docs/reviews/INFRA-0001.md) | Community governance, scoped PR workflow, portable entry points and baseline CI; remote activation recorded separately. | Makes independent contributions reproducible and traceable. No new degree exclusion, transcendence result or algebraicity result. |
+| [INFRA-0001](../docs/reviews/INFRA-0001.md) | Community governance, scoped PR workflow, portable entry points, recommended model defaults and baseline CI; remote activation recorded separately. | Makes independent contributions reproducible and traceable without enforcing a particular research model. No new degree exclusion, transcendence result or algebraicity result. |

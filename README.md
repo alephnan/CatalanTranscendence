@@ -54,14 +54,14 @@ Research admission and mathematical status are separate. An archival merge may p
 
 ## Automated research setup
 
-[AGENTS.md](AGENTS.md) is the agent entry point. The project Codex defaults in [.codex/config.toml](.codex/config.toml) remain:
+[AGENTS.md](AGENTS.md) is the agent entry point. The recommended Codex defaults in [.codex/config.toml](.codex/config.toml) are:
 
 ```toml
 model = "gpt-6.2-astra"
 model_reasoning_effort = "max"
 ```
 
-Use a trusted clone and verify the effective model and reasoning setting in the client before a project-assigned mathematical research run. Defaults alone do not establish the running configuration. Humans and explicitly authorized alternative tools can contribute under the same evidence rules. Maintenance and deterministic CI do not require an LLM. No global configuration change or machine-specific launcher is required.
+These settings are recommendations, not requirements. Use the current model and effort setting or another suitable available setup without seeking a maintainer exception. A different, unavailable or unverifiable model is not a reason to pause research. Record actual runtime details when exposed by the client; otherwise record "not exposed" and continue. All contributors follow the same mathematical evidence and review standards. Maintenance and deterministic CI do not require an LLM.
 
 ## License
 
