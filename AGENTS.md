@@ -1,32 +1,53 @@
-# Research instructions
+# Research and contribution instructions
 
-The ultimate question is whether Catalan's constant $G=\sum_{n\ge0}(-1)^n/(2n+1)^2$ is transcendental over $\mathbb Q$. A proof must exclude every nonzero polynomial in $\mathbb Z[X]$. A disproof must establish algebraicity, for example by proving $P(G)=0$ for one explicit nonzero integer polynomial. Record exactly how each task advances either outcome.
+The ultimate question is whether Catalan's constant $G=\sum_{n\ge0}(-1)^n/(2n+1)^2$ is transcendental over $\mathbb Q$. A proof must exclude every nonzero polynomial in $\mathbb Z[X]$. A disproof must establish algebraicity, for example by proving $P(G)=0$ for one explicit nonzero integer polynomial. Record exactly how each task advances either outcome. Infrastructure work identifies the research capability it enables without claiming a mathematical advance.
+
+This community research project is maintained by **Rafael Guevara (@alephnan)**. Work from the root of any clone on a supported system. No machine name, personal directory or operating system is required.
 
 ## Start a session
 
-1. Work on MSI from `C:\Users\rafag\AgentsCode\CatalanTransendence`. Read the [project overview](README.md), [master approach registry](approaches/INDEX.md), the relevant track README and the [latest setup log](log/2026-11-22.md). Read any newer dated log applicable to the work.
-2. Select one approach, result ID, bounded question and write scope. Use the [next-task prompt](NEXT.md) if no track was specified. This project's requested local Codex settings are GPT-6.2 Astra with MAX effort. The CLI or trusted project configuration selects them. Check the client's effective selection at startup. If the pair is unavailable, report that condition and stop the research run.
-3. Work locally in the assigned directory. Keep research runs in the foreground and within the stated budget. Use the Python standard library for the supplied experiments. Preserve pre-existing notes, failed constructions and exact output. Follow the user's project-only scope for settings, installation, publication and sharing.
+1. Read [README.md](README.md), [CONTRIBUTING.md](CONTRIBUTING.md), [GOVERNANCE.md](GOVERNANCE.md), the [master registry](approaches/INDEX.md), the relevant track README and the latest applicable dated files in [log/](log/README.md). For automated research, also read [autoresearch.md](autoresearch.md). An explicit task takes priority over [NEXT.md](NEXT.md).
+2. Inspect the working tree and remotes. Preserve existing work. Fetch canonical main when access is available, record the base commit, and check open issues and PRs for overlapping work. If offline, disclose that limitation; local searches do not establish absence of overlap. Never reset or force-push another contributor's work.
+3. Select one approach, unique result ID, bounded question, budget and write scope. Follow the reservation procedure in CONTRIBUTING.md. Use a separate branch/worktree for each independently submitted contribution.
+4. Project-assigned Codex mathematical research uses GPT-6.2 Astra with MAX effort unless the maintainer explicitly specifies another setup. Check the client's effective selection, not just the TOML defaults. If the required pair cannot be verified or is unavailable, stop the mathematical research run and report the limitation. This does not block repository maintenance, deterministic CI, human contributions or explicitly authorized research using other tools. Record actual tool/model versions; never invent runtime metadata.
+5. Keep research runs in the foreground and within the assigned budget. The supplied experiments use Python 3.10+ and its standard library. New dependencies, expensive replays and formal toolchains need an explicit scope and reproducible setup. Do not change global settings, install system software, invite collaborators, change visibility or publish outside this repository without authorization.
 
 ## Own one write scope
 
-- One integrating session is the steward of the registry, dated master log, bibliography, shared primitives and project-level files. A solo session can act as steward. The steward reserves unique track-prefixed IDs and assigns the writer and path before concurrent work starts.
-- A track worker reads all needed files and writes its new work below `approaches/<slug>/work/<assigned-ID>/`. Keep proof notes, scripts, tests and output for that result together. Two concurrent workers get disjoint directories, including when they work in one approach. Promotion into a track's permanent notes or code is a steward operation.
-- A worker proposes an index entry or shared change in its own result note. It cites the upstream result ID, exact version or path, proposition, hypotheses and verification status. The steward checks the upstream statement, assumptions and consumer tests before recording the dependency or changing shared code. Keep finite or conditional evidence labeled wherever it is reused.
-- Open a new approach from the [approach template](templates/approach.md). Retire a route by recording the obstruction, the family affected and what remains possible. Preserve the ID and historical result.
+- Rafael, or a steward explicitly designated by him, owns the master registry, dated integration log, bibliography, shared primitives and project-level instructions. Working alone does not confer maintainer authority. The initial repository setup is authorized to bootstrap main; subsequent research uses PRs.
+- A track worker writes new notes, scripts, tests and exact output below `approaches/<slug>/work/<assigned-ID>/`. Concurrent workers must have disjoint directories and branches. Do not start additional agents unless the task or maintainer explicitly requests parallel agent work.
+- Cite every dependency's result ID, exact commit or source version, proposition, hypotheses and verification status. Proposed shared changes belong in the contribution's integration note until assigned to an integration PR. Keep finite, conditional and unreviewed evidence labeled wherever reused.
+- The steward reserves IDs before concurrent work, checks upstream statements and consumer tests before integration, and preserves historical results. Open new tracks from [templates/approach.md](templates/approach.md). Retire a route by naming the obstruction, family affected and what remains possible; never recycle its ID.
 
 ## Evaluate claims
 
-- State the exact quantifiers, coefficient field, algebraic degree and normalization. Distinguish $G\notin\mathbb Q$, exclusion of degree two, and exclusion of all finite degrees. A proof of algebraicity may leave its exact degree unknown.
-- Quote primary theorem numbers, version or commit and hypotheses for the actual constant. Name the specific $L$-function, character and shift. For formal work, distinguish a statement file, a proof declaration, a kernel build, the axiom audit and a comparator run. Log only the checks actually performed.
-- For polynomial experiments record primitive integer coefficients in ascending powers, sign convention, degree, height, $\ell^1$ norm and a rational interval for $P(G)$. If zero lies in the interval, mark the evaluation unresolved. For a resultant argument exhibit nonzero evaluations, control conjugates, fix degree or quantify its growth, and prove an asymptotic estimate.
-- Use the labels **proved here**, **source statement checked**, **conditional**, **finite certificate**, **obstructed** and **open** with their scope. Include the exact command, run bounds and output for computations. Use the [claim and proof review](templates/claim-review.md) before promoting a result. Claim novelty only after a separate literature check.
+- State exact quantifiers, coefficient field, algebraic degree and normalization. Distinguish irrationality, exclusion of exact degree two and exclusion of all finite degrees. A proof of algebraicity may leave its exact degree unknown.
+- Quote primary theorem numbers, versions/commits and hypotheses for the actual constant. Name the specific L-function, character and shift. For formal work distinguish a statement file, proof declaration, kernel build, axiom audit and comparator run. Log only checks actually performed.
+- For polynomial experiments record primitive integer coefficients in ascending powers, sign convention, degree, height, $\ell^1$ norm and a rational interval for $P(G)$. If zero lies in the interval, evaluation is unresolved. A resultant argument must establish nonzero evaluations, control conjugates, fix degree or quantify its growth, and prove the needed asymptotic estimate.
+- Use **proved here**, **source statement checked**, **conditional**, **finite certificate**, **obstructed** and **open**, with precise scope. These evidence labels are separate from the PR's admission state. Use [templates/claim-review.md](templates/claim-review.md) before promotion. Claim novelty only after a separate literature check.
 
-## Reproduce the baseline from the project root
+## Automated research and PRs
 
-~~~powershell
+- One PR answers one bounded question. Include the result ID in its title and use the [PR template](.github/pull_request_template.md). Useful negative results, independent checks and precise handoffs are welcome.
+- Push a feature branch and open/update a draft PR when submission is part of the user's assignment or existing maintainer authorization. Do not repeatedly ask for already authorized steps. An assignment to investigate locally alone is not permission to message others or publish.
+- Include the human contributor, actual AI assistance, base commit, exact dependencies, claim review, replay commands, bounds, output, remaining obligations and proposed registry/credit entries. Never call an agent self-check independent review.
+- Mark ready when the declared submission scope is complete and applicable checks pass. A complete obstruction or archival package can be ready while the ultimate mathematical problem remains open.
+- Automated reviews are advisory. Agents must not self-approve, enable auto-merge, merge, close other contributors' PRs, bypass branch rules or change accepted claims without explicit maintainer authorization for that action. Existing authorization remains valid within its stated scope.
+- Record reviews against the **full reviewed commit SHA** in [docs/reviews/INDEX.md](docs/reviews/INDEX.md). New commits invalidate affected approvals/checks; recheck changed claims and dependents. Reuse unaffected evidence only with explicit coverage. Do not rerun unchanged blocked reviews merely to generate activity.
+- Archival merges retain work; they do not validate theorems. Only scoped maintainer review can promote results into accepted notes, shared code or the project summary. Green CI is reproducibility evidence, not a proof of transcendence or algebraicity.
+- Before handoff, refresh canonical main, resolve relevant conflicts without overwriting frozen evidence, and report the result ID, branch/PR and head SHA, changed paths, status, verified conclusion and first remaining obligation. The steward updates the registry, review ledger, credit and dated log on integration.
+
+## Reproduce from the project root
+
+```sh
+python -B scripts/verify.py
+```
+
+This runs the existing 16-test baseline, checks the saved finite certificate and checks local Markdown file links. The individual commands remain:
+
+```sh
 python -B -m unittest -v shared.tests.test_catalan approaches.enclosures.tests.test_scan approaches.determinants.tests.test_lift
 python -B -m approaches.enclosures.scan --terms 64 --height 10
-~~~
+```
 
-On handoff, give the result ID, changed files, status, verified conclusion and first remaining mathematical obligation. The steward adds that summary to the single master registry and the dated log.
+Also run contribution-specific commands from its claim review. The baseline alone does not validate new research packages.

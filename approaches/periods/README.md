@@ -2,7 +2,7 @@
 
 This track studies exact identities that could prove algebraicity of $G$ or transfer a transcendence theorem to $G$. It owns `approaches/periods/`. Its first target has an explicit relation to both possible outcomes.
 
-## PER-0001 � A period equivalent to the original question
+## PER-0001 · A period equivalent to the original question
 
 **Source statement checked, algebraic reduction derived here.** Let $\Delta=\{(x,y)\in\mathbb R^2\mid x,y\ge0,\ x+y\le1\}$ and put
 

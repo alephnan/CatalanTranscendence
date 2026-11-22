@@ -1,0 +1,27 @@
+# Runtime/editor files; exact research outputs are deliberately tracked.
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Credentials and local overrides.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.codex/*
+!.codex/config.toml
+
+# Disposable scratch; never keep the sole copy of evidence here.
+scratch/
+tmp/

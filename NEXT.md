@@ -1,8 +1,8 @@
 # Next research session
 
-## DET-0003 � A second positive quadratic determinant
+## DET-0003 · A second positive quadratic determinant
 
-Use the following prompt in a research session on MSI with GPT-6.2 Astra and MAX selected. The registry reserves `approaches/determinants/work/DET-0003/` for its single writer.
+Use this prompt from any authorized clone. For project-assigned Codex research, verify GPT-6.2 Astra and MAX are selected. Read [CONTRIBUTING.md](CONTRIBUTING.md), check open issues/PRs for overlap and record the assigned owner before starting. The registry reserves `approaches/determinants/work/DET-0003/`; it currently has no active writer. Use a scoped feature branch and submit the package through the PR workflow when submission is authorized.
 
 > Our ultimate goal is to prove or disprove transcendence of Catalan's constant over $\mathbb Q$. Investigate one route to excluding exact algebraic degree two. Read the master registry, DET-0001/0002 and ENC-0001. Use only the reserved work directory for new notes, code, tests and output.
 >
@@ -12,7 +12,7 @@ Use the following prompt in a research session on MSI with GPT-6.2 Astra and MAX
 >
 > Analyze the linear coefficient at primes $k<p<2k$. Decide whether a uniform lower bound on the normalized score follows, or isolate the precise cancellation or analytic estimate still needed. Finite behavior alone does not settle the limit. Conclude with the exact family affected and the remaining implication to transcendence or algebraicity. Deliver a claim review and the local replay command to the registry steward. End this session after that bounded task.
 
-[Registry](approaches/INDEX.md) � [Resultant criterion and earlier obstruction](approaches/determinants/README.md) � [Shared enclosure proof](approaches/enclosures/README.md) � [Review template](templates/claim-review.md)
+[Registry](approaches/INDEX.md) · [Resultant criterion and earlier obstruction](approaches/determinants/README.md) · [Shared enclosure proof](approaches/enclosures/README.md) · [Review template](templates/claim-review.md)
 
 ## Optional Lean milestone for a separate session
 

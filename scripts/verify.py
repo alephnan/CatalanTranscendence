@@ -1,0 +1,77 @@
+"""Replay the existing baseline and check local Markdown file targets (stdlib)."""
+
+from pathlib import Path
+import re
+import subprocess
+import sys
+from urllib.parse import unquote, urlsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+BASELINE_TESTS = (
+    "shared.tests.test_catalan",
+    "approaches.enclosures.tests.test_scan",
+    "approaches.determinants.tests.test_lift",
+)
+
+
+def run(*arguments: str) -> subprocess.CompletedProcess[str]:
+    command = [sys.executable, "-B", *arguments]
+    print("RUN: python -B", " ".join(arguments), flush=True)
+    return subprocess.run(
+        command, cwd=ROOT, capture_output=True, text=True,
+        encoding="utf-8", timeout=120, check=False,
+    )
+
+
+def check_links() -> int:
+    """Check inline Markdown file links, not URL availability or anchor names."""
+    count = 0
+    failures = []
+    ignored = {".git", ".venv", "venv", "scratch", "tmp", "node_modules"}
+    for source in sorted(ROOT.rglob("*.md")):
+        if ignored.intersection(source.relative_to(ROOT).parts):
+            continue
+        contents = source.read_text(encoding="utf-8")
+        for match in re.finditer(r"\]\(([^\s)]+)(?:\s+\"[^\"]*\")?\)", contents):
+            target = match.group(1).strip("<>")
+            parsed = urlsplit(target)
+            if parsed.scheme or parsed.netloc or not parsed.path:
+                continue
+            candidate = (source.parent / unquote(parsed.path)).resolve()
+            count += 1
+            if not candidate.is_relative_to(ROOT) or not candidate.exists():
+                failures.append(f"{source.relative_to(ROOT)} -> {target}")
+    if failures:
+        raise RuntimeError("Unresolved local Markdown file links:\n" + "\n".join(failures))
+    return count
+
+
+def main() -> int:
+    print(f"Python {sys.version.split()[0]}; platform={sys.platform}", flush=True)
+    tests = run("-m", "unittest", "-v", *BASELINE_TESTS)
+    print(tests.stdout, end="")
+    print(tests.stderr, end="")
+    if tests.returncode:
+        return tests.returncode
+
+    scan = run("-m", "approaches.enclosures.scan", "--terms", "64", "--height", "10")
+    print(scan.stdout, end="")
+    print(scan.stderr, end="")
+    if scan.returncode:
+        return scan.returncode
+    expected = (ROOT / "approaches/enclosures/output/ENC-0002.txt").read_text(encoding="utf-8")
+    if scan.stdout.strip() != expected.strip():
+        raise RuntimeError("ENC-0002 output differs from the saved certificate; investigate before updating it.")
+
+    print("Saved ENC-0002 certificate: exact text match (line endings normalized)")
+    print(f"Local Markdown file links: {check_links()} resolved")
+    print("PASS: baseline replay and local file links; no new theorem or formal build certified.")
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        raise SystemExit(main())
+    except (OSError, RuntimeError, subprocess.TimeoutExpired) as error:
+        print(f"FAIL: {error}", file=sys.stderr)
+        raise SystemExit(1)
