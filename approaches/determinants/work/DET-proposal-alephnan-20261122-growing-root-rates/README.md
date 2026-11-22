@@ -1,0 +1,34 @@
+# DET-proposal-alephnan-20261122-growing-root-rates · A sharp resultant threshold for growing Hankel determinants
+
+**Record.** 2026-11-22 UTC. Rafael Guevara (@alephnan) requested a significant research contribution. OpenAI Codex developed and self-checked this package; exact model and effort not exposed. One contributor worked in this directory only, from canonical main at 8c27496c9a814ae7ef0563a40dc22dae7f0e60f4, after reading the project governance, automated workflow, track and prior work. No stable ID was assumed. Independent mathematical review remains pending.
+
+**Question and stopping rule.** The ultimate goal is to prove or disprove that Catalan's constant $G$ is transcendental over $\mathbb Q$. [PR #7](https://github.com/alephnan/CatalanTranscendence/pull/7) handles fixed-size determinants with growing tail shifts, not determinants whose matrix size grows. Here we bound the latter's real contribution to the resultant, including the effect of the putative conjugates. Stop after proving the uniform root-gap bounds and the exact height criterion and replaying a small rational experiment. This package does not claim an asymptotic primitive height bound.
+
+## Result
+
+**Proved here, pending review.** Take distinct fixed rational radii $1=a_1>\cdots>a_r>0$ and positive rational weights $w_i$. For each $n\ge r$ form the $n\times n$ matrix with $(i,j)$ entry $U_{i+j}(X)\sum_\ell w_\ell a_\ell^{i+j}$, where indices begin at zero. Let $P_n$ be the positive-leading primitive integer determinant, with leading coefficient $A_n$. Then $P_n$ has degree $r$ and is positive at $G$. Its sorted gaps to $G$ are comparable, with uniform-in-$n$ constants, to $\rho(a_i)^{-2n}$ where $\rho(a)=1+2a+2\sqrt{a(1+a)}$. The coefficient length is asymptotic to $A_n(1+G)^r$. For each fixed target degree $t\ge1$, its resultant score is comparable to $A_n^t(\prod_i\rho(a_i))^{-2n}$. Under the hypothesis of exact degree $t$, the *actual* nonzero integer resultant has that same scale, even with nonreal conjugates.
+
+For the rank-two family with entries $(1+4^{-i-j})U_{i+j}(X)$, the quadratic score tends to zero along an index sequence exactly when $A_n=o(B^n)$ there, where $B=(3+2\sqrt2)(3+\sqrt5)/2$ and $\log B\approx2.72517$. This would exclude exact degree two, not prove transcendence by itself. The real estimate reduces the task to a sharply specified primitive-height bound. The proof also derives the raw $-n^2\log4+O(n)$ asymptotics and explains why raw prime poles do not automatically give large primitive heights. A block reduction makes this precise: for $2n<p\le4n-5$ with nonzero reduced smaller determinant, $p$ divides the primitive leading coefficient exactly when the smaller determinant drops degree modulo $p$. In particular $p=2n+1$ (if prime, $n\ge3$) gives a raw pole of order $2(n-2)$ but does not divide $A_n$.
+
+## Dependencies and separate checks within this session
+
+- [ENC-0001](../../../enclosures/README.md) supplies the shifted tail moment, and the baseline [rational evaluator](../../../../shared/catalan.py) supplies finite enclosures. Both as present at the full base revision above. The evaluator blob is 1fb285e1a947e624dbaa0fae11925d95e20126b0. The moment identity and positive geometric remainder are elementary; no Lean build is used here.
+- [DET-0001](../../README.md) supplies the fixed-degree resultant test at the same base. The hypothesized algebraic application is explicitly conditional. The rank formula in DET-0002 is the one-node precedent.
+- The fixed-formula result in PR #7 is prior scope, not a hypothesis. Its submitted head was cd7b962e322c6bfae5c5985890dcd1958281ef62; its squash is the base above. PR #3's distinct 2-by-2 shifted pencil is not used. No priority claim beyond what was found in this project.
+- The only special polynomial identity is the first-kind Chebyshev formula, [NIST DLMF 18.5.1](https://dlmf.nist.gov/18.5.E1); the relevant norm and extremal comparisons are derived in the [proof](proof.md). No asymptotic orthogonal-polynomial regularity theorem or prime number theorem is needed.
+
+The proof keeps the rank factor exact, verifies nonzero minors without assuming off-diagonal kernel entries are small, and uses distinct radii before comparing eigenvalues. The hypothetical conjugate argument checks coprimality even when polynomial and algebraic degrees differ. The integer normalization accounts for both the least denominator and the extracted content.
+
+Replay from the project root (tested with CPython 3.12.14 on Linux, standard library, seconds):
+~~~sh
+python -B scripts/verify.py
+python -B approaches/determinants/work/DET-proposal-alephnan-20261122-growing-root-rates/replay.py --check
+~~~
+
+The finite script first matches fraction-free determinants and interpolants to 48 cofactor-expansion checks (one, two and three nodes, sizes 1–4). A direct 2-by-2 calculation additionally checks the raw leading coefficient $9/16$. For the quadratic family it verifies 11 exact primitive coefficient triples at $n=2,3,4,5,6,8,10,12,16,20,24$, checks interpolation at a further rational point, and supplies outward rational intervals for both root gaps, $P_n(G)$ and the score in [certificate.txt](certificate.txt). Integer coefficients are ascending with positive leading sign; coefficient height is the maximum absolute coefficient of the recorded triple. It finds no unresolved signs and no small score in this finite sample. At $n=24$ the score exceeds $2.33\cdot10^{2220}$ even though the smaller root gap is below $3.39\cdot10^{-36}$. Of 42 sampled raw pole events for primes $2n<p\le4n-5$, just 3 give divisibility of $A_n$; the script verifies the block identity and resulting divisibility test for all 42 pairs. These are finite checks and not evidence of an all-index estimate sufficient on their own.
+
+## Review and next obligation
+
+Request review for the real-place estimates, exact score criterion and bounded experiment, not for a transcendence claim or a global obstruction. Suggested registry text: *Growing fixed-rank Hankel pencils: proved exterior root-gap rates and sharp primitive-height criterion; finite height diagnostics; asymptotic height unresolved.* Credit Rafael for project direction, this OpenAI-assisted session for preparation and prior contributors for ENC-0001 and DET-0001/0002. Scope is this work directory only; no shared edits requested.
+
+A useful next step is to bound $v_p(A_n)$ via the difference between the leading coefficient valuation and the least valuation of any coefficient, rather than just bounding the raw common denominator. Prove either a bound that beats $A_n=o(B^n)$ on a sequence, or a lower bound strong enough to obstruct it on every sufficiently large index. If that cannot be done with the available primes, isolate which part of primitive content or leading numerator is not controlled before changing matrices. Transcendence and algebraicity remain open.
