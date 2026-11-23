@@ -1,7 +1,11 @@
 ## Contribution
 
+Use this PR as the record for a bounded contribution. A separate issue is optional; do not create one just to complete this template.
+
 - Result ID / track (or maintenance ID):
-- Task issue and predecessor PRs/results:
+- Related issue, if any:
+- Predecessor PRs/results:
+- Assigned question, owner, scope, budget and stopping condition (or link to the existing assignment):
 - Human contributor and AI assistance (actual model/effort if known):
 - Base commit and owned paths:
 - Requested admission: validated incorporation / archival intake / maintenance
@@ -18,7 +22,7 @@ State the concrete claim/change and its implication toward proving or disproving
 
 ## Limits and next question
 
-State unresolved obligations, possible counterexamples, conditional inputs and the next feasible step. For archival intake, explain why preservation is useful and what is unvalidated.
+State unresolved obligations, possible counterexamples, conditional inputs and the next feasible step. For archival intake, explain why preservation is useful and what is unvalidated. Link an issue when it serves a distinct ongoing question or handoff; use `Refs #...` for partial progress, and `Closes #...` only to propose closure for full resolution on a maintainer-approved merge. Keep review revisions in this PR.
 
 ## Integration and credit
 

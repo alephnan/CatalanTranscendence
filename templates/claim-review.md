@@ -1,6 +1,6 @@
 # [Result ID] · [One precise claim]
 
-**Record** - [Date, result ID, track, human contributor, AI assistance, assigned owner, reviewer or self-check, write scope, task issue/PR, base commit and full reviewed revision. Record model/effort when exposed by the client, otherwise "not exposed"; this does not block research. Do not substitute a configured model for actual runtime information.]
+**Record** - [Date, result ID, track, human contributor, AI assistance, assigned owner, reviewer or self-check, write scope, assignment or PR and related issue if any, base commit and full reviewed revision. A separate issue is optional. Record model/effort when exposed by the client, otherwise "not exposed"; this does not block research. Do not substitute a configured model for actual runtime information.]
 
 **Statement** — [Write the complete quantified proposition and its target constant. State whether it concerns irrationality, exact degree, transcendence or an explicit algebraic relation. Say which implication leads toward the project goal.]
 
