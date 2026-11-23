@@ -1,0 +1,17 @@
+p=7: 7 residue columns, n=0..23; seed=18; optimal=20
+p=13: 7 residue columns, n=0..41; seed=36; optimal=38
+p=17: 7 residue columns, n=0..53; seed=48; optimal=50
+p=47: 7 residue columns, n=0..143; seed=138; optimal=none through cutoff
+endpoint discrepancy = 1504/675
+p=17: K=1..6; 453 coefficients have v_p >= -2; 6 sharp boundaries; exceptional K=[]
+p=19: K=1..6; 507 coefficients have v_p >= -2; 6 sharp boundaries; exceptional K=[]
+p=23: K=1..6; 615 coefficients have v_p >= -2; 6 sharp boundaries; exceptional K=[]
+p=29: K=1..6; 777 coefficients have v_p >= -2; 5 sharp boundaries; exceptional K=[4]
+p=31: K=1..6; 831 coefficients have v_p >= -2; 6 sharp boundaries; exceptional K=[]
+p=37: K=1..6; 993 coefficients have v_p >= -2; 6 sharp boundaries; exceptional K=[]
+K=3, p=137: exceptional boundary n=547 has v_p=-3
+p=17: mixed polynomial family, 36 coefficient congruences
+p=23: mixed polynomial family, 36 coefficient congruences
+p=31: mixed polynomial family, 36 coefficient congruences
+p=11: algebraic substitution of order 2, first v_p=-4 at n=64; lcm upper bound checked
+p=13: algebraic substitution of order 2, first v_p=-4 at n=76; lcm upper bound checked
