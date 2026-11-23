@@ -1,6 +1,6 @@
 # [Approach name]
 
-**Approach ID and write scope** - [Prefix, directory, maintainer/delegated steward, named worker or unassigned, task issue and branch.]
+**Approach ID and write scope** - [Prefix, directory, maintainer/delegated steward, named worker or unassigned, assignment or PR, related issue if any, and branch. A separate issue is optional.]
 
 **Ultimate goal** — Decide transcendence of $G$ over $\mathbb Q$. [Explain exactly how this method could exclude all degrees, contribute to a stated degree, or prove algebraicity by an exact nonzero polynomial relation.]
 

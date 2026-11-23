@@ -48,7 +48,7 @@ python -B -m approaches.enclosures.scan --terms 64 --height 10
 
 ## Contribute one reviewable result
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md), check existing issues/PRs, and choose one bounded question. Work on a feature branch in a unique result directory. Submit exact evidence, a claim review and the next unresolved obligation. Rafael owns final review and merging; automated reviewers assist that decision.
+Read [CONTRIBUTING.md](CONTRIBUTING.md), check existing issues/PRs, and choose one bounded question. Work on a feature branch in a unique result directory. A separate issue is optional: a bounded contribution can use its PR for coordination, while issues support broader questions and handoffs. Submit exact evidence, a claim review and the next unresolved obligation. Rafael owns final review and merging; automated reviewers assist that decision.
 
 Research admission and mathematical status are separate. An archival merge may preserve a promising or failed construction while leaving its proof unvalidated. Only explicitly reviewed claims enter the accepted summary. See [GOVERNANCE.md](GOVERNANCE.md) and [repository controls](docs/repository-settings.md).
 

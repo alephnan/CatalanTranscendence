@@ -8,7 +8,7 @@ Every approach serves the same decision about $G$ over $\mathbb Q$. Transcendenc
 | [Analytic identities and periods](periods/README.md) · PER | Determine the arithmetic nature of an explicit integral generating the same field as $G$. An exact algebraic relation or a transcendence theorem transfers back. PER-0001 gives the reduction. | `periods/work/PER-0002/` is available for an independent derivation of the period identity. |
 | [Certified computation](enclosures/README.md) · ENC | Certify nonzero polynomial values, disqualify candidate relations, and evaluate witnesses for proposed proofs. ENC-0001 proves the enclosure. ENC-0002 exhausts one finite box. | `enclosures/work/ENC-0003/` is available for the next named family or certificate. |
 
-The write scopes above are relative to `approaches/` and are created on assignment. All three next scopes currently have no active writer. DET-0003 is the suggested next task, not permission for multiple agents to claim it at once. Record the owner in its task issue before concurrent work. The initial research results below retain their recorded evidence; migration into GitHub is not a new independent proof review.
+The write scopes above are relative to `approaches/` and are created on assignment. All three next scopes currently have no active writer. DET-0003 is the suggested next task, not permission for multiple agents to claim it at once. Record the owner and scope in a shared assignment, draft PR or existing issue before concurrent work; a separate task issue is optional. The initial research results below retain their recorded evidence; migration into GitHub is not a new independent proof review.
 
 | Result | Status and dependency reviewed at setup |
 | --- | --- |
