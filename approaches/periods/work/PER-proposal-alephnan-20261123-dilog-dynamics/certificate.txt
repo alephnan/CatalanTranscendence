@@ -1,0 +1,14 @@
+Integral loop commutators with orders in [-2,2]: 625/625
+Mobius assignments: 24; dependent: 8; independent: 16
+Endpoint signs among the 8 dependent maps: 4 positive, 4 negative
+Endpoint row tests on the six projective inputs: 15/15
+Degree-two common argument: all 8 symmetries retain the predicted sign
+Independent pair controls: 4/4; unreduced common factor preserves the symbol
+Affine lattice: 8 independent columns by incidence and interpolation
+Mobius arguments with one common marked point: 10 columns; rank 8
+Elliptic curve 6*y^2=x^3-x, three arguments: diagonal (4,1,-1); determinant -4
+Cubic distribution, columns (z, omega*z, omega^2*z, z^3): rank 3; kernel (3,3,3,1)
+Cubic distribution Taylor coefficients of degrees 0..360: 361/361
+Heights 1,2,3 (maps, pair classes, rank): [(24, 5, 5), (224, 49, 49), (1008, 199, 193)]
+Mixed Mobius identity: 12 indispensable terms; rank 11; Gaussian specialization exact
+Five regulator values and ENC-0001 overlap inside (915965594177219015054603/1000000000000000000000000, 915965594177219015054604/1000000000000000000000000)
