@@ -1,6 +1,6 @@
 """Reconstruct two actual residual polynomials and audit the denominator bounds."""
 from fractions import Fraction as F
-from math import comb, isqrt, lcm
+from math import comb, factorial, isqrt, lcm
 from pathlib import Path
 import sys
 
@@ -143,7 +143,7 @@ def rate_test():
         return low, low+2*y**101/(101*(1-y*y))
     scale = 10**15
     upper_radical = F(isqrt(2*scale**2)+1,scale)
-    _,l2 = log_bound(F(2))
+    low_l2,l2 = log_bound(F(2))
     _,lr = log_bound(1+upper_radical)
     delta = F(18,5)
     lower = F(29061,7)-1560-312*delta-(597+336*delta-2*delta**2)*l2-53*delta*lr
@@ -151,9 +151,38 @@ def rate_test():
     print("block_rate_at_18_over_5 > 65.932 (rational logarithm bounds)")
 
 
+    rho = F(278376313578, 10**9)
+    leading = F(29061,7) - 780 + 569*low_l2
+    rational_node = (F(29061,7) - 780 - 156*delta
+                     + (569-168*delta+delta**2)*l2 - delta*rho)
+    require(569-168*delta+delta**2<0 and rational_node>F(179198,100), "rational-node rate")
+    require(leading-delta*rho>F(27638174,10000)
+            and leading+F(5468745,100000)>F(38206595,10000), "finite-difference rates")
+    print("rational grid block rates > 1791.98 and > 2763.8174; actual-G selected-center cancellation rate > 3820.6595")
+
+
+def difference_test():
+    # Take a full alternating-coefficient polynomial and evaluate the quotient
+    # by its defining Taylor formula, without using the leading-term identity.
+    m = 17
+    coeffs = [(-1)**n*(n+2) for n in range(m+1)]
+    x = F(4,5)
+    step = F(1,71)
+    for k in range(m):
+        j = m-k
+        def quotient(t):
+            return sum(coeffs[n]*comb(n,i)*t**(n-i)*(x-t)**(i-j)
+                       for i in range(j,m+1) for n in range(i,m+1))
+        difference = sum((-1)**(k-i)*comb(k,i)*quotient(i*step) for i in range(k+1))
+        expected = factorial(k)*step**k*coeffs[m]*comb(m-1,k)
+        require(difference==expected, "leading coefficient in the center")
+    print("center-variable finite differences: all 17 proper depths match")
+
+
 def main():
     denominator_test(60)
     rate_test()
+    difference_test()
     # If a root multiplicity reaches p, differentiation can miss that factor.
     # 1+T^p over F_p has endpoint distance p despite radical degree one.
     require(all(comb(17,i)%17==0 for i in range(1,17)),"inseparability control")
