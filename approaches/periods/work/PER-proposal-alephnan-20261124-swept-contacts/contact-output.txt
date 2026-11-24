@@ -1,0 +1,4 @@
+Origin: 1960 rational monomial/translation coefficients cleared.
+Endpoint: 5880 rational coefficients cleared at three initial pairs.
+Actual origin slopes -1/18, -1/6, 1/64; closed-log endpoint v-slope -1/32.
+Disk inequalities verified: 40/399 < 1/9 and (27/20)^8/(5/2) > 3.
