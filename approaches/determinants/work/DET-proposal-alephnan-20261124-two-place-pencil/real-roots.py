@@ -96,6 +96,42 @@ def verify_roots(moments, bounds):
     return cases, total_roots
 
 
+def large_shift_checks(bounds):
+    # This includes primes below the shift, extending the original (l,2l-2) band.
+    moments, unused = rational_moments(85)
+    cases = below_shift = 0
+    for n in (2, 3, 4):
+        for shift in (12, 24, 36):
+            coeff = pencils(moments, n, shift)
+            height = lcm(*(v.denominator for v in coeff))
+            for prime in range(max(2 * n + 1, shift // 3 + 1), 2 * shift - 1):
+                if any(prime % d == 0 for d in range(2, int(prime**0.5) + 1)):
+                    continue
+                max_j = (2 * (shift + n - 1) - 1 + prime) // (2 * prime)
+                partial = Fraction(0)
+                units = True
+                for k in range(max_j):
+                    partial += 1 / ((2 * k + 1)**2 * central(k))
+                    if (partial.numerator * partial.denominator) % prime == 0:
+                        units = False
+                if not units:
+                    continue
+                residual = height
+                exponent = 0
+                while residual % prime == 0:
+                    residual //= prime
+                    exponent += 1
+                assert exponent == 2 * n
+                cases += 1
+                below_shift += prime < shift
+            # The positive normalized integral decreases in the shift.
+            base = pencils(moments, n, 0)
+            rsign = (-1)**(n * (n - 1) // 2)
+            mono = [(a - b) * rsign * 2**j for j, (a, b) in enumerate(zip(base, coeff))]
+            assert polynomial_interval(mono, bounds)[0] > 0
+    return cases, below_shift
+
+
 def main():
     low, high = enclosure(192)
     scale = 1 << 155
@@ -103,8 +139,10 @@ def main():
     moments, unused = rational_moments(43)
     minors = sign_minor_checks(moments, bounds)
     cases, roots = verify_roots(moments, bounds)
+    bands, below = large_shift_checks(bounds)
     print(f"PASS: {minors} arbitrary Chebyshev moment minors at G have the certified signatures")
     print(f"PASS: {roots} disjoint rational root brackets in {cases} pencils alternate by distance from G")
+    print(f"PASS: {bands} large-shift prime exponents, including {below} primes below the shift")
 
 
 if __name__ == "__main__":

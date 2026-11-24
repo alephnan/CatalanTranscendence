@@ -59,3 +59,35 @@ $$
  \le C^n\left(1+\frac{1+|\alpha|}{\Delta_n}\right)^{\lceil n/2\rceil}.
 $$
 The companion all-shift lower bound gives $\log(|P(G)|\,\|P\|_1)\ge(0.07-o(1))n^2$. Dividing by the hypothesized signed product and taking logarithms proves (3). These approximating roots would be totally real, with all their dyadic conjugates obeying the bounds in (10) of the dyadic theorem. Establishing or excluding (3) for a hypothetical trace $G+\alpha\in\mathbb Q$ remains open. [All-shift primitive score theorem](https://github.com/alephnan/CatalanTranscendence/blob/6270860219c5c5685d1f038c2f8951c5aeed5e78/approaches/determinants/work/DET-proposal-alephnan-20261124-design-optimization/real.md)
+
+## Exact signed growth for large shifts
+
+For **every** integer sequence $l=l_n$ with $l/n\to\infty$,
+$$
+ \frac{\log h_n}{nl},\quad\frac{\log\|P_{n,l}\|_1}{nl},\quad
+ \frac{\log|P_{n,l}(G)|}{nl}\ \longrightarrow\ 4.                     \tag{4}
+$$
+If in addition $l/n^2\to\infty$, then for every fixed $\alpha\in\mathbb C$ different from $G$,
+$$
+ \max_{j\le n}|G-\beta_j|\longrightarrow0,\quad
+ \log|P_{n,l}(\alpha)|=\log h_n+n\log|\alpha-G|+o(n),\quad
+ \frac{\log|P_{n,l}(G)P_{n,l}(\alpha)|}{nl}\longrightarrow8.          \tag{5}
+$$
+This rules out the actual signed quadratic resultant estimate throughout the superquadratic shift regime, for every possible fixed conjugate $\alpha$.
+
+**Primitive coefficients.** Fix $0<\epsilon<1$. For all sufficiently large $n$, each prime $\epsilon l<p\le2l-2$ satisfies $p>2n$ and $l/p<1/\epsilon$. Every column is active in the companion prime calculation since even the smallest column index $b+l=l$ has $2l-1\ge p$. Its local theorem is uniform for bounded $l/p$, apart from finitely many primes depending on that bound. Explicitly the positive rational sums $S_J$ in its (5) take only finitely many values when $l/p<1/\epsilon$ and $n/p\to0$, so all have unit reduction at these sufficiently large primes. The local exponent is exactly $v_p(h_n)=2n$ throughout the indicated band. The prime number theorem gives $\liminf\log h_n/(nl)\ge4-2\epsilon$. The same note's uniform upper bound is $\|P\|_1\le n!(12D)^n$ with $D=2\cdot4^{2n}\operatorname{lcm}(1,\ldots,2l+4n+1)^2$. By the prime number theorem and $n=o(l)$ it gives $\limsup\log\|P\|_1/(nl)\le4$. Since $h_n\le\|P\|_1$, taking $\epsilon\downarrow0$ proves the first two limits. [Companion local proof, equations (5)–(6) and uniform coefficient upper bound](https://github.com/alephnan/CatalanTranscendence/blob/6270860219c5c5685d1f038c2f8951c5aeed5e78/approaches/determinants/work/DET-proposal-alephnan-20261124-design-optimization/arithmetic.md)
+
+**Value at $G$.** In the positive double Vandermonde integral for $R_{n,l}=|Q_{n,l}(G)|$, the shift multiplies the zero-shift integrand by $\prod (x_i y_i)^l\le1$. Hence $R_{n,l}\le R_{n,0}\le\|Q_{n,0}\|_1=\exp(O(n^2))$ by [the zero-shift bound](height.md). For the other direction, fix $0<\delta<1/2$ and restrict all $2n$ variables to $[1-\delta,1-\delta/2]$, where the shift factor is at least $(1-\delta)^{2nl}$. The restricted zero-shift integral, including normalization, is at least $\exp(-O_\delta(n^2))$. Indeed apply Jensen to its logarithm under independent uniform variables on this fixed interval. Each pairwise logarithmic distance has a finite expectation depending only on the interval. The term $(n-1)\sum\log x_i$ is bounded below by $n(n-1)\log(1-\delta)$, the reciprocal Cauchy factors are at least one, and the volume, endpoint weights, factorials and $|\det(4C)|$ cost at most $O_\delta(n^2)$ in logarithm. It follows that $\liminf\log R_{n,l}/(nl)\ge2\log(1-\delta)$. Taking $\delta\downarrow0$ proves $\log R_{n,l}=o(nl)$, and $P(G)=h_nQ(G)$ gives the final limit in (4). [Companion positive integral, equation (1)](https://github.com/alephnan/CatalanTranscendence/blob/6270860219c5c5685d1f038c2f8951c5aeed5e78/approaches/determinants/work/DET-proposal-alephnan-20261124-design-optimization/real.md)
+
+**Uniform collapse of the roots.** With $t=n-1+l\ge4n$, the elementary Chebyshev maximum in [the height estimate](height.md) gives
+$$
+ y^t|p_k(1/y)|\le \sqrt2\,y^{t/2}\exp\big((t/2)f(2k/t)\big)
+                \le \sqrt2\,y^{t/2}\exp(4n^2/t).
+$$
+Here $f(u)=(1-u)\log(1-u)+(1+u)\log(1+u)$ satisfies $f(u)\le2u^2$ on $[0,1/2]$ by its second derivative. Also $|p_i(x)|\le\sqrt2$. Expanding the Cauchy kernel as in the proof of (1) bounds every entry of $H$ in absolute value by
+$$
+ \frac{e^{4n^2/t}}4 \sum_{r\ge0}
+  \frac{1}{t/2+r+1/2}\int_0^1\frac{x^{t+r}}{\sqrt{1-x}}dx
+ \ \le\ \frac{4e^{4n^2/t}}{\sqrt t}.
+$$
+For the last inequality, $x^a\le e^{-a(1-x)}$ gives an integral bound $\sqrt{\pi/a}$ for $a>0$, and $\sum_{r\ge0}(t+r)^{-3/2}\le t^{-3/2}+2t^{-1/2}$. Every eigenvalue has absolute value at most the largest absolute row sum. Consequently the maximum root distance from $G$ is bounded by $4ne^{4n^2/t}/\sqrt t$, which tends to zero if $l/n^2\to\infty$. The factors $|\alpha-\beta_j|$ then equal $|\alpha-G|(1+o(1))$ uniformly in $j$. Taking the logarithm of their product and applying (4) gives (5). For intermediate shifts $l/n\to\infty$ with $l/n^2$ bounded, the coefficient and value limits (4) still hold, while this argument leaves the other signed factor unresolved.
