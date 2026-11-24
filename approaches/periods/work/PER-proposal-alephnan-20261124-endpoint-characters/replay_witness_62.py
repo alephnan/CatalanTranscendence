@@ -50,8 +50,8 @@ def pack_bivariate(form, bit_count, stride):
     return value
 
 
-def expand_certificate(data):
-    stride = 66
+def expand_certificate(data, n_bound=62, s_bound=65, minimum_order=98):
+    stride = s_bound + 1
     factors = []
     orders = []
     norms = []
@@ -71,7 +71,7 @@ def expand_certificate(data):
     for u_power, indices, multiplier in data["terms"]:
         y_degree = u_power + sum(len(factors[i]) - 1 for i in indices)
         x_degree = len(multiplier) - 1 + sum(len(factors[i][0]) - 1 for i in indices)
-        if y_degree > 62 or x_degree >= stride or u_power + sum(orders[i] for i in indices) < 98:
+        if y_degree > n_bound or x_degree >= stride or u_power + sum(orders[i] for i in indices) < minimum_order:
             raise ArithmeticError("Wrong bidegree or insufficient contact in a summand.")
         total_norm += 2**u_power * sum(map(abs, multiplier)) * prod(norms[i] for i in indices)
 
@@ -85,7 +85,7 @@ def expand_certificate(data):
                 * prod(packed_factors[i] for i in indices)
                 for u_power, indices, multiplier in data["terms"])
     coefficients = []
-    for _ in range(63 * stride):
+    for _ in range((n_bound + 1) * stride):
         coefficient = (value + base // 2) % base - base // 2
         value = (value - coefficient) >> bits
         coefficients.append(coefficient)

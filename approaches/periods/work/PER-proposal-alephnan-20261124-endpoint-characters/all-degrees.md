@@ -33,7 +33,7 @@ $$
 $$
 The coefficient rows are $W,W+B,B$. The two supports are disjoint, so every nonzero coefficient is 1. The actual centered height **equals 1**, the minimum possible for a nonzero integral form. The degree in $X$ is exactly $2t$, so the single extra top endpoint equation also holds. Along the germ the inner factor is $W(f)-B(f)+uB(f)$. Its constant vanishes since $W(1)=B(1)=3$. Its linear coefficient is $54f'(0)+3=0$, using $W'(1)-B'(1)=54$ and $f'(0)=-1/18$. The outer factor is $u$, so $P(y,f)$ vanishes through order two as required. The endpoint is the exact primitive positive-leading polynomial $W$, with coefficients 1 at exponents $0,t,2t$ and zero elsewhere, height 1, length 3 and $1<W(G)<3$. The proof covers all $j\ge4$ and the [replay](replay.py) checks the full three rational Taylor coefficients at $j=4,5,6$.
 
-This reaches the stipulated height for unbounded $j$ at the single index $k=1$. The transcendence criterion requires unbounded $k$ for each of the selected fixed $j$.
+This reaches the stipulated height for unbounded $j$ at the single index $k=1$. The transcendence criterion requires unbounded $k$ for each of the selected fixed $j$. A subsequent [growing-degree construction](cyclotomic.md) gives height one at every fixed $k$ when $j$ is sufficiently large depending on $k$, and an explicit fixed-profile inequality limits arbitrary height-one lifts. A uniform endpoint estimate also yields a [single-sequence sufficient condition](cyclotomic.md): $s\to\infty$, $s=o(n)$, and $\log H=o(n)$. Further finite certificates at $j=4$ meet the prescribed rate for $k=2,3$.
 
 ## A degree-31 target for the quadratic question
 
