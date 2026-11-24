@@ -1,0 +1,29 @@
+mixed 1,3: K=2 r=-2 c=1
+  prime^j/index/residue_mod_p 11^1/20/1 13^1/24/1 17^1/32/1 19^1/36/1 23^1/44/1 29^1/56/1 31^1/60/1
+cancelled mixed pairs, endpoint 0: K=4 r=-3 c=1/9
+  prime^j/index/residue_mod_p 11^1/41/5 13^1/49/3 17^1/65/2 19^1/73/17 23^1/89/18 29^1/113/13 31^1/121/7
+cancelled mixed pairs, endpoint G^2: K=4 r=-3 c=1/9
+  prime^j/index/residue_mod_p 11^1/41/5 13^1/49/3 17^1/65/2 19^1/73/17 23^1/89/18 29^1/113/13 31^1/121/7 11^2/481/5 13^2/673/3
+  t_41=68218120953568270669206889/110105564116361050175126573385
+  p=7 first index=24, 4p-3=25, t_24=-70879479711231124/8723490711826916025
+mixed 1,3 with diagonals: K=3 r=-2 c=1/9
+  prime^j/index/residue_mod_p 11^1/31/5 13^1/37/3 17^1/49/2 19^1/55/17 23^1/67/18 29^1/85/13 31^1/91/7
+mixed 3,5 with two arctangent products: K=5 r=-4 c=-2/3
+  prime^j/index/residue_mod_p 11^1/51/3 13^1/61/8 17^1/81/5 19^1/91/12 23^1/111/7 29^1/141/9 31^1/151/20
+two offsets at the same slope: K=4 r=-4 c=-2
+  prime^j/index/residue_mod_p 11^1/40/9 13^1/48/11 17^1/64/15 19^1/72/17 23^1/88/21 29^1/112/27 31^1/120/29
+quadratic invisible to the loop at 1: K=3 r=-1 c=479/75
+  prime^j/index/residue_mod_p 11^1/32/8 13^1/38/5 17^1/50/15 19^1/56/15 23^1/68/7 29^1/86/6 31^1/92/13
+F_1 F_5 + 10 F_3^2: K=3 r=-3 c=11
+  p=11 v_11(t_30)=-3, first fourth power at 41. At p=13 the first is at 36.
+15 beta pairs, 15 arctangent quartets, 6 diagonals: k=1..36 det mod 1009=472
+Dyadic ratio H_3(2k)/H_1(2k), outward rational bounds
+  k=4 [804/1000, 805/1000]
+  k=8 [4238/1000, 4239/1000]
+  k=16 [824/1000, 825/1000]
+  k=32 [4245/1000, 4246/1000]
+  k=64 [767/1000, 768/1000]
+  k=128 [4266/1000, 4267/1000]
+  k=256 [736/1000, 737/1000]
+  limit 2k mod 3=1, M=240: [4272/1000, 4301/1000]
+  limit 2k mod 3=2, M=240: [715/1000, 732/1000]
