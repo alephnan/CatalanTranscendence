@@ -1,0 +1,4 @@
+matrix units and interpolation grid: 36 exact evaluations
+x=T^0, delta=-2i*T^2: Q-dim Hom for Betti Q, Q(i) = (1, 2)
+x=T^2, delta=-2i*T^2: Q-dim Hom for Betti Q, Q(i) = (0, 2)
+x=T^4, delta=-2i*T^2: Q-dim Hom for Betti Q, Q(i) = (0, 0)
