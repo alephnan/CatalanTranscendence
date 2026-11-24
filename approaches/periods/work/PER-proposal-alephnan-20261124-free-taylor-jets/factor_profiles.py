@@ -144,6 +144,11 @@ def projected_constants():
     lower, _ = exponential_bounds(x)
     _, upper = exponential_bounds(Q(4))
     assert 2 * (lower - 1 / lower) > upper
+    scalar_bounds = ((24 * (Q(14, 3) - Q(447558, 100000)), Q(17**17, 7**7 * 20**10)),
+                     (4 * (4 - Q(386918, 100000)), Q(27, 16)))
+    for x, positive_rational in scalar_bounds:
+        lower, _ = exponential_bounds(x)
+        assert lower > positive_rational
     return rows
 
 
@@ -158,6 +163,7 @@ def main():
     for s, _, _, fraction in projected_constants():
         lines.append(f'  projected multiplicity >=6, s={s}: contact fraction > {fraction}')
     lines.append('  products of linear profiles, ratio 19/12: height exponent > 3.02514')
+    lines.append('  scalar normality for products: height exponent > 4.47558 at 19/12 and > 3.86918 at 3/2')
     text = '\n'.join(lines)+'\n'
     if args.check and text != Path(__file__).with_name('factor-profiles-output.txt').read_text():
         raise SystemExit('factor-profile certificate mismatch')

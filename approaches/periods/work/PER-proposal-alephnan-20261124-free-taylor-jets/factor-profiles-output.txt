@@ -7,3 +7,4 @@ bounds on forced single-factor contact fraction, scaled by 10^10:
   projected multiplicity >=6, s=65: contact fraction > 1369/100000
   projected multiplicity >=6, s=76: contact fraction > 1379/100000
   products of linear profiles, ratio 19/12: height exponent > 3.02514
+  scalar normality for products: height exponent > 4.47558 at 19/12 and > 3.86918 at 3/2

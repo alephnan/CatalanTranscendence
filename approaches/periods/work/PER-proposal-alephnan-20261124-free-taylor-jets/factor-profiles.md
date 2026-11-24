@@ -77,7 +77,17 @@ The conclusion holds under the single value-contact equation. For $D=5$ it force
 | 65 | $19/12$ | $7/10$ | greater than $0.01369$ |
 | 76 | $3/2$ | $627/1000$ | greater than $0.01379$ |
 
-For example, a construction built entirely from factors of $X$-degree at most five cannot meet these fixed height and contact bounds at unbounded indices. This is a restriction on the factors of the whole bivariate form. Its endpoint at $y=0$ can have a different factorization. At $D=1$ and $\lambda=19/12$, products of linear-in-$X$ factors require height exponent at least $19/3-\operatorname{arsinh}(e^4/4)>3.02514$. The [rational replay](factor_profiles.py) verifies the strict numerical inequalities by positive Taylor sums for the exponential.
+For example, a construction built entirely from factors of $X$-degree at most five cannot meet these fixed height and contact bounds at unbounded indices. This is a restriction on the factors of the whole bivariate form. Its endpoint at $y=0$ can have a different factorization. At $D=1$ and $\lambda=19/12$, products of linear-in-$X$ factors require height exponent at least $19/3-\operatorname{arsinh}(e^4/4)>3.02514$. A sharper restriction holds throughout the class of products of linear-$X$ factors. For a linear pair of $y$-degree $m_i$, the scalar Stieltjes moment argument gives $r_i\le 2m_i+1$; it is the same order bound after the invertible Möbius change of parameter. Thus $e+\sum_i r_i\le e+2(n-e)+s$, since the number of positive-$X$ factors is at most $s$. Now $z=e/n\le 2-\lambda+o(1)$. For $D=1$, the maximum of $B(z)+4z$ on this restricted interval is at $2-\lambda$ for both ratios in the table. Consequently the necessary height exponents for this entire class are at least
+$$
+ \begin{array}{c|c}
+  \lambda & 4(2\lambda-2)-B(2-\lambda)\\ \hline
+  19/12 & 14/3-\tfrac1{24}\log(17^{17}/(7^7 20^{10}))>4.47558\\
+  3/2 & 4-\tfrac14\log(27/16)>3.86918 .
+ \end{array}
+$$
+The proof only uses the total product height. In particular it applies when individual factors have arbitrarily large coefficients relative to that height. [Scalar order bound and positive moment proof, PR #55](https://github.com/alephnan/CatalanTranscendence/blob/33d24ee9c3bbf806f7750468172ec5da28035d5d/approaches/periods/work/PER-proposal-alephnan-20261124-endpoint-characters/linear-height.md)
+
+The [rational replay](factor_profiles.py) verifies the strict numerical inequalities by positive Taylor sums for the exponential.
 
 ### Linear growth of an individual profile's degree
 
