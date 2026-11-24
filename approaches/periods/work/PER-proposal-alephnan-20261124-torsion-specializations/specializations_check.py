@@ -137,8 +137,30 @@ def integral_arguments():
     print(f'{cases} nonrational powers of the reciprocal parameters checked in exact prime-degree fields.')
 
 
+def central_degree_controls():
+    precision = 64
+    modulus = 1 << precision
+    for degree in range(2, 17):
+        required_power = 4 * (degree & -degree)
+        q = next(n for n in range(3, 9 * required_power + 1, 9)
+                 if n % required_power == 1)
+        term = Q(1)
+        radical = 1
+        for j in range(1, precision + 1):
+            term *= Q(1 - degree * (j - 1), degree * j) * (q - 1)
+            assert term.denominator % 2 and term.numerator % (1 << j) == 0
+            radical += term.numerator * pow(term.denominator, -1, modulus)
+        assert pow(radical, degree, modulus) == q % modulus
+    for x in (Q(2, 3), Q(5, 4), Q(3)):
+        u = 2 * x**2 / (1 + x**2)
+        assert x * (2 - u) == u / x
+        assert u * (2 - u) == (2 - u) * (2 - (2 - u))
+    print('Prescribed-degree radical comparisons for degrees 2 through 16 agree modulo 2^64.')
+
+
 if __name__ == '__main__':
     fourier_polynomials()
     primitive_sums()
     reciprocal_controls()
     integral_arguments()
+    central_degree_controls()
