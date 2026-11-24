@@ -1,0 +1,273 @@
+{
+  "actual_base_witnesses": [
+    {
+      "sign": 0,
+      "prime": 673,
+      "degree": 53,
+      "nodes_checked": 58,
+      "constant_one_coefficients_ascending_mod_prime": [
+        1,
+        102,
+        452,
+        455,
+        593,
+        394,
+        543,
+        284,
+        395,
+        534,
+        208,
+        66,
+        131,
+        206,
+        136,
+        198,
+        64,
+        58,
+        172,
+        488,
+        493,
+        229,
+        122,
+        329,
+        63,
+        96,
+        415,
+        173,
+        442,
+        512,
+        455,
+        201,
+        379,
+        167,
+        129,
+        37,
+        252,
+        26,
+        464,
+        74,
+        608,
+        96,
+        598,
+        504,
+        401,
+        634,
+        225,
+        188,
+        479,
+        219,
+        615,
+        557,
+        77,
+        385
+      ],
+      "base_field_roots": [],
+      "T_to_p_to_53_mod_monic": "T"
+    },
+    {
+      "sign": 1,
+      "prime": 421,
+      "degree": 53,
+      "nodes_checked": 58,
+      "constant_one_coefficients_ascending_mod_prime": [
+        1,
+        9,
+        24,
+        255,
+        283,
+        117,
+        221,
+        69,
+        317,
+        141,
+        384,
+        419,
+        1,
+        266,
+        266,
+        159,
+        87,
+        410,
+        268,
+        377,
+        88,
+        375,
+        405,
+        3,
+        239,
+        140,
+        307,
+        22,
+        124,
+        184,
+        340,
+        399,
+        138,
+        254,
+        228,
+        126,
+        229,
+        166,
+        270,
+        149,
+        130,
+        385,
+        135,
+        30,
+        336,
+        134,
+        190,
+        183,
+        309,
+        123,
+        214,
+        59,
+        113,
+        100
+      ],
+      "base_field_roots": [],
+      "T_to_p_to_53_mod_monic": "T"
+    },
+    {
+      "sign": -1,
+      "prime": 577,
+      "degree": 53,
+      "nodes_checked": 58,
+      "constant_one_coefficients_ascending_mod_prime": [
+        1,
+        286,
+        45,
+        476,
+        281,
+        209,
+        289,
+        465,
+        318,
+        109,
+        231,
+        375,
+        435,
+        37,
+        376,
+        363,
+        441,
+        351,
+        399,
+        383,
+        573,
+        499,
+        151,
+        511,
+        381,
+        508,
+        490,
+        498,
+        129,
+        112,
+        364,
+        24,
+        369,
+        95,
+        297,
+        402,
+        310,
+        171,
+        322,
+        292,
+        316,
+        370,
+        196,
+        487,
+        519,
+        120,
+        364,
+        305,
+        221,
+        412,
+        32,
+        273,
+        18,
+        540
+      ],
+      "base_field_roots": [],
+      "T_to_p_to_53_mod_monic": "T"
+    }
+  ],
+  "pairwise_separation": {
+    "prime": 1009,
+    "sign_order": [
+      0,
+      1,
+      -1
+    ],
+    "ratios_at_one_and_zero": [
+      972,
+      11,
+      112
+    ]
+  },
+  "direct_small_pencils": [
+    {
+      "design": [
+        3,
+        1,
+        1,
+        1,
+        1
+      ],
+      "prime": 31,
+      "twist": -1,
+      "matrix_order": 93,
+      "individual_pencil_coefficients_checked": 17298,
+      "full_determinants_at_selected_arguments": [
+        [
+          0,
+          19
+        ],
+        [
+          1,
+          22
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          2,
+          27
+        ]
+      ]
+    },
+    {
+      "design": [
+        3,
+        1,
+        1,
+        1,
+        1
+      ],
+      "prime": 37,
+      "twist": 1,
+      "matrix_order": 111,
+      "individual_pencil_coefficients_checked": 24642,
+      "full_determinants_at_selected_arguments": [
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          22
+        ],
+        [
+          -1,
+          29
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    }
+  ]
+}
