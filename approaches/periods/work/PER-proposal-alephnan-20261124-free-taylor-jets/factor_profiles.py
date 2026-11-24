@@ -120,6 +120,33 @@ def constants():
     return rows
 
 
+def exponential_bounds(x, terms=50):
+    """Rational bounds for exp(x), for nonnegative x below terms + 2."""
+    assert 0 <= x < terms + 2
+    lower = sum((x**j / factorial(j) for j in range(terms + 1)), Q(0))
+    first_omitted = x**(terms + 1) / factorial(terms + 1)
+    upper = lower + first_omitted / (1 - x / (terms + 2))
+    return lower, upper
+
+
+def projected_constants():
+    # asinh(exp(c)/4) < x iff 2(exp(x)-exp(-x)) > exp(c).
+    rows = ((31, Q(19, 12), Q(7, 10), Q(2870, 100000)),
+            (65, Q(19, 12), Q(7, 10), Q(1369, 100000)),
+            (76, Q(3, 2), Q(627, 1000), Q(1379, 100000)))
+    for s, ratio, h, fraction in rows:
+        c = Q(4, 5)
+        x = c * ratio - h - s * fraction / 25
+        lower, _ = exponential_bounds(x)
+        _, upper = exponential_bounds(c)
+        assert 2 * (lower - 1 / lower) > upper
+    x = Q(19, 3) - Q(302514, 100000)
+    lower, _ = exponential_bounds(x)
+    _, upper = exponential_bounds(Q(4))
+    assert 2 * (lower - 1 / lower) > upper
+    return rows
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check',action='store_true')
@@ -128,6 +155,9 @@ def main():
              f'direct contact maxima (y degree, X degree, maximum order): {finite_ranks()}',
              'bounds on forced single-factor contact fraction, scaled by 10^10:']
     lines.extend(f'  s={s}: {lo} < 10^10 fraction < {hi}' for s,lo,hi in constants())
+    for s, _, _, fraction in projected_constants():
+        lines.append(f'  projected multiplicity >=6, s={s}: contact fraction > {fraction}')
+    lines.append('  products of linear profiles, ratio 19/12: height exponent > 3.02514')
     text = '\n'.join(lines)+'\n'
     if args.check and text != Path(__file__).with_name('factor-profiles-output.txt').read_text():
         raise SystemExit('factor-profile certificate mismatch')

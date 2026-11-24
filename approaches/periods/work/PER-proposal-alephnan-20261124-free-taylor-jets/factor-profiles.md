@@ -57,6 +57,28 @@ $$
 $$
 In the last expression $e^a=\exp(a)$; the preceding $e$ is the stripped integer exponent. The inequality uses $\binom{n+1}{e+1}\exp(a(e+1))\le(1+\exp a)^{n+1}$. For $t>D$, $(a-4/t)/t\le1/D^2$ since $(t-2D)^2\ge0$. Because $\sum_i t_i\le s$, the left side is at most $(s/D^2)\max_{t_i>D}r_i$. This proves (F1).
 
+### Projection improves the necessary multiplicity from three to six
+
+Let $T=\sum_i t_i$ and $C(y)=[Z^T]P(y,1+Z)$. The coefficients of $C$ are bounded by $2^{s+1}\exp(hn)$ in the original $y$ basis. Since the entire form is divisible by $(1+y)^e$, the first $e$ coefficients of $C(u-1)$ vanish. Its coefficient of $u^e$ is the same nonzero integer $S(-1)\prod_i c_i$ used above. Thus [the scalar discrete Gram projection, (5)–(6)](profiles.md) applies to this one polynomial with $j=e$ and $i=0$. More explicitly, orthogonality to the rows $\binom{l}{k}$ for $k<e$ bounds the absolute coefficient by
+$$
+ 2^{s+1} e^{hn}\sqrt{n+1}\sqrt{\binom{n+e+1}{2e+1}/\binom{2e}{e}}.
+$$
+Its log-bound divided by $n$ is $h+B(e/n)+o(1)$ uniformly in $0\le e\le n$, with $B$ as in that projection. The fixed factor $2^{s+1}$ has no effect on the rate. In the proof of (F1) use this estimate in place of the binomial upper bound. Maximizing $B(z)+cz$ on $[0,1]$ gives $\operatorname{arsinh}(e^c/4)$, with the unique maximizer $z=e^c/\sqrt{16+e^{2c}}$. Therefore
+$$
+ \max_{t_i>D}\frac{r_i}{n}\ \ge\
+ \frac{D^2}{s}\left(\frac{4\lambda}{D}-h-
+       \operatorname{arsinh}\left(\frac{\exp(4/D)}4\right)\right)-o(1).    \tag{F5}
+$$
+The conclusion holds under the single value-contact equation. For $D=5$ it forces an irreducible factor whose initial multiplicity at $X=1$ is at least six. The same factor has a positive lower limiting fraction of the total index in its contact order:
+
+| Power bound $s$ | Taylor ratio $\lambda$ | Height exponent $h$ | Lower bound for $\liminf\max_{t_i>5} r_i/n$ |
+|---:|---:|---:|---:|
+| 31 | $19/12$ | $7/10$ | greater than $0.02870$ |
+| 65 | $19/12$ | $7/10$ | greater than $0.01369$ |
+| 76 | $3/2$ | $627/1000$ | greater than $0.01379$ |
+
+For example, a construction built entirely from factors of $X$-degree at most five cannot meet these fixed height and contact bounds at unbounded indices. This is a restriction on the factors of the whole bivariate form. Its endpoint at $y=0$ can have a different factorization. At $D=1$ and $\lambda=19/12$, products of linear-in-$X$ factors require height exponent at least $19/3-\operatorname{arsinh}(e^4/4)>3.02514$. The [rational replay](factor_profiles.py) verifies the strict numerical inequalities by positive Taylor sums for the exponential.
+
 ### Linear growth of an individual profile's degree
 
 Here is an explicit multiplicity estimate used only for the $y$-degree consequence. If $Q$ has bidegree at most $(m,d)$, $d\ge1$ and finite contact $r$, then for $N=(d+1)(d+2)/2$,
