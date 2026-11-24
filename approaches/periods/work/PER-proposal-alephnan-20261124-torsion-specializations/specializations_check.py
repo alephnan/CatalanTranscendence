@@ -86,7 +86,9 @@ def reciprocal_controls():
             rhs = Q((-1)**(s-1),factorial(2*s-1))*sum((-1)**(k-j)*(Q(j)-Q(1,2))**(2*s-1) for j in range(1,k+1))
             assert lhs == rhs != 0
     exp8_upper = sum(Q(8**j,factorial(j)) for j in range(45)) + Q(8**45,factorial(45))/(1-Q(8,46))
-    assert 2916*exp8_upper < 8692475
+    assert 2916*exp8_upper < 8692474
+    cluster_scale = 4346237
+    assert (2*cluster_scale)**9019 > (cluster_scale+1)**9428
     assert 2916**2*Q(68,25)**16 < min(17**13,161**7,8*10**13-3)
     print('Reciprocal polynomials, four imaginary frequencies and the real field thresholds passed.')
 

@@ -19,6 +19,10 @@ e^{i\pi/6} f(1-i\sqrt3)=\pi^2/12+(2i/3)G.
 $$
 The real component gives transcendence at that argument. The imaginary component carries exactly the original problem. On the real line, the reciprocal difference at $x=1$ reads $G-G=0$. The next central question is to isolate arithmetic information about $G$ in a relation whose known nonzero transcendental term still survives at $u=1$.
 
+There is also an explicit real expression for the target. Set $x_\pm=2\pm\sqrt3$ and $u_\pm=1\pm\sqrt3/2$. Then $5x_- f(u_-)+x_+ f(u_+)=4G$. The same analysis gives all the central Taylor coefficients of the weighted germ: $G$ is its integration constant, the odd coefficients are rational multiples of $\pi$, and the other even coefficients are rational. [Real identities and central expansion](real-neighborhood.md)
+
+For every fixed prime, explicit integral units of unbounded degrees give unconditional field exclusions with the one-place norm margin of the Taylor method at contact ratios from $9019/9428$ upwards. For these families the field of the argument has an exact three-dimensional span of $1$ and the derivatives. The threshold calculation also identifies where this particular application stops. [Field exclusions at unbounded degree](high-degree-real-centers.md)
+
 ## Dependencies and verification
 
 The arguments apply classical Fourier, dilogarithm, logarithmic-independence, Gauss-sum and Lerch-value theorems. Each proof identifies the source, normalization and parameter choices it uses. The real and torsion results are unconditional mathematical deductions from those published results. The small golden-center preprint is cited only for its reported irrationality conclusion. This package does not rerun its Lean build. The connection to the short Taylor lifts is described in [the endpoint contribution, head 9e46a2a](https://github.com/alephnan/CatalanTranscendence/tree/9e46a2a6cbe78205d1b5084d7bded8c85aba1801/approaches/periods/work/PER-proposal-alephnan-20261124-endpoint-characters). The proofs here stand independently of its conjectural height bound.

@@ -32,3 +32,27 @@ For any distinct positive algebraic $x_1,\ldots,x_k$ that are multiplicatively i
 Fix a positive integer $b$. For rational primes $\ell>b$ take $x_\ell=(\ell-b)/\ell$ with $\ell\nmid b$. These numbers are multiplicatively independent: in any putative finite relation the largest participating prime divides its own denominator and none of the preceding smaller numerators or denominators. Both arguments in (1) are rational, approach $1$ from opposite sides, and give the stated lower dimension in every tail. Hence each tail contains a value outside $W$ and outside the span of any finitely many values already selected. Choosing successively from farther tails proves independence modulo $W$. For $W=\operatorname{span}\{1,G,\pi^2\}$, at most two indices can have both germ values in $W$, since $W$ has dimension at most three and contains $\pi^2$.
 
 The rational arguments may also satisfy the endpoint congruence in the lifting approach. For any fixed odd prime $p$, choose $b=p$. Then $x_\ell\equiv1\pmod p$ and both centered arguments $\pm(x_\ell^2-1)/(1+x_\ell^2)$ lie in $p\mathbb Z_{(p)}$. Thus the same real dimension bound is available on pairs congruent to the central argument at a prescribed odd prime. At the limiting argument $u=1$, (1) reduces to $G-G=0$.
+
+## An explicit pair of real values recovers $G$
+
+Take $x_-=2-\sqrt3$, $x_+=2+\sqrt3$ and $u_\pm=1\pm\sqrt3/2$. Then $u(x_\pm)=u_\pm$ and
+$$
+ x_- f(u_-) = \frac23 G-\frac{\pi}{12}\log(2+\sqrt3),\qquad
+ x_+ f(u_+) = \frac23 G+\frac{5\pi}{12}\log(2+\sqrt3).
+$$
+Thus $5x_-f(u_-)+x_+f(u_+)=4G$. The algebraic linear span of these two real values is exactly the span of $G$ and $\pi\log(2+\sqrt3)$. This equality of spans does not establish its dimension.
+
+Indeed let $x=\tan\theta$, $0<\theta<\pi/2$. In the inverse tangent integral, integration by parts gives
+$$
+ T_2(\tan\theta)=\theta\log(\tan\theta)-\int_0^\theta\log(\tan v)\,dv
+ =\theta\log(\tan\theta)+\sum_{n\ge1,\ n\text{ odd}}\frac{\sin(2n\theta)}{n^2}.
+$$
+For the second identity apply the power series for $\log(1-z)$ separately to $z=\pm\rho e^{2iv}$, integrate, and let $\rho\uparrow1$. Their real-part difference tends to $\log(\tan v)$. Near $v=0$, $|1-\rho e^{2iv}|^2=(1-\rho)^2+4\rho\sin^2v$ gives an integrable logarithmic majorant for $\rho\ge1/2$. The other logarithm stays bounded on the closed integration interval. The resulting integrated series is absolutely convergent. At $\theta=\pi/12,5\pi/12$, the sum equals $2G/3$ by the [third-root calculation](torsion-specializations.md). Substitution gives the displayed formulas.
+
+## What the derivatives at the central argument determine
+
+Set $h(t)=T_2(e^t)$. Then $h(0)=G$, $h'(t)=\arctan(e^t)$ and $h''(t)=1/(2\cosh t)$. Therefore the full central expansion is
+$$
+ h(t)=G+\frac{\pi}{4}t+\frac12\int_0^t (t-v)\operatorname{sech}v\,dv.
+$$
+The integral has rational Taylor coefficients at zero and is supported on even powers of order at least two. In the original centered coordinate $y=u-1$, $t=\operatorname{arctanh}y$ and $h(t)=\sqrt{(1+y)/(1-y)}\,f(1+y)$. Every odd Taylor coefficient of this weighted germ is $\pi/[4(2j+1)]$ at order $2j+1$. Every even coefficient at order at least two is rational. Its constant term carries all the dependence on $G$. In particular $f'(1)=\pi/4-G$, and the $\overline{\mathbb Q}$-span of $1,f(1),f'(1),f''(1),\ldots$ is precisely the span of $1,G,\pi$. The algebraic change of variable and prefactor have rational series and can be inverted at the central argument. Thus even knowledge of every positive-order derivative of the weighted germ recovers the same derivatives for an arbitrary additive constant substituted for $G$. The condition that selects $G$ comes from continuation to the original normalization at $u=0$.
