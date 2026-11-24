@@ -1,0 +1,434 @@
+{
+  "design": [
+    58,
+    9,
+    3,
+    5,
+    3
+  ],
+  "left_ratio": "73/49",
+  "peak_ratio": "3/2",
+  "right_ratio": "59/39",
+  "peak": "1/2",
+  "integral": "11/1911",
+  "geometry_cases_N_39_through_400": 297,
+  "all_58_by_58_rational_entry_controls": {
+    "11": {
+      "rank": 58,
+      "determinant_mod_prime": 1
+    },
+    "13": {
+      "rank": 57,
+      "determinant_mod_prime": 0
+    },
+    "17": {
+      "rank": 54,
+      "determinant_mod_prime": 0
+    },
+    "19": {
+      "rank": 58,
+      "determinant_mod_prime": 4
+    }
+  },
+  "polynomial_profile_controls": [
+    {
+      "prime": 71,
+      "profile_degree": 35,
+      "coefficient_identities_checked": 1520,
+      "coefficient_bytes_sha256": "933f3888a910f84da65516a8949e398510de0c366c45f9436d1c2eb170c2cec4"
+    },
+    {
+      "prime": 79,
+      "profile_degree": 35,
+      "coefficient_identities_checked": 1520,
+      "coefficient_bytes_sha256": "18071a4bedb65033c8be55e551e1808e4709b57390765f6e2b7e826c0d4dda70"
+    },
+    {
+      "prime": 151,
+      "profile_degree": 35,
+      "coefficient_identities_checked": 1520,
+      "coefficient_bytes_sha256": "be65a886d3f7e6163fcc5126a88f5399f2e61e379f52d7c93bb6a96b1b9d6593"
+    }
+  ],
+  "actual_design_pilots": [
+    {
+      "index_N": 47,
+      "off_index_prime": 71,
+      "specialization_y": 0,
+      "original_shape": [
+        2726,
+        2726
+      ],
+      "original_rows_sha256": "d013b8f6d1ecfe1b8ac422a47494d33cc06fe629a7eb8e65582ebf0f3f226d14",
+      "bytes_per_residue_lane": 4,
+      "literal_boundary_spots_row_col_residue": [
+        [
+          235,
+          0,
+          2
+        ],
+        [
+          235,
+          1081,
+          7
+        ],
+        [
+          236,
+          330,
+          15
+        ],
+        [
+          234,
+          330,
+          24
+        ],
+        [
+          236,
+          2256,
+          23
+        ],
+        [
+          234,
+          2256,
+          37
+        ]
+      ],
+      "coarse_profile_nullity": 1,
+      "selected_modular_profile": [
+        4,
+        11,
+        42,
+        23,
+        7,
+        58,
+        68,
+        46,
+        32,
+        31,
+        25,
+        24,
+        56,
+        63,
+        27,
+        7,
+        15,
+        51,
+        16,
+        37,
+        1,
+        23,
+        67,
+        34,
+        37,
+        19,
+        38,
+        51,
+        0,
+        28,
+        11,
+        27,
+        70,
+        34,
+        29,
+        39,
+        31,
+        21,
+        1
+      ],
+      "maximum_offset_M": 5,
+      "first_fine_residue": 41,
+      "template_dimension": 4,
+      "additional_initial_conditions": 1,
+      "dimension_after_conditions": 3,
+      "predicted_corank_lower_bound": 3,
+      "full_columns_checked_per_kernel_vector": 2726,
+      "total_content_valuation_lower_bound": 38
+    },
+    {
+      "index_N": 47,
+      "off_index_prime": 71,
+      "specialization_y": 1,
+      "original_shape": [
+        2726,
+        2726
+      ],
+      "original_rows_sha256": "ebcffe8bc297a4659f921d84cf40ee87bf0a88fdcd4fc1a9b5c864f134e64090",
+      "bytes_per_residue_lane": 4,
+      "literal_boundary_spots_row_col_residue": [
+        [
+          235,
+          0,
+          45
+        ],
+        [
+          235,
+          1081,
+          37
+        ],
+        [
+          236,
+          330,
+          69
+        ],
+        [
+          234,
+          330,
+          7
+        ],
+        [
+          236,
+          2256,
+          10
+        ],
+        [
+          234,
+          2256,
+          24
+        ]
+      ],
+      "coarse_profile_nullity": 1,
+      "selected_modular_profile": [
+        66,
+        10,
+        19,
+        23,
+        21,
+        68,
+        10,
+        21,
+        56,
+        23,
+        6,
+        42,
+        7,
+        64,
+        41,
+        15,
+        8,
+        30,
+        10,
+        41,
+        38,
+        48,
+        19,
+        51,
+        49,
+        17,
+        17,
+        22,
+        24,
+        14,
+        37,
+        25,
+        70,
+        69,
+        62,
+        59,
+        14,
+        7,
+        1
+      ],
+      "maximum_offset_M": 5,
+      "first_fine_residue": 41,
+      "template_dimension": 4,
+      "additional_initial_conditions": 1,
+      "dimension_after_conditions": 4,
+      "predicted_corank_lower_bound": 3,
+      "full_columns_checked_per_kernel_vector": 2726,
+      "total_content_valuation_lower_bound": 38
+    },
+    {
+      "index_N": 53,
+      "off_index_prime": 79,
+      "specialization_y": -1,
+      "original_shape": [
+        3074,
+        3074
+      ],
+      "original_rows_sha256": "edd49ca94077ace648810d2084e70353ba2d9577206128812cdfd466bc8910ee",
+      "bytes_per_residue_lane": 4,
+      "literal_boundary_spots_row_col_residue": [
+        [
+          265,
+          0,
+          16
+        ],
+        [
+          265,
+          1219,
+          72
+        ],
+        [
+          266,
+          372,
+          34
+        ],
+        [
+          264,
+          372,
+          34
+        ],
+        [
+          266,
+          2544,
+          21
+        ],
+        [
+          264,
+          2544,
+          21
+        ]
+      ],
+      "coarse_profile_nullity": 1,
+      "selected_modular_profile": [
+        56,
+        37,
+        26,
+        51,
+        39,
+        17,
+        26,
+        25,
+        8,
+        1,
+        21,
+        43,
+        15,
+        20,
+        42,
+        50,
+        24,
+        4,
+        71,
+        50,
+        50,
+        44,
+        23,
+        15,
+        64,
+        27,
+        62,
+        64,
+        74,
+        74,
+        9,
+        41,
+        63,
+        65,
+        53,
+        32,
+        23,
+        3,
+        1
+      ],
+      "maximum_offset_M": 28,
+      "first_fine_residue": 76,
+      "template_dimension": 2,
+      "additional_initial_conditions": 0,
+      "dimension_after_conditions": 2,
+      "predicted_corank_lower_bound": 2,
+      "full_columns_checked_per_kernel_vector": 3074,
+      "total_content_valuation_lower_bound": 37
+    },
+    {
+      "index_N": 101,
+      "off_index_prime": 151,
+      "specialization_y": 2,
+      "original_shape": [
+        5858,
+        5858
+      ],
+      "original_rows_sha256": "8798c8fcb0957bd92baa9897dd2e81e47150fe81bdd4a11e072f8fae35341ca4",
+      "bytes_per_residue_lane": 4,
+      "literal_boundary_spots_row_col_residue": [
+        [
+          505,
+          0,
+          56
+        ],
+        [
+          505,
+          2323,
+          68
+        ],
+        [
+          506,
+          708,
+          111
+        ],
+        [
+          504,
+          708,
+          111
+        ],
+        [
+          506,
+          4848,
+          141
+        ],
+        [
+          504,
+          4848,
+          141
+        ]
+      ],
+      "coarse_profile_nullity": 1,
+      "selected_modular_profile": [
+        60,
+        128,
+        85,
+        13,
+        112,
+        23,
+        108,
+        45,
+        112,
+        110,
+        12,
+        11,
+        118,
+        60,
+        54,
+        77,
+        105,
+        31,
+        143,
+        1,
+        73,
+        63,
+        91,
+        16,
+        79,
+        103,
+        117,
+        114,
+        81,
+        65,
+        18,
+        52,
+        102,
+        149,
+        4,
+        128,
+        49,
+        101,
+        1
+      ],
+      "maximum_offset_M": 52,
+      "first_fine_residue": 124,
+      "template_dimension": 26,
+      "additional_initial_conditions": 0,
+      "dimension_after_conditions": 26,
+      "predicted_corank_lower_bound": 26,
+      "full_columns_checked_per_kernel_vector": 5858,
+      "total_content_valuation_lower_bound": 61
+    }
+  ],
+  "smaller_full_rank_control": {
+    "index_N": 23,
+    "off_index_prime": 43,
+    "matrix_size": 1334,
+    "residue_determinant": 36,
+    "exact_content_valuation": 28
+  }
+}
