@@ -4,6 +4,8 @@
 
 There is now an all-index version. Take $p=5$, $M=\lfloor19n/24\rfloor$ and $m=2\cdot3^{j-1}$. A single sequence of integral bivariate forms matched to the actual germ through order $M$, with raw endpoint $1+X^{m/2}+X^m\pmod5$, $m\to\infty$, $m=o(n)$ and centered height $\log H=o(n)$ would prove that $G$ is transcendental. The local conditions alone are attainable at every $n$. The unrestricted sequence at the required height remains open. [Low-contact proof, real norm and rational recurrence bounds](low-contact.md)
 
+At a contact ratio strictly above one, subexponential lifts with the growing irreducible endpoint profile would prove transcendence of both the real Catalan constant and the Kubota–Leopoldt value $\zeta_2(2)$. For a form of auxiliary degree $m$ and excess contact $D=M-n\ge 2m$, the dyadic valuation of its endpoint polynomial evaluated at $\zeta_2(2)$ is at least $D-m-m\log_2(4D/m)$. The all-index ratio $19/24$ avoids this additional positive lower bound. [Dyadic proof, normalization and finite replay](dyadic-endpoint.md)
+
 The Taylor coefficients of the actual Catalan germ impose arithmetic costs even for forms that mix its powers. At the ratio $M/n\to19/24$, auxiliary degrees two and six both require $\liminf (\log H)/n>1/100$, already larger than the entire conformal gain $0.009214\ldots$ in this test. At growing auxiliary degree the proved lower bound still permits subexponential height. The first nonzero coefficient row is divisible by every prime in an explicit increasing range, and a Bézout construction attains its asymptotic content cost in the stated regime. [Odd-square poles, height floor and constructive sharpness](odd-square-fibers.md)
 
 A successful sequence would also imply $\pi^2-18\log^2((1+\sqrt5)/2)\notin\mathbb Q(\sqrt5)$ and force increasing relative degrees at the algebraic arguments $1-p^{1/d}$. These implications follow from explicit nonzero algebraic norms. The same analytic bounds and any finite Taylor prefix are compatible with a different germ having a transcendental endpoint for which every proposed prime and contact ratio fails. For any finite selection of primes the comparison may even be a G-function. An estimate specific to the full arithmetic of the Catalan germ is still needed. [Quadratic norm](quadratic-centers.md) · [Golden-ratio evaluation](golden-period.md) · [Eisenstein centers and comparison functions](eisenstein-centers.md) · [Integral unit centers](unit-centers.md)
@@ -36,6 +38,7 @@ python -B approaches/periods/work/PER-proposal-alephnan-20261124-endpoint-charac
 python -B approaches/periods/work/PER-proposal-alephnan-20261124-endpoint-characters/replay_inverse.py
 python -B approaches/periods/work/PER-proposal-alephnan-20261124-endpoint-characters/replay_low_contact.py
 python -B approaches/periods/work/PER-proposal-alephnan-20261124-endpoint-characters/replay_odd_square_fibers.py
+python -B approaches/periods/work/PER-proposal-alephnan-20261124-endpoint-characters/replay_dyadic_endpoint.py
 python -B approaches/periods/work/PER-proposal-alephnan-20261124-endpoint-characters/replay_period_obstructions.py
 python -B approaches/periods/work/PER-proposal-alephnan-20261124-endpoint-characters/unit_centers_check.py
 python -B approaches/periods/work/PER-proposal-alephnan-20261124-endpoint-characters/linear_height_check.py --check
