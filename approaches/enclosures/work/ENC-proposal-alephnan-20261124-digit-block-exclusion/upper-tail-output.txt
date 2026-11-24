@@ -1,0 +1,6 @@
+length15 d460: 2 heads, 15 tails, 30 comparisons; gap > 9.75e-21
+Both rational dense controls passed, including genuine signed matches.
+length14 d256: 936 heads for 7 high units
+length14 d256: 3 heads for 8 high units
+head digest 87d9427e14eb8601375c65c0e3db18c51ada9065401e9928703c8fc1e41709ad
+length14 d256: 0 residual interval candidates, none within 2^-200.
