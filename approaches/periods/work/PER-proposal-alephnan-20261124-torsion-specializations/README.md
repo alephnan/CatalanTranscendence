@@ -1,0 +1,33 @@
+# Transcendence at neighboring arguments of the Catalan germ
+
+For the even-weight functions
+$$
+f_{2s}(u)=\sum_{m\ge0}\frac{(-u/(2-u))^m}{(2m+1)^{2s}},\qquad f=f_2,
+$$
+the central value is $f(1)=G$. There are real and complex algebraic arguments arbitrarily close to $1$ where the corresponding value is transcendental. At the central argument, the identities that establish these conclusions have zero on the side supplying the transcendence. This contribution leaves the algebraicity of $G$ undecided.
+
+| Question | Result | Proof |
+|---|---|---|
+| How close can an algebraic argument get to $1$ while its paired values are both algebraic? | For each degree bound $D$, every real algebraic $u$ of degree at most $D$ sufficiently close to $1$, with $u\ne1$, has at least one transcendental value among $f(u),f(2-u)$. Every neighborhood supplies infinitely many linearly independent values at rational arguments, even modulo the span of $1,G,\pi^2$. The neighborhood radius is ineffective. | [Real neighborhood](real-neighborhood.md) |
+| What happens across weights at two fixed real arguments? | For every positive algebraic $x\ne1$, take $u=2x^2/(1+x^2)$. At every sufficiently large even weight one can choose one of $f_{2s}(u),f_{2s}(2-u)$ so that all the chosen numbers are linearly independent over $\overline{\mathbb Q}$. At most one weight has both values algebraic. | [Reciprocal weights](reciprocal-weights.md) |
+| Can one identify individual transcendental values? | At every root of unity $z\ne\pm1$, each $f_{2s}(2z/(1+z))$ is transcendental. At fixed $z$ these values have infinite linear dimension over $\overline{\mathbb Q}$. For every odd conductor the exact span of a primitive orbit is given by twisted Dirichlet $L$-values. At the third roots the two values generate $\overline{\mathbb Q}(\pi^{2s},\beta(2s))$. | [Torsion specializations, (1)–(6)](torsion-specializations.md) |
+| Which real quadratic arguments can be separated? | The ratio $f(1-\sqrt5)/f(1-\sqrt5/2)$ is transcendental. For all primes $p\ge2\cdot10^{13}$, $f(1-\sqrt{p/(p-1)})$ lies outside $\mathbb Q(\sqrt{p/(p-1)})$. At every prime there is an infinite family of further explicit quadratic arguments with this field exclusion. At the stated rational and quadratic arguments, the derivatives together with $1$ have exact linear rank three over the argument field. | [Golden-ratio pair](torsion-specializations.md) · [Lerch criterion and thresholds](real-field-exclusion.md) |
+
+Linear independence here is over the algebraic numbers wherever $\overline{\mathbb Q}$ is specified. The results do not assert algebraic independence of the germ values. For instance, the identity at a third-root argument is
+$$
+e^{i\pi/6} f(1-i\sqrt3)=\pi^2/12+(2i/3)G.
+$$
+The real component gives transcendence at that argument. The imaginary component carries exactly the original problem. On the real line, the reciprocal difference at $x=1$ reads $G-G=0$. The next central question is to isolate arithmetic information about $G$ in a relation whose known nonzero transcendental term still survives at $u=1$.
+
+## Dependencies and verification
+
+The arguments apply classical Fourier, dilogarithm, logarithmic-independence, Gauss-sum and Lerch-value theorems. Each proof identifies the source, normalization and parameter choices it uses. The real and torsion results are unconditional mathematical deductions from those published results. The small golden-center preprint is cited only for its reported irrationality conclusion. This package does not rerun its Lean build. The connection to the short Taylor lifts is described in [the endpoint contribution, head 9e46a2a](https://github.com/alephnan/CatalanTranscendence/tree/9e46a2a6cbe78205d1b5084d7bded8c85aba1801/approaches/periods/work/PER-proposal-alephnan-20261124-endpoint-characters). The proofs here stand independently of its conjectural height bound.
+
+~~~sh
+python -B scripts/verify.py
+python -B approaches/periods/work/PER-proposal-alephnan-20261124-torsion-specializations/specializations_check.py
+~~~
+
+The standard-library replay performs exact finite checks for Bernoulli and reciprocal polynomials, primitive orbit filters, imaginary frequencies, and numerical height thresholds. The arguments covering all indices are in the proofs. The coordinator and separate workers checked the reciprocal valuations, both neighborhood results, the Fourier-sign convention, and the primitive character calculation. Verification used CPython 3.12.14. This is a proposal for mathematical review.
+
+**Scope and credit.** Provisional result `PER-proposal-alephnan-20261124-torsion-specializations`, periods track. Rafael Guevara directed the 400-minute research assignment. The coordinated OpenAI Codex team derived and checked the specializations. The runtime variant and effort were not exposed. The dedicated branch begins at the snapshot of canonical main `bc8efb97054729a8cc12e35b772c11209c856e93` and changes only this work directory. Suggested integration is to register the neighboring specializations and their explicit central exception. Maintainer review governs acceptance.
