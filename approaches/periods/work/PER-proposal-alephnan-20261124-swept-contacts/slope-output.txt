@@ -1,0 +1,5 @@
+All 8 joint classes for q=5,13 passed a direct derivative-coefficient check.
+The first 8 fixed-germ levels have the stated two residue classes; 7 prime coefficients agree.
+Every class other than the initial class is transverse.
+d=2, s=2^96, R=18, Q=1024: 524288 distinct factors; two-center cost < 8/5 of the origin box threshold.
+d=2, s=2^96, R=60, Q=2048: 2305843009213693952 distinct factors; two-center cost < 8/5 of the origin box threshold.
