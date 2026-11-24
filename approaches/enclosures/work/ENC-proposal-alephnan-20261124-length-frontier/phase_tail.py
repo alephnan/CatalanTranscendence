@@ -97,8 +97,11 @@ def refine(source, wider, wide_raw, threads, journal):
     if {w for w,v in retained.items() if in_band(v, SCALE >> narrow_bits)} != set(canonical):
         raise ArithmeticError("the nested bands disagree on the primary candidates")
     start = next(d for d, (_, u) in enumerate(powers) if u <= SCALE >> bits)
+    if powers[start-1][0] <= SCALE >> bits:
+        raise ArithmeticError("preceding power does not separate the band endpoint")
     checked = 0
     min_lower = None
+    closest = []
     for word, (a,b) in retained.items():
         degree = abs(word[-1])-1
         for d in range(max(start,degree), coarse_cap+1):
@@ -107,13 +110,17 @@ def refine(source, wider, wide_raw, threads, journal):
             signs = (-1,1) if d > degree else (1 if word[-1]>0 else -1,)
             for sign in signs:
                 value = (a+lo,b+hi) if sign>0 else (a-hi,b-lo)
-                lower, _ = magnitude(value)
+                lower, upper = magnitude(value)
                 if lower == 0:
                     raise ArithmeticError(f"possible length-14 zero at degree {d}: {word}")
                 checked += 1
                 min_lower = lower if min_lower is None else min(min_lower,lower)
+                if wider and (len(closest)<3 or lower<=closest[-1][0]):
+                    closest.append((lower, upper, word + (sign*(d+1),)))
+                    closest.sort()
+                    del closest[3:]
     digest = sha256("".join(" ".join(map(str,w))+"\n" for w in sorted(retained)).encode()).hexdigest()
-    return {"length13_threshold_exponent": -bits, "length13_search_degree_cap": cap,
+    record = {"length13_threshold_exponent": -bits, "length13_search_degree_cap": cap,
             "length13_candidates": len(retained), "word_list_sha256": digest,
             "second_highest_exponent_cap_for_zero": prefix_cap,
             "highest_exponent_cap_from_minimum": coarse_cap, "first_degree_in_band": start,
@@ -123,6 +130,29 @@ def refine(source, wider, wide_raw, threads, journal):
             "twice_first_excluded_prefix_power_upper_numerator": str(2*powers[prefix_cap+1][1]),
             "least_extension_lower_numerator": str(min_lower) if min_lower is not None else None,
             "highest_exponent_cap_for_zero": min(start-1, coarse_cap)}
+    if wider:
+        (lower, tau, first), (next_lower, next_upper, second), (third_lower, _, _) = closest
+        if tau >= next_lower or next_upper >= third_lower:
+            raise ArithmeticError("the two best scanned extensions do not separate")
+        # Any competitor at least as good as the first tested extension
+        # obeys these three bounds even with a nonzero residual <= tau.
+        past_top = powers[coarse_cap+1][1] + tau
+        band_top = powers[start][1] + tau
+        past_prefix = 2*powers[prefix_cap+1][1] + tau
+        if (past_top*original_scale >= minimum13*SCALE or band_top >= SCALE >> bits
+                or past_prefix*original_scale >= minimum12*SCALE):
+            raise ArithmeticError("the tail-minimum degree or band margin is unresolved")
+        record["high_degree_minimum"] = {
+            "minimum_degree": start, "signed_exponent_plus_one": list(first),
+            "absolute_interval_numerators": [str(lower), str(tau)],
+            "next_scanned_signed_exponent_plus_one": list(second),
+            "next_scanned_absolute_interval_numerators": [str(next_lower), str(next_upper)],
+            "all_other_scanned_lower_numerator": str(third_lower),
+            "first_excluded_degree_power_plus_tolerance_upper": str(past_top),
+            "first_covered_degree_power_plus_tolerance_upper": str(band_top),
+            "twice_first_excluded_prefix_power_plus_tolerance_upper": str(past_prefix),
+        }
+    return record
 
 
 if __name__ == "__main__":

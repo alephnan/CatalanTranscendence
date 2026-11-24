@@ -18,10 +18,10 @@ def parse_job(line, length):
     return index, [tuple(terms[i:i+length]) for i in range(0, len(terms), length)]
 
 
-def run(exe, length, cap, threads, bound, powers, path):
+def run(exe, length, cap, threads, bound, powers, path, *, source_path=None):
     phase.require_decreasing(powers, cap)
     # Bind every record to this source and exact problem, independent of workers.
-    source = (phase.HERE/"phase.cpp").read_bytes()
+    source = (source_path or phase.HERE/"phase.cpp").read_bytes()
     power_lines = "\n".join(map(str, powers)) + "\n"
     signature = sha256(source + f"\n{length} {cap} {bound}\n{power_lines}".encode()).hexdigest()
     records = {}
