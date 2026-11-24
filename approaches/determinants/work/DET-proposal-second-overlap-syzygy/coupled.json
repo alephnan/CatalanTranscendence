@@ -1,0 +1,58 @@
+[
+  {
+    "index": 101,
+    "prime": 151,
+    "coarse_degrees": [
+      35,
+      35
+    ],
+    "sums_at_2": [
+      131,
+      89
+    ],
+    "coarse_sha256": [
+      "681acd95f15083d663f819474895791d013b5db2af10c7908bca6f979a3d1176",
+      "729f3cd4557389acaa7a300414b77a87af952616a871f2651ab03a5e12a6c75f"
+    ],
+    "extended_halfwidth": 53,
+    "unfiltered_widths": [
+      27,
+      3
+    ],
+    "degrees_after_coupling": 70,
+    "smallest_nonzero_center_at_2": [
+      52,
+      73
+    ],
+    "row_coefficients_sha256": "3d2a64407eba9d83b76ae979e0ee69dae4d865efeeb18c9ca95dc53c94d980f8",
+    "extended_second_difference_sha256": "1e969f98384af873be174240309fc286ee057be0b67267905a27d0de5070125d"
+  },
+  {
+    "index": 109,
+    "prime": 163,
+    "coarse_degrees": [
+      35,
+      35
+    ],
+    "sums_at_2": [
+      38,
+      137
+    ],
+    "coarse_sha256": [
+      "bd2f089893a4581a56a07e7c89f450f9101941842c73e9276775d8a86e3c65d6",
+      "4b037bc2e241911deefc3f47224050a9acafd8c5dec6a78d7729fb4766d09ef5"
+    ],
+    "extended_halfwidth": 57,
+    "unfiltered_widths": [
+      31,
+      3
+    ],
+    "degrees_after_coupling": 70,
+    "smallest_nonzero_center_at_2": [
+      56,
+      58
+    ],
+    "row_coefficients_sha256": "6020f797e2fde4e0ebe4412b231cb9de17cdb32d83a7d68d790271b1d5156ae8",
+    "extended_second_difference_sha256": "b13b1d167eec6b89eeff4bb7d2961ac0cdd7e3e4c2ff9d0fac803800d6d4378b"
+  }
+]

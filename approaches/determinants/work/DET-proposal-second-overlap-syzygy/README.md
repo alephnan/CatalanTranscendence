@@ -1,0 +1,41 @@
+# Coupling two determinant cells: the 33rd row and a family bound
+
+**Result ID:** `DET-proposal-second-overlap-syzygy` (determinants). The extra polynomial row previously found at $(101,151)$ is not a numerical accident at that pair. At $(109,163)$ the two known cells give 32 rows. A product of their cofactor profiles gives the 33rd, of minimal degree **70**. More generally, coupling the cells before reassembling the actual rows yields a new **all-index graded-divisor bound**, not an extrapolation of the two ranks.
+
+| Claim | Evidence and exact scope |
+|---|---|
+| **Proved here, from pinned inputs:** the two-cell contribution has generic corank at least $43p-64N$ at every integer $N\ge79$ and prime $70N/47<p<3N/2$. | Stripping $r=3N-2p$ fine row factors produces $2r$ row-index moment conditions; all even ones vanish at the paired centers. The remaining $r$ conditions are **shared** across both cells. [Proof and endpoints](coupling.md). |
+| **Proved here, using the source prime number theorem:** compared with #28, the grade-preserving divisor gains an additional log rate $1/9212$ per $N^2$. | The exact added exponent is $\max(0,\min(47p-70N,3N-2p))$. The combined rate is $84539728807297/7150142643183540\approx0.01182350241472$, not the full content rate. [Rational area](geometry.json). |
+| **Finite certificate:** rank **6289 of 6322** over $\mathbb F_{163}(Y)$. Minimal left degrees: 35 (32 times) and 70 (once). | An original minor equals $123\bmod163$ at zero. A minor of the 33 polynomial kernel rows equals $10\bmod163$ at 2; all 7,940,432 scalar coefficient identities of this basis are checked. A second compressed construction confirms minimality and independently reproduces an additional row. [Finite proof](finite.md) · [Matrix and rank records](pencil.json). |
+| **Finite certificate:** the 163-part of $\operatorname{cont}(Q_{109})$ is exactly $163^{68}$; every root of this witness has 163-adic valuation $-2$. | Both $33\times33$ divided Smith residuals are invertible: [raw entries and signed factors](local.json). Exact at orders 0 and 5777; no exact valuation is inferred for every intermediate order. |
+| **Open:** Does a growing family attain the lower bound, and do the remaining primitive coefficients or the actual other quadratic conjugate become small enough? | This work does not construct $P(G)=0$, exclude any algebraic degree, improve a global record, or decide transcendence. Scalar rescaling leaves the primitive polynomial unchanged. |
+
+## Scope, dependencies and review
+
+Rafael Guevara (@alephnan) assigned this bounded contribution; OpenAI Codex derived the row-integration argument and ran the author checks. Actual worker model and effort were not exposed in the worker client. Existing assignment, no separate issue. Scope: only this subdirectory. Base `76ae2932c966ad00ee6c5cc52c97ce6fdd165b4e`, branch `research/DET-proposal-second-overlap-syzygy`. Foreground budget: 60 minutes including replay. The starting falsifiable test was rank at zero for $(109,163)$; the stop was a certified generic rank or bracket and a coupler if available. Issue #9 is related. PR #31 concerns signed Taylor terms at a hypothetical conjugate, not this modular pencil. Requested admission: scoped validation, subject to Rafael’s review; no agent approval or shared-record edits.
+
+- **Source statements checked:** Sean Litsey, [v7, (2.1)–(2.4), Lemmas 2.1 and 3.2, Proposition 3.4, (3.4)–(3.5), Lemma 3.5](https://hexagonmath.org/pdf/2610.00187v7), for the unshifted $G=L(2,\chi_{-4})$, design $(58,9,3,5,3)N$, with $p>N\ge79$ and $H=78N<p^2$. Credit OpenAI for the mixed moments and Sean Litsey for the design, digit formula and arithmetic clearing. This work did not run Lean or independently verify the source's analytic estimates.
+- **Pinned merged research, used to the specified scope:** [#25](https://github.com/alephnan/CatalanTranscendence/pull/25) `d89f626f069a622891c4a55d9d7edffe873fa603`, `DET-proposal-alephnan-20261124-off-index-content` §§1–4 (full digit formula, paired rows, Gauss valuation); [#28](https://github.com/alephnan/CatalanTranscendence/pull/28) `c76ab3d591f58605b89852f1bb109bc0f009c227`, `DET-proposal-alephnan-20261124-six-cell-graded-content`, cells §§1–3 and finite §§1–3 (six separate cells, exact field routines, first-overlap certificate, Smith methodology). The two $K=39$ coarse profiles are reconstructed at both primes; no unmerged result is assumed.
+- **Additional finite inputs:** [#10](https://github.com/alephnan/CatalanTranscendence/pull/10) `072958a1225ea8d1ced55e30cb7cb2d3ae1c063f`, `DET-proposal-alephnan-20261122-prime-factors`, rational $M,Z$, Chebyshev recurrences and scalar determinant; [#17](https://github.com/alephnan/CatalanTranscendence/pull/17) `6c66caf16f1586aa0cc2f39444b4c2717f05b5e0`, `DET-proposal-alephnan-20261123-conjugate-minors` §1, identity (1), leading stack and row multiplier. Merged status is not independent mathematical admission: this contribution includes direct rational toy and formula cross-checks, not a new peer review of those papers.
+
+## Replay
+
+From the project root run the baseline, then the contribution. The default contribution replay uses only the Python standard library. The full verification additionally uses CPU NumPy from [#28's existing pinned dependency](../DET-proposal-alephnan-20261124-six-cell-graded-content/requirements-full.txt); use it in an isolated environment, without changing system settings. Executed on Linux with CPython 3.12.14, NumPy 2.3.5 and CPU OpenBLAS 0.3.30. Use Python without `-O`; all finite-field checks are deterministic.
+
+~~~sh
+python -B scripts/verify.py
+cd approaches/determinants/work/DET-proposal-second-overlap-syzygy
+python -B replay.py
+OPENBLAS_NUM_THREADS=3 python -B replay.py --full
+~~~
+
+| Inputs | What the full pass checks |
+|---|---|
+| [Pure geometry and arithmetic](family.py) | 497,419 integer index/ratio pairs through $N=1000$, exact vertices/area; independent higher-$r$ synthesis on the original columns at $(100,149)$ and $(190,283)$ gives ranks at least 7 and 9 even though the separated counts were 5 and 8. These examples do not prove the family theorem. [Trials](trials.json). |
+| [Structural row generator](coupled.py) · [two control certificates](coupled.json) | Signed coarse minors, explicit coupled products, exact integrations and center tests at both $r=1$ pairs. The default replay also re-evaluates both scalar residual determinants. |
+| [Full original matrices](pencil.py) | All coefficientwise products at both indices; two independent ways to build specialized rows, one independently selected $6289$-minor, one 33-row minor, all left Krylov dimensions and a second sparse-tail row. |
+| [Literal local lift](local_layer.py) | All constant entries are compared modulo 163 to the separate digit construction. Recompute and check the full first Smith layers of the constant and leading matrices mod $163^2$; matrix and residual digests and all residual entries are [saved](local.json). |
+
+All finite polynomial coefficients here belong to row syzygies over the indicated finite field, not to a new integer relation evaluated at $G$; ascending coefficient arrays are deterministically reconstructible. No primitive integer witness, archimedean enclosure or sign test at $G$ is inferred from them. The scalar-level and independently implemented tests are **author cross-checks**, not independent mathematical review.
+
+**Integration and next test.** Proposed registry entry: record the two-cell shared-moment bound, the extra $1/9212$ proved divisor rate, and the separate exact finite result at $(109,163)$. Credit the source and the two precursor content packages with their original scopes; no shared consumer requires modification. A next falsifiable prime-index case is $(257,383)$: $r=5$, unfiltered dimensions $11+15$, predicted corank at least 21. Test the rank of the five odd-moment constraints first, then look for a matching original minor or directions outside the integrated-pair construction. Before a larger dense replay, extend and verify the predecessor's one-byte digit-matrix reader for primes above 255. Neither success nor failure there alone settles the signed conjugate condition.
