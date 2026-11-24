@@ -1,0 +1,12 @@
+controls: exact Gram, quadratic root, ambiguous rounding, two invalid bases, ENC-0001, pivot sign
+direct interval overlap: all 3617 primitive height-ten quadratics exclude zero
+ordinary degree<=2 S=2^12288 H=2^4094 maximum-certified-H-bits=4094
+ordinary degree<=4 S=2^8192 H=2^1635 maximum-certified-H-bits=1635
+ordinary degree<=8 S=2^5120 H=2^565 maximum-certified-H-bits=565
+ordinary degree<=16 S=2^4096 H=2^237 maximum-certified-H-bits=237
+ordinary degree<=32 S=2^4096 H=2^119 maximum-certified-H-bits=119
+ordinary degree<=48 S=2^5120 H=2^98 maximum-certified-H-bits=98
+ordinary degree<=64 S=2^5632 H=2^79 maximum-certified-H-bits=79
+reciprocal degree<=128 S=2^9216 H=2^134 maximum-certified-H-bits=134
+six exact degree-128, 256, 512 witnesses matched; signed inequalities verified
+All eight exact lattice lower bounds pass.
