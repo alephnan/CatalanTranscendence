@@ -1,0 +1,31 @@
+{
+  "length": 16,
+  "first_high_exponent": 461,
+  "finite_offset_cap": 720,
+  "absolute_value_bound_exponent": -130,
+  "minimum_high_units": 5,
+  "native_input_sha256": "fb58044d5814088e387f78b3d922d2a24980befd759d0ab1cf2bc03c33c1ff8c",
+  "cases": [
+    {
+      "head_length": 9,
+      "high_units": 7,
+      "heads": 2,
+      "raw_candidates": 0,
+      "raw_by_retained": {}
+    },
+    {
+      "head_length": 10,
+      "high_units": 6,
+      "heads": 433,
+      "raw_candidates": 0,
+      "raw_by_retained": {}
+    },
+    {
+      "head_length": 11,
+      "high_units": 5,
+      "heads": 53501,
+      "raw_candidates": 0,
+      "raw_by_retained": {}
+    }
+  ]
+}

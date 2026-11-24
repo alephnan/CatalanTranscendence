@@ -117,3 +117,43 @@ python -B outlier.py p256.red 256 256 48
 python -B multi_outlier.py p256.red 256 256 48 --length 14 --minima "$minima" --at-most 6
 python -B multi_outlier.py p256.red 256 256 48 --length 15 --minima "$minima" --at-most 5 --bucket-four
 ```
+
+## Certified degree-460 runs
+
+At $d=460,b=512,m=64$, the 524 independent rows passed all 241,040 low-column congruences. For length 15 and a single high unit, one row excluded every exponent from 461 through 258,497. The full-rank tail starts at 258,498. The multiple-unit run used exponent 258,768 as its all-zero sentinel. None of the two-, three-, four- or five-unit placements survived the 56-bit tests.
+
+| High units | Lower placements | Upper placements | Bucket candidate visits | Surviving tuples |
+|---:|---:|---:|---:|---:|
+| 4 | 77,616 | 146,638,288 | 21,747,562 | 0 |
+| 5 | 8,831,426 | 146,638,288 | 77,182,460 | 0 |
+
+These runs give $|P(G)|\ge2^{-32768}$ for every normalized polynomial of length at most 15 with at most five units above 460. The certified length-eight lower bound in (3) excludes seven or more high units. Thus exactly six is the complementary case for a global length-15 conclusion.
+
+```sh
+python -B outlier.py p460.red 460 512 64
+python -B multi_outlier.py p460.red 460 512 64 --length 15 --minima "$minima" --at-most 5 --bucket-four
+```
+
+## A compact all-degree certificate for length 15
+
+The degree-461 certificate uses [six ordinary rows](d461-six.json) and [one shifted scalar](shift461.json). It concludes that **every normalized integer polynomial of coefficient length at most 15 satisfies $|P(G)|\ge2^{-32768}$**, over all degrees. The stored inputs total less than 64 KiB. The verifier reconstructs the six low vectors from the stored $v_i$ as $w_{ie}=\operatorname{ctr}_q(-v_i\cdot R_e)$. Its proof uses (1) and (4) on each individual row. A rank assertion is unnecessary for these six rows.
+
+Here $b=512,m=64,d=461$, and $E=2^{-32768}$. Let $t=A/31$ with $A\equiv1\pmod{31}$. Using the signed hexadecimal integer $A$ in the record, the verifier encloses every $tG^e$ for $1\le e\le461$ and obtains an integer-certified upper bound $\eta$ for their maximum distance to an integer. It checks $14\eta+|t|E<1/31$. For $r=0$ and $|P(G)|<E$, this would give
+$$
+                    \lVert a_0 t\rVert_{\mathbb R/\mathbb Z}
+                          \le14\eta+|t|E<1/31 .
+$$
+But $1\le|a_0|\le15$ implies $\lVert a_0t\rVert\ge1/31$. For $r=1$ with positive top sign, the necessary comparison is
+$$
+             \lVert t(a_0+G^D)\rVert_{\mathbb R/\mathbb Z}
+                       \le 13\eta+|t|E,\qquad 1\le|a_0|\le14 .
+$$
+There were precisely 96 exponents surviving the six compressed row tests before the sentinel, from 258,672 through 258,767. Outward rational intervals exclude this comparison for every allowed $a_0$ at each of them. At $D\ge258768$ one has $G^D<E/2$ and the verified $13\eta+3|t|E/2<1/31$ contradicts the same lower bound on $\lVert a_0t\rVert$.
+
+For $r=2,3,4,5$, the six compressed row tests excluded every placement, including the all-zero sentinel. The five-unit join used 8,677,004 lower placements and 146,121,673 upper placements, with 75,583,630 candidate visits and zero survivors. Equation (3), using the archived length-nine minimum, bounds $E_6\le461$ and therefore excludes any further high unit. This proves the stated inequality in every case. The six multipliers were found by subtracting pairs of degree-460 basis-row sums close at the extra coordinate. The proof checks the resulting integers directly without requiring the discovery basis.
+
+With the two C++ programs compiled as above, run the [compact verifier](compact_outliers.py) in this directory.
+
+```sh
+python -B compact_outliers.py verify d461-six.json shift461.json "$minima"
+```

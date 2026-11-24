@@ -46,18 +46,24 @@ def main():
         run(compiler, "-O3", "-std=c++17", HERE/"outlier_scan.cpp", "-lgmpxx", "-lgmp", "-o", "outlier_scan")
         run(compiler, "-O3", "-std=c++17", HERE/"wide_join.cpp", "-o", "wide_join")
         run(compiler, "-O3", "-std=c++20", "-pthread", "-I", frontier, HERE/"upper_tail.cpp", "-o", "upper_tail")
+        run(compiler, "-O3", "-std=c++17", HERE/"mixed_join.cpp", "-o", "mixed_join")
         run(*python, "outlier_regression.py")
+        run(*python, "mixed_regression.py")
         run(*python, "generate_blocks.py", 256, 256, 48, "--binary-split", "--output", work)
         digits = work/"gpow-r256-b256-m48.json"
         if args.mpfr:
             run(*python, "crosscheck_mpfr.py", digits)
         run(*python, "codec.py", "unpack", digits, HERE/"p256-v.txt", "--output", "p256.red")
         run(*python, "outlier.py", "p256.red", 256, 256, 48)
+        run(*python, "bounded_window.py", "p256.red")
         multiple = [*python, "multi_outlier.py", "p256.red", 256, 256, 48, "--minima", frontier/"certificate.json"]
         run(*multiple, "--length", 14, "--at-most", 6)
         run(*multiple, "--length", 15, "--at-most", 5, "--bucket-four")
         run(*python, "upper_tail.py", "--frontier", frontier, "--exe", work/"upper_tail")
-    print("Certified the all-degree length-14 lower bound and the indicated length-15 subfamilies.")
+        run(*python, "compact_outliers.py", "verify", HERE/"d461-six.json", HERE/"shift461.json", frontier/"certificate.json")
+        run(*python, "compact_sixteen.py", HERE/"d461-six.json", HERE/"shift461.json", frontier/"certificate.json")
+        run(*python, HERE/"length16_high_tail.py", "--frontier", frontier)
+    print("Certified the all-degree numerical lower bounds at coefficient lengths 14, 15 and 16.")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,13 @@
+deletion bounds 97042 748 667
+TAIL 258768 signature columns 258307
+single-unit scalar exclusions 97
+indexed placements 193162, bucket bits 10+10
+streamed placements 258307, bucket visits 143936, surviving tuples 0
+high units 2 compressed survivors 0
+indexed placements 193162, bucket bits 10+10
+streamed placements 148185849, bucket visits 27429194, surviving tuples 0
+high units 3 compressed survivors 0
+indexed placements 79497872, bucket bits 13+12
+streamed placements 148185849, bucket visits 390860514, surviving tuples 0
+high units 4 compressed survivors 0
+Certified |P(G)| >= 2^-32768 for all covered normalized length-16 polynomials.
