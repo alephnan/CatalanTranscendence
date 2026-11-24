@@ -1,0 +1,25 @@
+Finite exact replay: complete Euler prime cutoffs
+
+x=31 four ordered (a,b,gcd) triples SHA-256 ae3abeb9a9ec5d5d314abc4efbf975bf15058b250a3e3fb3e76e6bb645014d6b
+x=499 four ordered (a,b,gcd) triples SHA-256 1d7b2fe545cc99882648153037c32c0428689b80947a3b887150ba9aba08b2a2
+x=1000 four ordered (a,b,gcd) triples SHA-256 8b74b6c936f11aaabe8c4c9ff0d681b0bf4279d12f515d904a1c564bafcc8f4e
+x=5000 four ordered (a,b,gcd) triples SHA-256 a8e10764e3769e78a3e99600e7fa65826e04799e9aee217f7dce1f8b65c0a99f
+x=20000 four ordered (a,b,gcd) triples SHA-256 5ff1e5e0d95a594a3998b7f01dfbaf5c81938b22b0d116b6849ce1a6a280ceb3
+x=100000 four ordered (a,b,gcd) triples SHA-256 fc92ad971f91ead6194e8b187210bcb1c2c162d97f1c9b3c2a1f192b9e7eb43b
+
+Catalan sign; logs/x rounded only (not asymptotic bounds).
+x odd_primes universally_good numerator_bits denominator_bits log_a/x log_b/x log_gcd/x
+31 10 3 56 57 1.251277 1.254119 0.382996
+499 94 39 1017 1017 1.412247 1.412423 0.486997
+1000 167 75 2088 2088 1.446721 1.446808 0.464384
+5000 668 332 11176 11176 1.549257 1.549275 0.415144
+20000 2261 1252 45681 45681 1.583151 1.583156 0.397310
+100000 9591 5735 237489 237489 1.646144 1.646145 0.347550
+all 1024 sign patterns at x=31; exact common numerator gcd=995235516407; full q^2 for [19, 23, 31]
+fixed quadratic menu: 72 gcd/valuation comparisons; s=1,2,3
+affine-root witnesses at x=997, M=30, epsilon=1/4; per quadratic: [31, 37, 31]
+zero evaluations rejected; zero-constant and growing-menu examples cancel completely
+two-scale polynomial: (x, good primes <=x, good primes x<q<=2x) [(7, 0, 1), (31, 0, 4), (127, 8, 17), (499, 14, 61)]
+residual gcd(B_x, |2U-V|) at nested cutoffs: [(31, 74), (127, 2), (499, 2), (1000, 2474), (5000, 2), (20000, 20079777822842), (50000, 52825538081675500311906106632913029808165483514968402)]
+exact raw-block separation: 13113 pairs across three fixed sign assignments
+PASS (finite arithmetic only; not a proof of the limiting estimates).
