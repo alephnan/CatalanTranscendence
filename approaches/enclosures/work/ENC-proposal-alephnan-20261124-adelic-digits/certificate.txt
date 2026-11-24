@@ -1,0 +1,7 @@
+nonunit supports before jump test, after H=24, after H=96: [65535, 83, 56]
+supports still represented at H=160: [(8, 12), (8, 12, 24), (8, 24), (12,), (12, 16), (12, 16, 24), (12, 24), (16, 24), (24,)]
+uniform bound 2 for all nonzero vectors: finite H=160 except the single 24th coordinate
+projective rays outside the three planes at H=160,240,1000,13000: [38, 12, 4, 2]
+remaining rays in (8,12,16,24) coordinates: [(0, 0, 4, -9), (64, 0, 0, -9)]
+complete-sum prime congruences checked: 6495
+consecutive-interval lcm divisibilities checked: 5050
