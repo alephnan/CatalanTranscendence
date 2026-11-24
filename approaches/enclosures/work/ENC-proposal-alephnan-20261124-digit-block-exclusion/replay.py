@@ -63,7 +63,15 @@ def main():
         run(*python, "compact_outliers.py", "verify", HERE/"d461-six.json", HERE/"shift461.json", frontier/"certificate.json")
         run(*python, "compact_sixteen.py", HERE/"d461-six.json", HERE/"shift461.json", frontier/"certificate.json")
         run(*python, HERE/"length16_high_tail.py", "--frontier", frontier)
-    print("Certified the all-degree numerical lower bounds at coefficient lengths 14, 15 and 16.")
+        run(compiler, "-O3", "-std=c++17", HERE/"inverted_box.cpp", "-o", "inverted_box")
+        run(compiler, "-O3", "-std=c++17", HERE/"mixed_box.cpp", "-o", "mixed_box")
+        run(*python, "box_regressions.py")
+        run(*python, "length17_global.py", HERE/"es615-sixteen.json", HERE/"shift615.json")
+        raw_words = work/"length13-words.txt"
+        run(*python, "unpack_archive.py", HERE/"archive-h13.txt", raw_words)
+        run(*python, "archive_four.py", "--frontier", frontier, "--words", raw_words)
+        run(*python, "archive_mid.py", "--frontier", frontier, "--words", raw_words)
+    print("Certified the all-degree numerical lower bounds at coefficient lengths 14, 15, 16 and 17.")
 
 
 if __name__ == "__main__":
