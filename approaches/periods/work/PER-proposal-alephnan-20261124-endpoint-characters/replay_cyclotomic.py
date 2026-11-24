@@ -1,4 +1,4 @@
-"""Verify the growing-degree construction and three finite cyclotomic certificates."""
+"""Verify the growing-degree construction and finite cyclotomic certificates."""
 import json
 from fractions import Fraction as Q
 from itertools import chain
@@ -84,7 +84,7 @@ def check_uniform_cutoff():
     cost_upper = Q(1, 3)+(lam-Q(1, 2))*log_interval(Q(3))[1]
     cost_upper -= lam**2*log_interval(Q(2))[0]/2
     for s, rate, ceiling, floor in [(55, Q(884, 1000), 7*10**23, 159*10**25),
-                                    (163, Q(361, 1000), 6*10**9, 174*10**11)]:
+                                    (163, Q(3603, 10000), 6*10**9, 174*10**11)]:
         harmonic = sum(Q(1, i) for i in range(1, s))
         if 2*(2*lam**2*harmonic+cost_upper)/(s-lam) >= rate:
             raise ArithmeticError("Incorrect upper rate.")
@@ -94,6 +94,11 @@ def check_uniform_cutoff():
         necessary = Q(64, 11)**98/(63*(s+1)*Q(4, 3)**s*4**62)
         if not partial+tail < ceiling or not necessary > floor > 2000*ceiling:
             raise ArithmeticError("Incorrect fixed-profile magnitude bound.")
+        if s == 163:
+            p = 12*rate
+            exp_ceiling = sum(p**i/factorial(i) for i in range(51)) + p**51/factorial(51)/(1-p/52)
+            if exp_ceiling >= 76:
+                raise ArithmeticError("Incorrect second-index height ceiling.")
     print("All 100 rational boundary bounds and both n=62 endpoint cutoffs checked.")
 
 
@@ -103,10 +108,12 @@ def check_budget(n, s, height):
     cost_lower -= lam**2*log_interval(Q(2))[1]/2
     harmonic = sum(Q(1, i) for i in range(1, s))
     rate_lower = 2*(2*lam**2*harmonic+cost_lower)/(s-lam)
-    simple_rate = Q(2) if s == 19 else Q(22, 25)
+    simple_rate = {19: Q(2), 55: Q(22, 25), 163: Q(9, 25)}[s]
     if rate_lower <= simple_rate:
         raise ArithmeticError("The rational rate comparison failed.")
     exp_lower = sum((n*simple_rate)**k/factorial(k) for k in range(150))
+    if s == 163 and n == 12 and exp_lower <= 75:
+        raise ArithmeticError("Incorrect second-index height floor.")
     if height >= exp_lower:
         raise ArithmeticError("The centered height exceeds the certified budget.")
 
@@ -116,13 +123,16 @@ def check_finite():
     records = [
         (12, 3, 353025, 4926, 147140, 1035461, Q(7, 10**5), Q(8, 10**5)),
         (12, 4, 10850, 776, 4365, 66296, Q(2, 10**6), Q(3, 10**6)),
+        (12, 5, 70, -9, 55, 2386, Q(-7, 10**6), Q(-6, 10**6)),
         (62, 4, 92186052082664850690761, -489984, 27284089615255104340,
          248361516674952590184, Q(6, 10**34), Q(7, 10**34)),
     ]
     for n, j, height, lead, endpoint_height, length, low, high in records:
         t = 3**(j-1)
         order = 19*n//12
-        if n == 12:
+        if (n, j) == (12, 5):
+            form = json.loads((HERE / "cyclotomic-12-163.json").read_text())
+        elif n == 12:
             inputs = short_inputs[str(j)]
             matrices = inputs["factors"]
             degree = len(matrices[0][0])-1
@@ -131,11 +141,14 @@ def check_finite():
                 "factors": [[0, *chain.from_iterable(rows)] for rows in matrices],
                 "terms": [[0, [i], cs] for i, cs in enumerate(inputs["multipliers"])],
             }
+            form = expand_certificate(data, n, 2*t, order)
         else:
             data = json.loads((HERE / "cyclotomic-62.json").read_text())
             if (len(data["factors"]), len(data["terms"])) != (67, 13):
                 raise ArithmeticError("Unexpected certificate dimensions.")
-        form = expand_certificate(data, n, 2*t, order)
+            form = expand_certificate(data, n, 2*t, order)
+        if len(form) != n+1 or any(len(row) != 2*t+1 for row in form):
+            raise ArithmeticError("Incorrect raw coefficient dimensions.")
         if not any(form[-1]) or max(abs(c) for row in form for c in row) != height:
             raise ArithmeticError("Incorrect expanded degree or true height.")
         check_budget(n, 2*t+1, height)
