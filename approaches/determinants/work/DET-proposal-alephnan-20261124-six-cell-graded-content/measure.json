@@ -1,0 +1,21 @@
+{
+  "rho": "139188156789/500000000",
+  "eta0": "1093749/20000",
+  "eta": "1367479/25000",
+  "lambda_value": "44955000000/46396052263",
+  "omega": "3/5",
+  "delta": "29/100000000",
+  "explicit_exponent": "26973/100",
+  "positive_slacks": {
+    "eta0_plus_gamma_minus_eta": "1238350493796131/250254992511423900000",
+    "lambda_minus_omega": "85586843211/231980261315",
+    "one_third_minus_delta": "99999913/300000000",
+    "degree_inequality_slack": "72938603427286092079/11599013065750000000",
+    "prime_condition_slack": "2319793612656546881/11599013065750000000",
+    "two_d_minus_eta": "1282521/25000",
+    "final_condition_slack": "3274558/21089114665"
+  },
+  "limiting_exponent": "18461241501502348053426184263/68443695572658357650275000",
+  "unrescaled_same_input_limiting_exponent": "2458990769939/9114575000",
+  "predecessor_one_cell_same_input_limiting_exponent": "14097394084060287/52259358475000"
+}
