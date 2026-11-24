@@ -2,6 +2,10 @@
 
 **Result ID** PER-proposal-alephnan-20261124-endpoint-characters, periods track. The bounded question is whether the Taylor-matched integer polynomials for the real value $G=L(2,\chi_{-4})=\sum_{r\ge0}(-1)^r/(2r+1)^2$ have short representatives in residue classes that exclude a specified algebraic degree. Here $\chi_{-4}$ is the primitive odd quadratic character of conductor four. Heights are the largest absolute integer coefficients in the centered basis $y^iX^a$, $y=u-1$, and the numerical endpoint is $W(X)=P(0,X)$.
 
+There is now an all-index version. Take $p=5$, $M=\lfloor19n/24\rfloor$ and $m=2\cdot3^{j-1}$. A single sequence of integral bivariate forms matched to the actual germ through order $M$, with raw endpoint $1+X^{m/2}+X^m\pmod5$, $m\to\infty$, $m=o(n)$ and centered height $\log H=o(n)$ would prove that $G$ is transcendental. The local conditions alone are attainable at every $n$. The unrestricted sequence at the required height remains open. [Low-contact proof, real norm and rational recurrence bounds](low-contact.md)
+
+A successful sequence would also imply $\pi^2-18\log^2((1+\sqrt5)/2)\notin\mathbb Q(\sqrt5)$ and force increasing relative degrees at the algebraic arguments $1-p^{1/d}$. These implications follow from explicit nonzero algebraic norms. The same analytic bounds and any finite Taylor prefix are compatible with a different germ having a transcendental endpoint for which every proposed prime and contact ratio fails. For any finite selection of primes the comparison may even be a G-function. An estimate specific to the full arithmetic of the Catalan germ is still needed. [Quadratic norm](quadratic-centers.md) · [Golden-ratio evaluation](golden-period.md) · [Eisenstein centers and comparison functions](eisenstein-centers.md) · [Integral unit centers](unit-centers.md)
+
 At $n=(5^k-1)/2$ a single matched Taylor jet realizes a prescribed three-term residue modulo 5 for each of an unbounded sequence of fixed power bounds. The residue excludes every rational factor of degrees 2 through $s-2$. Short lifts at unbounded indices in these fixed classes, with the quantified height rates below, would prove transcendence. The requested unbounded height control remains open. For every trinomial profile with $j\ge4$, the first index has an explicit integral lift of optimal height 1, even with the extra top endpoint equation. At the separate quadratic target of power bound 31, the first selected index has a verified optimal-height lift and the second has a lift of centered height 649. For the degree-65 quadratic target, verified lifts now cover the first three selected indices. At $n=62$, direct expansion certifies the prescribed residue, Taylor order 98 and centered height $3{,}476{,}333{,}298{,}899{,}475{,}585<e^{0.7n}$.
 
 | Evidence | Claim and scope |
@@ -28,6 +32,9 @@ python -B approaches/periods/work/PER-proposal-alephnan-20261124-endpoint-charac
 python -B approaches/periods/work/PER-proposal-alephnan-20261124-endpoint-characters/replay_witness_62.py
 python -B approaches/periods/work/PER-proposal-alephnan-20261124-endpoint-characters/replay_cyclotomic.py
 python -B approaches/periods/work/PER-proposal-alephnan-20261124-endpoint-characters/replay_inverse.py
+python -B approaches/periods/work/PER-proposal-alephnan-20261124-endpoint-characters/replay_low_contact.py
+python -B approaches/periods/work/PER-proposal-alephnan-20261124-endpoint-characters/replay_period_obstructions.py
+python -B approaches/periods/work/PER-proposal-alephnan-20261124-endpoint-characters/unit_centers_check.py
 python -B approaches/periods/work/PER-proposal-alephnan-20261124-endpoint-characters/linear_height_check.py --check
 python -B approaches/periods/work/PER-proposal-alephnan-20261124-endpoint-characters/seed_transfer_check.py
 ~~~
