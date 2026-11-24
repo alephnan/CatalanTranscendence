@@ -19,6 +19,12 @@ For every nonzero $P\in\mathbb Z[X]$ of degree at most 64 and height $H(P)\le 2^
 
 **Proved here.** The signed height-one construction gives monic $P_n^\pm$ with $2G^n<|P_n^\pm(G)|<2800G^n$ and $\|P_n^\pm\|_1\le n+1$ for every $n\ge128$. Hence all their coefficient-norm scores decay exponentially for each fixed target degree. The same construction works at algebraic inputs in $(1/2,1)$; the increasing degree incurs a conjugate factor that can already offset that decay. The six finite examples give both signs with exact coefficients and enclosures. In each record the coefficients are $-1$ at 0, $+1$ at the listed ascending exponents, and zero elsewhere. [Two-sided construction](proof.md) · [Exact witness records](frontier.jsonl)
 
+## Arbitrary exponents with two, three or four terms
+
+A second set of bounds applies over every degree. Divide by the lowest monomial so the constant coefficient is a nonzero integer. Its size is unrestricted. With one positive-degree term of coefficient magnitude at most $2^{4096}$, the normalized absolute value is at least $2^{-4110}$. At this height the unique minimizing binomial up to sign has exponent 1877. In particular, if any positive integer power of $G$ is rational, its reduced denominator exceeds $2^{4096}$. With two positive-degree terms of coefficient magnitude at most $2^{64}$, the lower bound is $2^{-164}$. With three such terms of magnitude at most $2^{12}$ the lower bound is $2^{-79}$. [Sparse proof](sparse-powers.md) · [Exact witnesses and counts](sparse-output.txt)
+
+The reciprocal $1/G$ also lies below $10/9$ by ENC-0001. Siegel's least Pisot number, the real root greater than one of $X^3-X-1$, exceeds $5/4$. Thus $1/G$ cannot be a Pisot number in any degree. If $1/G$ were a nonreciprocal algebraic integer, Smyth's measure bound would force the product of the moduli of its other conjugates outside the unit circle to exceed $(5/4)G>9/8$. These are applications of known theorems. [Smyth, Mahler measure of algebraic numbers, inequality (15)](https://www.maths.ed.ac.uk/~chris/papers/Smyth240707.pdf)
+
 ## Reproduction and checks
 
 Run from the project root with Python 3.10 or later and the standard library.
@@ -33,6 +39,12 @@ The second command rebuilds the outward moment and power intervals, certifies ev
 The optional flag `--witness` prints the first basis row of each matrix as an ordinary primitive polynomial with positive leading coefficient, including its ascending coefficients, degree, height, length, directed dyadic interval and whether it contains zero. The proof of the boxes uses all orthogonalized rows.
 
 The [basis finder](generate.py) regenerates an integer certificate from degree and scale in the table. From this package directory, for example, `python -B generate.py 2 12288 quadratic-rebuilt.json` regenerates the quadratic matrix; `python -B generate.py 64 9216 centered-rebuilt.json --reciprocal` regenerates the centered one. Choose a fresh output path. The floating-point heuristic can select different unimodular matrices on different Python builds. It validates each result by exact arithmetic before writing; the stored matrices require no floating-point computations to check.
+
+The unrestricted sparse check requires a C++17 compiler and GMP development headers. It regenerates both input enclosures, compiles in a temporary directory, checks planted zero and nonzero examples, and compares its exact transcript with the recorded one. Run from the repository root.
+
+~~~sh
+python -B approaches/enclosures/work/ENC-proposal-alephnan-20261124-lattice-height/sparse_replay.py
+~~~
 
 ## Claim review and integration
 
