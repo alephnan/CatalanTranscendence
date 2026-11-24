@@ -1,0 +1,5 @@
+height=60 rational_moment_entries=7200 common_denominator=verified
+block_rate_at_18_over_5 > 65.932 (rational logarithm bounds)
+index=317 degree=16801 nonzero=16739 maximum_jump=2
+index=331 degree=17543 nonzero=17486 maximum_jump=2
+PASS: supplied factorization replayed on the actual base design at two different index primes
