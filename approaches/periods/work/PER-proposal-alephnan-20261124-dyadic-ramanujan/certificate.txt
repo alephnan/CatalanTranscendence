@@ -1,0 +1,15 @@
+2 eta mod 2^64 = 14304374236629190107
+Ramanujan and companion series agree modulo 2^2058 after doubling
+33 Taylor reflection coefficients matched modulo 2^256
+original recurrence and Ramanujan tail valuations checked through n=256
+v2(error) at n=40000 from the proved formula = 319965
+exact reduced-denominator divisibility tests = 256
+prime band congruences with p^2>2N = 12067
+finite exceptional cancellation at N=17, p=11, K=2
+N | reduced denominator bits | exact Ramanujan dyadic error valuation
+8 | 32 | 14
+16 | 86 | 30
+32 | 169 | 62
+64 | 349 | 126
+128 | 711 | 254
+256 | 1465 | 510
