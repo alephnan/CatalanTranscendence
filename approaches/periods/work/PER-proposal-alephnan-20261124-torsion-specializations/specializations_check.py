@@ -93,7 +93,52 @@ def reciprocal_controls():
     print('Reciprocal polynomials, four imaginary frequencies and the real field thresholds passed.')
 
 
+def multiply_in_pure_field(left, right):
+    """Multiply in the power basis for Q[T]/(T^p - 2)."""
+    p = len(left)
+    result = [0] * p
+    for i, a in enumerate(left):
+        for j, b in enumerate(right):
+            index = i + j
+            if index < p:
+                result[index] += a * b
+            else:
+                result[index - p] += 2 * a * b
+    return result
+
+
+def integral_arguments():
+    cases = 0
+    for p in (3, 5, 7, 11, 13, 17, 19):
+        k = p // 4
+        parameters = [(1, 2)]
+        if p >= 5:
+            parameters.append((p * factorial(k), 2 * k))
+        one = [1] + [0] * (p - 1)
+        generator = [0, 1] + [0] * (p - 2)
+        control = one
+        for _ in range(p):
+            control = multiply_in_pure_field(control, generator)
+        assert control == [2] + [0] * (p - 1)
+
+        for scale, order in parameters:
+            delta = [scale * comb(order, i) * (-1)**(order - i)
+                     if i <= order else 0 for i in range(p)]
+            numerator = [x + d for x, d in zip(one, delta)]
+            denominator = [x - d for x, d in zip(one, delta)]
+            top, bottom = one, one
+            for _ in range(4):
+                top = multiply_in_pure_field(top, numerator)
+                bottom = multiply_in_pure_field(bottom, denominator)
+                pivot = next(i for i, value in enumerate(bottom) if value)
+                assert any(x * bottom[pivot] != y * top[pivot]
+                           for x, y in zip(top, bottom))
+                cases += 1
+    print(f'{cases} nonrational powers of the reciprocal parameters checked in exact prime-degree fields.')
+
+
 if __name__ == '__main__':
     fourier_polynomials()
     primitive_sums()
     reciprocal_controls()
+    integral_arguments()

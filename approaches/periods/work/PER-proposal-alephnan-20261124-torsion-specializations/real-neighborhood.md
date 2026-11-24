@@ -1,6 +1,10 @@
 # Real transcendental specializations arbitrarily close to Catalan’s constant
 
-Let $f(1)=G$ and let $f$ on $0<u<2$ be the real continuation of the Catalan germ. For every fixed $D\ge1$ there is an $\varepsilon_D>0$ such that for **every** real algebraic $u$ of degree at most $D$ with $0<|u-1|<\varepsilon_D$, at least one of $f(u)$ and $f(2-u)$ is transcendental. This includes every rational argument sufficiently close to $1$. The neighborhood is not made effective here and the assertion does not specify which member of each pair is transcendental.
+Let $f(1)=G$ and let $f$ on $0<u<2$ be the real continuation of the Catalan germ. There is a constant $c>0$ such that every real algebraic $u\ne1$ in this interval satisfying
+$$
+        [\mathbb Q(u):\mathbb Q]\,|\operatorname{atanh}(u-1)|<c
+$$
+has at least one transcendental value among $f(u)$ and $f(2-u)$. Thus every fixed degree has a punctured neighborhood with this property. The conclusion also holds eventually for every sequence $u_j\ne1$ with $[\mathbb Q(u_j):\mathbb Q]|u_j-1|\to0$, including sequences of unbounded degree. The constant is ineffective and the assertion does not identify which member of each pair is transcendental.
 
 A second assertion provides unbounded linear independence in every such neighborhood. Given an arbitrary finite-dimensional $\overline{\mathbb Q}$-vector space $W\subset\mathbb C$, there is a sequence of rational $u_j\to1$ for which $f(u_j)$ are linearly independent modulo $W$. In particular one may take $W=\operatorname{span}_{\overline{\mathbb Q}}\{1,G,\pi^2\}$. All the selected values converge to $G$. Neither result determines whether $G$ itself is algebraic.
 
@@ -21,9 +25,18 @@ $$
 
 Let $E$ be the multiplicative subgroup of positive real algebraic $x$ for which $\pi\log x$ is algebraic. If $A\in E$ with $A\ne1$ and $x\in E$, the quotient $q=\log x/\log A$ is algebraic. If it were irrational, the Gelʹfond–Schneider theorem would make $A^q=x$ transcendental, with the real logarithm defining the power. Thus $q\in\mathbb Q$ and $x=A^q$. This argument bounds the rational rank of $E$ by one. It does not assume that $E$ contains a nontrivial element. [Waldschmidt, Theorem 2.43](https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/AWSLecture2.pdf)
 
-No sequence of distinct elements of $E$ of bounded algebraic degree can approach $1$. Otherwise $E$ is nontrivial and $x_j=A^{q_j}\to1$ forces $q_j\to0$. The absolute logarithmic Weil height gives $h(x_j)=|q_j|h(A)\to0$ by $h(\alpha^m)=|m|h(\alpha)$. Only finitely many algebraic numbers of bounded degree can have height at most one: for a primitive minimal polynomial $P$ of degree $k$ its coefficients are bounded by $2^k\exp(kh(\alpha))$, by expanding the product over the conjugates. There are only finitely many such integer polynomials. This proves the asserted isolation.
+If $E$ is trivial, (1) gives the conclusion for every $x\ne1$. Otherwise fix $A\in E$, $A\ne1$, and let $K=\mathbb Q(A)$. There is a lower bound $\delta_K>0$ on the absolute logarithmic Weil height of every nontorsion element of $K^\times$. Indeed a primitive minimal polynomial of degree $d$ for an element of height $h$ has coefficients bounded by $2^d\exp(dh)$, by expanding the product over the conjugates. Only finitely many elements of $K$ have height at most one, and a nonzero algebraic number of height zero is a root of unity: all its powers have height zero and bounded degree, so two coincide.
 
-Now $x=\sqrt{u/(2-u)}$ is positive and has degree at most $2D$ when $u$ has degree at most $D$. As $u\to1$, $x\to1$. If both values in (1) were algebraic, then $x\in E$. The isolation just proved excludes this possibility in the punctured neighborhood. For rational $x$ alone there is also an elementary argument: if $E\cap\mathbb Q$ is nontrivial, choose a prime whose valuation on a fixed $A\ne1$ in that subgroup is nonzero. Its valuation is injective on $E\cap\mathbb Q$, since every member is a rational power of $A$. The subgroup is therefore cyclic and has no accumulation at one.
+For $x=A^{a/b}\in E$, $x\ne1$, with $a,b$ integers and $b>0$, put $N=[K(x):K]$ and $B=N_{K(x)/K}(x)$. Then $B^b=A^{aN}$, so $B$ is nontorsion. The height identity $h(z^k)=|k|h(z)$ gives
+$$
+     \delta_K\le h(B)=N\,|a/b|\, h(A),\qquad
+     N\,|\log x|\ge\frac{\delta_K|\log A|}{h(A)}.
+$$
+For $x=\sqrt{u/(2-u)}$, we have $N\le[\mathbb Q(x):\mathbb Q]\le2[\mathbb Q(u):\mathbb Q]$ and $\log x=\operatorname{atanh}(u-1)$. If both values in (1) were algebraic, then $x\in E$, and the last inequality gives the asserted bound with $c=\delta_K|\log A|/(2h(A))$. The sequence statement follows from $\operatorname{atanh}(t)/t\to1$.
+
+The inverse-degree scale is sharp for this test if $E$ is nontrivial. Positive rational powers of $A$ also lie in $E$. For $x_k=A^{1/k}$, $u_k=2x_k^2/(1+x_k^2)$ has degree at most $k[\mathbb Q(A):\mathbb Q]$ and $|\operatorname{atanh}(u_k-1)|=|\log A|/k$. Thus the product stays bounded at points whose reciprocal difference in (1) is algebraic. This sharpness statement concerns the difference and leaves the individual paired values undetermined.
+
+For rational $x$ alone there is also an elementary argument: if $E\cap\mathbb Q$ is nontrivial, choose a prime whose valuation on a fixed $A\ne1$ in that subgroup is nonzero. Its valuation is injective on $E\cap\mathbb Q$, since every member is a rational power of $A$. The subgroup is therefore cyclic and has no accumulation at one.
 
 ## Independent values at rational arguments
 
