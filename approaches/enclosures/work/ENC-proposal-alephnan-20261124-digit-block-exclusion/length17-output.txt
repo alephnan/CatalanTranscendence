@@ -1,0 +1,35 @@
+second cap, third cap, four-high third cap, residual fourth cap 97042 97047 791 631
+TAIL 258768 signature columns 258153
+singles, unresolved 118 0 []
+indexed placements 192854, bucket bits 7+7+6
+streamed placements 258153, bucket visits 167742, surviving tuples 0
+high units 2 remaining 0 []
+indexed placements 6170816, bucket bits 9+8+8
+streamed placements 90838880, bucket visits 47645424, surviving tuples 0
+high units 4 remaining 0 []
+through second exponent 4711 aggregate signed pairs 33554432
+through second exponent 8807 aggregate signed pairs 134217728
+through second exponent 12903 aggregate signed pairs 301989888
+through second exponent 16999 aggregate signed pairs 536870912
+through second exponent 21095 aggregate signed pairs 838860800
+through second exponent 25191 aggregate signed pairs 1207959552
+through second exponent 29287 aggregate signed pairs 1644167168
+through second exponent 33383 aggregate signed pairs 2147483648
+through second exponent 37479 aggregate signed pairs 2717908992
+through second exponent 41575 aggregate signed pairs 3355443200
+through second exponent 45671 aggregate signed pairs 4060086272
+through second exponent 49767 aggregate signed pairs 4831838208
+through second exponent 53863 aggregate signed pairs 5670699008
+through second exponent 57959 aggregate signed pairs 6576668672
+through second exponent 62055 aggregate signed pairs 7549747200
+through second exponent 66151 aggregate signed pairs 8589934592
+through second exponent 70247 aggregate signed pairs 9697230848
+through second exponent 74343 aggregate signed pairs 10871635968
+through second exponent 78439 aggregate signed pairs 12113149952
+through second exponent 82535 aggregate signed pairs 13421772800
+through second exponent 86631 aggregate signed pairs 14797504512
+through second exponent 90727 aggregate signed pairs 16240345088
+through second exponent 94823 aggregate signed pairs 17750294528
+through second exponent 97042 aggregate signed pairs 18596332658
+complete triple counts [18596332658, 403736274, 307344402, 0]
+All modular cases passed at 2^-32768.

@@ -16,7 +16,7 @@ Count a coefficient of magnitude $j$ as $j$ units. If $r$ units have exponents a
 
 ## An independent degree-256 computation through length 15
 
-Among normalized length-14 polynomials with at least four coefficient units above exponent 256, the unique minimum, up to overall sign, occurs at degree 736 and is approximately $2.0102809588920444\times10^{-30}$. A better global candidate can only have degree at most 615 and at most three such high units. Among length-15 polynomials with at least six units above 256, the unique normalized minimum up to sign occurs at degree 710 and is approximately $2.407495068039310\times10^{-33}$. Exactly two normalized candidates of positive constant sign in that latter class have absolute value at most $2^{-107}$. [Sharp length-14 search](length14_four.md) · [Length-15 bands and both certificates](length15_components.md)
+Among normalized length-14 polynomials with at least three coefficient units above exponent 256, the unique minimum, up to overall sign, occurs at degree 736 and is approximately $2.0102809588920444\times10^{-30}$. A better global candidate can only have degree at most 615 and at most two such high units. Among length-15 polynomials with at least six units above 256, the unique normalized minimum up to sign occurs at degree 710 and is approximately $2.407495068039310\times10^{-33}$. Exactly two normalized candidates of positive constant sign in that latter class have absolute value at most $2^{-107}$. [Sharp length-14 search](length14_three.md) · [Four-high case](length14_four.md) · [Length-15 bands and both certificates](length15_components.md)
 
 ## The length-14 verification
 
@@ -65,6 +65,7 @@ The remaining commands reproduce the sharper length-15 bound, the restricted min
 frontier=../catalan-length-frontier/approaches/enclosures/work/ENC-proposal-alephnan-20261124-length-frontier
 python -B "$pkg/length15_components.py" --frontier "$frontier" --sharp
 python -B "$pkg/length14_four.py" --frontier "$frontier"
+python -B "$pkg/length14_three.py" --frontier "$frontier" --workers 4 --journal /tmp/catalan-length14-three-journal
 python -B "$pkg/dyadic_box.py" "$pkg/dyadic460.json"
 ~~~
 

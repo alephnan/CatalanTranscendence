@@ -55,4 +55,6 @@ python -B archive_four.py --frontier "$FRONTIER" --words /tmp/catalan-length13-w
 python -B archive_mid.py --frontier "$FRONTIER" --words /tmp/catalan-length13-words.txt
 ```
 
+Two separate full reruns produced the identical [modular replay transcript](length17-output.txt), SHA-256 `5b95dbfc1c4ad8c20778c2df813f8f0915e305d79a887b44e8279833eabb4649`. The triple search considered 18,596,332,658 signed pairs. Of 403,736,274 occupied-bin queries, 307,344,402 ordered top candidates reached the final checks, with no survivors.
+
 The test programs verify signed triples, two-term and four-term joins against complete small enumerations, including positive examples, and check the real-tail relaxation against exact small rational inputs. The predecessor supplies the sharp minima and word-list completeness. [Pinned length-frontier source](https://github.com/alephnan/CatalanTranscendence/tree/c3f9699a8f24717fe6793a9e1e23309b14f969f2/approaches/enclosures/work/ENC-proposal-alephnan-20261124-length-frontier)
