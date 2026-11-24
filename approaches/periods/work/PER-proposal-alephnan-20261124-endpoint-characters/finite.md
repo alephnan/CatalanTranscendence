@@ -37,6 +37,7 @@ At $n=(5^2-1)/2=12$ the required value contact is $M=19$. Let $A$ and $B$ be the
 | Cubic power, $n=12$ | 19 | 20 | 649 |
 | Binomial, $n=2$ | 3 | At least 3 | 4 |
 | Binomial, $n=12$ | 19 | 20 | 3,148 |
+| Binomial, $n=62$ | 98 | 98 | 3,476,333,298,899,475,585 |
 
 Both factors have bidegree $(6,15)$, exact value contact 10, and raw endpoint $1+X^5+X^{15}$ modulo 5. Their centered heights are 16 and 20. Thus $P=AB$ has bidegree $(12,30)$, exact contact 20, and endpoint residue $(1+X^5+X^{15})^2=(X^3+X+1)^{10}$ in characteristic five. Its actual largest integer coefficient is 649, which is less than $(5/2)^8<e^{8.4}$. The endpoint has degree 30, positive leading coefficient 96, height 515, length 3,914 and content one. Its signed numerical value lies strictly between $-3/10^6$ and $-2/10^6$.
 
@@ -47,6 +48,8 @@ $$
 The expanded form has bidegree $(12,64)$, exact contact 20 and height 3,148. The rational inequality $3148^5<(8/3)^{42}$ and $e>8/3$ give the required height bound. Its monic primitive endpoint has height 1,050 and length 20,209, and $10^{-6}<P(0,G)<2\cdot10^{-6}$.
 
 The [standalone replay](replay_witnesses_12.py) composes the defining series $F(z)$ with $u/(2-u)$ over the rationals and evaluates each form at $y=u-1$, $X=f(u)$ through order 20, including the first nonzero product coefficient. It checks the expanded integer product, its endpoint and a rational enclosure at $G$. The factors were found by reducing the two smaller integer contact lattices and testing products in the centered basis. These witnesses supply the second index; an unbounded sequence is still required.
+
+The [third-index binomial certificate](binomial-62.md) attains exact contact 98 in the original centered coefficient basis. Its replay independently checks the factor contacts and the complete expanded polynomial.
 
 ## Original two-jet lattice compared to the scaled subfamily
 

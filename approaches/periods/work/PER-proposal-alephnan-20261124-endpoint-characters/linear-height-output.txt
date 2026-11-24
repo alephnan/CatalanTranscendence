@@ -1,0 +1,7 @@
+n=4, M=6, tail=1: full rank 4, all centered jets zero
+n=7, M=12, tail=4: full rank 4, all centered jets zero
+n=9, M=15, tail=5: full rank 5, all centered jets zero
+n=12, M=18, tail=5: full rank 8, all centered jets zero
+p=5, k=2: raw reduced scalar endpoint mod 5 = (1, 0); height = 131427682386357357000309957065743156518175
+p=5, k=2: exact reduced scalar endpoint = -201958335097130325436515809971584; height = 3105368537231714732843698041995289601990745530845
+n=12, M=19, m=4: stripped order 0, nonzero constant endpoint, moving prime 149; 19/12 exponent <20
