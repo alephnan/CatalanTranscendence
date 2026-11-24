@@ -1,0 +1,44 @@
+{
+  "degree": 70,
+  "tail_size": [
+    71,
+    29
+  ],
+  "tail_nonzeros": 138,
+  "coefficients_sha256": "3fc55bed975c814df057cfabbad4396ae1a80b79902ee1b251bbc6037cdb46a6",
+  "checked_zero_column_coefficients": 421776,
+  "rank_witness_at_y2": {
+    "N": 101,
+    "prime": 151,
+    "y": 2,
+    "full_columns": 5858,
+    "cells": [
+      {
+        "cell": [
+          39,
+          50,
+          7
+        ],
+        "predicted": 2,
+        "checked": 2,
+        "templates": 2,
+        "initial_conditions": 0,
+        "coarse_nullity": 1
+      },
+      {
+        "cell": [
+          39,
+          49,
+          6
+        ],
+        "predicted": 26,
+        "checked": 26,
+        "templates": 26,
+        "initial_conditions": 0,
+        "coarse_nullity": 1
+      }
+    ],
+    "independent_row_vectors": 29,
+    "vectors_sha256": "fb6b58cea19a978861c1f49a918a402006daaffd1a1e7a216c953a69c6122a32"
+  }
+}

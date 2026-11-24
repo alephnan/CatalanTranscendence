@@ -1,0 +1,124 @@
+[
+  {
+    "N": 87,
+    "prime": 127,
+    "y": 2,
+    "full_columns": 5046,
+    "cells": [
+      {
+        "cell": [
+          40,
+          51,
+          7
+        ],
+        "predicted": 4,
+        "checked": 4,
+        "templates": 4,
+        "initial_conditions": 0,
+        "coarse_nullity": 1
+      }
+    ],
+    "independent_row_vectors": 4,
+    "vectors_sha256": "6ccaa103a810e202a7cb15dc9f4b77a06b3ebe0ba59414256163041f6a94bd95"
+  },
+  {
+    "N": 123,
+    "prime": 181,
+    "y": 2,
+    "full_columns": 7134,
+    "cells": [
+      {
+        "cell": [
+          40,
+          50,
+          6
+        ],
+        "predicted": 1,
+        "checked": 1,
+        "templates": 1,
+        "initial_conditions": 0,
+        "coarse_nullity": 1
+      }
+    ],
+    "independent_row_vectors": 1,
+    "vectors_sha256": "c43e7945dcc8c4e79b0bbfe9271c691dcee3d9c1f360674274ae0a6b0293d281"
+  },
+  {
+    "N": 101,
+    "prime": 151,
+    "y": 2,
+    "full_columns": 5858,
+    "cells": [
+      {
+        "cell": [
+          39,
+          50,
+          7
+        ],
+        "predicted": 2,
+        "checked": 2,
+        "templates": 2,
+        "initial_conditions": 0,
+        "coarse_nullity": 1
+      },
+      {
+        "cell": [
+          39,
+          49,
+          6
+        ],
+        "predicted": 26,
+        "checked": 26,
+        "templates": 26,
+        "initial_conditions": 0,
+        "coarse_nullity": 1
+      }
+    ],
+    "independent_row_vectors": 28,
+    "vectors_sha256": "3e7ade51ed3ed1dfa47355c967885fb0f5118ecab24e4fe61bcf26fc27a4281e"
+  },
+  {
+    "N": 82,
+    "prime": 127,
+    "y": 2,
+    "full_columns": 4756,
+    "cells": [
+      {
+        "cell": [
+          38,
+          48,
+          6
+        ],
+        "predicted": 11,
+        "checked": 11,
+        "templates": 19,
+        "initial_conditions": 8,
+        "coarse_nullity": 1
+      }
+    ],
+    "independent_row_vectors": 11,
+    "vectors_sha256": "6c6a70c76f71b9f21dcf648e7a0109e6c466d950aaff2d9fc38d6dcfb936f6f5"
+  },
+  {
+    "N": 81,
+    "prime": 127,
+    "y": 2,
+    "full_columns": 4698,
+    "cells": [
+      {
+        "cell": [
+          37,
+          47,
+          6
+        ],
+        "predicted": 1,
+        "checked": 1,
+        "templates": 12,
+        "initial_conditions": 11,
+        "coarse_nullity": 1
+      }
+    ],
+    "independent_row_vectors": 1,
+    "vectors_sha256": "b057a7d85e974b780d60a9b773d649f57981bc1d532ebed3a6231e597ae38d50"
+  }
+]
