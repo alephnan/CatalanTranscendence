@@ -1,0 +1,7 @@
+G intervals intersect at integer scale 2^10304 (BBP and directed Euler moments)
+common-height limit: 10^1000; lattice scale: 2^10240
+plane 12,24: rank 3; floor log2 Gram-Schmidt squared margins [176, 176, 179]
+plane 8,12,24: rank 3; floor log2 Gram-Schmidt squared margins [174, 178, 179]
+plane 12,16,24: rank 3; floor log2 Gram-Schmidt squared margins [176, 176, 178]
+line 8,24: rank 2; floor log2 Gram-Schmidt squared margins [3591, 3592]
+line 16,24: rank 2; floor log2 Gram-Schmidt squared margins [3590, 3593]
