@@ -151,6 +151,14 @@ def central_degree_controls():
             assert term.denominator % 2 and term.numerator % (1 << j) == 0
             radical += term.numerator * pow(term.denominator, -1, modulus)
         assert pow(radical, degree, modulus) == q % modulus
+    for index in range(17):
+        s = Q(index, 16)
+        pullback = s * (3 - 4 * s)**2
+        assert pullback == 1 - (1 - s) * (1 - 4 * s)**2
+        assert 0 <= pullback <= 1
+        if s in (Q(1, 4), 1):
+            assert pullback == 1
+    assert Q(1, 2) * Q(4, 3) == Q(2, 3)
     for x in (Q(2, 3), Q(5, 4), Q(3)):
         u = 2 * x**2 / (1 + x**2)
         assert x * (2 - u) == u / x
