@@ -1,0 +1,4 @@
+primitive rational Mobius matrices tested (entry height <=3): 1008
+proportional wedges: 8; positive: 4; negative: 4
+odd distribution: m=3,5,...,25, exact wedge ranks m; 900 filtered coefficients and 48 centered coordinate evaluations
+all-root test: 3 copies of 60 equally spaced roots give exactly 178 sums
