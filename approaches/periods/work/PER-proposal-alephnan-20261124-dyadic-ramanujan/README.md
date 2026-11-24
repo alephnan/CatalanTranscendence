@@ -1,0 +1,25 @@
+# Ramanujan’s series attains Calegari’s recurrence limit over the dyadics
+
+In 2013 Frank Calegari asked whether the Ramanujan series for the real Catalan constant also gives the dyadic limit of a particular rational recurrence. **The answer is yes with his initial values.** The proof gives the exact dyadic error of both sequences. The unaccelerated Ramanujan partial sums have reduced height $\exp((4+o(1))N)$, which obstructs their use in the simultaneous approximation test at the real and dyadic places. [The original question](https://galoisrepresentations.org/2013/05/04/catalans-constant-and-periods/) · [Proof](proof.md)
+
+| Evidence | Result |
+| --- | --- |
+| **Proved here** | Write $c_j=4^j/((2j+1)\binom{2j}j)$ and $T_N=\tfrac12\sum_{j<N}c_j/(2j+1)$. In $\mathbb Q_2$, $T_N\to\eta=-\tfrac12\sum_{j\ge0}c_j^2$ and $v_2(T_N-\eta)=2N-S(N)-1$ for $N\ge1$, where $S$ is binary digit sum. The real limit is $G=L(2,\chi_{-4})$. |
+| **Proved here** | For the exact quotient $u_n/v_n$ in the 2013 question, $v_2(u_n/v_n-\eta)=8n-5-2S(n)-2S(n-1)$ for every $n\ge1$. This recovers valuation 319965 at $n=40000$. The recurrence and its initial values fix which dyadic sign is meant. |
+| **Proved here; obstructed** | In lowest terms the denominator of $T_N$ has natural logarithm $4N+o(N)$. The actual four-form product on these primitive cutoffs for the targets $G,\eta$ is $\exp((8-2\log2+o(1))N)$. It grows along every infinite subsequence. |
+| **Open** | The local identities provide no algebraic conjugacy between the targets. The arithmetic nature of the real $G$ over $\mathbb Q$ remains open, including exact degree two. |
+
+**Record.** PER-proposal-alephnan-20261124-dyadic-ramanujan, periods track, 2026-11-24 UTC. Rafael Guevara directed the research and authorized submission under a 400-minute coordinated budget. OpenAI Codex supplied this proof and its author checks; its precise runtime model and reasoning effort were not exposed. Base commit `76ae2932c966ad00ee6c5cc52c97ce6fdd165b4e`. Only this package is in the write scope. The assigned question was the dyadic identity and its implication for simultaneous approximation to the real constant. Its stopping condition was the identification with the normalized recurrence and a bound for the actual reduced height.
+
+**Dependencies and credit.** Calegari's 2013 note gives the recurrence, initial data, proposed dyadic identity, real Ramanujan identity and numerical examples. Calegari credits Wadim Zudilin for pointing out the Ramanujan identity. Calegari–Dimitrov–Tang v1 (5.9) and the inhomogeneous solution just before (5.10) supply the elliptic differential equation. Their (5.11) uses the other sign to name its dyadic constant. We verify the recurrence limit itself and use no external assertion about a Kubota–Leopoldt convention. The related project investigation DET-proposal-alephnan-20261124-number-field-holonomy led us to the companion square series through a quadratic change of variable. The proof here starts from the untransformed recurrence and does not require that pending package for any formula. The period and enclosure PRs on Euler cutoffs, BBP cutoffs, and Dirichlet beta power series concern other rational approximants. No claim of historical priority is made. [Primary ODE](https://arxiv.org/html/2510.04156v1#S5.SS2) · [Calegari, 2005, Theorem 4.2 on the dyadic period](https://arxiv.org/abs/math/0408214) · [Normalization and dependence](proof.md)
+
+**Checks.** The standard-library verifier computes the same dyadic residue twice from distinct rational series, compares the quotient against the published two-step recurrence, and tests the reflection after translation. It also checks the prime-band formula against the actual reduced partial sums at 12,067 admissible prime/cutoff pairs through $N=256$. The exceptional case $p=11,N=17$ demonstrates the need for the cofactor numerator check. Asymptotics and all-index valuations follow from the proof. The $n=40000$ line is evaluated by the proven formula. The direct recurrence replay runs through 256. Author checks used Linux, CPython 3.12.14, Git 2.56.1. No formalization was run. [Exact output](certificate.txt) · [Replay](replay.py)
+
+Run from the repository root:
+
+~~~sh
+python -B scripts/verify.py
+python -B approaches/periods/work/PER-proposal-alephnan-20261124-dyadic-ramanujan/replay.py --check
+~~~
+
+**Integration and next obligation.** Scoped validation is requested for the dyadic equality, exact errors, reduced-height exponent and two-place obstruction. The package changes no shared code. The proposed registry entry records a simultaneous rational series for the real period and the normalized recurrence limit with certified performance in both completions. A subsequent approximation strategy would need to change the rational cutoffs while preserving both limits and reducing the primitive height below the simultaneous small-product threshold. A successful two-place exclusion for distinct targets would still require an independent link between their algebraic natures to settle transcendence of $G$ alone.
