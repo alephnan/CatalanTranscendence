@@ -1,0 +1,9 @@
+Pascal unit minors tested at 11 and 13: 2035
+Exact sharp weight valuations: 36
+Catalan jet valuations: 4198; nonzero refund tests with ell <= r: 280
+s=65: 427 strict updates; last positive derivative=40; scale=120000
+Numerators for derivative indices 2 through last: 51882 36133 28251 23273 19762 17116 15029 13330 11913 10708 9668 8759 7956 7241 6597 6018 5491 5008 4565 4161 3786 3438 3114 2811 2532 2272 2028 1799 1584 1381 1194 1018 853 697 554 420 297 184 84
+50 translated bins, 1449 certified updates; 650 projected rank tests through derivative 14; minimum gap > 19166/1000000
+s=76: 447 strict updates; last positive derivative=42; scale=120000
+Numerators for derivative indices 2 through last: 47501 32893 25638 21081 17878 15472 13580 12043 10764 9679 8743 7927 7207 6564 5991 5473 5002 4571 4180 3819 3485 3175 2886 2619 2372 2142 1925 1722 1531 1351 1185 1029 882 743 614 494 382 278 183 97 23
+50 translated bins, 1372 certified updates; 650 projected rank tests through derivative 14; minimum gap > 9548/1000000
