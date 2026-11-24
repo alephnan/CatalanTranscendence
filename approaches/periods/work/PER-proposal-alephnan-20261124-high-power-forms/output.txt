@@ -1,0 +1,16 @@
+Clearing denominators checked on 1 <= s <= 8, 0 <= k <= 32.
+n=3 s=3 M=8 p=101: ranks 8, 12
+n=3 s=3 M=8 p=1009: ranks 8, 12
+n=4 s=5 M=12 p=101: ranks 12, 18
+n=4 s=5 M=12 p=1009: ranks 12, 18
+n=6 s=4 M=15 p=101: ranks 15, 20
+n=6 s=4 M=15 p=1009: ranks 15, 20
+n=8 s=6 M=24 p=101: ranks 24, 31
+n=8 s=6 M=24 p=1009: ranks 24, 31
+Entire graded pencil integral and selected block minor a unit in 14 index/prime cases.
+All 792 maximal minors at (n,s,M)=(3,2,5): lcm=574195428450000000, content=1.
+Real formal connection through order 96; dyadic translated jets 0..16 agree modulo 2^60.
+Finite primitive witness degree=255 height=1 length=256 Taylor_order=8
+113121929149909674750921362/2^96 <= P(G) <= 113121929149909674750921368/2^96
+Quadratic double-root rate holds with s=10^7, lambda=4, h=1/12000.
+Endpoint direction counts checked for 2 <= d <= 8, 1 <= s <= 104.
