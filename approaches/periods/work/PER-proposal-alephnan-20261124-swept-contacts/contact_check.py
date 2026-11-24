@@ -71,6 +71,60 @@ def all_monomials(series, degree, center, y):
     return outputs
 
 
+def first_coefficient_check():
+    count = 0
+    for p in (5,7,11,13):
+        for b in range(1,4):
+            order = b*p + 2
+            # k=log(1+y), Q=y^2 (Z-S_{p-1})^b.
+            k = [F(0)] + [F((-1)**(j-1),j) for j in range(1,order+1)]
+            residual = [F(0) if j < p else x for j,x in enumerate(k)]
+            leading = powers(residual,b)[-1]
+            assert all(x == 0 for x in leading[:b*p])
+            assert leading[b*p].denominator == p**b
+            assert order < p*p
+            count += 1
+    return count
+
+
+
+def layer_pivot_check():
+    for p in (5,7):
+        degree, order = 3, 3*p+2
+        assert order < p*p
+        columns = []
+        for r in range(order+1):
+            a = min(degree,r//p)
+            # The selected member in layer a is log(1+(a+1)y).
+            base = [F(0)] + [F((-1)**(i-1)*(a+1)**i,i) for i in range(1,order+1)]
+            shift = r-a*p
+            column = [F(0)]*shift + powers(base,a)[-1][:order+1-shift]
+            for t,x in enumerate(column):
+                val = p**a*x
+                assert val.denominator % p
+                if t <= r:
+                    assert (val.numerator % p != 0) == (t == r)
+            columns.append(column)
+        # An exact rational inverse of the row-scaled minor supplies coefficients
+        # regular at p and an unscaled Taylor vector with all earlier entries zero.
+        rows = [[col[r]*p**min(degree,r//p) for col in columns] + [F(r==order)]
+                for r in range(order+1)]
+        for i in range(order+1):
+            pivot = next(j for j in range(i,order+1) if rows[j][i].numerator % p)
+            rows[i],rows[pivot] = rows[pivot],rows[i]
+            unit = rows[i][i]
+            rows[i] = [x/unit for x in rows[i]]
+            for j in range(order+1):
+                if j != i and rows[j][i]:
+                    factor = rows[j][i]
+                    rows[j] = [x-factor*y for x,y in zip(rows[j],rows[i])]
+        values = [row[-1] for row in rows]
+        assert all(x.denominator % p for x in values)
+        leading = [sum(x*col[r] for x,col in zip(values, columns)) for r in range(order+1)]
+        assert leading == [F(0)]*order + [F(1,p**degree)]
+    return 2
+
+
 def math_check():
     # For |v|<=1/20 the strict rate exceeds 1 even using e<3.
     assert F(40,399) < F(1,9) and F(27,20)**8/F(5,2) > 3
@@ -106,7 +160,11 @@ def math_check():
         assert x[:2] == [alpha,2*(initial_angle-alpha)]
         assert z_end[:2] == [initial_angle,1-2*initial_angle]
     assert origin_count == comb(s+3,3)*4*n
-    return [f"Origin: {origin_count} rational monomial/translation coefficients cleared.",
+    first_count = first_coefficient_check()
+    layers = layer_pivot_check()
+    return [f"First surviving log coefficient: {first_count} prime/power witnesses attain their full denominator.",
+            f"Layer-specific logs: {layers} exact local solves leave only the final p^(-3) coefficient.",
+            f"Origin: {origin_count} rational monomial/translation coefficients cleared.",
             f"Endpoint: {end_count} rational coefficients cleared at three initial pairs.",
             "Actual origin slopes -1/18, -1/6, 1/64; closed-log endpoint v-slope -1/32.",
             "Disk inequalities verified: 40/399 < 1/9 and (27/20)^8/(5/2) > 3."]
