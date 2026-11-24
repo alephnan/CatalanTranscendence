@@ -21,7 +21,7 @@ test_polynomials_against_matrix_entries (approaches.determinants.tests.test_lift
 test_primitive_height_and_score_obstruction (approaches.determinants.tests.test_lift.DeterminantTests.test_primitive_height_and_score_obstruction) ... ok
 
 ----------------------------------------------------------------------
-Ran 16 tests in 0.052s
+Ran 16 tests in 0.051s
 
 OK
 RUN: python -B -m approaches.enclosures.scan --terms 64 --height 10
@@ -35,7 +35,7 @@ L1 norm = 4
 score lower = 5195441806245597676682695589392278682247494161589260980423497626131494227498794355052152635296433949556259139279205112002778862194964284346745941191307853299442988190452388789361188677367395036791388794723/183928159904936285602798500728108315631879712885237894136183580734313640017432337561214408016440371837738132069893146580110114252928863802831072021517424542432938038897153835241086587982753795100102294921875
 score upper = 5195441806245597690163079165506776676459562735726402975443700929958409995162127161605077096674668704645361255986596245186620544236878059630941752073255547844503780454683802789756284220504524483822172794723/183928159904936285602798500728108315631879712885237894136183580734313640017432337561214408016440371837738132069893146580110114252928863802831072021517424542432938038897153835241086587982753795100102294921875
 Saved ENC-0002 certificate: exact text match (line endings normalized)
-Local Markdown file links: 444 resolved
+Local Markdown file links: 445 resolved
 PASS: baseline replay and local file links; no new theorem or formal build certified.
 
 $ python -B approaches/periods/work/PER-proposal-heavy-diagonal-crossed-pencil/replay.py
@@ -49,6 +49,7 @@ PASS: 60996 two-digit affine terms and 442 block increments (q=0..16, every prim
 PASS: 456 new-strip pencils, 101 full monic polynomials interpolated and tested at their forced nonzero root; 12 fixed-prime exceptions skipped (j=1..8).
 PASS: 82 pure-power bulk pencils, all entries and 246 determinant evaluations; exact valuation 2n. Exceptional n=17,p=131 has v_131(A)=17, not 34.
 PASS: original Q pencils n=5,6; exact primitive polynomials, six off-grid comparisons, positive rational enclosures, v_43(A)=10, v_53(A)=12.
+PASS: primitive value alone: diagonal liminf >0.2384; slope eight >2.77189; superlinear nh rate >0.0913.
 PASS: rational lower bounds: slope eight >9.81356239; every asymptotically diagonal sequence >1.4629 on n^2 scale; superlinear equivalent shifts >0.7579 on nh scale.
 
 $ python -B approaches/periods/work/PER-proposal-alephnan-20261122-triangle-hankel/replay.py

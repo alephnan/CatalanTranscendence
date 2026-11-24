@@ -386,6 +386,12 @@ def check_rates():
     assert D[0]>0 and 4-log4_hi-2*D[1]>Q('1.4629')
     assert Q(4,3)-D[1]>Q('0.7579')
     assert rate(Q(8))[0]+curvature_gain(Q(8))[0]+Q(25,12)+8>Q('9.81356239')
+    assert rate(Q(1))[0]-2>Q('0.2384') and rate(Q(2))[0]-Q(3,2)>Q('0.3392')
+    assert 2*log_interval(Q(5,6))[0]+log_interval(Q(3,4))[0]+Q(2,3)>Q('0.0143')
+    assert Q(2,3)-D[1]>Q('0.0913')
+    assert rate(Q(8))[0]-2+curvature_gain(Q(8))[0]+Q(25,24)+4>Q('2.77189')
+    print("PASS: primitive value alone: diagonal liminf >0.2384; "
+          "slope eight >2.77189; superlinear nh rate >0.0913.")
     print("PASS: rational lower bounds: slope eight >9.81356239; every "
           "asymptotically diagonal sequence >1.4629 on n^2 scale; "
           "superlinear equivalent shifts >0.7579 on nh scale.")

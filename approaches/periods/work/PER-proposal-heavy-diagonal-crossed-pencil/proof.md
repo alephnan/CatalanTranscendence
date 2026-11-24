@@ -10,7 +10,7 @@ for every fixed integer $J\ge1$ with $a>2J-1$, and with $H_0=0$ unconditionally.
 * For $h=k=8n$, or more generally $h/n,k/n\to8$, the lower rate is **greater than $9.81356239$**.
 * For **every** sequence $h-k=o(n)$, with no bound on $h/n$ or $k/n$, the lower rate is **greater than $1.4629$**. When $h/n\to\infty$ and $k/h\to1$, the stronger normalization in [bulk-strip (5)](bulk-strip.md) applies. The original large-prime band and the real curvature estimate alone already obstruct all such diagonal slopes through $719/100$, without the new small-prime arguments.
 
-This obstructs the **quadratic coefficient-norm criterion** for this triangle family. It is not an exclusion of degree two, a lower bound at an actual conjugate, an algebraic relation, or a resolution of transcendence.
+In fact the primitive **value without any height factor** obeys $\liminf n^{-2}\log P(G)>0.2384$ on every sequence $h-k=o(n)$, and exceeds $2.77189$ on this scale at slope eight (see §5). This obstructs the **quadratic coefficient-norm criterion** for this triangle family. It is not an exclusion of degree two, a lower bound at an actual conjugate, an algebraic relation, or a resolution of transcendence.
 
 ## 1. Moment pencil and normalization
 
@@ -78,7 +78,25 @@ All decimal inequalities in this section are rational, outward bounds verified i
 * **Slope eight.** $-0.294188924624<R(8)<-0.294188924623$ and $C(8)=(81/125)c$. The repeated-boundary score gain is $H_4=25/12$ and the bulk score gain is $4(8-2)/3=8$, so $R(8)+C(8)+H_4+8>9.81356239$. Even discarding the bulk strip and retaining just the first narrow substrip gives $R(8)+C(8)+1>0.73022905$.
 * **All diagonal slopes, not just eight.** [The bulk strip and a simpler beta bound](bulk-strip.md) prove the uniform margin $4-\log4-2\log(16/9)>1.4629$ at every finite slope, and a positive $nh$-scale bound at superlinear diagonal shifts. The proof includes nonconvergent slopes. As a cross-check independent of the bulk strip, the replay also certifies positivity through $31/2$ using only $R+C+H_J$: use $J=0$ on $[0,1]$, $J=j$ on $(2j-1,2j+1]$ for $1\le j\le7$, and $J=8$ on $(15,31/2]$. The eight lower endpoints of the resulting numerical *bounds*, $R(2j+1)+H_j$, all exceed $0.03300328$; on the final interval $R(31/2)+H_8+C(15)>0.02966744$.
 
-## 5. Meaning for the quadratic criterion
+## 5. The primitive value alone is exponentially large
+
+All the estimates bound $A$ and $M(G)$ separately for the same monic polynomial. Since $P(G)=AM(G)$, at finite diagonal slope $a$ they give
+$$
+ \liminf n^{-2}\log P(G)
+ \ \ge R(a)-2+C(a)+H_J/2+\tfrac23(a-2)_+ .
+ \tag{5}
+$$
+On $0\le a\le1$, dropping $C$ gives $R(1)-2>0.2384$. On $1<a\le2$, take $J=1$ and use $R(2)-3/2>0.3392$.
+
+For $a\ge2$, the function $R(a)+2(a-2)/3$ is increasing. Indeed the average of $\log$ on $[a+1/2,a+1]$ is at least $\log(a+1/2)$, while its average on $[a,a+2]$ is at most $\log(a+1)$ by concavity. Thus the difference $g$ from §3 satisfies $g(a)\ge\log(5/6)$. Differentiating (4),
+$$
+ R'(a)+2/3
+ =2g(a)+(1-2/(a+2)^2)\log(3/4)+2/3
+ \ge 2\log(5/6)+\log(3/4)+2/3>0.0143.
+$$
+Using $J=1$ in (5) now gives at least $R(2)-3/2$ throughout this last range. At $a=8$, $J=4$ gives the stronger lower bound $2.77189$. At superlinear equivalent shifts the two estimates in [the bulk proof](bulk-strip.md) give $\liminf (nh)^{-1}\log P(G)\ge2/3-\log(16/9)>0.0913$. The same subsequence argument covers every $h-k=o(n)$, even without a limiting slope. In particular the primitive value does not even tend to zero along a subsequence. For every fixed integer target degree $s\ge1$, multiplying it by $\|P\|_1^{s-1}\ge1$ cannot restore smallness. This rules out the coefficient-norm *method for these polynomials*, not any arithmetic degree of $G$.
+
+## 6. Meaning for the quadratic criterion
 
 If $G$ had degree two and $T$ were its fixed primitive minimal polynomial, positivity implies $\mathrm{Res}(T,P)\ne0$. Bounding the other conjugate by the coefficient norm gives $P(G)\|P\|_1\ge C_T^{-n}$ for a fixed $C_T\ge1$. A negative $n^2$-rate along a subsequence would contradict this; the positive lower rates above rule out *finding such a subsequence in this family and range*. They do not bound the actual conjugate by a lower bound on $|P(G')|$, or say that $G$ is or is not quadratic. No irrationality or transcendence assumption enters the estimates. [DET-0001](../../../determinants/README.md)
 

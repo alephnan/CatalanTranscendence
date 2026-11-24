@@ -5,7 +5,7 @@ $$
  \liminf_{n\to\infty}\frac{\log(P(G)\|P\|_1)}{n^2}
  \ \ge\ 4-\log4-2\log(16/9)>1.4629 .
 $$
-At the particular heavy shift $h=k=8n$ the bound is **greater than $9.81356239$**. For superlinear equivalent shifts $h/n\to\infty,\ k/h\to1$, the lower rate on the stronger $nh$ scale is at least $4/3-\log(16/9)>0.7579$. These are **lower** bounds: the score cannot become small enough for the quadratic coefficient-norm attack in this family. No degree is excluded, and no algebraicity or transcendence conclusion is claimed.
+In fact the **primitive value itself** has $\liminf n^{-2}\log P(G)>0.2384$ throughout this range, before any height or coefficient norm; at slope eight its lower rate exceeds $2.77189$. Thus the same family cannot yield a small primitive value even for a different fixed target degree. At the particular heavy shift $h=k=8n$ the bound is **greater than $9.81356239$**. For superlinear equivalent shifts $h/n\to\infty,\ k/h\to1$, the lower rate on the stronger $nh$ scale is at least $4/3-\log(16/9)>0.7579$. These are **lower** bounds: the score cannot become small enough for the quadratic coefficient-norm attack in this family. No degree is excluded, and no algebraicity or transcendence conclusion is claimed.
 
 **Fastest way to inspect the argument.** Read [the digit congruence, §1](block-strips.md) followed by [the single prime strip that closes every diagonal slope](bulk-strip.md). On
 $$
