@@ -1,0 +1,21 @@
+{
+  "scale": "100000000000000000",
+  "nearest_error_per_unit": "1/2",
+  "band": 10,
+  "degree": 441,
+  "whole_coefficient_prefixes": 3311375489,
+  "sorted_range_lookups": 58594608,
+  "alternate_survivors": 2580,
+  "primary_survivors_recovered": 435,
+  "by_constant": {
+    "1": 2580
+  },
+  "distinct_suffix_records": 13970880,
+  "all_nonzero": true,
+  "surviving_coefficients_sha256": "e27c5b3fff3b4aa3950fb5ba5826d9686ba592ae8744e183b71d7db43df70122",
+  "winning_direct_abs_interval_numerators": [
+    "1652060543977357635995761594",
+    "1652060543977357635995761603"
+  ],
+  "other_direct_abs_lower_numerator": "4159490169056070691019963695"
+}
