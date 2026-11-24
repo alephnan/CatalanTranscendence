@@ -27,6 +27,27 @@ $$
 $$
 It has $H(P)=4$ and endpoint $W=X^{64}-2$, which is primitive, has degree 64, positive leading coefficient, height 2, length 3 and $-2<W(G)<-1.99$. Here $X(X^{18}-1)^2$ has quadratic Taylor coefficient 1 along $f$, while $W(1)=-1$. In each case the certificate matches all three value coefficients at $u=0$. These two examples occur at the first index $n=(5^1-1)/2$.
 
+## Both prescribed lifts at the second selected index
+
+At $n=(5^2-1)/2=12$ the required value contact is $M=19$. Let $A$ and $B$ be the two [integer coefficient matrices](witnesses-12.json). Row $i$ gives the coefficients of $y^iX^a$ in ascending $a$. Polynomial multiplication gives the following finite comparisons.
+
+| Target and index | Required value contact | Attained value contact | True centered height |
+|---|---:|---:|---:|
+| Cubic power, $n=2$ | 3 | At least 3 | 2, proved minimal |
+| Cubic power, $n=12$ | 19 | 20 | 649 |
+| Binomial, $n=2$ | 3 | At least 3 | 4 |
+| Binomial, $n=12$ | 19 | 20 | 3,148 |
+
+Both factors have bidegree $(6,15)$, exact value contact 10, and raw endpoint $1+X^5+X^{15}$ modulo 5. Their centered heights are 16 and 20. Thus $P=AB$ has bidegree $(12,30)$, exact contact 20, and endpoint residue $(1+X^5+X^{15})^2=(X^3+X+1)^{10}$ in characteristic five. Its actual largest integer coefficient is 649, which is less than $(5/2)^8<e^{8.4}$. The endpoint has degree 30, positive leading coefficient 96, height 515, length 3,914 and content one. Its signed numerical value lies strictly between $-3/10^6$ and $-2/10^6$.
+
+For the target $X^{64}-2$, the same data file gives two bidegree-$(6,15)$ forms $U,V$ and ordinary polynomials $I,J$ with coefficients between $-2$ and $2$. The two forms have exact contact 10 and centered heights 11 and 12, respectively. Their endpoints are coprime modulo five. Solving the polynomial Bézout relation for the two squared endpoints gives
+$$
+ P=I(X)V(y,X)^2+J(X)U(y,X)^2,\qquad P(0,X)\equiv X^{64}-2\pmod5.
+$$
+The expanded form has bidegree $(12,64)$, exact contact 20 and height 3,148. The rational inequality $3148^5<(8/3)^{42}$ and $e>8/3$ give the required height bound. Its monic primitive endpoint has height 1,050 and length 20,209, and $10^{-6}<P(0,G)<2\cdot10^{-6}$.
+
+The [standalone replay](replay_witnesses_12.py) composes the defining series $F(z)$ with $u/(2-u)$ over the rationals and evaluates each form at $y=u-1$, $X=f(u)$ through order 20, including the first nonzero product coefficient. It checks the expanded integer product, its endpoint and a rational enclosure at $G$. The factors were found by reducing the two smaller integer contact lattices and testing products in the centered basis. These witnesses supply the second index; an unbounded sequence is still required.
+
 ## Original two-jet lattice compared to the scaled subfamily
 
 At $n=4$, $M=6$ write $P_0=\prod_{j=1}^4(1+y B_j(X))$. The exponents of the coefficients $+1$ and $-1$ in $B_j$ are respectively
