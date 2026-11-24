@@ -1,0 +1,38 @@
+[
+  {
+    "index": 100,
+    "prime": 149,
+    "y": 2,
+    "r": 2,
+    "old_gains": [
+      1,
+      4
+    ],
+    "unfiltered_widths": [
+      3,
+      6
+    ],
+    "odd_moment_rank": 2,
+    "independent_rows_checked": 7,
+    "original_columns": 5800,
+    "rows_le_u16_sha256": "9c971767d9a2bb917457d88c23370fe5dae57bd6e83539a3c60ddc2b1a40f3ab"
+  },
+  {
+    "index": 190,
+    "prime": 283,
+    "y": 2,
+    "r": 4,
+    "old_gains": [
+      0,
+      8
+    ],
+    "unfiltered_widths": [
+      1,
+      12
+    ],
+    "odd_moment_rank": 4,
+    "independent_rows_checked": 9,
+    "original_columns": 11020,
+    "rows_le_u16_sha256": "93aa26ccaaf8a0bda0c6827ad4bc5f6facf083c162232effb71c24162c7c3e77"
+  }
+]
