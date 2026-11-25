@@ -1,0 +1,163 @@
+{
+  "fixed_point_bits": 98304,
+  "common_CF_digits": 28843,
+  "prefix": [
+    0,
+    1,
+    10,
+    1,
+    8,
+    1,
+    88,
+    4,
+    1,
+    1,
+    7,
+    22,
+    1,
+    2,
+    3,
+    26,
+    1,
+    11,
+    1,
+    10,
+    1,
+    9,
+    3,
+    1
+  ],
+  "profiles": [
+    {
+      "scheme": "mediant",
+      "indices": [
+        1,
+        1
+      ],
+      "polynomial": "polynomial-mediant-1-1.json",
+      "content": 1,
+      "height_bits": 5,
+      "primitive_discriminant_bits": 3,
+      "signed_PG": {
+        "lower": 4353831007,
+        "upper": 4353831008,
+        "power_of_two": -29
+      },
+      "signed_qPG": {
+        "lower": 8435547577,
+        "upper": 8435547578,
+        "power_of_two": -25
+      },
+      "signed_product_of_divided_derivatives": {
+        "lower": 8380154193,
+        "upper": 8380154194,
+        "power_of_two": -20
+      },
+      "largest_certified_discriminant": 0,
+      "leading_limit_power_of_two": -2
+    },
+    {
+      "scheme": "mediant",
+      "indices": [
+        517,
+        21375
+      ],
+      "polynomial": "polynomial-mediant-517-21375.json",
+      "content": 1865,
+      "height_bits": 37284,
+      "primitive_discriminant_bits": 71108,
+      "signed_PG": {
+        "lower": 5379750128,
+        "upper": 5379750129,
+        "power_of_two": -37332
+      },
+      "signed_qPG": {
+        "lower": 5646306012,
+        "upper": 5646306013,
+        "power_of_two": -49
+      },
+      "signed_product_of_divided_derivatives": {
+        "lower": 4961648642,
+        "upper": 4961648643,
+        "power_of_two": 35505
+      },
+      "largest_certified_discriminant": 98595,
+      "leading_limit_power_of_two": 1726
+    },
+    {
+      "scheme": "mediant",
+      "indices": [
+        9285,
+        15673
+      ],
+      "polynomial": "polynomial-mediant-9285-15673.json",
+      "content": 557,
+      "height_bits": 42765,
+      "primitive_discriminant_bits": 21631,
+      "signed_PG": {
+        "lower": 5806301847,
+        "upper": 5806301848,
+        "power_of_two": -42811
+      },
+      "signed_qPG": {
+        "lower": 7344518414,
+        "upper": 7344518415,
+        "power_of_two": -48
+      },
+      "signed_product_of_divided_derivatives": {
+        "lower": 8470235159,
+        "upper": 8470235160,
+        "power_of_two": 10767
+      },
+      "largest_certified_discriminant": 37635,
+      "leading_limit_power_of_two": 31944
+    },
+    {
+      "scheme": "shifted",
+      "indices": [
+        13969,
+        23267
+      ],
+      "polynomial": "polynomial-shifted-13969-23267.json",
+      "content": 1949,
+      "height_bits": 63605,
+      "primitive_discriminant_bits": 31270,
+      "signed_PG": {
+        "lower": 4514573098,
+        "upper": 4514573099,
+        "power_of_two": -63645
+      },
+      "signed_qPG": {
+        "lower": 7947150651,
+        "upper": 7947150652,
+        "power_of_two": -42
+      },
+      "signed_product_of_divided_derivatives": {
+        "lower": 7112175120,
+        "upper": 7112175121,
+        "power_of_two": 15593
+      },
+      "largest_certified_discriminant": 483,
+      "leading_limit_power_of_two": 47964
+    }
+  ],
+  "rational_crosscheck": {
+    "index": 15452,
+    "following_partial_quotient": 69203,
+    "polynomial": "polynomial-convergent-15452.json",
+    "sign": 1,
+    "absolute_interval": {
+      "lower": 5157289493,
+      "upper": 5157289494,
+      "power_of_two": -26499
+    },
+    "discriminant_upper": 4788916804,
+    "leading_limit_power_of_two": 52900
+  },
+  "word_tests": {
+    "synthetic_even_words": 340,
+    "largest_guaranteed_divisor": 2840996602,
+    "actual_fixed_gap_occurrences": 13,
+    "actual_full_blocks": []
+  }
+}
