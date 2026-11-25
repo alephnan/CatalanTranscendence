@@ -1,0 +1,12 @@
+980 exact determinant evaluations in 196 shapes at five points.
+169 common order-three shape recurrences, all four polynomial minors checked.
+Transformed local lattices: 587 of index one and 417 of index p.
+1174 independent target checks at p^3 in unit lattices.
+All index-p lattices satisfy the single predicted congruence; unit normalizers have weight-two valuation -2.
+n=18, shifted odd contents=(5191725, 46725525, 158866785), coefficient-normalized odd lattice index=626866880513385530575229489234042625; shifted wraparound checked at n=53,54.
+n=4, primes=[11, 13], coefficients=[-5795, -6557, -7472], modulus=20449
+primitive qX-p ascending=[-3917688640310813, 4277113316545230], degree=1, H=4277113316545230, length=8194801956856043
+signed interval for qG-p: (179677526098695, 179677526098696) * 2^-32
+n=8, primes=[17, 19, 23, 29, 31], coefficients=[-13703178770666, 17565642159088, -2894317268174], modulus=44604646326241
+primitive qX-p ascending=[-1751382164071960288342780412490018785539, 1912061080902463140838080732921722891250], degree=1, H=1912061080902463140838080732921722891250, length=3663443244974423429180861145411741676789
+signed interval for qG-p: (-631581226984193751851387586, -631581226984193751851387585) * 2^-32
