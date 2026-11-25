@@ -1,0 +1,112 @@
+{
+  "clearing": {
+    "sample_points": 129,
+    "pole_profile_area": "24733/4",
+    "odd_prime_lower_bound": "133807/28"
+  },
+  "rates": {
+    "columns": [
+      "degree",
+      "depth_lower_hundredths",
+      "cubic_exponent_lower"
+    ],
+    "at_actual_clearing": [
+      [
+        2,
+        1408,
+        27624
+      ],
+      [
+        3,
+        1081,
+        16272
+      ],
+      [
+        4,
+        753,
+        7906
+      ],
+      [
+        5,
+        426,
+        2527
+      ],
+      [
+        6,
+        98,
+        135
+      ]
+    ],
+    "after_full_clearing_and_window": [
+      [
+        2,
+        959,
+        11598
+      ],
+      [
+        3,
+        959,
+        19330
+      ],
+      [
+        4,
+        959,
+        25631
+      ],
+      [
+        5,
+        959,
+        25631
+      ],
+      [
+        6,
+        883,
+        23595
+      ],
+      [
+        7,
+        757,
+        20224
+      ],
+      [
+        8,
+        662,
+        17696
+      ],
+      [
+        53,
+        100,
+        2671
+      ],
+      [
+        1000,
+        5,
+        141
+      ]
+    ]
+  },
+  "conditional_quadratic_boxes": [
+    {
+      "coarse": 6,
+      "fine": 18,
+      "coefficient_classes_tested": 1296,
+      "fine_vectors_tested": 104976,
+      "conditional_field_image_size": 81,
+      "equal_fiber_size": 1,
+      "nonempty_coarse_classes": 540,
+      "box_compatible_fine_vectors": 1284,
+      "largest_number_in_one_coarse_class": 3
+    },
+    {
+      "coarse": 6,
+      "fine": 24,
+      "coefficient_classes_tested": 1296,
+      "fine_vectors_tested": 331776,
+      "conditional_field_image_size": 32,
+      "equal_fiber_size": 8,
+      "nonempty_coarse_classes": 159,
+      "box_compatible_fine_vectors": 1272,
+      "largest_number_in_one_coarse_class": 8
+    }
+  ]
+}
