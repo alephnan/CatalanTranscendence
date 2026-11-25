@@ -2,7 +2,7 @@
 
 import argparse
 from fractions import Fraction as Q
-from math import comb, factorial, prod
+from math import comb, prod
 from pathlib import Path
 import sys
 
