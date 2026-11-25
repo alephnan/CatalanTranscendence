@@ -1,0 +1,7 @@
+Exact rational transfer and determinant identities at 55 parameters.
+Limiting companion, its 3-adic difference matrix, and 10660 arbitrary triples of offsets verified.
+Exact degrees and leading coefficients of 10 cleared window polynomials; 30 full modular root counts with 35 nonsingular roots.
+Lucas seed functionals checked: 284; invertible modular transitions: 4053.
+Relevant prime blocks: 259; identically zero blocks at the tested small primes: 3; each accounted for by a seed numerator.
+Actual residual-divisor implications checked at 48 prime/index hits.
+Hits with 2n < p < 4n among the tested blocks: [(18, 53), (19, 73), (28, 107)].
