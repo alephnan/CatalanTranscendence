@@ -1,0 +1,5 @@
+b=2, R=6, leaves=12, conjugate pairs=192, dyadic denominator=16, slope denominator bits=107, pure Li2 interval width < 2^-85, intersects ENC-0001
+b=4, R=10, leaves=30, conjugate pairs=718, dyadic denominator=16, slope denominator bits=231, pure Li2 interval width < 2^-85, intersects ENC-0001
+b=8, R=18, leaves=82, conjugate pairs=3278, dyadic denominator=16, slope denominator bits=699, pure Li2 interval width < 2^-85, intersects ENC-0001
+b=16, R=34, leaves=244, conjugate pairs=17566, dyadic denominator=32, slope denominator bits=2065
+b=32, R=66, leaves=723, conjugate pairs=98326, dyadic denominator=32, slope denominator bits=6838, 2178 certified uncancelled upper poles, 23 large split primes
