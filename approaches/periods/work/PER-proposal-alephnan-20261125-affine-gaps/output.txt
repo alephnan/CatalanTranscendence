@@ -1,0 +1,17 @@
+nonzero rational high minors: unshifted 464, shifted 435, exceptional 1
+direct Lucas row checks: {'no carry': 4943, 'one low carry': 1174, 'two high digits': 1291}
+three-coordinate rank-two cells 12/116; odd vertical index log rate 27653/16380
+m profiles v2(projected) odd(projected) v2(vertical) excluded power of two reduction steps
+32 6 84 13 61 39 161
+64 11 178 43 124 80 340
+96 17 272 1 186 119 506
+120 21 340 29 229 147 605
+180 31 518 1 350 216 976
+256 43 750 3 506 307 1359
+360 61 1056 13 709 426 1932
+512 86 1516 1 1017 610 2651
+768 129 2282 3 1527 901 3997
+1024 171 3050 683 2040 1179 5389
+uniform content lower bound 26952439429304/62896461292665
+wide strip: different-slope gap exceeds 1.09; upper natural density < 0.99; upper logarithmic density < 0.963
+actual lifts with normalizer exponent <= 0.782: upper natural density < 0.076; upper logarithmic density < 0.045
