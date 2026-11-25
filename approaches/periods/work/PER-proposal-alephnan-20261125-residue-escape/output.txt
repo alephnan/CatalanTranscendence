@@ -1,0 +1,8 @@
+PASS 780 exact cleared Taylor entries for powers 0,12,24,36,48,60.
+PASS boundary majorants, endpoint dominance and finite prefactor.
+Explicit mixed example: exact contact 2; first nonzero coefficient 137/450.
+Primitive endpoint X^36-X^48+X^60: degree 60, height 1, length 3, 3/100 < W(G) < 1/25.
+Finite profile n=2^60, M=2^36, m=12*2^23: 9671407709838538012884993 independent input bits.
+Joint output log2 cardinality <= 1230176468775551029477376 < input bits.
+A true height-one lift exists; every normalized nonzero endpoint in this box obeys
+0 < |W(G)| < exp(-1900) and ord_X W > 15168.
