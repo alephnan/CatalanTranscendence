@@ -16,3 +16,11 @@ Active positive exponent and admissible pairs modulo 25: [(1, 1), (5, 5), (25, 2
 One-layer example m=3, M=8: least clearing 13422179145375000, true centered height 13422179145375000.
 Primitive positive-leading endpoint (ascending): [-10316912460967169, 0, 0, 13422179145375000].
 Degree 3, height 13422179145375000, length 23739091606342169, signed interval (-2119538678197819/1000, -1059769339098909/500).
+Exact Euler-average identities on Stieltjes atoms: 48.
+n=12, M=8, m=7: full rational hyperplane q^2/norm^2 <= 161/125; q(1)^2 >= 43791/1000.
+n=16, M=5, m=9: full rational hyperplane q^2/norm^2 <= 117/100; q(1)^2 >= 186/125.
+n=24, M=7, m=14: full rational hyperplane q^2/norm^2 <= 1381/1000; q(1)^2 >= 867/500.
+n=28, M=8, m=18: full rational hyperplane q^2/norm^2 <= 387/250; q(1)^2 >= 1887/1000.
+At the recorded height-one parameters, uniform correction epsilon < 2^(-144114844377808866) < 2^(-2^56).
+Genuine height-one form: full X-degree 15, P_1=0, primitive W=X-1, height 1, length 2, endpoint interval (-2101/25000, -8403/100000).
+Its first nonzero source term is (-479/2700)u^3 and its entire source fiber is nonzero.

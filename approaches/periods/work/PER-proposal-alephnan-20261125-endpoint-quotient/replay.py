@@ -235,6 +235,75 @@ def separated_witness():
     return den, max(map(abs, coeffs)), primitive, format_interval(bounds, 1000)
 
 
+
+def euler_average_examples():
+    # Single Stieltjes atoms give an exact geometric tail at and beyond y=-1.
+    tested = 0
+    for atom in (Q(1, 3), Q(1, 2), Q(3, 4)):
+        ratio = (1-atom)/(1+atom)
+        for n in (0, 1, 4, 12):
+            coeffs = [1/(1+atom)] + [(ratio-1)*ratio**(i-1)/(1+atom) for i in range(1,n+1)]
+            weights = [Q(sum(comb(n,k) for k in range(i,n+1)), 2**n) for i in range(n+1)]
+            averaged = [a*b for a,b in zip(coeffs,weights)]
+            assert averaged[0] == coeffs[0]
+            assert dot(averaged,averaged) <= (1+(ratio-1)**2/(1-ratio**2))/(1+atom)**2
+            for y in (Q(-9,8), Q(-1), Q(-7,8), Q(0)):
+                exact = (1-y)/((1+atom)*(1-ratio*y))
+                remainder = (ratio-1)*y/((1+atom)*(1-ratio*y))*((1+ratio*y)/2)**n
+                assert exact - sum(c*y**i for i,c in enumerate(averaged)) == remainder
+                tested += 1
+    assert Q(17,22)+Q(3,40) < Q(7,8)
+    assert Q(4,3)*Q(27,20)/Q(17,24) < 3 and Q(7,8)**8 < Q(1,2)
+    return tested
+
+
+def transverse_examples():
+    # Test the entire hyperplane vanishing at a rational approximation, using
+    # the Hilbert-Schmidt bound on a spanning basis with unit tail coordinates.
+    x = Q(183193,200000)
+    low, high = enclosure(32)
+    assert x < low < high < x+Q(1, 10**6)
+    results = []
+    for n, contact, m in ((12,8,7),(16,5,9),(24,7,14),(28,8,18)):
+        f = f_u(contact)
+        powers = [power(f,a,contact) for a in range(m+1)]
+        tail = [convolve(y_power_at_u(i,contact),col,contact)
+                for i in range(1,n+1) for col in powers]
+        rows = list(zip(*tail))
+        gram = [[dot(left,right) for right in rows] for left in rows]
+        trace = Q(0)
+        for a in range(1,m+1):
+            source = [v-x**a*w for v,w in zip(powers[a],powers[0])]
+            trace += dot(source,solve(gram,source))
+        scalar_sq = 1+dot(powers[0],solve(gram,powers[0]))
+        assert trace < 1 and m*n > contact**2
+        results.append((n,contact,m,Q(ceil(1000*(1+trace)),1000),
+                        Q(floor(1000*scalar_sq),1000)))
+    assert results[0][4] > 43
+    return results
+
+
+def large_degree_controls():
+    # Exact binary exponent bound for the finite epsilon in Theorem 5.
+    n, contact, m = 2**60, 2**36, 12*2**23
+    assert 2*contact <= n and m > 2**14*Q(contact**2,n)
+    binary_bound = 3+(m+1).bit_length()+m+5*contact-n//8
+    assert binary_bound < -(2**56)
+    # P=(X-1)+y^2(1-X+X^2(1-X^4)(1-X^9)).
+    high_row = [0]*16
+    for a, value in ((0,1),(1,-1),(2,1),(6,-1),(11,-1),(15,1)):
+        high_row[a] = value
+    f = f_u(4)
+    w = [-1,1]
+    powers = [power(f,a,4) for a in range(16)]
+    outer = [sum(v*col[k] for v,col in zip(high_row,powers)) for k in range(4)]
+    entire = [u-(k==0)+v for k,(u,v) in enumerate(zip(f,convolve(y_power_at_u(2,4),outer,4)))]
+    assert entire == [0,0,0,Q(-479,2700)]
+    initial = [a+(w[i] if i<len(w) else 0) for i,a in enumerate(high_row)]
+    assert initial[2] == initial[15] == 1  # The source fiber is nonzero.
+    assert max(map(abs,high_row)) == max(map(abs,w)) == gcd(*w) == 1
+    return binary_bound, entire[-1], format_interval(polynomial_interval(w,enclosure(32)),10**5)
+
 def report():
     lines = [f"Exact scalar Gram and mixed projection checks: {projection_examples()}."]
     lines.append(f"Exact integral closest-coset minima at contact one: {discriminant_examples()}.")
@@ -250,6 +319,13 @@ def report():
     lines.append(f"One-layer example m=3, M=8: least clearing {denom}, true centered height {height}.")
     lines.append(f"Primitive positive-leading endpoint (ascending): {coeffs}.")
     lines.append(f"Degree 3, height {max(map(abs, coeffs))}, length {sum(map(abs, coeffs))}, signed interval {interval}.")
+    lines.append(f"Exact Euler-average identities on Stieltjes atoms: {euler_average_examples()}.")
+    for n, contact, degree, upper, scalar in transverse_examples():
+        lines.append(f"n={n}, M={contact}, m={degree}: full rational hyperplane q^2/norm^2 <= {upper}; q(1)^2 >= {scalar}.")
+    exponent, first, interval = large_degree_controls()
+    lines.append(f"At the recorded height-one parameters, uniform correction epsilon < 2^({exponent}) < 2^(-2^56).")
+    lines.append(f"Genuine height-one form: full X-degree 15, P_1=0, primitive W=X-1, height 1, length 2, endpoint interval {interval}.")
+    lines.append(f"Its first nonzero source term is ({first})u^3 and its entire source fiber is nonzero.")
     return "\n".join(lines)+"\n"
 
 
