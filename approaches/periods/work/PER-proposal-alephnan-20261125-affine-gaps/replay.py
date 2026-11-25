@@ -260,6 +260,7 @@ def physical_basis(m, common_lcm):
 def adjacent_indices():
     witnesses = {32: (1105, 25024), 64: (43, 1408), 128: (37, 256),
                  200: (3131, 25856), 256: (103, 11008), 320: (1, 256)}
+    axis_steps = []
     for m, expected in witnesses.items():
         common_lcm = odd_lcm(m+2)
         left, right = (physical_basis(n, common_lcm) for n in (m, m+2))
@@ -267,7 +268,14 @@ def adjacent_indices():
         det_left, det_right = abs(det3(left)), abs(det3(right))
         assert combined and not det_left % combined and not det_right % combined
         assert (det_left//combined, det_right//combined) == expected
+        pure = triangular(left)[2][2]
+        projected = triangular([(u, p, v) for u, v, p in left])[1][1]
+        assert pure % projected == 0
+        axis_steps.append((valuation(pure, 2), pure >> valuation(pure, 2), pure//projected))
+    assert axis_steps == [(88, 1, 16), (182, 1, 16), (372, 1, 16),
+                          (580, 1, 1), (754, 1, 16), (940, 1, 1)]
     print("adjacent physical sum indices:", witnesses)
+    print("pure final-axis valuations, odd parts and rectangular indices:", axis_steps)
 
 
 def cross_constants():
