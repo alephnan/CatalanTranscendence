@@ -1,0 +1,10 @@
+Jacobi norms: 55; vanishing lower moments: 275.
+Actual Taylor minors before and after centering and Jacobi row operations: 5.
+c(1,28) in (0.7162,0.7163); c(2,61) in (0.7129,0.7130); L/2 in (0.7170,0.7171).
+n=2 M=3 order=3 H(P)=2; W degree=27 height=2 length=35
+W ascending: [1, -1, 1, -2, -2, -2, -1, -2, -1, 2, 1, 0, -2, 1, -1, 0, -1, 2, -2, -2, 2, 0, 2, 1, -1, -1, 0, 1]
+-479/100 < W(G) < -239/50
+n=12 M=19 order=20 H(P)=1733; W degree=27 height=830 length=7299
+W ascending: [-4, 24, 41, -167, 113, 163, -331, 208, -131, 107, 231, -830, 813, -164, -126, 175, -241, -28, 683, -767, 182, -20, -138, 601, -606, 294, -95, 16]
+-23/200000000 < W(G) < -57/500000000
+Archived squarefree degree-60 endpoint: orders (6,4), H(P)=3 and squarefree modulo 101.
