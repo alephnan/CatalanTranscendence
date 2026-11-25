@@ -1,0 +1,6 @@
+p=11, sign=-1: 770 reduced Taylor coefficients at interpolation nodes.
+p=13, sign=+1: 910 reduced Taylor coefficients at interpolation nodes.
+p=17, sign=+1: 1190 reduced Taylor coefficients at interpolation nodes.
+p=19, sign=-1: 1330 reduced Taylor coefficients at interpolation nodes.
+Opposite-class first nonzero coefficients: 20.
+d=2, s=2^96: power of each irreducible factor >= 231, combined degree >= 1848.

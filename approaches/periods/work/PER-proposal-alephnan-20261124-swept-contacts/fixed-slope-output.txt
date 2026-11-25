@@ -1,0 +1,5 @@
+All joint residues through level 8 agree with direct decoding; 511 labels are distinct.
+Polynomial growth controls, threshold endpoints and grouped density masses passed.
+Six exact rational Taylor coefficients have the predicted prime returns.
+At d=2, s=2^96, the all-index bound includes levels through 11: 8190 distinct factors on this one fixed germ.
+At d=2, s=2^96, the subsequence bound includes levels through 54: 72057594037927934 distinct factors on this one fixed germ.
