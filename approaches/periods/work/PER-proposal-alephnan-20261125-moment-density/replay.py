@@ -4,7 +4,7 @@ import argparse
 from fractions import Fraction as Q
 from functools import cache, reduce
 from itertools import combinations
-from math import comb, gcd, isqrt, lcm
+from math import comb, factorial, gcd, isqrt, lcm, prod
 from pathlib import Path
 
 
@@ -81,6 +81,54 @@ def denominator(n):
     return 2*(n+1)**2*(4*n+1)**2*(4*n+3)**2
 
 
+def cleared_window_checks(limit, polys):
+    integer_polys = [[[int(c) for c in coeffs] for coeffs in row] for row in polys]
+    assert integer_polys == polys
+    identity = [[int(i == j) for j in range(3)] for i in range(3)]
+    limit_rows = [identity[0]]
+    for _ in range(4):
+        limit_rows.append(matmul([limit_rows[-1]], limit)[0])
+
+    polynomial_count = root_tests = regular_roots = 0
+    for width in (3, 4, 5):
+        offsets = list(combinations(range(1, width), 2))
+        degree = 18*width-3
+        values = {pair: [] for pair in offsets}
+        primes = (101, 131, 193)
+        for n in range(max(primes)):
+            product = identity
+            suffix = prod(denominator(n+i) for i in range(width))
+            rows = []
+            for i in range(width):
+                rows.append([suffix*x for x in product[0]])
+                step = [[eval_poly(entry, n+i) for entry in row]
+                        for row in integer_polys]
+                product = matmul(step, product)
+                suffix //= denominator(n+i)
+            for j, k in offsets:
+                values[j,k].append(det([rows[0], rows[j], rows[k]]))
+
+        for j, k in offsets:
+            y = values[j,k]
+            leading = 512**(3*width)*det([limit_rows[0], limit_rows[j], limit_rows[k]])
+            assert leading.denominator == 1 and leading
+            diffs = y[:degree+3]
+            for _ in range(degree):
+                diffs = [right-left for left, right in zip(diffs, diffs[1:])]
+            assert diffs == [factorial(degree)*leading]*3
+            polynomial_count += 1
+            for p in primes:
+                if leading.numerator % p:
+                    roots = [n for n in range(p) if y[n] % p == 0]
+                    assert len(roots) <= degree
+                    for n in roots:
+                        if all((n+i+1)*(2*(n+i)+1)*(4*(n+i)+1)*(4*(n+i)+3) % p
+                               for i in range(width)):
+                            regular_roots += 1
+                    root_tests += 1
+    return polynomial_count, root_tests, regular_roots
+
+
 def companion_check():
     limit = [[Q(193, 16), Q(105, 4), Q(141, 8)],
              [Q(141, 8), Q(77, 2), Q(105, 4)],
@@ -113,7 +161,7 @@ def companion_check():
     for rows in combinations(obs, 3):
         assert det(rows) != 0
         total += 1
-    return total
+    return total, cleared_window_checks(limit, polys)
 
 
 def residue(value, p):
@@ -174,11 +222,17 @@ def halfbin(a, q, sign):
     return value
 
 
-def seed_checks(a, p):
-    h = (p-1)//2
+@cache
+def seed_multipliers(a):
     ar = sum(comb(2*a,q)*halfbin(a,q,-1)**2*hsum(q) for q in range(2*a+1))
     br = sum(comb(2*a,q)*halfbin(a,q,1)**2*hsum(q+1) for q in range(2*a+1))
     cr = sum(comb(2*a+1,q)*halfbin(a,q,1)**2*hsum(q+1) for q in range(2*a+2))
+    return ar, br, cr
+
+
+def seed_checks(a, p):
+    h = (p-1)//2
+    ar, br, cr = seed_multipliers(a)
     assert state(a*p, p)[0] == residue(ar, p)
     high = state(a*p+h, p)
     if h % 2:
@@ -210,6 +264,11 @@ def local_checks():
                 if left or a:
                     blocks += 1
                     failures += int(not any(first))
+                    if not any(first):
+                        ar, br, cr = seed_multipliers(a)
+                        seed_product = prod(x.numerator for x in
+                                            (ar, ar+br, br, (2*a+1)*br, cr) if x)
+                        assert seed_product % p == 0
                 for b in range(left, right+1):
                     n = a*p+b
                     val = state(n, p)
@@ -228,12 +287,15 @@ def local_checks():
 
 
 def report():
-    triples = companion_check()
+    triples, (polys, reductions, roots) = companion_check()
     seeds, steps, blocks, exceptional, hits, large = local_checks()
     return (f"Exact rational transfer and determinant identities at 55 parameters.\n"
             f"Limiting companion, its 3-adic difference matrix, and {triples} arbitrary triples of offsets verified.\n"
+            f"Exact degrees and leading coefficients of {polys} cleared window polynomials; "
+            f"{reductions} full modular root counts with {roots} nonsingular roots.\n"
             f"Lucas seed functionals checked: {seeds}; invertible modular transitions: {steps}.\n"
-            f"Relevant prime blocks: {blocks}; identically zero blocks at the tested small primes: {exceptional}.\n"
+            f"Relevant prime blocks: {blocks}; identically zero blocks at the tested small primes: {exceptional}; "
+            f"each accounted for by a seed numerator.\n"
             f"Actual residual-divisor implications checked at {hits} prime/index hits.\n"
             f"Hits with 2n < p < 4n among the tested blocks: {sorted(large)}.\n")
 

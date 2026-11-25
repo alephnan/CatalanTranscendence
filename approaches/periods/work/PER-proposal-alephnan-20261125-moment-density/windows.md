@@ -1,12 +1,16 @@
-# Three arbitrary shifts and a uniform bound in short windows
+# Three shifted gcds and the number of large cancellations in an interval
 
-All logarithms are natural unless marked otherwise. Use the actual moment state and residual \(J_n\) of [the local calculation](local.md). There are absolute constants \(c,C>0\) such that for \(K=\lfloor c\log n/\log\log n\rfloor\) and \(n\to\infty\),
+Use the moment state and residual divisor \(J_n\) of [the local calculation](local.md). All logarithms are natural unless marked otherwise. There is an absolute \(c>0\) such that for \(K=\lfloor c\log n\rfloor\) and \(n\to\infty\),
 \[
  \sum_{j=0}^{K-1}\log J_{n+j}\le(16+o(1))n,\qquad
- \max_{0\le i<j<k<K}\log\gcd(J_{n+i},J_{n+j},J_{n+k})
- \le C n/\log n.                                                    \tag{2}
+ \max_{0\le i<j<k<K}\log\gcd(J_{n+i},J_{n+j},J_{n+k})=O(n^{2/3}).       \tag{2}
 \]
-In particular, every fixed triple of distinct offsets satisfies the second estimate. For large \(n\), a prime of size \(\gg n/\log n\) can enter at most two of the \(J_{n+j}\) in this window, apart from an exceptional prime set of total logarithmic weight \(O(K^4\log n)\). Individual \(J_n\) can still be large.
+The triple estimate holds for every fixed choice of distinct offsets. For all integers \(1\le H\le N\) there is also a uniform bound
+\[
+ \sum_{N\le n<N+H}\log J_n=O(NH^{3/4}),\qquad
+ \sum_{n\le X}\log J_n=O(X^{7/4}).                                    \tag{3}
+\]
+For every \(\epsilon>0\), an interval of length \(H\) anywhere in the positive integers contains \(O_\epsilon(H^{3/4})\) indices with \(\log J_n>\epsilon n\). The implied constants in (2) and (3) are absolute.
 
 ## All distinct triples are observable in the limiting system
 
@@ -35,23 +39,48 @@ The monomial coefficients of the \(m\)-th term have valuations at least \(m-v_3(
 
 The three values of \(ey\bmod3\) as \(d\) varies are the coordinates of the original \(x\bmod3\). At least one is nonzero. If exactly one is zero there can be at most two zeros in total. If two are zero, primitivity leaves a single nonzero coordinate. For either zero position, the off-diagonal entries in the displayed first row of \(B\), together with cyclic permutation, make \(eBy\) a unit. Each of these two residue classes then has at most one zero. The remaining case has no zeros. This proves the claim. The bound two is attained by a nonzero state with first two coordinates zero.
 
-## Clearing the three observation rows
+## Clearing the observation determinants
 
-Let \(U_j(X)=T(X+j-1)\cdots T(X)\), with \(U_0=I\). For any three distinct nonnegative offsets the rational determinant of the three rows \(eU_i(X),eU_j(X),eU_k(X)\) is nonzero as a function of \(X\). Indeed after right multiplication by \(D(X)^{-1}\) the three rows converge, as \(X\) tends to positive infinity, to \(eL^i,eL^j,eL^k\), since \(eD(X+j)=e\). Their determinant has nonzero limit by the claim.
+Let \(U_j(X)=T(X+j-1)\cdots T(X)\), with \(U_0=I\). Put \(S(X)=D(X+1)T(X)D(X)^{-1}\). Its rational entries tend to those of \(L\). Since \(eD(X+j)=e\), the row \(eU_j(X)D(X)^{-1}\) is the first row of \(S(X+j-1)\cdots S(X)\), and tends to \(eL^j\) for fixed \(j\). Thus each determinant for three distinct offsets is a nonzero rational function.
 
-Choose one fixed polynomial \(d(X)\in\mathbb Z[X]\) so \(d(X)T(X)\) has polynomial integer entries. It can be taken to have only the factors from the four excluded congruences in (1) and a fixed scalar, using the reduction definition and \(\det A\). Multiply every observation row in a length-\(K\) block by \(D_K(X)=\prod_{j=0}^{K-1}d(X+j)\). The resulting triple determinants are nonzero integer polynomials \(P_{ijk}(X)\). There is an absolute \(C_0\) such that all these polynomials have degree at most \(C_0K\) and coefficient \(\ell^1\)-norm at most \(\exp(C_0K\log(K+2))\). Indeed each shifted factor or polynomial entry has fixed degree and coefficient norm \(O((K+2)^{O(1)})\); matrix products introduce at most a geometric factor \(3^K\). A three-by-three determinant adds six signed products of three entries. The same bounds hold for the product of the four excluded linear factors at all \(K\) positions. The ordinary archimedean root bound for a nonzero integer polynomial with a nonzero leading coefficient gives \(|z|\le 1+\|P\|_1\) at any root. Choose \(c>0\) sufficiently small. Then every \(P_{ijk}(n)\ne0\) simultaneously for the stated \(K\) and all large \(n\), and \(\log|P_{ijk}(n)|=O(K\log n)\).
+Choose a fixed integer polynomial \(d(X)\) clearing the denominators of \(T(X)\), for example \(2(X+1)^2(4X+1)^2(4X+3)^2\) from the [exact reduction](replay.py). Write \(d_*\) for its leading coefficient. For \(0\le i<j<k<K\), multiply each of \(eU_i,eU_j,eU_k\) by \(D_K(X)=\prod_{v=0}^{K-1}d(X+v)\). Denote the determinant of the resulting polynomial rows by \(P_{ijk}^{(K)}(X)\in\mathbb Z[X]\). Its degree is \(O(K)\), and the sum of the absolute values of its coefficients is \(\exp(O(K\log(K+2)))\). Each shifted polynomial entry has fixed degree and coefficient sum \(O((K+2)^{O(1)})\). Matrix multiplication introduces at most \(3^K\) summands per entry, and the determinant adds six products of three entries.
 
-## The exceptional mass and the height consequences
-
-Take \(p_0=n/(c_1\log n)\) for a sufficiently small fixed \(c_1>0\). At \(p>p_0\) and \(n\le n'<n+K\) we have \(p^2>6n'+12\) for all large \(n\). Also \(a=\lfloor n'/p\rfloor\le2c_1\log n\), so \(p>\exp(D(a+1))\) in the seed bound of (1), on reducing \(c_1\) if necessary. If \(p\mid J_{n+j}\) anywhere in the block and divides none of its excluded linear factors, the entire block is in one invertible component of (1), with a nonzero state. Thus a simultaneous vanishing at three positions modulo \(p\) makes their determinant singular. Every such prime divides the product of the nonzero \(P_{ijk}(n)\) over the triples, or the product of the excluded factors. These products have logarithm \(O(K^4\log n)\), including the \(O(K^3)\) choices of triples. For a single specified triple the exceptional logarithmic mass is \(O(K\log n)\). The fixed scalar prime factors of \(d(X)\) are below \(p_0\) eventually.
-
-For \(p\le p_0\), \(v_p(J_{n+j})\le2\lfloor\log_p(4(n+K))\rfloor\). Their total contribution at one index is \(O(n/\log n)\): the terms for first prime powers sum to \(2\vartheta(p_0)=O(n/\log n)\), and higher powers contribute \(O(\sqrt n(\log n)^2)\). For \(p>p_0\), each valuation is at most two. In a specified triple the common large primes therefore cost \(O(K\log n)\), proving the gcd bound. Across all \(K\) positions the exceptional large primes cost \(O(K^5\log n)=o(n)\) and the small primes cost \(O(Kn/\log n)=o(n)\). All other primes occur at most twice and at exponent at most two. The prime number theorem in Chebyshev's notation now gives a combined bound \(4\vartheta(4(n+K))=(16+o(1))n\), proving (2). [Chebyshev prime sum and prime number theorem](https://dlmf.nist.gov/25.16#i)
-
-It follows, by dividing each dyadic interval in \([1,X]\) into these logarithmically growing blocks (including a final partial block), that
+The leading coefficient has the sharper bound
 \[
- \sum_{n\le X}\log J_n = O\!\left(X^2\frac{\log\log X}{\log X}\right).       \tag{3}
+ 0<|\operatorname{lc}P_{ijk}^{(K)}|
+ =|d_*|^{3K}\,\big|\det(eL^i,eL^j,eL^k)\big|\le \exp(O(K)).            \tag{4}
 \]
-There is also uniform moving-window control. For every sequence of intervals \([N,N+H)\) with \(N,H\to\infty\), the mean of \(\log J_n/n\) tends to zero. Split into consecutive blocks of the specified size at each starting index and one last partial block. For large \(N\), each full block has length at least a constant times \(\log N/\log\log N\) and costs \(O(1)\) after dividing the individual terms by their indices. The last partial block costs \(O(1)\) as well. In particular \(\{n:\log J_n>\epsilon n\}\) has upper Banach density zero for every \(\epsilon>0\), and \(\log J_n=o(n)\) along a set of natural density one. For the latter statement one can choose successive cutoffs at which the exceptional proportions for thresholds \(1/j\) are at most \(1/j\) and diagonalize; it also follows from (3) and Markov's inequality, for example with the moving threshold \((\log X)^{-1/3}\) on dyadic intervals.
+Indeed \(\det D(X)^{-1}=X^3\), so \(X^3\det(eU_i,eU_j,eU_k)\) tends to the nonzero limiting determinant. Multiplication by \(D_K(X)^3\) yields (4), and gives degree \(3K\deg d-3\). In the determinants the displayed vectors are rows.
+
+For growing offsets, fix a submultiplicative matrix norm with \(\|S(v)\|,\|L\|\le M\) for all sufficiently large integers \(v\), where \(M\ge2\). Rationality and the finite limit give \(\|S(v)-L\|=O(1/v)\). Telescoping the products shows that the difference of the actual scaled row at offset \(j\) and \(eL^j\) is \(O(jM^{j-1}/n)\) at base \(n\). Multilinearity bounds the corresponding difference of the triple determinants by \(O(KM^{3K}/n)\). Since \(16L\) is integral, the nonzero limiting determinant has absolute value at least \(16^{-(i+j+k)}\ge16^{-3K}\). Choose \(c\) with \(3c\log(16M)<1\). Then every \(P_{ijk}^{(K)}(n)\ne0\) for all sufficiently large \(n\) and \(K=\lfloor c\log n\rfloor\). Its magnitude satisfies \(\log|P_{ijk}^{(K)}(n)|=O(K\log n)\) by the polynomial coefficient bound.
+
+## Primes dividing a gcd at three positions
+
+We first bound the primes where a local seed can vanish. On \([N,2N]\) take \(p_0=N^{2/3}\). For \(p>p_0\) all the size requirements for the two-digit computations in [the four seed formulas](local.md) hold for large \(N\), including at the ends of the residue component containing a given index. In fact \(a=\lfloor n/p\rfloor\le 2N^{1/3}\), \(p\gg a+1\), and \(p^2>6(2N+p)+12\). All possible seed denominators are units. For each such \(a\), include the positive rational multipliers for both parities of \((p-1)/2\) and all four interval seeds. Omit the zero seed at \(a=b=0\), whose entire component has \(p\nmid L_n\). Each remaining numerator has logarithm \(O(a+1)\), and there are a bounded number per \(a\). The primes dividing the product of these numerators have total logarithmic weight
+\[
+ \sum_{a\le 2N^{1/3}} O(a+1)=O(N^{2/3}).
+\]
+Here and below the logarithmic weight of a set of primes is \(\sum_p\log p\). For every other \(p>p_0\), each component containing a hit \(p\mid J_n\) has a nonzero state. This uses the explicit unit factors in the four formulas, including their alternating binomial sums.
+
+At each index of \([N,2N]\), the primes \(p\le p_0\) also contribute only \(O(N^{2/3})\) to \(\log J_n\). The first powers cost at most \(2\vartheta(p_0)\), as \(J_n\mid L_n^2\). Higher prime powers cost \(O(\sqrt N(\log N)^2)\) by summing over primes up to \(\sqrt{8N}\). Every prime above \(p_0\) has valuation at most two.
+
+For (2) set \(N=n\). Exclude also the prime divisors of the four singular linear factors of (1) at all \(K\) positions, of total logarithmic weight \(O(K\log n)\). The remaining transfer steps are invertible. A prime hitting three positions must annihilate the corresponding determinant, since the state at the beginning of the block is nonzero and all three first coordinates vanish. The log weight of these primes is \(O(K\log n)\) for a prescribed triple. For the union over all triples it is \(O(K^4\log n)\), by the bounds on the nonzero integer values \(P_{ijk}^{(K)}(n)\). This proves the triple gcd estimate. Across the block, all small, vanishing-seed, singular or triple-determinant primes cost at most \(O(KN^{2/3}+K^5\log n)=o(n)\). Every other prime occurs at most twice, with valuation at most two each time. The prime number theorem gives their combined contribution at most \(4\vartheta(4(n+K))=(16+o(1))n\). [Chebyshev prime sum and prime number theorem](https://dlmf.nist.gov/25.16#i)
+
+## Counting first positions by polynomial roots modulo a prime
+
+Fix \(1\le H\le N\). Only primes up to \(8N\) occur on \([N,N+H)\). The small primes and the primes with a vanishing seed contribute \(O(HN^{2/3})\) in total. This is \(O(NH^{3/4})\) for \(H\le N\). Work with the remaining primes \(p>N^{2/3}\).
+
+For any integer \(3\le R\le H\), take the \(\binom{R-1}{2}\) polynomials \(P_{0jk}^{(R)}\) with \(0<j<k<R\). By (4), the primes dividing any one of their leading coefficients have combined log weight \(O(R^3)\), over the entire collection. For each other prime in the present range, write \(A_p\) for the number of indices in \([N,N+H)\) with \(p\mid J_n\). We claim
+\[
+ A_p=O\!\left(H/R+1+R^3(H/p+1)\right).                               \tag{5}
+\]
+Partition the interval into blocks of at most \(R\) consecutive integers. First set aside starting positions whose next \(R\) steps include a singular factor of (1). Each excluded linear factor has one zero modulo \(p\), so this affects \(O(R(H/p+1))\) positions. In each block retain, for separate counting, its last two remaining hits (or all if there are fewer). Every other remaining hit \(n\) has two later hits in the same block, at offsets \(0<j<k<R\). The three observations come from a nonzero state and force \(P_{0jk}^{(R)}(n)=0\bmod p\). Each of the \(O(R^2)\) polynomials has at most \(O(R)\) distinct roots modulo \(p\), since it retains a nonzero leading coefficient. Every residue occurs at most \(H/p+1\) times in the interval. Including the last two hits per block gives (5).
+
+Suppose first \(p\ge H\). Use one \(R\asymp H^{1/4}\) for this entire range. Formula (5) gives \(A_p=O(H^{3/4})\) for each regular prime. Summing \(\log p\) up to \(8N\) costs \(O(N)\). The leading-coefficient primes that were excluded cost \(O(HR^3)=O(H^{7/4})\), including every possible index. For \(p<H\) group primes by \(P\le p<2P\) with \(P\) dyadic and use \(R\asymp P^{1/4}\) separately in each group. Formula (5) gives \(A_p=O(H/P^{1/4})\). As \(\vartheta(2P)=O(P)\), the group costs \(O(HP^{3/4})\), including its excluded leading-coefficient primes. The sum over dyadic \(P<H\) is \(O(H^{7/4})\). Valuations bounded by two change only the absolute constants. The finitely many small choices of \(H\) or \(P\) are absorbed by the trivial bounds \(\log J_n=O(N)\) and \(A_p\le H\), respectively. This proves the interval bound in (3). Summing on dyadic intervals proves the global bound.
+
+Dividing by \(N\) and applying Markov's inequality now gives \(O_\epsilon(H^{3/4})\) exceptions \(\log J_n>\epsilon n\) on every interval of length \(H\) with \(H\le N\). If \(H>N\), apply the same count on the dyadic pieces of \([1,2H]\). This proves the claimed count for all intervals. In particular the exceptional sets have upper Banach density zero. More quantitatively, \(\log J_n\le n^{3/4+\delta}\) for a set of natural density one for every fixed \(\delta>0\), by (3) and Markov's inequality on dyadic intervals. For every sequence with \(N,H\to\infty\), the mean of \(\log J_n/n\) on \([N,N+H)\) tends to zero. For \(H\le N\) the mean is \(O(H^{-1/4})\). For \(H>N\) split \([1,2H]\) into dyadic intervals and sum their normalized contributions, obtaining the same order.
+
+## Consequences for reduced heights
 
 Retain the proved constants \(\Lambda=18.75403444\ldots\) and \(A=15.71798129\ldots\) of PR 69. Its identities and all-index bounds state
 \[
