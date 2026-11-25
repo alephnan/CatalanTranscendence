@@ -1,0 +1,14 @@
+R=2: arguments=2, common_den=2, max_norm=5, interval width < 2^-85, intersects ENC-0001, antisymmetric rank=1
+R=4: arguments=7, common_den=4, max_norm=169, interval width < 2^-85, intersects ENC-0001, antisymmetric rank=5
+R=8: arguments=18, common_den=8, max_norm=2809, interval width < 2^-85, intersects ENC-0001, antisymmetric rank=15
+R=16: arguments=69, common_den=8, max_norm=59625, interval width < 2^-85, intersects ENC-0001, antisymmetric rank=64
+R=32: arguments=210, common_den=8, max_norm=1034560, antisymmetric rank=196, certified independent monodromy rows=2
+R=47: arguments=419, common_den=16, max_norm=4804864, certified independent monodromy rows=2
+R=63: arguments=674, common_den=16, max_norm=15555136, certified independent monodromy rows=2
+R=70: arguments=793, common_den=16, max_norm=23902321, certified independent monodromy rows=4
+R=127: arguments=2123, common_den=16, max_norm=259499881, certified independent monodromy rows=4
+R=128: arguments=2152, common_den=16, max_norm=267682321, certified independent monodromy rows=8
+R=512: arguments=25138, common_den=16, max_norm=68694313216, certified independent monodromy rows=32
+Rationalized Gaussian wedge: 6 vanishing antisymmetric symbols in 19904 reduced nonreal arguments
+499 nonzero unit-alphabet columns; the two nonzero columns at b=10 cancel with weights 1 and 2
+Ten fixed numerator pairs, 3 <= b <= 100: deficient denominator/rank pairs [(3, 7), (4, 7), (5, 8), (6, 9), (8, 8)]
