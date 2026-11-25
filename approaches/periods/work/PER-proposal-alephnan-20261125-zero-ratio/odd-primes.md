@@ -4,7 +4,7 @@ Let $q_n$ be the positive denominator of the unmodified $r_n=C_n/A_n$ in lowest 
 
 **Theorem.** For every fixed $\epsilon>0$, at most $O_\epsilon(\log X)$ positive integers $n\le X$ satisfy $\log q_n<(1-\epsilon)n$. In addition $\log(q_nq_{n+1})\ge(1-o(1))n$. More generally, for fixed $\delta>0$, two indices at which $\log q_i<(\tfrac12-\delta)i$ are separated, for sufficiently large smaller index $n$, by at least $c_\delta n$.
 
-This gives a quantitative obstruction to the raw approximation. For a real fixed-power saving one needs $\log q_n<(\tfrac12\log 2-\delta)n$ infinitely often; the same leading cutoff applies if the gain in dyadic valuation is $o(n)$. The theorem confines any such indices to the stated sparse set. It permits isolated infinite subsequences, including the possibility of exceptions on the powers of two. The denominators optimized over rational interpolations in [Theorem 3](prescribed.md) are different.
+This gives a quantitative obstruction to the raw approximation. For a real fixed-power saving one needs $\log q_n<(\tfrac12\log 2-\delta)n$ infinitely often; the same leading cutoff applies if the gain in dyadic valuation is $o(n)$. The theorem confines any such indices to the stated sparse set. This prime range by itself permits isolated infinite subsequences, including the powers of two. The disjoint [simultaneous-pole range](simultaneous-poles.md) supplies an additional pointwise contribution of \((2-o(1))n\) and rules out these raw witnesses at every large index. The denominators optimized over rational interpolations in [Theorem 3](prescribed.md) are different.
 
 ## Detecting primes in the reduced denominator
 

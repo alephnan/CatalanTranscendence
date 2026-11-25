@@ -87,6 +87,39 @@ def replay():
                     assert (3*n+4) % p == 0
                 shared_hits += 1
             compared += 1
+    # Reconstruct both singular input series directly from the original powers of Y.
+    first = [Fraction(1)]
+    second = [Fraction(1)]
+    for j in range(1,limit+2):
+        terms = [(Fraction((-1)**k*comb(j-1,k-1),2**j),2*k+1)
+                 for k in range(1,j+1)]
+        first.append(sum(c/d for c,d in terms))
+        second.append(sum(c/d**2 for c,d in terms))
+    orig_c = [sum(first[k]*second[j-k] for k in range(j+1)) for j in range(limit+2)]
+    orig_sum = partials(orig_c)
+    e = [orig_c[0]/2]
+    for c_j in orig_c[1:]:
+        e.append((c_j+e[-1])/2)
+    dd = partials(e)
+    assert all(z>0 for z in dd)
+    frobenius, protected = 0, 0
+    for n in range(4,limit+1):
+        for p in primes:
+            if p>n or p*p<=2*n+3:
+                continue
+            ell,t = divmod(n+1,p)
+            target = dd[ell-1] if t else dd[ell-1]+e[ell-1]
+            assert residue(p**3*orig_sum[n],p) == residue(target,p)
+            frobenius += 1
+            if t not in (0,p-1) and residue(dd[ell-1],p):
+                assert residue(p**3*orig_c[n+1],p) == 0
+                for x,y in mixes:
+                    if y%p:
+                        num = y*orig_sum[n]+x*orig_c[n+1]
+                        den = y*aa[n]+x*a[n+1]
+                        assert (num/den).denominator % (p*p) == 0
+                        protected += 1
+    print(f'{frobenius} directly reconstructed double-pole residues and {protected} prime-square protections.')
     print(f'{singles} exact prime coefficients, including {detected} forced primitive denominators.')
     print(f'{compared} nonzero difference numerators and simplified rational products; '
           f'{shared_hits} shared prime occurrences.')
