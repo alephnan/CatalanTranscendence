@@ -19,15 +19,19 @@ def bezout(a, b):
     return (x, y, a) if a > 0 else (-x, -y, -a)
 
 
-def echelon(columns):
+def echelon(columns, steps=None):
     """Return a triangular basis for the Z-span of the given row vectors."""
     work = [list(row) for row in columns]
     rank = len(work[0])
     for k in range(rank):
         pivot = next(i for i in range(k, len(work)) if work[i][k])
         work[k], work[pivot] = work[pivot], work[k]
+        if steps is not None and k != pivot:
+            steps.append((k,pivot,0,1,1,0))
         if work[k][k] < 0:
             work[k] = [-x for x in work[k]]
+            if steps is not None:
+                steps.append((k,k,-1,0,0,1))
         for i in range(k+1, len(work)):
             a, b = work[k][k], work[i][k]
             if b == 0:
@@ -35,13 +39,19 @@ def echelon(columns):
             first, second = work[k], work[i]
             if b % a == 0:
                 work[i] = [y-(b//a)*x for x, y in zip(first, second)]
+                if steps is not None:
+                    steps.append((k,i,1,0,-(b//a),1))
             else:
                 s, t, d = bezout(a, b)
                 work[k] = [s*x+t*y for x, y in zip(first, second)]
                 work[i] = [(a//d)*y-(b//d)*x for x, y in zip(first, second)]
+                if steps is not None:
+                    steps.append((k,i,s,t,-(b//d),a//d))
         for i in range(k):
             q = work[i][k]//work[k][k]
             work[i] = [x-q*y for x, y in zip(work[i], work[k])]
+            if steps is not None and q:
+                steps.append((k,i,1,0,-q,1))
     return work[:rank]
 
 
@@ -82,7 +92,7 @@ def reduced_basis(gram):
     return basis
 
 
-def certificate(m):
+def affine_data(m, steps=None):
     L = odd_lcm(m)
     H = L*L
     partial = [0]
@@ -97,7 +107,7 @@ def certificate(m):
         columns.append([P.numerator, U, first])
     rank = min(3, len(columns))
     columns = [c[:rank] for c in columns]
-    basis = echelon(columns)
+    basis = echelon(columns, steps)
     scale = H // gcd(H, basis[0][0])
     basis[0] = [scale*x for x in basis[0]]
     assert basis[0][0]//H % 2 == 1
@@ -111,6 +121,12 @@ def certificate(m):
             row.append(q)
         rows.append(row)
     gram = [[sum(r[i]*r[j] for r in rows) for j in range(rank)] for i in range(rank)]
+    return H, columns, basis, rows, gram, scale
+
+
+def certificate(m):
+    H, columns, _, rows, gram, _ = affine_data(m)
+    rank = len(gram)
     reduced = reduced_basis(gram)
     images = [[sum(a*b for a,b in zip(row, v)) for row in rows] for v in reduced]
     parity = [1] + [0]*(rank-1)
