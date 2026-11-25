@@ -1,0 +1,8 @@
+Source Taylor orders of P, D^2 P, E at u=0: 10, 10, 10
+Generic-fiber control at y=1/2, Z=0: degree_X(P)=6, gcd_X(P,D^2P)=1
+Endpoint control at y=Z=0: gcd_X(P,D^2P)=(X^2-2)^2
+Swept order of E at X^2=2, arbitrary initial Z, K=0: exactly 13
+Terminal zero rows checked on 7 x 7 integer interpolation grid: 13
+Primitive actual endpoint at K=0, positive leading sign, ascending: [132675148516, -289138474800, 24854461484, 289138474800, -124360822871, -72284618700, 39382402500]
+degree=6 height=289138474800 l1=971834403671
+Exact exterior interval at real G: (16477135086789/100000000, 16477135086790/100000000)
