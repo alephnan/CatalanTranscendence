@@ -1,0 +1,18 @@
+Unit-group orbits verified: 20. Rational Euler identities: 2 x 64 coefficients.
+Boundary comparisons with simultaneous slope, center and distribution checks: 36.
+Ordinary monomials X^2 through X^8: cubic zeros among 60 odd indices each: [0, 0, 0, 0, 0, 0, 0].
+Exact quadratic unit defects at multipliers 3, 7, 11, 15: 110.
+Dirichlet coefficient factorizations: 3208.
+ascending P; degree; height; l1; rational Horner bounds for P(G); e; valuation bound t; number of differences at most t through order 191
+[0, 0, 1]; 2; 1; 1; [81/100, 529/625]; 2; 0; 21
+[0, 0, 0, 1]; 3; 1; 1; [729/1000, 12167/15625]; 2; 0; 92
+[0, 0, 0, 0, 1]; 4; 1; 1; [6561/10000, 279841/390625]; 2; 1; 32
+[0, 0, 0, 0, 0, 1]; 5; 1; 1; [59049/100000, 6436343/9765625]; 2; 1; 99
+[0, 0, 0, 0, 0, 0, 1]; 6; 1; 1; [531441/1000000, 148035889/244140625]; 2; 0; 24
+[0, 0, 0, 0, 0, 0, 0, 1]; 7; 1; 1; [4782969/10000000, 3404825447/6103515625]; 2; 0; 95
+[0, 0, 0, 0, 0, 0, 0, 0, 1]; 8; 1; 1; [43046721/100000000, 78310985281/152587890625]; 2; 2; 32
+[1, -1, 1]; 2; 1; 3; [227/250, 116/125]; 2; 0; 22
+[-1, 4, -3, 1]; 3; 4; 9; [2153/2500, 2993/3125]; 3; 0; 89
+[1, -3, 6, -4, 1]; 4; 6; 15; [52909/62500, 60799/62500]; 4; 0; 12
+[-1, 6, -10, 10, -5, 1]; 5; 10; 33; [475691/625000, 828451/781250]; 5; 0; 9
+[1, -5, 15, -20, 15, -6, 1]; 6; 20; 63; [10184373/15625000, 45661821/39062500]; 6; 0; 1
