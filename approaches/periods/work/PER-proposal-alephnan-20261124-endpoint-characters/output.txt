@@ -1,0 +1,29 @@
+p=5 k=1 n=4 M=6 pivot-size=12 det-mod-p=4
+p=5 k=2 n=24 M=38 pivot-size=76 det-mod-p=1
+p=5 k=2 n=30 M=47 pivot-size=94 det-mod-p=1
+p=5 k=3 n=124 M=196 pivot-size=392 det-mod-p=4
+p=7 k=1 n=11 M=17 pivot-size=34 det-mod-p=5
+p=13 k=1 n=44 M=69 pivot-size=138 det-mod-p=5
+p=67 k=1 n=66 M=104 pivot-size=208 det-mod-p=66
+one-contact p=5 k=1 n=2 M=3: degree-one pivot minor a unit
+one-contact p=5 k=2 n=12 M=19: degree-one pivot minor a unit
+one-contact p=5 k=3 n=62 M=98: degree-one pivot minor a unit
+global lift p=5 n=4: all 12 rational jets zero; D%5=1; centered H(P) bits=382
+raw n=2 M=3: degree-31 prescribed cubic power optimal H=2; X^64-2 H=4; signed intervals pass
+raw n=4 H=15 M=6: endpoints 1 and X, Taylor orders (8,6); both pass exact height
+s=31: 0.6853747<c<0.6853748<0.7<0.7023609<L/2; all 30 lower discriminants negative
+raw trinomial j=4 degree=54 n=2 M=3: exact endpoint, optimal H=1
+raw trinomial j=5 degree=162 n=2 M=3: exact endpoint, optimal H=1
+raw trinomial j=6 degree=486 n=2 M=3: exact endpoint, optimal H=1
+raw trace p=5: 15 orbits; synthetic quadratic root-congruences pass
+raw trace p=7: 28 orbits; synthetic quadratic root-congruences pass
+raw trace p=11: 66 orbits; synthetic quadratic root-congruences pass
+p^k=5 n=4 effective X-degree<=0 rank-mod-1009=5/5 no nonzero short scaled form
+p^k=7 n=6 effective X-degree<=1 rank-mod-1009=14/14 no nonzero short scaled form
+p^k=11 n=10 effective X-degree<=1 rank-mod-1009=22/22 no nonzero short scaled form
+p^k=13 n=12 effective X-degree<=1 rank-mod-1009=26/26 no nonzero short scaled form
+p^k=17 n=16 effective X-degree<=1 rank-mod-1009=34/34 no nonzero short scaled form
+p^k=19 n=18 effective X-degree<=2 rank-mod-1009=56/57 no nonzero short scaled form
+p^k=23 n=22 effective X-degree<=2 rank-mod-1009=68/69 no nonzero short scaled form
+p^k=25 n=24 effective X-degree<=2 rank-mod-1009=75/75 no nonzero short scaled form
+p^k=29 n=28 effective X-degree<=2 rank-mod-1009=87/87 no nonzero short scaled form
