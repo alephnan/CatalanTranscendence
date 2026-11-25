@@ -1,0 +1,12 @@
+{
+  "length": 14,
+  "search_degree_cap": 615,
+  "high_exponents_begin": 257,
+  "high_units": 4,
+  "threshold_exponent": -98,
+  "head_length": 10,
+  "heads": 460414778,
+  "raw_candidates": 0,
+  "in_band": [],
+  "length17_third_exponent_cap_with_7_high_units_at_minus200": 791
+}
