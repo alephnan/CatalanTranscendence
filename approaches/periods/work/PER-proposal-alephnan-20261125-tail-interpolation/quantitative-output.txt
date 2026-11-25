@@ -1,0 +1,4 @@
+shifted quadratic resultant at 5 rational arguments checked by the multiplication determinant
+third-difference Casoratian: 32 exact coefficients; rational remainder starts -3840 z^-5
+H(t)=(log(1+t))^1/2, t-degree 2; maximal w-orders at u-degrees 2..6: [10, 11, 16, 17, 22]
+H(t)=(log(1+t))^3/2, t-degree 2; maximal w-orders at u-degrees 2..6: [10, 13, 16, 19, 22]
