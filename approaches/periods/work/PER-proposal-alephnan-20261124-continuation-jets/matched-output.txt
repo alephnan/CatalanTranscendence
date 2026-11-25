@@ -1,0 +1,3 @@
+s=76, lambda=3/2, h=627/1000, both Taylor orders floor(3n/2)
+625011/10^6 < c < 625012/10^6 < h < 628913/10^6 < L/2 < 628914/10^6
+Certified with 80 rational logarithm terms and a 10^-14 square-root grid.
