@@ -77,6 +77,23 @@ the same one-sided subspace criterion (15) applies directly, with its
 own primitive $q$ and actual $\delta_i$. Its arithmetic comparison
 remains open.
 
+## Optimal product for fixed forms at the real place
+
+On the same sequence, any $r+1$ fixed linearly independent real linear
+forms on coefficient space have absolute-value product at least
+$c\,q^{r+1}\prod_{k=0}^r e_k$ for all sufficiently large indices, with
+$c>0$ depending on the forms, $\alpha$ and $r$. For a form $L$ let
+$j(L)$ be its first nonzero index on the basis
+$v_j=(X-\alpha)^{r-j}$. Then
+$|L(P)|/(q e_{j(L)})\to |L(v_{j(L)})|>0$. Order these indices as
+$j_1\le\cdots\le j_{r+1}$. At most $r+1-k$ of the independent forms
+can vanish on the $k$-dimensional span of $v_0,\ldots,v_{k-1}$.
+Consequently $j_s\le s-1$ for every $s$. Eventually the $e_k$ are
+decreasing, so multiplying the individual estimates proves the lower
+bound. The divided-derivative forms in Theorem 5 attain the comparison
+quantity exactly. This comparison fixes both the forms and the single
+real place.
+
 ## Independent check using a principal minor
 
 For the irreducible pencil write $F(X)=\det(XI-C)$ with
