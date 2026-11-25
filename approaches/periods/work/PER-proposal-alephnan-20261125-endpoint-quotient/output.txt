@@ -1,0 +1,18 @@
+Exact scalar Gram and mixed projection checks: 40.
+Exact integral closest-coset minima at contact one: 155.
+p=37, I=(0, 1), m=3: full unit jet minor through 7.
+  window 1, M=26: scaled nonlinear columns have full rank; local index p^12.
+  window 2, M=44: scaled nonlinear columns have full rank; local index p^20.
+  window 3, M=62: scaled nonlinear columns have full rank; local index p^24.
+p=41, I=(0, 17), m=3: full unit jet minor through 7.
+  window 1, M=28: scaled nonlinear columns have full rank; local index p^12.
+  window 2, M=48: scaled nonlinear columns have full rank; local index p^20.
+  window 3, M=68: scaled nonlinear columns have full rank; local index p^24.
+p=43, I=(0, 2, 9), m=2: full unit jet minor through 8.
+  window 1, M=30: scaled nonlinear columns have full rank; local index p^12.
+  window 2, M=51: scaled nonlinear columns have full rank; local index p^18.
+All 1,875 raw residue pairs tested at p=5, M=4, m=1.
+Active positive exponent and admissible pairs modulo 25: [(1, 1), (5, 5), (25, 25)].
+One-layer example m=3, M=8: least clearing 13422179145375000, true centered height 13422179145375000.
+Primitive positive-leading endpoint (ascending): [-10316912460967169, 0, 0, 13422179145375000].
+Degree 3, height 13422179145375000, length 23739091606342169, signed interval (-2119538678197819/1000, -1059769339098909/500).
