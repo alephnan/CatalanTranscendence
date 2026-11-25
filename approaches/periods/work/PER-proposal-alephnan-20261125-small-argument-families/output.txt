@@ -1,0 +1,4 @@
+Ordered monodromy tensor ranks on the elliptic example, lengths 1, 2, 3: 3, 9, 27
+Four original elliptic letters: divisor rank 3; twice div(y) equals the other three summed.
+Gaussian five-term specialization z=(1+i)t: three nonzero word expansions, each with zero empty term.
+D(z)-D(z/(1+z))-D(z^2)/2: every length-one and length-two coefficient cancels.
