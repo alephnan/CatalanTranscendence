@@ -31,3 +31,12 @@ n N theta_den_bits reduced_den_bits dyadic_bits scaled_real_error_in_millionths
 256 128 1075 2265 2036 [1166287, 1166288]
 256 256 1955 3291 2036 [1748541, 1748542]
 256 512 3697 4990 2036 [2331141, 2331142]
+joint two-place scan: n count lower_bound_minimizer_N floor_log2_of_minimum_lower_bound
+8 32 1 23
+16 64 1 56
+32 128 2 148
+64 256 1 301
+128 512 1 667
+256 1024 1 1397
+512 2048 1 2883
+all-index dyadic checks: 16512 cases, n=1..128, N=1..2n

@@ -2,7 +2,7 @@
 
 import argparse
 from fractions import Fraction as Q
-from math import ceil, comb, floor
+from math import ceil, comb, floor, lcm
 from pathlib import Path
 import sys
 
@@ -194,6 +194,57 @@ def growing_checks(u, v, pi):
     return lines
 
 
+def joint_scan(u, v):
+    """Certify lower bounds for every consecutive truncation in the range."""
+    upper = enclosure(2600)[1]
+    lines = ["joint two-place scan: n count lower_bound_minimizer_N "
+             "floor_log2_of_minimum_lower_bound"]
+    for a in range(3, 10):
+        n = 2**a
+        full = lcm(*range(1, n+2))**2
+        d = full >> v2_integer(full)
+        bits = 8*n-a-4
+        best = None
+        for length, theta, _ in truncated_weights(n, range(1, 4*n+1)):
+            raw_den = theta.denominator*v[n+1] + 16*theta.numerator*v[n]
+            raw_num = theta.denominator*u[n+1] + 16*theta.numerator*u[n]
+            ratio = raw_num/raw_den
+            p, q = ratio.numerator, ratio.denominator
+            assert ratio > upper and v2_integer(q) == 1
+            common, remainder = divmod(abs(d*raw_den), q)
+            assert remainder == 0 and v2_integer(common) == 2
+            assert (d//(n+1))**2 % (common//4) == 0
+            # The product is q(p-qG) / 2^(bits+2), and p-qG > p-q*upper.
+            lower_num = q*(p*upper.denominator-q*upper.numerator)
+            lower_den = upper.denominator << (bits+2)
+            assert lower_num > lower_den
+            if best is None or lower_num < best[0]:
+                best = lower_num, length
+        minimum, length = best
+        exponent = minimum.bit_length()-lower_den.bit_length()
+        if minimum < (lower_den << exponent):
+            exponent -= 1
+        lines.append(f"{n} {4*n} {length} {exponent}")
+    return lines
+
+
+def all_indices(u, v):
+    count = 0
+    for n in range(1, 129):
+        expected = 8*n-4*n.bit_count()-v2_integer(n)+2*v2_integer(n+1)
+        j = n+8
+        reference = Q(u[j], v[j])
+        reference_bits = 8*j-5-2*j.bit_count()-2*(j-1).bit_count()
+        assert expected < reference_bits
+        for _, theta, _ in truncated_weights(n, range(1, 2*n+1)):
+            den = v[n+1] + 16*theta*v[n]
+            assert v2(den) == 2*(n+1).bit_count()-1
+            ratio = (u[n+1]+16*theta*u[n]) / den
+            assert v2(ratio-reference) == expected
+            count += 1
+    return f"all-index dyadic checks: {count} cases, n=1..128, N=1..2n"
+
+
 def run():
     u, v = sequence(1032)
     g = enclosure(128)
@@ -250,6 +301,8 @@ def run():
                 assert max(abs(x-limit) for x in real_error) < abs(limit)/10
                 lines.append(f"{k}    {outward(real_error, 10**6)}    {observed}")
     lines.extend(growing_checks(u, v, pi))
+    lines.extend(joint_scan(u, v))
+    lines.append(all_indices(u, v))
     return "\n".join(lines) + "\n"
 
 

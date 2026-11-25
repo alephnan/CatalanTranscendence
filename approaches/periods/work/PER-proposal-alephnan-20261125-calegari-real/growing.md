@@ -25,10 +25,11 @@ $$
                         \frac{n^n N^N}{(n+N)^{n+N}} .
  \tag{18a}
 $$
-For $n=2^a$, $a\ge1$, the denominator in (17) is nonzero for **every** $N\ge1$, and
+For **every** $n,N\ge1$ the denominator in (17) is nonzero and
 $$
-                       v_2(x_{n,N}-\eta)=8n-a-4.                    \tag{19}
+       v_2(x_{n,N}-\eta)=8n-4s_2(n)-v_2(n)+2v_2(n+1).              \tag{19}
 $$
+In particular this is exactly $8n-a-4$ when $n=2^a$ with $a\ge1$.
 For fixed $N$ the beta recurrence makes $\theta_{n,N}$ a rational function of $n$. Letting $N$ grow in (18) is what allows the construction to pass the [fixed-operator bound](shifts.md).
 
 ## A positive moment for the actual error
@@ -78,18 +79,18 @@ $$
  B_{n,j}=\frac{2^n(n-1)!}
  {(2j+3)(2j+5)\cdots(2j+2n+1)}.
 $$
-Its dyadic valuation $n+v_2((n-1)!)$ is independent of $j$. Since $f_j=\binom{2j}{j}^2/16^j$ has valuation $2s_2(j)-4j$, the summand valuations strictly decrease by $2+2v_2(j+1)$ at each step. The last included term determines $v_2(M_{n,N})$. In particular $v_2(\theta_{n,N})=1+v_2(n)$ for every $N$. At $n=2^a$, the two terms in $v_{n+1}+16\theta_{n,N}v_n$ have respective valuations $3,a+6$. The terms in $\delta_{n+1}+16\theta_{n,N}\delta_n$ have valuations $8n,8n-1-a$ for $\delta_j=u_j-\eta v_j$, by the original precision in [the shift proof](shifts.md). Both minima are unique, giving (19).
+Its dyadic valuation $n+v_2((n-1)!)$ is independent of $j$. Since $f_j=\binom{2j}{j}^2/16^j$ has valuation $2s_2(j)-4j$, the summand valuations strictly decrease by $2+2v_2(j+1)$ at each step. The last included term determines $v_2(M_{n,N})$. In particular $v_2(\theta_{n,N})=1+v_2(n)$ for every $N$. Set $d=s_2(n)$, $r=v_2(n)$ and $s=v_2(n+1)$. The two terms in $v_{n+1}+16\theta_{n,N}v_n$ have valuations $2d+1-2s$ and $2d+r+4$. The terms in $\delta_{n+1}+16\theta_{n,N}\delta_n$ have valuations $8n+2-2d$ and $8n+1-2d-r$ for $\delta_j=u_j-\eta v_j$, by the original precision in [the shift proof](shifts.md). In each pair the smaller valuation is strict. Subtracting the first minimum from the second gives (19).
 
-For $N/n\to\alpha>0$, $n=2^a$, write (17) in lowest terms as $p/q$, $q>0$. Write $b$ for the positive reduced denominator of $\theta_{n,N}$. Then
+For $N/n\to\alpha>0$, write (17) in lowest terms as $p/q$, $q>0$. Write $b$ for the positive reduced denominator of $\theta_{n,N}$. Then
 $$
- 4\log2-2\ \le\ \liminf_{a\to\infty}\frac{\log(q/b)}n
- \ \le\ \limsup_{a\to\infty}\frac{\log(q/b)}n
+ 4\log2-2\ \le\ \liminf_{n\to\infty}\frac{\log(q/b)}n
+ \ \le\ \limsup_{n\to\infty}\frac{\log(q/b)}n
  \ \le\ 4\log2+2 .                                                  \tag{20a}
 $$
 In particular
 $$
-   4\log2-2\ \le\ \liminf_{a\to\infty}\frac{\log q}{n}
-     \ \le\ \limsup_{a\to\infty}\frac{\log q}{n}
+   4\log2-2\ \le\ \liminf_{n\to\infty}\frac{\log q}{n}
+     \ \le\ \limsup_{n\to\infty}\frac{\log q}{n}
      \ \le\ H(\alpha)=4+2\log2+(2+4\log2)\alpha.                    \tag{21}
 $$
 For (20a), write $\theta_{n,N}=a'/b$ in lowest terms, so $b$ is odd, and let $D$ be the odd part of $\operatorname{lcm}(1,\ldots,n+1)^2$. This clears both $u_n,u_{n+1}$ by the published denominator bound and their dyadic integrality proved in [the shift note](shifts.md). An integer numerator and denominator pair for (17) is given by
@@ -97,7 +98,7 @@ $$
  \binom{P}{Q}=D\begin{pmatrix}u_{n+1}&16 u_n\\ v_{n+1}&16 v_n\end{pmatrix}
                     \binom{b}{a'}.
 $$
-Its gcd divides the absolute determinant $|16D^2W|$ by the adjugate identity and primitivity of $(b,a')$. The odd part of that determinant is at most $D^2$ by (8). Also $v_2(Q)=3$ from the denominator calculation for (19), so $\gcd(P,Q)\le8D^2$. The denominator asymptotic above (18a) gives $|Q|=Db\,16^n\exp(O(\log n))$. Using $q=|Q|/\gcd(P,Q)$ and $\log D\le(2+o(1))n$ proves (20a).
+Its gcd divides the absolute determinant $|16D^2W|$ by the adjugate identity and primitivity of $(b,a')$. The odd part of that determinant is at most $D^2$ by (8). Also $v_2(Q)=2s_2(n+1)-1=O(\log n)$ from the denominator calculation for (19), so $\gcd(P,Q)\le n^{O(1)}D^2$. The denominator asymptotic above (18a) gives $|Q|=Db\,16^n\exp(O(\log n))$. Using $q=|Q|/\gcd(P,Q)$ and $\log D\le(2+o(1))n$ proves (20a).
 
 For the remaining upper bound, let $L$ be the odd part of $\operatorname{lcm}(1,\ldots,2(n+N)+1)$. For any odd prime power $\ell^s$, the $n$ odd factors of the displayed beta denominator contain at most $\lfloor(n-1)/\ell^s\rfloor+1$ multiples of $\ell^s$. The factorial in the numerator supplies $\lfloor(n-1)/\ell^s\rfloor$. Thus $L$ clears the reduced odd denominator of every beta term at $n$ and $n+1$, $j<N$, and $f_j$ has dyadic denominator. The minimum dyadic valuation of $M_{n,N},M_{n+1,N}$ is $d=2n-4N+O(\log(n+N))$. The integers $2^{-d}L M_{n,N}$ and $2^{-d}L M_{n+1,N}$ represent $\theta_{n,N}$. Both moments are bounded by the full positive integral (20). By the prime number theorem their projective height has logarithm at most
 $$
@@ -107,18 +108,18 @@ Combining this with the upper half of (20a) gives the last inequality of (21).
 
 This identifies the remaining arithmetic question. If for some fixed $\alpha>0$ the primitive height satisfies
 $$
- \liminf_{a\to\infty}n^{-1}\log q < I(\alpha)/2 ,
+ \liminf_{n\to\infty}n^{-1}\log q < I(\alpha)/2 ,
  \tag{22}
 $$
 then $G$ is transcendental. Indeed $q\to\infty$ by (21) and (18) yields $|G-p/q|<q^{-2-\epsilon}$ on a subsequence. Irrationality follows already from this strict, nonzero error and the inequality, since distinct rationals differ by at least the reciprocal of their denominator product. Roth excludes algebraic irrationals. In particular (21) rules out (22) whenever $I(\alpha)\le8\log2-4$. The explicit upper estimate $H(\alpha)$ always exceeds $I(\alpha)/2$, since $I(\alpha)\le(1+\alpha)\log2$. A primitive-height estimate sharper than this clearing calculation is necessary to apply (22). The finite denominator data in [the replay](output.txt) do not settle (22) at any remaining parameter. [Roth, *Rational approximations to algebraic numbers*](https://doi.org/10.1112/S0025579300000644)
 
-There is also an unconditional restriction on where sufficiently small primitive heights can occur. At the same $n=2^a$, distinct lengths $N_1,N_2$ give distinct rational slopes because the positive truncated means $\theta_{n,N}$ strictly decrease in $N$, and the fractional linear map (17) has nonzero determinant. If $N_i/n\to\alpha_i>0$, the integer cross determinant of their primitive pairs is divisible by $2^{8n-O(\log n)}$ by (19), and has ordinary size at most $q_1q_2 e^{-(\min_i I(\alpha_i)+o(1))n}$ by (18). Therefore
+There is also an unconditional restriction on where sufficiently small primitive heights can occur. At the same $n$, distinct lengths $N_1,N_2$ give distinct rational slopes because the positive truncated means $\theta_{n,N}$ strictly decrease in $N$, and the fractional linear map (17) has nonzero determinant. If $N_i/n\to\alpha_i>0$, the integer cross determinant of their primitive pairs is divisible by $2^{8n-O(\log n)}$ by (19), and has ordinary size at most $q_1q_2 e^{-(\min_i I(\alpha_i)+o(1))n}$ by (18). Therefore
 $$
- \liminf_{a\to\infty}\frac{\log(q_1q_2)}n
+ \liminf_{n\to\infty}\frac{\log(q_1q_2)}n
                    \ge 8\log2+\min_i I(\alpha_i).
 $$
-For one fixed $\alpha$ at consecutive selected powers $n<m$ the same comparison applies when $m/n$ stays bounded. The slopes are distinct eventually since $m\ge2n$ and (18) gives exponentially separated real errors. Consequently, if both denominators are at most $e^{(I(\alpha)/2+o(1))j}$ at their respective indices $j=n,m$, then
+For the canonical lengths $N=\lfloor\alpha n\rfloor$ the same comparison applies at selected consecutive indices $n<m$ when $m/n$ stays bounded. The [joint-place note](joint.md) shows from (18a) that these slopes are eventually strictly decreasing. Consequently, if both denominators are at most $e^{(I(\alpha)/2+o(1))j}$ at their respective indices $j=n,m$, then
 $$
                          m/n\ \ge\ 1+16\log2/I(\alpha)-o(1).
 $$
-Thus any subsequence meeting the strict height target in (22) has multiplicative gaps at least this large in the limit. This gap condition leaves an arbitrarily sparse subsequence possible.
+Thus any subsequence of these canonical lengths meeting the strict height target in (22) has multiplicative gaps at least this large in the limit. This gap condition leaves an arbitrarily sparse subsequence possible.
