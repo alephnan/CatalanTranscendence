@@ -1,0 +1,5 @@
+Quadratic tangent and norm checks: 36
+At alpha=sqrt(2)/2 the integral norm of twice the second tangent coefficient is T^4+10*T^2+36.
+s=171, d=2, m=1, common subsequence: 1-cost/h >= 150495/10^8, L-required >= 450108/10^8.
+s=387, d=2, m=2, common subsequence: 1-cost/h >= 13514/10^8, L-required >= 210108/10^8.
+s=18446744073709551616, d=2, m=1024, all sufficiently large n: 1-cost/h >= 11625994/10^8, L-required >= 127126343/10^8.
