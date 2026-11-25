@@ -1,0 +1,4 @@
+PASS 72 signed determinant and primitive gcd identities across six pencils.
+The multiplier degree bound certifies polynomial identities from the sampled integers.
+PASS 168 first nonzero tangent jets at three rational moving-root fixtures.
+PASS nonmonic and repeated roots, changes in total order, nearest-root and disk constants.
