@@ -1,0 +1,5 @@
+Rational conformal parameter identities: 105
+Scalar Vandermonde minors: 110
+Cleared exact Taylor coefficients of centered monomials: 1890
+n=1000000000000 M=5000000 m=2 H=1: bound (4) < 1/30, bound (1) > 1
+n=10000000000000000 M=600000000 m=6 H=1: bound (4) < 1/500, bound (1) > 1
