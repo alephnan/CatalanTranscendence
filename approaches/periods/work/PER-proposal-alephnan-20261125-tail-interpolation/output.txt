@@ -1,0 +1,16 @@
+centered A through y^5 = 1/2, -3/2, 25/2, -427/2, 12465/2
+independent Laplace coefficients and shift T(z)+T(z+2)=z^-2 through z^-32
+sharp example: M_*(n)=n^2+16/n^2+O(n^-4), T(n+1)-H(1/n)~8/n^6
+1/(2T(1)) lies in (5458/10000, 5459/10000)
+1/(2T(3)) lies in (59494/10000, 59505/10000)
+1/(2T(5)) lies in (184610/10000, 184712/10000)
+cleared integral-bound quadratics and both derivatives positive at v=36
+8 periodic tails, step 4, rank 5 with nullity 3; 243 ternary combinations
+exact dependencies include T(z)+T(z+2)=z^-2 and refined period with zero weights
+exact exponential-polynomial test, 3 distinct bases and degrees 0..2: rank 9
+height witness bidegree (1,1), order 3, l1=5, first surviving coefficient=-16
+height witness bidegree (2,2), order 8, l1=9972, first surviving coefficient=254279680
+bidegree (2,2) integer coefficients indexed (i,j) lexicographically: [0, 1, 659, -1, -1214, -2465, 552, 2160, 2920]
+height witness bidegree (3,3), order 15, l1=383307694148490753609904, first surviving coefficient=-8327873908297294766462364853978791936
+order-2 companion check: 2a[n]-5a[n+2]+a[n+5]=0 for 30 states, both initial basis vectors
+companion transport on 44 arbitrary three-offset patterns and 20 translated states
