@@ -1,0 +1,24 @@
+# Which shrinking-argument formulas can keep the actual value \(G\)?
+
+**PER-proposal-alephnan-20261125-small-argument-families.** Let \(z_j(t),c_j(t)\) be finitely many algebraic-function branches over \(\mathbb C(t)\) and suppose \(z_j(t)\to0\) as \(t\downarrow0\). Then \(\sum_j c_j(t)D(z_j(t))\) takes the value \(G=\beta(2)\) at only finitely many points in some sufficiently short positive interval. More precisely, if it agrees with any algebraic-function germ on a sequence tending to zero, both germs vanish identically. Poles of the weights, ramified input parameters and arbitrary sparse sampling are allowed. The conclusion concerns the actual numerical values even when the exterior boundary of a proposed formula is unknown. [Statement and proof](proof.md)
+
+| Evidence | Scope |
+| --- | --- |
+| **Proved here** | On a compact parameter curve, take a basis of the multiplicative letters modulo constants. Residues of their logarithmic differentials span the dual of the letter space. Successive continuation differences at the divisors then prove independence over the meromorphic function field of the resulting iterated words. The proof covers every finite word length. |
+| **Proved here, obstructed** | A common degeneration to zero eliminates the empty word from every small polylogarithm and from each allowed Bloch–Wigner term. An algebraic target can agree along an infinite sequence only if its empty-word coefficient vanishes. For \(G\), positivity already contradicts that possibility. This also works for polynomial combinations of positive-weight polylogarithms where each monomial contains a shrinking polylogarithm, with the exact logarithmic factors specified in the proof. |
+| **Finite certificate** | Ordered loops on an elliptic curve have tensor ranks \(3,9,27\) in lengths \(1,2,3\). An additional dependent divisor letter is detected. In the nonreal specialization \(z=(1+i)t\), three nonzero word expansions cancel in the five-term identity \(D(z)-D(z/(1+z))-D(z^2)/2=0\). Ordinary and reflected words, order of continuation, shuffle multiplicities and the \(\log2\) terms all enter the check. [Replay](replay.py) · [Recorded output](output.txt) |
+
+**Adversarial cases.** Exact zero identities are allowed. A nonshrinking argument, or logarithms with negative powers, can produce a nonzero constant. For example \(\operatorname{Li}_1(t)/\log|1-t|=-1\) for \(0<t<1\). Allowing nonalgebraic weights also changes the conclusion. Conjugation on the positive ray is implemented by a reflected holomorphic germ before continuation. The proof does not infer any restriction on the algebraic degree of \(G\).
+
+**Record and sources.** Rafael Guevara (@alephnan) directed this investigation on November 25, 2026. OpenAI Codex derived and checked the result within the coordinated 300-minute assignment. A separate Codex reviewer checked the common Puiseux place, the logarithmic asymptotics and the ordered monodromy calculation, and identified the need to state the nonnegative exponent hypothesis explicitly. Source statements checked are Brown's §1 and Theorems 1.1–1.2 on the punctured projective line, and Zagier's §2 dilogarithm definitions and symmetries. The necessary calculation on an arbitrary compact parameter curve is given in full. Global priority has not been assessed. The proof is independent of other proposed contributions. [Brown](https://www.ihes.fr/~brown/RHpaper5.pdf) · [Zagier](https://people.mpim-bonn.mpg.de/zagier/files/scanned/PolylogsDedekindZetaAndKTheory/fulltext.pdf)
+
+**Reproduce from the root.**
+
+~~~sh
+python -B scripts/verify.py
+python -B approaches/periods/work/PER-proposal-alephnan-20261125-small-argument-families/replay.py --check
+~~~
+
+Python 3.12.14 and Git 2.56.1 were used. The baseline passed the existing 16 tests and 3,617-quadratic certificate. The dedicated replay uses standard-library rational arithmetic. No formal verification or new polynomial sign certificate is claimed. The actual model variant and effort were not exposed. The work is confined to this directory and its own branch, based on canonical main 5bdc0efbb852d3d81a47e25972f5e19c8a44a577. Related project work through #58 and the concurrent Gaussian subdivision were checked for scope. [Earlier specializations](https://github.com/alephnan/CatalanTranscendence/pull/58)
+
+**First open obligation.** A uniform small-argument proof via exact representations of \(G\) must handle growing families, discrete changes of arguments, nonalgebraic dependence or another input outside this theorem. To prove transcendence through such a family one must still verify an applicable arithmetic specialization bound at the actual value. Proposed incorporation is a periods-track obstruction for finite algebraic families, with its explicit hypotheses and proof. Maintainer review is requested.
