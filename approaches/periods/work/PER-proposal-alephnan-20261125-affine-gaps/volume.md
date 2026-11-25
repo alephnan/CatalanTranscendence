@@ -62,3 +62,6 @@ $$
  |p'-2Gu'|\le e^{(C-S-\sigma'+o(1))m}.
 $$
 The second bound tends to zero, so $u'\ne0$. Its product with the first bound also tends to zero at a fixed exponential rate, since $\tau_{\rm mid}>C-(S+F)/2$ by the cited full-band exponents. The upper bound on $|u'|$ is exponential in $m$. Thus the real approximants give a fixed improvement on exponent two if they occur at unbounded totals. Bounded primitive denominators are excluded by irrationality of $G$. Reducing the fractions only improves the product, and Roth's theorem excludes an algebraic irrational $G$. [Roth, rational approximations to algebraic numbers](https://doi.org/10.1112/S0025579300000644)
+
+
+The [cross-total theorem](cross-total.md) gives positive lower densities of successful odd lifts at smaller coefficient budgets, using unconditional ordinary and dyadic inputs and, separately, algebraicity hypotheses on the targets.

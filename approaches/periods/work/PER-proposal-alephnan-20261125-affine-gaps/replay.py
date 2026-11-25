@@ -244,6 +244,82 @@ def gap_checks():
           "upper logarithmic density < 0.045")
 
 
+def physical_basis(m, common_lcm):
+    """Integral (u,common_lcm*r,p) basis of the constrained moment lattice."""
+    denom = odd_lcm(m)
+    basis = []
+    for b in range((m+2)//3, m//2+1):
+        u, v, p = row(m, b)
+        basis = triangular([*basis, (p, u, v)])
+    step = denom**2//gcd(denom**2, basis[0][0])
+    basis[0] = [step*x for x in basis[0]]
+    assert all(p % denom**2 == 0 for p, u, v in basis)
+    return [(u, (common_lcm//denom)*v, p//denom**2) for p, u, v in basis]
+
+
+def adjacent_indices():
+    witnesses = {32: (1105, 25024), 64: (43, 1408), 128: (37, 256),
+                 200: (3131, 25856), 256: (103, 11008), 320: (1, 256)}
+    for m, expected in witnesses.items():
+        common_lcm = odd_lcm(m+2)
+        left, right = (physical_basis(n, common_lcm) for n in (m, m+2))
+        combined = abs(det3(triangular(left+right)))
+        det_left, det_right = abs(det3(left)), abs(det3(right))
+        assert combined and not det_left % combined and not det_right % combined
+        assert (det_left//combined, det_right//combined) == expected
+    print("adjacent physical sum indices:", witnesses)
+
+
+def cross_constants():
+    # The balanced saddle satisfies 8x^3-3x-1=0, and h=log((1+2x)/(1-x)).
+    lo, hi = F(1, 2), F(1)
+    for _ in range(45):
+        x = (lo+hi)/2
+        if 8*x**3-3*x-1 < 0:
+            lo = x
+        else:
+            hi = x
+    h0 = log_bounds((1+2*lo)/(1-lo))[0]
+    h1 = log_bounds((1+2*hi)/(1-hi))[1]
+
+    def arctangent_bounds(x):
+        a = sum((-1)**j*x**(2*j+1)/(2*j+1) for j in range(18))
+        return a, a+x**37/37
+
+    a0, a1 = arctangent_bounds(F(1, 5))
+    b0, b1 = arctangent_bounds(F(1, 239))
+    pi0, pi1 = 16*a0-4*b1, 16*a1-4*b0
+    l0, l1 = log2_bounds()
+    c0, c1 = pi0/4-l1/2, pi1/4-l0/2
+    S0, S1 = h0+l0-c1, h1+l1-c0
+    F0, F1 = -h1/2+l0-c1, -h0/2+l1-c0
+    d3 = F(27653, 16380)
+    J0, J1 = 2*l0+d3-2, 2*l1+d3-2
+    D0, D1 = 5*l0+d3-2-S1-2*F1, 5*l1+d3-2-S0-2*F0
+    kappa = 8/(4-2/l0)
+    for low, high, digits, block, branch in [
+        (-(S1+F1+F(4, 3))/2, -(S0+F0+F(4, 3))/2, 193665, 14, "pi"),
+        (-(S1+F1)/2, -(S0+F0)/2, 160332, 12, "real"),
+        ((3*l0-S1-F1)/2, (3*l1-S0-F0)/2, 108345, 31, "joint"),
+    ]:
+        t0, t1 = (D0-high)/2, (D1-low)/2
+        assert F(digits, 100000) < t0 < t1 < F(digits+1, 100000)
+        assert F1+t1 < F(107, 100)
+        assert 2*F1+D1-t0 < 3*l0 and S1+F1+D1-t0 < 5*l0
+        L = F(2, 3)+S1+F1+D1-t0
+        H = L-2*l0
+        assert kappa*H < block*(5*l0-L+F(2, 3))
+        if branch == "pi":
+            assert kappa*H < block*(5*l0-L)
+        else:
+            assert (kappa+2)*H < block*(3*l0-F1-t1)
+    assert F(194285, 100000) < J0-F1 < J1-F0 < F(194286, 100000)
+    assert 3*l1*(1-F(1, 2)/F(51, 50)) < J0 and kappa-1 < 7
+    print("positive-density odd lifts: unconditional 1.93665..., "
+          "real algebraicity 1.60332..., joint algebraicity 1.08345...")
+    print("multiplicative anchor gaps: 14, 12, 31; "
+          "bounded-pair subsequence exponent 1.94285...")
+
 def run():
     u, s = small_quotients()
     print(f"nonzero rational high minors: unshifted {u}, shifted {s}, exceptional 1")
@@ -267,6 +343,8 @@ def run():
         certified, steps = coefficient_certificate(data, odd_lcm(m))
         print(m, len(data), t, odd, valuation(basis[2][2], 2), certified, steps)
     gap_checks()
+    adjacent_indices()
+    cross_constants()
 
 
 if __name__ == "__main__":

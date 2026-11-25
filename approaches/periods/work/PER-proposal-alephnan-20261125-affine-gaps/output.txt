@@ -15,3 +15,6 @@ m profiles v2(projected) odd(projected) v2(vertical) excluded power of two reduc
 uniform content lower bound 26952439429304/62896461292665
 wide strip: different-slope gap exceeds 1.09; upper natural density < 0.99; upper logarithmic density < 0.963
 actual lifts with normalizer exponent <= 0.782: upper natural density < 0.076; upper logarithmic density < 0.045
+adjacent physical sum indices: {32: (1105, 25024), 64: (43, 1408), 128: (37, 256), 200: (3131, 25856), 256: (103, 11008), 320: (1, 256)}
+positive-density odd lifts: unconditional 1.93665..., real algebraicity 1.60332..., joint algebraicity 1.08345...
+multiplicative anchor gaps: 14, 12, 31; bounded-pair subsequence exponent 1.94285...
