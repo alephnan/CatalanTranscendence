@@ -1,0 +1,4 @@
+204 rational source/reflection and unrestricted-endpoint checks
+60 rational center jet comparisons; f'(1)=pi/4-G and U'(0)=pi/4
+117 nonmonic tangent norm and denominator cases, including all orders through degree 14
+90 degree-independent multiplicity inequalities for integral fixtures
