@@ -4,11 +4,11 @@ Every approach serves the same decision about $G$ over $\mathbb Q$. Transcendenc
 
 | Approach | Direction and current result | Next write scope |
 | --- | --- | --- |
-| [Determinants and resultants](determinants/README.md) · DET | Seek a sequence that excludes a fixed algebraic degree, then cover every degree. DET-0001 gives the criterion. DET-0002 proves an obstruction for one quadratic family. | `determinants/work/DET-0003/` is reserved for the next task. |
+| [Determinants and resultants](determinants/README.md) · DET | Seek a sequence that excludes a fixed algebraic degree, then cover every degree. DET-0001 gives the criterion. DET-0002 proves an obstruction for one quadratic family. | [DET-0003](determinants/work/DET-0003/README.md) is archived. New assignments can use the [research paths](../docs/research-paths/README.md). |
 | [Analytic identities and periods](periods/README.md) · PER | Determine the arithmetic nature of an explicit integral generating the same field as $G$. An exact algebraic relation or a transcendence theorem transfers back. PER-0001 gives the reduction. | `periods/work/PER-0002/` is available for an independent derivation of the period identity. |
 | [Certified computation](enclosures/README.md) · ENC | Certify nonzero polynomial values, disqualify candidate relations, and evaluate witnesses for proposed proofs. ENC-0001 proves the enclosure. ENC-0002 exhausts one finite box. | `enclosures/work/ENC-0003/` is available for the next named family or certificate. |
 
-The write scopes above are relative to `approaches/` and are created on assignment. All three next scopes currently have no active writer. DET-0003 is the suggested next task, not permission for multiple agents to claim it at once. Record the owner and scope in a shared assignment, draft PR or existing issue before concurrent work; a separate task issue is optional. The initial research results below retain their recorded evidence; migration into GitHub is not a new independent proof review.
+The write scopes above are relative to `approaches/` and are created on assignment. The former DET-0003 reservation now contains its archived submission. Record the owner and scope in a shared assignment, draft PR or existing issue before concurrent work; a separate task issue is optional. The initial research results below retain their recorded evidence; migration into GitHub is not a new independent proof review.
 
 | Result | Status and dependency reviewed at setup |
 | --- | --- |
@@ -25,3 +25,7 @@ To register an approach, reserve a unique prefix and directory, copy the [approa
 | ID | Scope and status | Research implication |
 | --- | --- | --- |
 | [INFRA-0001](../docs/reviews/INFRA-0001.md) | Community governance, scoped PR workflow, portable entry points, recommended model defaults and baseline CI; remote activation recorded separately. | Makes independent contributions reproducible and traceable without enforcing a particular research model. No new degree exclusion, transcendence result or algebraicity result. |
+
+## November archival intake
+
+The [review record](../docs/reviews/2026-11-26-branch-backlog.md) indexes the bounded research packages and their provenance. The [ledger](../docs/reviews/INDEX.md) records archival decisions separately from mathematical acceptance.
