@@ -1,0 +1,370 @@
+{
+  "design": [
+    48,
+    7,
+    4,
+    4,
+    2
+  ],
+  "interval_format": "[lower,upper,exponent] means [lower,upper] times 2^exponent",
+  "center_bits": 256,
+  "floor_G_times_center_denominator_hex": "0xea7cb89f409ae845215822e37d32d0c63ec43e1381c2ff8094a263e5a3ccd76f",
+  "source_table_determinants_mod_101": [
+    27,
+    50,
+    74
+  ],
+  "pairwise_coprime_modulo": 1000003,
+  "indices": [
+    {
+      "index": 1,
+      "degree": 44,
+      "height_bits": 6666,
+      "length_bits": 6669,
+      "evaluation_bits": 8704,
+      "P_at_G": [
+        -216711244719444,
+        -216711244719443,
+        -448
+      ],
+      "floor_log2_abs_value": -401,
+      "leading_score": [
+        158962762696234,
+        158962762696235,
+        6180
+      ],
+      "floor_log2_leading_score": 6227,
+      "length_score": [
+        192364378911736,
+        192364378911737,
+        6221
+      ],
+      "floor_log2_length_score": 6268,
+      "all_roots_radius_exponent": 24,
+      "necessary_root_proximity_exponent": 141,
+      "squarefree_modulo": 1000003,
+      "strictly_alternating": true,
+      "gcd_constant_and_leading": 1,
+      "gcd_with_P_at_1": 1,
+      "trace_probes": {
+        "0": {
+          "abs_product": [
+            213874232899357,
+            213874232899358,
+            6218
+          ],
+          "floor_log2": 6265
+        },
+        "1": {
+          "abs_product": [
+            198381529956351,
+            198381529956352,
+            6168
+          ],
+          "floor_log2": 6215
+        },
+        "2": {
+          "abs_product": [
+            275517046513294,
+            275517046513295,
+            6066
+          ],
+          "floor_log2": 6113
+        }
+      },
+      "direct_modular_determinants": [
+        [
+          65537,
+          "-3",
+          23104
+        ],
+        [
+          65537,
+          "1/2",
+          61879
+        ],
+        [
+          65537,
+          "2",
+          13315
+        ],
+        [
+          1000003,
+          "-3",
+          602199
+        ],
+        [
+          1000003,
+          "1/2",
+          404064
+        ],
+        [
+          1000003,
+          "2",
+          674527
+        ]
+      ],
+      "unweighted_trace_cover": {
+        "denominator_bits": 64,
+        "weight_bits": 0,
+        "center_bits": 256,
+        "annuli": 212,
+        "value_leaves": 1128,
+        "farey_leaves": 16,
+        "splits": 932,
+        "max_depth": 102,
+        "central_radius_exponent": 129,
+        "central_reason": "Farey gap"
+      },
+      "weighted_trace_cover": {
+        "denominator_bits": 512,
+        "weight_bits": 64,
+        "center_bits": 1152,
+        "annuli": 578,
+        "value_leaves": 39776,
+        "farey_leaves": 46,
+        "splits": 39244,
+        "max_depth": 998,
+        "central_radius_exponent": 312,
+        "central_reason": "constant term"
+      },
+      "dyadic_trace_example": {
+        "numerator_hex": "0x1d4f9713e8135d08a42b045c6fa65a18c7d887c270385ff012944c7cb4799aedf29b80b148ddd8b0b1f249acc7ee73885",
+        "denominator_exponent": 384,
+        "unweighted_product": [
+          166848805306509,
+          166848805306510,
+          -848
+        ],
+        "floor_log2_unweighted": -801,
+        "floor_log2_weighted": 16095
+      }
+    },
+    {
+      "index": 2,
+      "degree": 88,
+      "height_bits": 27523,
+      "length_bits": 27527,
+      "evaluation_bits": 34816,
+      "P_at_G": [
+        -255887329718336,
+        -255887329718335,
+        -1085
+      ],
+      "floor_log2_abs_value": -1038,
+      "leading_score": [
+        237715107969183,
+        237715107969184,
+        26359
+      ],
+      "floor_log2_leading_score": 26406,
+      "length_score": [
+        174054506387818,
+        174054506387819,
+        26442
+      ],
+      "floor_log2_length_score": 26489,
+      "all_roots_radius_exponent": 41,
+      "necessary_root_proximity_exponent": 300,
+      "squarefree_modulo": 1000003,
+      "strictly_alternating": true,
+      "gcd_constant_and_leading": 1,
+      "gcd_with_P_at_1": 1,
+      "trace_probes": {
+        "0": {
+          "abs_product": [
+            215155717499992,
+            215155717499993,
+            26436
+          ],
+          "floor_log2": 26483
+        },
+        "1": {
+          "abs_product": [
+            185113633237685,
+            185113633237686,
+            26336
+          ],
+          "floor_log2": 26383
+        },
+        "2": {
+          "abs_product": [
+            178526703686458,
+            178526703686459,
+            26133
+          ],
+          "floor_log2": 26180
+        }
+      },
+      "direct_modular_determinants": [
+        [
+          65537,
+          "-3",
+          15887
+        ],
+        [
+          65537,
+          "1/2",
+          7534
+        ],
+        [
+          65537,
+          "2",
+          31893
+        ],
+        [
+          1000003,
+          "-3",
+          306334
+        ],
+        [
+          1000003,
+          "1/2",
+          707468
+        ],
+        [
+          1000003,
+          "2",
+          951875
+        ]
+      ],
+      "unweighted_trace_cover": {
+        "denominator_bits": 128,
+        "weight_bits": 0,
+        "center_bits": 384,
+        "annuli": 432,
+        "value_leaves": 3838,
+        "farey_leaves": 32,
+        "splits": 3438,
+        "max_depth": 214,
+        "central_radius_exponent": 256,
+        "central_reason": "Farey gap"
+      },
+      "weighted_trace_cover": {
+        "denominator_bits": 512,
+        "weight_bits": 128,
+        "center_bits": 1152,
+        "annuli": 1200,
+        "value_leaves": 66752,
+        "farey_leaves": 96,
+        "splits": 65648,
+        "max_depth": 982,
+        "central_radius_exponent": 640,
+        "central_reason": "constant term"
+      }
+    },
+    {
+      "index": 3,
+      "degree": 132,
+      "height_bits": 62886,
+      "length_bits": 62890,
+      "evaluation_bits": 79104,
+      "P_at_G": [
+        -265094848802570,
+        -265094848802569,
+        -1633
+      ],
+      "floor_log2_abs_value": -1586,
+      "leading_score": [
+        229096489066207,
+        229096489066208,
+        61133
+      ],
+      "floor_log2_leading_score": 61180,
+      "length_score": [
+        202990710240512,
+        202990710240513,
+        61257
+      ],
+      "floor_log2_length_score": 61304,
+      "all_roots_radius_exponent": 66,
+      "necessary_root_proximity_exponent": 463,
+      "squarefree_modulo": 1000003,
+      "strictly_alternating": true,
+      "gcd_constant_and_leading": 2,
+      "gcd_with_P_at_1": 1,
+      "trace_probes": {
+        "0": {
+          "abs_product": [
+            278982905088535,
+            278982905088536,
+            61248
+          ],
+          "floor_log2": 61295
+        },
+        "1": {
+          "abs_product": [
+            222641368320245,
+            222641368320246,
+            61098
+          ],
+          "floor_log2": 61145
+        },
+        "2": {
+          "abs_product": [
+            149103568223001,
+            149103568223002,
+            60794
+          ],
+          "floor_log2": 60841
+        }
+      },
+      "direct_modular_determinants": [
+        [
+          65537,
+          "-3",
+          57777
+        ],
+        [
+          65537,
+          "1/2",
+          48872
+        ],
+        [
+          65537,
+          "2",
+          55593
+        ],
+        [
+          1000003,
+          "-3",
+          499029
+        ],
+        [
+          1000003,
+          "1/2",
+          361768
+        ],
+        [
+          1000003,
+          "2",
+          512239
+        ]
+      ],
+      "unweighted_trace_cover": {
+        "denominator_bits": 192,
+        "weight_bits": 0,
+        "center_bits": 512,
+        "annuli": 640,
+        "value_leaves": 9175,
+        "farey_leaves": 56,
+        "splits": 8591,
+        "max_depth": 315,
+        "central_radius_exponent": 385,
+        "central_reason": "Farey gap"
+      },
+      "weighted_trace_cover": {
+        "denominator_bits": 512,
+        "weight_bits": 192,
+        "center_bits": 1152,
+        "annuli": 1774,
+        "value_leaves": 70364,
+        "farey_leaves": 124,
+        "splits": 68714,
+        "max_depth": 957,
+        "central_radius_exponent": 952,
+        "central_reason": "constant term"
+      }
+    }
+  ]
+}
