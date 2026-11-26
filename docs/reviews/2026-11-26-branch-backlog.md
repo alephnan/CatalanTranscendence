@@ -37,6 +37,7 @@ PRs #79, #80 and #82 each have one submitted commit. #79 continues merged #72. #
 | #84, remote branch without a PR | `92115325d5d2c67b5397402059d9b95b9939b2fd`, based on `a59b9c57f13ff8989510f88c367e0181a1ec88d5` | The PR uses the original commit. Its ten files have subtree `e359684ac6bf00fb2ac2e03e5b18437058741394`. |
 | #85, local enclosure package | `95abb6d044ebad94522635b128021cfcf1743627`, based on `1a56330fa1f44f05b289503839e18aba702e3cc3` | All four original blobs match. The new submitted commit retains package tree `fd31a2db1525a225dc64bc8cb2f0d196bfe9deb6`. |
 | #86, local DET-0003 package | `7003e8f2e51cb2898e2b2d4d3ce9c965a8b9186d`, based on `24036bc74a0e4855e479d2b41289bed2475ec4bf` | All three original blobs match. The earlier #3 certificate checker also reproduced all nine triples and 2,454 prime/index pairs. |
+| #87, local September determinant package | The ten files were untracked in a checkout at `7d7efc9b1e7bb08e15e57c9d99a893047508739b`. Their original subtree is `c3730ba4e0a8cc436827fc85b977ac95c40c32d9`. | All ten original blob IDs and modes match. The 1,600,248-byte coefficient file has blob ID `2001b484f84aad336c0e01be70dc8d19bf1deca7`. The only addition at `a1116c55bf58bfc764738eca287cd528c12aaa02` is the [provenance note](https://github.com/alephnan/CatalanTranscendence/blob/a1116c55bf58bfc764738eca287cd528c12aaa02/approaches/determinants/work/DET-proposal-alephnan-20261122-conjugate/README.md). |
 
 ## Integration check for #75–84
 
