@@ -1,0 +1,17 @@
+original sign-sector products: 30
+opposite original row-determinant signs in one off-target sector: -1/30, 7/2
+exact piecewise pole and clipped dyadic checks: 297
+published odd-pole area: 24733/4
+real-sector exponent: (-10308.133, -10308.132)
+weighted coefficient bound: (911.785, 911.786)
+quadratic coefficient after maximal published-band corank: (161.296, 161.297)
+same coefficient with conditional arcsine integration: (306.314, 306.315)
+simultaneous radius-1/100 box lower bound: 63
+large-parameter universal lower bound: 147 n^2 / 1000
+continuous shape box leaves: 2581
+exterior leaves settled analytically: 12
+rational bisections: 2592
+largest dyadic endpoint denominator: 2^8
+smallest checked lower bound, rounded down to 1e-6: 500045/1000000
+smallest checked lower bound, exact: 19808861600306566897818109553/39614081257132168796771975168
+ordered certified-box SHA256: 765e90d08e91f4a2f61243f18ecdc9fc377e75d3c913ca4bf7ebddb544893630

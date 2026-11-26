@@ -91,4 +91,4 @@ $$
  \ge -5.541n^2+0.316n(b+q)+0.416nh\ \ge\ 0.147n^2 .
 $$
 
-Thus large external weights in any proportions encounter this limitation even if the real analysis and first-rank corrections are optimized. The bounded intermediate shapes outside the certified region, improved arithmetic beyond the pole/corank combination, signed cancellation between real sectors and actual polynomial content remain open.
+Thus large external weights in any proportions encounter this limitation even if the real analysis and first-rank corrections are optimized. For bounded intermediate shapes, [Theorem 7](global.md) covers the odd-pole count alone. The effect of larger corank savings at those shapes, stronger valuations, signed cancellation and actual polynomial content remains open.

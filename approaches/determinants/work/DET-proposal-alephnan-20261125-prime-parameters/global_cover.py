@@ -94,12 +94,15 @@ def run():
         stack.append(segment(region, axis, Interval(a, mid)))
     check(counts["certified"] + counts["exterior"] == counts["splits"] + 1,
           "incomplete binary partition")
+    check(minimum is not None and minimum > Q("0.500045"),
+          "direct leaves fall short of the reported strict lower bound")
     print("continuous shape box leaves:", counts["certified"])
     print("exterior leaves settled analytically:", counts["exterior"])
     print("rational bisections:", counts["splits"])
     print("largest dyadic endpoint denominator: 2^" + str(max_depth))
     print("smallest checked lower bound, rounded down to 1e-6:",
           f"{(minimum*10**6).__floor__()}/1000000")
+    print("smallest checked lower bound, exact:", minimum)
     print("ordered certified-box SHA256:", digest.hexdigest())
 
 
