@@ -35,6 +35,6 @@ $$\|P_k\|_1\,|P_k(G)|\ge\frac{A_k^2}{3}D_k(G)>
 
 Even a subsequence of these primitive quadratics cannot achieve the limit required by DET-0001. This rules out this specific diagonal modification for that criterion. The algebraic status of $G$ remains open in this project. The implementation checks the polynomial identity against matrix entries and tests the positive score bound for $4\le k\le24$. The all-$k$ conclusion comes from the preceding proof. [Primitive lift implementation](lift.py) · [Finite checks](tests/test_lift.py)
 
-## Next determinant experiment
+## Shifted determinant archive
 
-A second degree-two construction is $H_k(X)+JH_{k+2}(X)J$ with $J=\operatorname{diag}(1,-1)$. At $G$ it is a sum of positive definite matrices. Its coefficient of $X$ is $2(-1)^k I_2$, so the determinant has leading coefficient 4 before primitive normalization. Determine whether its normalized score encounters a prime-denominator obstruction. [Bounded next task](../../NEXT.md)
+A second degree-two construction is $H_k(X)+JH_{k+2}(X)J$ with $J=\operatorname{diag}(1,-1)$. At $G$ it is a sum of positive definite matrices. Its coefficient of $X$ is $2(-1)^k I_2$, so the determinant has leading coefficient 4 before primitive normalization. The [archived DET-0003 package](work/DET-0003/README.md) records the prime-valuation argument, the all-index score estimate and its overlap with earlier work. [Historical assignment](../../NEXT.md)

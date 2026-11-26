@@ -10,3 +10,5 @@ Roles do not imply a proof of the final conjecture or independent review. Consul
 ## Additions on integration
 
 Record the human contributor's requested name/handle, result IDs, PR, reviewed commit, role (argument, implementation, reproduction or review), predecessor credit, admission state and AI assistance. Do not infer identities or co-authorship from a handle, review or tool use alone.
+
+Rafael Guevara directed the research and authorized the November 26 archival intake. OpenAI Codex assisted the original contributions, recovered the outstanding packages, and carried out advisory checks. The [intake record](docs/reviews/2026-11-26-branch-backlog.md) links each submitted claim review with its original contributors and predecessors. [Admission and exact commit pairs](docs/reviews/INDEX.md)
