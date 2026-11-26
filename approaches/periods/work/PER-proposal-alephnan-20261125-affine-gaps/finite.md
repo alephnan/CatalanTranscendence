@@ -1,0 +1,13 @@
+# An integer certificate for each tested coefficient box
+
+For an even total take the actual integer columns $(U_i,V_i,P_i)$ and let $(U_0,V_0,P_0)$ be the balanced row. Let $\Gamma$ be their integer lattice restricted by $L^2\mid P$. Define a linear map on triples by
+$$
+     (U,V,P)\longmapsto (U,\ U_0V-V_0U,\ U_0P-P_0U).
+$$
+It is invertible over $\mathbb Q$ since $U_0>0$. For each coordinate $j$ let $E_j$ be the sum of the absolute images in that coordinate over all generating rows. Every coefficient box $|z_i|\le T$ has image coordinate bounded by $T E_j$, including after its restriction to $\Gamma$. Take $d_j=\lceil\log_2 E_j\rceil$, $d=\max d_j$ and scale column $j$ by $2^{d-d_j}$. The squared Euclidean norm of the resulting vector is at most $3\cdot 2^{2d}T^2$.
+
+An integer echelon basis for the original rows in the coordinate order $(P,U,V)$ has just one row with nonzero first entry, equal to the positive gcd $g$ of the $P_i$. Multiplying that row by $L^2/\gcd(g,L^2)$ gives a basis for $\Gamma$. All row operations preceding this step are unimodular, as follows directly from Bézout's identity in the two-row elimination. The row operations in the subsequent three-dimensional size reduction are integer row subtractions and swaps. No property of the choice of a reduction algorithm is needed for validity of the certificate.
+
+For a returned basis $b_1,b_2,b_3$, put $D_j=\det((b_r\cdot b_s)_{1\le r,s\le j})$ and $D_0=1$. Any nonzero lattice vector has squared length at least $M_0=\min_{1\le j\le3}D_j/D_{j-1}$. Indeed, projecting orthogonally off the basis vectors before its last nonzero integral coefficient leaves a component of at least the length of that Gram–Schmidt vector. When $3\cdot2^{2d}T^2<M_0$, every solution with $L^2\mid P$ in the coefficient box gives the zero triple. An odd $P/L^2$ is then impossible.
+
+The [implementation](certificate.py) uses this strict integer inequality and checks that the determinant is preserved throughout basis reduction. On the smallest three tested totals the independent gcd over all three-row minors agrees with the computed index. The [saved output](output.txt) gives the largest certified coefficient power of two for the particular reduced basis. For example, at $m=1024$ there are 171 profiles. All coefficients of absolute value at most $2^{1179}$ fail the affine target. The requested $T_m$ there is $2^{128}$. No approximation, digits or irrationality assertion for $G$ or $\pi$ enters any finite certificate. The centers in the linear map are exact integer moment entries. The asymptotic conclusions use the proofs in the other notes.
