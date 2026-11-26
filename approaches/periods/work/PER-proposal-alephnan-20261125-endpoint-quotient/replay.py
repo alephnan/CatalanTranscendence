@@ -10,6 +10,7 @@ import sys
 PACKAGE = Path(__file__).resolve().parent
 sys.path.insert(0, str(PACKAGE.parents[3]))
 from shared.catalan import enclosure, polynomial_interval
+from inverse_check import inverse_report
 
 
 def convolve(left, right, count, modulus=None):
@@ -91,6 +92,7 @@ def projection_examples():
         for contact in range(1, n+1):
             scalar = endpoint_lift(n, 0, contact, [1])
             assert dot(scalar, scalar) == Q(factorial(n-contact)*factorial(n+contact), factorial(n)**2)
+            assert scalar[1] == Q(contact**2,n)
             checks += 1
     for n, contact, m in [(4, 2, 2), (6, 5, 3), (9, 6, 2), (12, 8, 1)]:
         w = [1, -3, 2, 1][:m+1]
@@ -304,6 +306,59 @@ def large_degree_controls():
     assert max(map(abs,high_row)) == max(map(abs,w)) == gcd(*w) == 1
     return binary_bound, entire[-1], format_interval(polynomial_interval(w,enclosure(32)),10**5)
 
+
+def many_layer_example():
+    b = [1]
+    for stride in (1,2,4):
+        atom = [1]+[0]*(stride-1)+[-(-1)**stride]
+        b = convolve(b,atom,len(b)+stride)
+        b = convolve(b,atom,len(b)+stride)
+    assert b[0] == 1 and len(b) == 15
+    p = {}
+    for i,c in enumerate(b):
+        for a,w in enumerate((-1,1)):
+            p[2*i,a] = p.get((2*i,a),0)+c*(-1)**i*w
+        p[2,i] = p.get((2,i),0)+c*(-1)**i
+    h = max(map(abs,p.values()))
+    assert [p.get((0,j),0) for j in range(15)] == [-1,1]+[0]*13
+    assert all(not p.get((1,j),0) for j in range(15))
+    assert p[2,14] and all(sum((-1)**i*c for (i,a),c in p.items() if a==j)==b[j]*(-1)**j for j in range(15))
+    count = 7
+    f = f_u(count)
+    powers = [power(f,a,count) for a in range(15)]
+    source = [0]*count
+    for (i,a),c in p.items():
+        col = convolve(y_power_at_u(i,count),powers[a],count)
+        source = [v+c*w for v,w in zip(source,col)]
+    assert source == [0]*6+[Q(1,531441)]
+    rows = len({i for (i,a),c in p.items() if c})
+    return f"Many-row mixed form: bidegree (28,14), {rows} occupied centered rows, true height {h}, W=X-1, P_1=0, first source term u^6/531441."
+
+
+def flat_projection_examples():
+    x = Q(183193,200000)
+    outcomes = []
+    for n, count, m in ((12,8,7),(19,17,6)):
+        f = f_u(count)
+        powers = [power(f,a,count) for a in range(m+1)]
+        tail = [convolve(y_power_at_u(i,count),col,count) for i in range(2,n+1) for col in powers]
+        rows = list(zip(*tail))
+        gram = [[dot(u,v) for v in rows] for u in rows]
+        # Principal submatrix on W=1,X; determinant/trace <= its smaller eigenvalue.
+        first,second = [solve(gram,u) for u in powers[:2]]
+        ca,cb,cc = 1+dot(first,powers[0]),dot(first,powers[1]),1+dot(second,powers[1])
+        second_lower = (ca*cc-cb**2)/(ca+cc)
+        trace = Q(0)
+        for j in range(2,m+1):
+            # X^j-j*x^(j-1)X+(j-1)x^j spans the common kernel at x.
+            col = [u-j*x**(j-1)*v+(j-1)*x**j*w for u,v,w in zip(powers[j],powers[1],powers[0])]
+            trace += dot(col,solve(gram,col))
+        if n == 19:
+            assert 1+trace < Q(111,100)
+        outcomes.append((n,count,m,Q(floor(1000*second_lower),1000),Q(ceil(1000*(1+trace)),1000)))
+    assert outcomes[-1][3] > 133 and outcomes[-1][4] <= Q(111,100)
+    return outcomes
+
 def report():
     lines = [f"Exact scalar Gram and mixed projection checks: {projection_examples()}."]
     lines.append(f"Exact integral closest-coset minima at contact one: {discriminant_examples()}.")
@@ -326,6 +381,10 @@ def report():
     lines.append(f"At the recorded height-one parameters, uniform correction epsilon < 2^({exponent}) < 2^(-2^56).")
     lines.append(f"Genuine height-one form: full X-degree 15, P_1=0, primitive W=X-1, height 1, length 2, endpoint interval {interval}.")
     lines.append(f"Its first nonzero source term is ({first})u^3 and its entire source fiber is nonzero.")
+    lines.extend(inverse_report())
+    lines.append(many_layer_example())
+    for n, count, m, lower, upper in flat_projection_examples():
+        lines.append(f"Zero first centered row n={n}, M={count}, m={m}: second eigenvalue >= {lower}; double-zero rational hyperplane q^2/norm^2 <= {upper}.")
     return "\n".join(lines)+"\n"
 
 

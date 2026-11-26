@@ -81,3 +81,35 @@ A finite example with true bivariate height one is
  P=(X-1)+y^2\{1-X+X^2(1-X^4)(1-X^9)\}.
 \]
 Its positive-leading primitive endpoint is \(X-1\), of degree one, height one and length two, and \(P_1=0\). The full interior degree is 15. Direct expansion in the actual germ gives \(P(u-1,f(u))=(-479/2700)u^3+O(u^4)\). The initial polynomial \(P(-1,X)=X^2(1-X^4)(1-X^9)\) is nonzero, so a common scalar source factor does not explain its contact. The enclosure gives \(-2101/25000<W(G)<-8403/100000\). This finite form illustrates the low centered rows and supplies no unbounded sequence.
+
+## Relative integral height with zero first centered row
+
+The content bounds in [Theorem 7](inverse-layer.md) and [Theorem 8](inverse-branches.md) concern the raw integral coefficient maximum. There is a different exact comparison if one divides by that content. Let \(q_1(W)\) be the minimum real coefficient Euclidean norm with endpoint \(W\), contact \(M\), and the entire first parameter row \(P_1=0\). Assume \(1\le M<n\). For a primitive integer \(W\), its exact value is also
+\[
+ q_1(W)=\min\{\|P\|_2/c:\ P\text{ integral, matched},\ P_0=cW,\ P_1=0,
+                       \ c\in\mathbb Z_{>0}\}.                              \tag{27}
+\]
+Indeed the affine equations are rational and feasible, for example using \((1+y)^M(1-My)W\). The real minimizer is rational. Clearing its denominators attains the right side, and conversely division by \(c\) gives a feasible rational lift. Since \(W\) is primitive, \(c\) equals the endpoint content. A global primitive division of the bivariate form preserves the ratio.
+
+For \(M=o(n)\), \(R=M^2/n\to\infty\), \(1\le m=o(n)\), write \(D(W)=\max(|W(G)|,|W'(G)|)\). Uniformly in the endpoint,
+\[
+ q_1(W)\ge\max(\|w\|_2,e^{R/2-o(R)}D(W)),\qquad
+ q_1(W)\le(1+C_G+o(1))\|w\|_2+e^{R/2+o(R)}D(W).                            \tag{28}
+\]
+For the lower bound use (16), its first Cauchy derivative and \(E'(0)=(\pi/4-G)W'(G)\). The nonzero fixed factor and the derivative's polynomial-in-\(R\) cost can be absorbed in the displayed error.
+
+For the upper bound, the scalar least-norm polynomial \(B_n\) of contact \(M\), constant 1 and degree at most \(n\), has exactly \(B'_n(0)=M^2/n\). In the discrete orthogonal basis \(g_j\) and notation \(Q_j=(n!)^2/((n-j)!(n+j)!)\) of PR #50, one has \(g_j(1)/g_j(0)=1-j(j+1)/n\): in the defining difference at 1 only its last two terms can be nonzero. The signed orthogonal projection for the coefficient of \(y\) therefore gives
+\[
+ B'_n(0)=Q_M^{-1}\sum_{j<M}(1-j(j+1)/n)(Q_j-Q_{j+1})=M^2/n.
+\]
+For the last equality the summand is \(((j+1)^2Q_{j+1}-j^2Q_j)/n\), using \(Q_{j+1}/Q_j=(n-j)/(n+j+1)\). [Scalar orthogonal basis and projection, PR #50](https://github.com/alephnan/CatalanTranscendence/blob/5ea4151ab11796324948e60a2570ac002dc86ffe/approaches/periods/work/PER-proposal-alephnan-20261124-continuation-jets/scalar.md)
+
+Use the interpolator \(S=T_n+D\) from (14). In addition to its norm and constant, it has \(S'(0)=(1-2^{-n})(\pi/4-G)W'(G)+D'(0)\), with \(|D'(0)|\le\|D\|_2\). The matched form
+\[
+ W-S+S(0)B_n+\big(S'(0)- (M^2/n)S(0)\big)y B_{n-1}
+\]
+has endpoint \(W\) and first centered row zero. Here \(B_{n-1}\) has the same contact and norm \(K_{n-1,M}=K_{n,M}(1-M^2/n^2)^{-1/2}\). All residual terms are \(\exp(-c_0n+o(n))\|w\|_2\) for some fixed \(c_0>0\), even after multiplication by \((1+R)K_{n-1,M}\). The displayed construction proves (28).
+
+Consequently the Gram matrix for this constrained rational problem has **two** eigenvalues \(\exp(R+o(R))\) and all others in a fixed bounded interval. The two functionals correspond to \((G^a)_{a=0}^m\) and \((aG^{a-1})_{a=0}^m\), with derivative entry zero at \(a=0\). Their norms are uniformly bounded since \(G<1\), and their first two coordinates form a fixed nonsingular matrix, so the singular values on their span are bounded above and below. On their common orthogonal complement the uniform upper bound in (28) is constant. Min-max gives the claim. For primitive endpoints of degree \(o(R)\) and \(\log\|w\|_2=o(R)\), the relative condition \(\log(H(P)/c)=o(R)\) is therefore attainable exactly when both \(|W(G)|\) and \(|W'(G)|\) are at most \(\exp[-R/2+o(R)]\): (16) gives necessity even with maximum coefficient in place of Euclidean norm, and (27)–(28) give sufficiency. A sequence of such squarefree nonzero integer endpoints would contradict algebraicity by the two resultant estimates. Producing that sequence remains necessary; a large common endpoint content by itself gives no obstruction to this relative-height formulation.
+
+The [replay](replay.py) checks all 36 scalar derivative identities for parameter degrees through eight, and tests the two-direction Gram assertion on two exact finite systems. At \((n,M,m)=(19,17,6)\) its second largest eigenvalue exceeds 133, whereas the squared norm ratio on the whole rational subspace \(W(x)=W'(x)=0\), \(x=183193/200000\), is below 1.11. [Exact output](output.txt)
