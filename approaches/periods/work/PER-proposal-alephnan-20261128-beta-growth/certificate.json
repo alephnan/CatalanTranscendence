@@ -1,0 +1,826 @@
+{
+  "log_bound_binary_precision": 72,
+  "partial_fraction_rows": 10,
+  "cell_checks": 992,
+  "cells_before_coarse_unit_check": 993,
+  "moment_identity_truncations": [
+    {
+      "s": 2,
+      "interval_millionths": [
+        915935,
+        916011
+      ]
+    },
+    {
+      "s": 3,
+      "interval_millionths": [
+        968945,
+        968947
+      ]
+    },
+    {
+      "s": 4,
+      "interval_millionths": [
+        988944,
+        988945
+      ]
+    },
+    {
+      "s": 5,
+      "interval_millionths": [
+        996157,
+        996158
+      ]
+    },
+    {
+      "s": 6,
+      "interval_millionths": [
+        998685,
+        998686
+      ]
+    },
+    {
+      "s": 7,
+      "interval_millionths": [
+        999554,
+        999555
+      ]
+    },
+    {
+      "s": 8,
+      "interval_millionths": [
+        999849,
+        999850
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "n": 1,
+      "denominator_bits": 5,
+      "binomial_bits": 2,
+      "surplus_bits": 9,
+      "adjacent_gcd_bits": 7,
+      "normalized_beta_millionths": {
+        "1": {
+          "adjacent": [
+            2364300,
+            2364301
+          ],
+          "single": [
+            3169019,
+            3169020
+          ]
+        },
+        "2": {
+          "adjacent": [
+            3917952,
+            3917953
+          ],
+          "single": [
+            5929749,
+            5929750
+          ]
+        },
+        "3": {
+          "adjacent": [
+            5721596,
+            5721597
+          ],
+          "single": [
+            9493716,
+            9493717
+          ]
+        },
+        "4": {
+          "adjacent": [
+            8279664,
+            8279665
+          ],
+          "single": [
+            14566531,
+            14566532
+          ]
+        },
+        "5": {
+          "adjacent": [
+            11935162,
+            11935163
+          ],
+          "single": [
+            21758391,
+            21758392
+          ]
+        }
+      }
+    },
+    {
+      "n": 2,
+      "denominator_bits": 13,
+      "binomial_bits": 3,
+      "surplus_bits": 14,
+      "adjacent_gcd_bits": 9,
+      "normalized_beta_millionths": {
+        "1": {
+          "adjacent": [
+            1666050,
+            1666051
+          ],
+          "single": [
+            2490009,
+            2490010
+          ]
+        },
+        "2": {
+          "adjacent": [
+            1461759,
+            1461760
+          ],
+          "single": [
+            2079728,
+            2079729
+          ]
+        },
+        "3": {
+          "adjacent": [
+            1185724,
+            1185725
+          ],
+          "single": [
+            1533332,
+            1533333
+          ]
+        },
+        "4": {
+          "adjacent": [
+            973649,
+            973650
+          ],
+          "single": [
+            1147453,
+            1147454
+          ]
+        },
+        "5": {
+          "adjacent": [
+            800674,
+            800675
+          ],
+          "single": [
+            882144,
+            882145
+          ]
+        }
+      }
+    },
+    {
+      "n": 4,
+      "denominator_bits": 33,
+      "binomial_bits": 7,
+      "surplus_bits": 21,
+      "adjacent_gcd_bits": 13,
+      "normalized_beta_millionths": {
+        "1": {
+          "adjacent": [
+            1339243,
+            1339244
+          ],
+          "single": [
+            2047546,
+            2047547
+          ]
+        },
+        "2": {
+          "adjacent": [
+            977966,
+            977967
+          ],
+          "single": [
+            2483110,
+            2483111
+          ]
+        },
+        "3": {
+          "adjacent": [
+            896002,
+            896003
+          ],
+          "single": [
+            3294827,
+            3294828
+          ]
+        },
+        "4": {
+          "adjacent": [
+            890840,
+            890841
+          ],
+          "single": [
+            4289174,
+            4289175
+          ]
+        },
+        "5": {
+          "adjacent": [
+            887214,
+            887215
+          ],
+          "single": [
+            5400627,
+            5400628
+          ]
+        }
+      }
+    },
+    {
+      "n": 8,
+      "denominator_bits": 83,
+      "binomial_bits": 14,
+      "surplus_bits": 26,
+      "adjacent_gcd_bits": 18,
+      "normalized_beta_millionths": {
+        "1": {
+          "adjacent": [
+            1066310,
+            1066311
+          ],
+          "single": [
+            1385431,
+            1385432
+          ]
+        },
+        "2": {
+          "adjacent": [
+            816372,
+            816373
+          ],
+          "single": [
+            963716,
+            963717
+          ]
+        },
+        "3": {
+          "adjacent": [
+            738358,
+            738359
+          ],
+          "single": [
+            800663,
+            800664
+          ]
+        },
+        "4": {
+          "adjacent": [
+            669910,
+            669911
+          ],
+          "single": [
+            696021,
+            696022
+          ]
+        },
+        "5": {
+          "adjacent": [
+            598484,
+            598485
+          ],
+          "single": [
+            609274,
+            609275
+          ]
+        }
+      }
+    },
+    {
+      "n": 16,
+      "denominator_bits": 178,
+      "binomial_bits": 30,
+      "surplus_bits": 32,
+      "adjacent_gcd_bits": 32,
+      "normalized_beta_millionths": {
+        "1": {
+          "adjacent": [
+            1005260,
+            1005261
+          ],
+          "single": [
+            1005260,
+            1005261
+          ]
+        },
+        "2": {
+          "adjacent": [
+            880888,
+            880889
+          ],
+          "single": [
+            880888,
+            880889
+          ]
+        },
+        "3": {
+          "adjacent": [
+            960318,
+            960319
+          ],
+          "single": [
+            960318,
+            960319
+          ]
+        },
+        "4": {
+          "adjacent": [
+            1025242,
+            1025243
+          ],
+          "single": [
+            1025242,
+            1025243
+          ]
+        },
+        "5": {
+          "adjacent": [
+            1077887,
+            1077888
+          ],
+          "single": [
+            1077887,
+            1077888
+          ]
+        }
+      }
+    },
+    {
+      "n": 32,
+      "denominator_bits": 370,
+      "binomial_bits": 61,
+      "surplus_bits": 58,
+      "adjacent_gcd_bits": 51,
+      "normalized_beta_millionths": {
+        "1": {
+          "adjacent": [
+            879427,
+            879428
+          ],
+          "single": [
+            955362,
+            955363
+          ]
+        },
+        "2": {
+          "adjacent": [
+            791183,
+            791184
+          ],
+          "single": [
+            831473,
+            831474
+          ]
+        },
+        "3": {
+          "adjacent": [
+            842135,
+            842136
+          ],
+          "single": [
+            862060,
+            862061
+          ]
+        },
+        "4": {
+          "adjacent": [
+            873737,
+            873738
+          ],
+          "single": [
+            882650,
+            882651
+          ]
+        },
+        "5": {
+          "adjacent": [
+            890245,
+            890246
+          ],
+          "single": [
+            893988,
+            893989
+          ]
+        }
+      }
+    },
+    {
+      "n": 64,
+      "denominator_bits": 753,
+      "binomial_bits": 125,
+      "surplus_bits": 114,
+      "adjacent_gcd_bits": 87,
+      "normalized_beta_millionths": {
+        "1": {
+          "adjacent": [
+            805485,
+            805486
+          ],
+          "single": [
+            948175,
+            948176
+          ]
+        },
+        "2": {
+          "adjacent": [
+            812249,
+            812250
+          ],
+          "single": [
+            995812,
+            995813
+          ]
+        },
+        "3": {
+          "adjacent": [
+            852468,
+            852469
+          ],
+          "single": [
+            1116434,
+            1116435
+          ]
+        },
+        "4": {
+          "adjacent": [
+            858800,
+            858801
+          ],
+          "single": [
+            1210040,
+            1210041
+          ]
+        },
+        "5": {
+          "adjacent": [
+            850120,
+            850121
+          ],
+          "single": [
+            1290517,
+            1290518
+          ]
+        }
+      }
+    },
+    {
+      "n": 96,
+      "denominator_bits": 1155,
+      "binomial_bits": 188,
+      "surplus_bits": 147,
+      "adjacent_gcd_bits": 141,
+      "normalized_beta_millionths": {
+        "1": {
+          "adjacent": [
+            845653,
+            845654
+          ],
+          "single": [
+            868277,
+            868278
+          ]
+        },
+        "2": {
+          "adjacent": [
+            894361,
+            894362
+          ],
+          "single": [
+            895446,
+            895447
+          ]
+        },
+        "3": {
+          "adjacent": [
+            940102,
+            940103
+          ],
+          "single": [
+            940142,
+            940143
+          ]
+        },
+        "4": {
+          "adjacent": [
+            952285,
+            952286
+          ],
+          "single": [
+            952286,
+            952287
+          ]
+        },
+        "5": {
+          "adjacent": [
+            953663,
+            953664
+          ],
+          "single": [
+            953663,
+            953664
+          ]
+        }
+      }
+    },
+    {
+      "n": 128,
+      "denominator_bits": 1532,
+      "binomial_bits": 252,
+      "surplus_bits": 206,
+      "adjacent_gcd_bits": 191,
+      "normalized_beta_millionths": {
+        "1": {
+          "adjacent": [
+            855809,
+            855810
+          ],
+          "single": [
+            896737,
+            896738
+          ]
+        },
+        "2": {
+          "adjacent": [
+            877466,
+            877467
+          ],
+          "single": [
+            884673,
+            884674
+          ]
+        },
+        "3": {
+          "adjacent": [
+            914977,
+            914978
+          ],
+          "single": [
+            916619,
+            916620
+          ]
+        },
+        "4": {
+          "adjacent": [
+            921487,
+            921488
+          ],
+          "single": [
+            921858,
+            921859
+          ]
+        },
+        "5": {
+          "adjacent": [
+            916443,
+            916444
+          ],
+          "single": [
+            916523,
+            916524
+          ]
+        }
+      }
+    },
+    {
+      "n": 192,
+      "denominator_bits": 2315,
+      "binomial_bits": 380,
+      "surplus_bits": 295,
+      "adjacent_gcd_bits": 268,
+      "normalized_beta_millionths": {
+        "1": {
+          "adjacent": [
+            825678,
+            825679
+          ],
+          "single": [
+            874739,
+            874740
+          ]
+        },
+        "2": {
+          "adjacent": [
+            882627,
+            882628
+          ],
+          "single": [
+            961608,
+            961609
+          ]
+        },
+        "3": {
+          "adjacent": [
+            942174,
+            942175
+          ],
+          "single": [
+            1051129,
+            1051130
+          ]
+        },
+        "4": {
+          "adjacent": [
+            970465,
+            970466
+          ],
+          "single": [
+            1111612,
+            1111613
+          ]
+        },
+        "5": {
+          "adjacent": [
+            986589,
+            986590
+          ],
+          "single": [
+            1161448,
+            1161449
+          ]
+        }
+      }
+    },
+    {
+      "n": 256,
+      "denominator_bits": 3105,
+      "binomial_bits": 508,
+      "surplus_bits": 360,
+      "adjacent_gcd_bits": 355,
+      "normalized_beta_millionths": {
+        "1": {
+          "adjacent": [
+            823500,
+            823501
+          ],
+          "single": [
+            830552,
+            830553
+          ]
+        },
+        "2": {
+          "adjacent": [
+            921187,
+            921188
+          ],
+          "single": [
+            921697,
+            921698
+          ]
+        },
+        "3": {
+          "adjacent": [
+            976505,
+            976506
+          ],
+          "single": [
+            976532,
+            976533
+          ]
+        },
+        "4": {
+          "adjacent": [
+            1000411,
+            1000412
+          ],
+          "single": [
+            1000412,
+            1000413
+          ]
+        },
+        "5": {
+          "adjacent": [
+            1012046,
+            1012047
+          ],
+          "single": [
+            1012046,
+            1012047
+          ]
+        }
+      }
+    },
+    {
+      "n": 384,
+      "denominator_bits": 4644,
+      "binomial_bits": 763,
+      "surplus_bits": 538,
+      "adjacent_gcd_bits": 530,
+      "normalized_beta_millionths": {
+        "1": {
+          "adjacent": [
+            821733,
+            821734
+          ],
+          "single": [
+            829485,
+            829486
+          ]
+        },
+        "2": {
+          "adjacent": [
+            900195,
+            900196
+          ],
+          "single": [
+            900276,
+            900277
+          ]
+        },
+        "3": {
+          "adjacent": [
+            950223,
+            950224
+          ],
+          "single": [
+            950224,
+            950225
+          ]
+        },
+        "4": {
+          "adjacent": [
+            968585,
+            968586
+          ],
+          "single": [
+            968585,
+            968586
+          ]
+        },
+        "5": {
+          "adjacent": [
+            973935,
+            973936
+          ],
+          "single": [
+            973935,
+            973936
+          ]
+        }
+      }
+    },
+    {
+      "n": 512,
+      "denominator_bits": 6242,
+      "binomial_bits": 1019,
+      "surplus_bits": 666,
+      "adjacent_gcd_bits": 644,
+      "normalized_beta_millionths": {
+        "1": {
+          "adjacent": [
+            780446,
+            780447
+          ],
+          "single": [
+            795585,
+            795586
+          ]
+        },
+        "2": {
+          "adjacent": [
+            885722,
+            885723
+          ],
+          "single": [
+            891570,
+            891571
+          ]
+        },
+        "3": {
+          "adjacent": [
+            946839,
+            946840
+          ],
+          "single": [
+            949306,
+            949307
+          ]
+        },
+        "4": {
+          "adjacent": [
+            974097,
+            974098
+          ],
+          "single": [
+            975108,
+            975109
+          ]
+        },
+        "5": {
+          "adjacent": [
+            987402,
+            987403
+          ],
+          "single": [
+            987808,
+            987809
+          ]
+        }
+      }
+    }
+  ]
+}
