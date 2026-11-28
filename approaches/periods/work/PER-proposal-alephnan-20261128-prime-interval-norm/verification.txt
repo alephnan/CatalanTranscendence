@@ -1,0 +1,39 @@
+Environment: Windows, CPython 3.12.2, Git 2.46.0.windows.1. Python standard library only.
+Base: 9563b902a69e74bb37496c33d32a129ca894df1f.
+
+python -B scripts/verify.py
+16 tests passed.
+tested=3617 certified_nonzero=3617 unresolved=0
+Saved ENC-0002 certificate: exact text match (line endings normalized)
+Local Markdown file links: 1674 resolved
+PASS: baseline replay and local file links; no new theorem or formal build certified.
+
+python -B approaches/periods/work/PER-proposal-alephnan-20261128-prime-interval-norm/replay.py
+10 valuation and unit choices in two number fields, rational primes <= 6000
+Moving quadratic support primes: [7, 23, 47, 79, 167]
+410 completely split base-prime cases: {'all_radicals_split': 69, 'some_radicals_split': 26, 'none_split': 315}
+13 exact reductions to one in the open interval (29, 89)
+Split fifth-power control primes: [31, 41, 71]
+9 nonzero formal prime-log coefficients in the triangular-weight identity
+Saved certificate matches exactly.
+
+Predecessor replay in the separate checkout for #93:
+python -B approaches/periods/work/PER-proposal-alephnan-20261128-triangle-growth/replay.py
+73 raw moments checked against the linear-logarithm denominator
+7 positive-leading primitive pencils with positive rational G enclosures
+28 exact quadratic norms matched Sylvester resultants
+8 prime/order cases and 32 exact linear-remainder valuations
+Saved certificate matches exactly.
+
+The published #93 commit 1b39a47843a64d5423d5b90a446bda2eaa508560 and the
+local authored commit 10a737987ea3f21b434cd2ee11ba5f487b533598 had identical
+Git blob hashes for all five result files. The predecessor replay used those files.
+
+Predecessor replay in the separate checkout for #97:
+python -B approaches/periods/work/PER-proposal-alephnan-20261128-conjugate-units/replay.py
+4 primitive pencils, 25 signed field norms, 350 lifted conjugate quotients, 12 cubic unit orders
+
+All five local result files had the same Git blob hashes as their counterparts at
+published #97 commit 80fc10a26350f2c8992783633b6fcfb7a909aee0.
+
+All computations are author checks. Asymptotic statements use the mathematical proofs.

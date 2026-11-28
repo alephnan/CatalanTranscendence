@@ -1,0 +1,629 @@
+{
+  "cutoff": 5,
+  "fields": [
+    "Q(sqrt(2))",
+    "Q(cuberoot(2))"
+  ],
+  "interval_example": {
+    "A": 41279316683965222776973,
+    "absolute_norm_of_denominator": 3407963971790179191701115898580610939398085457,
+    "fifth_power_witnesses": [
+      31,
+      41,
+      71
+    ],
+    "inert": [
+      37,
+      43,
+      53,
+      59,
+      61,
+      67,
+      83
+    ],
+    "open_interval": [
+      29,
+      89
+    ],
+    "primes": [
+      31,
+      37,
+      41,
+      43,
+      47,
+      53,
+      59,
+      61,
+      67,
+      71,
+      73,
+      79,
+      83
+    ],
+    "split": [
+      31,
+      41,
+      47,
+      71,
+      73,
+      79
+    ]
+  },
+  "moving_classes": [
+    {
+      "all_conjugates_one": 0,
+      "counts": {
+        "all_radicals_split": 18,
+        "none_split": 75,
+        "some_radicals_split": 0
+      },
+      "degree": 2,
+      "ell": 5,
+      "first": {
+        "all_radicals_split": {
+          "p": 71,
+          "roots": [
+            12,
+            59
+          ],
+          "split": [
+            true,
+            true
+          ],
+          "values": [
+            26,
+            41
+          ]
+        },
+        "none_split": {
+          "p": 31,
+          "roots": [
+            8,
+            23
+          ],
+          "split": [
+            false,
+            false
+          ],
+          "values": [
+            14,
+            20
+          ]
+        }
+      },
+      "g": 1,
+      "quadratic_shift": 3,
+      "rational_support": [
+        7
+      ],
+      "unit_power": 1
+    },
+    {
+      "all_conjugates_one": 0,
+      "counts": {
+        "all_radicals_split": 23,
+        "none_split": 70,
+        "some_radicals_split": 0
+      },
+      "degree": 2,
+      "ell": 5,
+      "first": {
+        "all_radicals_split": {
+          "p": 31,
+          "roots": [
+            8,
+            23
+          ],
+          "split": [
+            true,
+            true
+          ],
+          "values": [
+            25,
+            5
+          ]
+        },
+        "none_split": {
+          "p": 41,
+          "roots": [
+            17,
+            24
+          ],
+          "split": [
+            false,
+            false
+          ],
+          "values": [
+            4,
+            31
+          ]
+        }
+      },
+      "g": 6,
+      "quadratic_shift": 5,
+      "rational_support": [
+        23
+      ],
+      "unit_power": -5
+    },
+    {
+      "all_conjugates_one": 1,
+      "counts": {
+        "all_radicals_split": 10,
+        "none_split": 53,
+        "some_radicals_split": 0
+      },
+      "degree": 2,
+      "ell": 7,
+      "first": {
+        "all_radicals_split": {
+          "p": 337,
+          "roots": [
+            26,
+            311
+          ],
+          "split": [
+            true,
+            true
+          ],
+          "values": [
+            148,
+            189
+          ]
+        },
+        "none_split": {
+          "p": 71,
+          "roots": [
+            12,
+            59
+          ],
+          "split": [
+            false,
+            false
+          ],
+          "values": [
+            27,
+            50
+          ]
+        }
+      },
+      "g": 30,
+      "quadratic_shift": 7,
+      "rational_support": [
+        47
+      ],
+      "unit_power": 11
+    },
+    {
+      "all_conjugates_one": 1,
+      "counts": {
+        "all_radicals_split": 9,
+        "none_split": 29,
+        "some_radicals_split": 0
+      },
+      "degree": 2,
+      "ell": 11,
+      "first": {
+        "all_radicals_split": {
+          "p": 23,
+          "roots": [
+            5,
+            18
+          ],
+          "split": [
+            true,
+            true
+          ],
+          "values": [
+            1,
+            1
+          ]
+        },
+        "none_split": {
+          "p": 199,
+          "roots": [
+            20,
+            179
+          ],
+          "split": [
+            false,
+            false
+          ],
+          "values": [
+            9,
+            177
+          ]
+        }
+      },
+      "g": 210,
+      "quadratic_shift": 9,
+      "rational_support": [
+        79
+      ],
+      "unit_power": -13
+    },
+    {
+      "all_conjugates_one": 0,
+      "counts": {
+        "all_radicals_split": 2,
+        "none_split": 29,
+        "some_radicals_split": 0
+      },
+      "degree": 2,
+      "ell": 13,
+      "first": {
+        "all_radicals_split": {
+          "p": 2393,
+          "roots": [
+            1172,
+            1221
+          ],
+          "split": [
+            true,
+            true
+          ],
+          "values": [
+            1962,
+            2021
+          ]
+        },
+        "none_split": {
+          "p": 79,
+          "roots": [
+            9,
+            70
+          ],
+          "split": [
+            false,
+            false
+          ],
+          "values": [
+            8,
+            10
+          ]
+        }
+      },
+      "g": 2310,
+      "quadratic_shift": 13,
+      "rational_support": [
+        167
+      ],
+      "unit_power": 17
+    },
+    {
+      "all_conjugates_one": 0,
+      "counts": {
+        "all_radicals_split": 0,
+        "none_split": 14,
+        "some_radicals_split": 14
+      },
+      "degree": 3,
+      "ell": 5,
+      "first": {
+        "none_split": {
+          "p": 31,
+          "roots": [
+            4,
+            7,
+            20
+          ],
+          "split": [
+            false,
+            false,
+            false
+          ],
+          "values": [
+            19,
+            20,
+            23
+          ]
+        },
+        "some_radicals_split": {
+          "p": 601,
+          "roots": [
+            54,
+            94,
+            453
+          ],
+          "split": [
+            false,
+            true,
+            true
+          ],
+          "values": [
+            143,
+            273,
+            185
+          ]
+        }
+      },
+      "g": 1,
+      "quadratic_shift": null,
+      "rational_support": [
+        2
+      ],
+      "unit_power": 1
+    },
+    {
+      "all_conjugates_one": 0,
+      "counts": {
+        "all_radicals_split": 7,
+        "none_split": 21,
+        "some_radicals_split": 0
+      },
+      "degree": 3,
+      "ell": 5,
+      "first": {
+        "all_radicals_split": {
+          "p": 2731,
+          "roots": [
+            512,
+            540,
+            1679
+          ],
+          "split": [
+            true,
+            true,
+            true
+          ],
+          "values": [
+            1788,
+            459,
+            2574
+          ]
+        },
+        "none_split": {
+          "p": 31,
+          "roots": [
+            4,
+            7,
+            20
+          ],
+          "split": [
+            false,
+            false,
+            false
+          ],
+          "values": [
+            7,
+            7,
+            24
+          ]
+        }
+      },
+      "g": 6,
+      "quadratic_shift": null,
+      "rational_support": [
+        2
+      ],
+      "unit_power": -5
+    },
+    {
+      "all_conjugates_one": 0,
+      "counts": {
+        "all_radicals_split": 0,
+        "none_split": 9,
+        "some_radicals_split": 9
+      },
+      "degree": 3,
+      "ell": 7,
+      "first": {
+        "none_split": {
+          "p": 127,
+          "roots": [
+            32,
+            100,
+            122
+          ],
+          "split": [
+            false,
+            false,
+            false
+          ],
+          "values": [
+            55,
+            78,
+            109
+          ]
+        },
+        "some_radicals_split": {
+          "p": 43,
+          "roots": [
+            20,
+            32,
+            34
+          ],
+          "split": [
+            false,
+            true,
+            false
+          ],
+          "values": [
+            17,
+            7,
+            9
+          ]
+        }
+      },
+      "g": 30,
+      "quadratic_shift": null,
+      "rational_support": [
+        2
+      ],
+      "unit_power": 11
+    },
+    {
+      "all_conjugates_one": 0,
+      "counts": {
+        "all_radicals_split": 0,
+        "none_split": 9,
+        "some_radicals_split": 1
+      },
+      "degree": 3,
+      "ell": 11,
+      "first": {
+        "none_split": {
+          "p": 397,
+          "roots": [
+            53,
+            130,
+            214
+          ],
+          "split": [
+            false,
+            false,
+            false
+          ],
+          "values": [
+            77,
+            9,
+            325
+          ]
+        },
+        "some_radicals_split": {
+          "p": 5413,
+          "roots": [
+            1039,
+            4693,
+            5094
+          ],
+          "split": [
+            false,
+            false,
+            true
+          ],
+          "values": [
+            3217,
+            975,
+            3419
+          ]
+        }
+      },
+      "g": 210,
+      "quadratic_shift": null,
+      "rational_support": [
+        2
+      ],
+      "unit_power": -13
+    },
+    {
+      "all_conjugates_one": 0,
+      "counts": {
+        "all_radicals_split": 0,
+        "none_split": 6,
+        "some_radicals_split": 2
+      },
+      "degree": 3,
+      "ell": 13,
+      "first": {
+        "none_split": {
+          "p": 157,
+          "roots": [
+            62,
+            116,
+            136
+          ],
+          "split": [
+            false,
+            false,
+            false
+          ],
+          "values": [
+            43,
+            106,
+            53
+          ]
+        },
+        "some_radicals_split": {
+          "p": 1093,
+          "roots": [
+            206,
+            385,
+            502
+          ],
+          "split": [
+            true,
+            false,
+            false
+          ],
+          "values": [
+            9,
+            968,
+            335
+          ]
+        }
+      },
+      "g": 2310,
+      "quadratic_shift": null,
+      "rational_support": [
+        2
+      ],
+      "unit_power": 17
+    }
+  ],
+  "prime_limit": 6000,
+  "triangular_weight": {
+    "endpoints": [
+      29,
+      59,
+      89
+    ],
+    "formal_log_terms": [
+      {
+        "higher_powers": 28,
+        "p": 2,
+        "split_first_power": 0,
+        "weighted": 28
+      },
+      {
+        "higher_powers": 16,
+        "p": 3,
+        "split_first_power": 0,
+        "weighted": 16
+      },
+      {
+        "higher_powers": 40,
+        "p": 7,
+        "split_first_power": 0,
+        "weighted": 40
+      },
+      {
+        "higher_powers": 0,
+        "p": 31,
+        "split_first_power": 4,
+        "weighted": 4
+      },
+      {
+        "higher_powers": 0,
+        "p": 41,
+        "split_first_power": 24,
+        "weighted": 24
+      },
+      {
+        "higher_powers": 0,
+        "p": 47,
+        "split_first_power": 36,
+        "weighted": 36
+      },
+      {
+        "higher_powers": 0,
+        "p": 71,
+        "split_first_power": 36,
+        "weighted": 36
+      },
+      {
+        "higher_powers": 0,
+        "p": 73,
+        "split_first_power": 32,
+        "weighted": 32
+      },
+      {
+        "higher_powers": 0,
+        "p": 79,
+        "split_first_power": 20,
+        "weighted": 20
+      }
+    ],
+    "main_term_area": 900
+  }
+}
