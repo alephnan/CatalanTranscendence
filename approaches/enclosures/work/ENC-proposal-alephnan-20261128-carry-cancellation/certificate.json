@@ -1,0 +1,270 @@
+{
+  "displacements": {
+    "rectangles": 408,
+    "cleared_summands": 5388,
+    "nontrivial_common_factors": 276,
+    "independent_bottom_paths": 12,
+    "largest_sample_n_k_h_d_common_original_bits_reduced_bits": [
+      1,
+      0,
+      19,
+      17,
+      53224114306208555129150390625,
+      623,
+      527
+    ]
+  },
+  "loss_charges": {
+    "counts": {
+      "base_primes": 3222,
+      "protected": 715,
+      "carry": 2492,
+      "boundary_removed": 15,
+      "coarse_zero_removed": 0,
+      "protected_losses": 44,
+      "carry_losses": 2685,
+      "shared_carry_losses": 8677,
+      "cell_changes": 10051,
+      "surpluses": 3219,
+      "weighted_charge_comparisons": 3207
+    },
+    "shared_carry_loss_examples_n_k_offsets_p": [
+      [
+        12,
+        0,
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          6
+        ],
+        29
+      ],
+      [
+        15,
+        0,
+        [
+          4,
+          0
+        ],
+        [
+          7,
+          0
+        ],
+        19
+      ],
+      [
+        15,
+        0,
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          5
+        ],
+        31
+      ],
+      [
+        18,
+        0,
+        [
+          7,
+          0
+        ],
+        [
+          9,
+          0
+        ],
+        23
+      ],
+      [
+        18,
+        0,
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          12
+        ],
+        37
+      ],
+      [
+        18,
+        0,
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          6
+        ],
+        41
+      ]
+    ]
+  },
+  "full_rate": {
+    "0": {
+      "period": 1,
+      "periods": 1024,
+      "periodic_harmonic_modulus": 4,
+      "harmonic_prefix_checks": 4,
+      "positive_z_intervals": [
+        [
+          "3/4",
+          "1"
+        ]
+      ],
+      "Lambda_times_10_to_6_outward": [
+        8508401,
+        8509378
+      ]
+    },
+    "5/7": {
+      "period": 7,
+      "periods": 1024,
+      "periodic_harmonic_modulus": 1330,
+      "harmonic_prefix_checks": 4,
+      "positive_z_intervals": [
+        [
+          "21/38",
+          "7/10"
+        ],
+        [
+          "35/38",
+          "1"
+        ],
+        [
+          "63/38",
+          "2"
+        ],
+        [
+          "105/38",
+          "3"
+        ],
+        [
+          "147/38",
+          "4"
+        ],
+        [
+          "175/38",
+          "49/10"
+        ],
+        [
+          "189/38",
+          "5"
+        ],
+        [
+          "217/38",
+          "6"
+        ],
+        [
+          "259/38",
+          "7"
+        ]
+      ],
+      "Lambda_times_10_to_6_outward": [
+        11524524,
+        11524666
+      ]
+    },
+    "1": {
+      "period": 1,
+      "periods": 1024,
+      "periodic_harmonic_modulus": 6,
+      "harmonic_prefix_checks": 4,
+      "positive_z_intervals": [
+        [
+          "5/6",
+          "1"
+        ]
+      ],
+      "Lambda_times_10_to_6_outward": [
+        12313351,
+        12314328
+      ]
+    },
+    "2": {
+      "period": 1,
+      "periods": 1024,
+      "periodic_harmonic_modulus": 8,
+      "harmonic_prefix_checks": 4,
+      "positive_z_intervals": [
+        [
+          "5/8",
+          "3/4"
+        ],
+        [
+          "7/8",
+          "1"
+        ]
+      ],
+      "Lambda_times_10_to_6_outward": [
+        16593405,
+        16594382
+      ]
+    }
+  },
+  "primitive_samples": [
+    {
+      "n": 7,
+      "q_bits": 99,
+      "q_5n_bits": 541,
+      "product_bits": 640,
+      "old_cutoff_bits": 151,
+      "higher_cutoff_bits": 156,
+      "below_larger_cutoff": false
+    },
+    {
+      "n": 14,
+      "q_bits": 206,
+      "q_5n_bits": 1146,
+      "product_bits": 1352,
+      "old_cutoff_bits": 302,
+      "higher_cutoff_bits": 311,
+      "below_larger_cutoff": false
+    },
+    {
+      "n": 28,
+      "q_bits": 448,
+      "q_5n_bits": 2260,
+      "product_bits": 2707,
+      "old_cutoff_bits": 604,
+      "higher_cutoff_bits": 622,
+      "below_larger_cutoff": false
+    },
+    {
+      "n": 56,
+      "q_bits": 889,
+      "q_5n_bits": 4619,
+      "product_bits": 5507,
+      "old_cutoff_bits": 1207,
+      "higher_cutoff_bits": 1244,
+      "below_larger_cutoff": false
+    },
+    {
+      "n": 112,
+      "q_bits": 1830,
+      "q_5n_bits": 9280,
+      "product_bits": 11110,
+      "old_cutoff_bits": 2413,
+      "higher_cutoff_bits": 2488,
+      "below_larger_cutoff": false
+    },
+    {
+      "n": 192,
+      "q_bits": 3174,
+      "q_5n_bits": 15913,
+      "product_bits": 19087,
+      "old_cutoff_bits": 4136,
+      "higher_cutoff_bits": 4264,
+      "below_larger_cutoff": false
+    }
+  ]
+}
