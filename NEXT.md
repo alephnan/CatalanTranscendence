@@ -2,7 +2,11 @@
 
 ## Choose an independent research assignment
 
-The [research paths](docs/research-paths/README.md) give five bounded questions, each with a source, a first calculation, a stopping rule and its own proposed write scope. Start with the [prime-index determinant](docs/research-paths/conjugate.md) for an attempt at exact degree two, or the [lattice certificate](docs/research-paths/lattice.md) for a finite result. The [base-4096 assignment](docs/research-paths/ridout.md) tests a criterion that can reach every degree.
+The [research paths](docs/research-paths/README.md) list the current arithmetic questions and the exact constructions retired from the active queue. The leading all-degree target is the primitive height of the shifted Hermite–Padé polynomials. If $\liminf_n n^{-1}\log\|P_n\|_1<2.021066022494\ldots$, the real $G$ is transcendental. The inequality remains open. [Exact analytic rate and all-degree implication, PR #95](https://github.com/alephnan/CatalanTranscendence/pull/95)
+
+The positive Euler construction reduces another all-degree test to the common divisor of two explicitly rounded integers. The Wilf–Zeilberger test asks whether a product of two reduced denominators at slope \(5/7\) drops below the stated cutoff infinitely often. Only \(O(\log X)\) indices through \(X\) can reach it. The first remaining question is the existence of those sparse indices. [Euler gcd, #107](https://github.com/alephnan/CatalanTranscendence/pull/107) · [Denominator test, #106](https://github.com/alephnan/CatalanTranscendence/pull/106) · [Frequency bound, #108](https://github.com/alephnan/CatalanTranscendence/pull/108)
+
+The same construction at slope zero recovers \(G\) unconditionally from the prime factors cancelled in two consecutive rational approximants. Its proof identifies the limiting prime distribution and the rate of convergence. The arithmetic nature of the resulting growth base \(e^G\) remains open. The prime-index Litsey pencil separately targets exact degree two. [Adjacent denominators, #110](https://github.com/alephnan/CatalanTranscendence/pull/110) · [Prime-index pencil, #94](https://github.com/alephnan/CatalanTranscendence/pull/94)
 
 ## Historical DET-0003 prompt · A second positive quadratic determinant
 

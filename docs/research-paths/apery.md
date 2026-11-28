@@ -1,5 +1,10 @@
 # Look for a rational slow solution in an Apéry recurrence
 
+**Archived assignment.** The signed surviving term and radius criterion have been computed. Every nonzero fixed combination of the stated same-index shifts retains a fourth prime power in the quadratic case. Keep the radius question and changes to the coefficient construction that escape this theorem. [Asymptotic, exact odd denominators and shift dichotomy](../../approaches/periods/work/PER-proposal-alephnan-20261123-apery-square/README.md)
+
+<details>
+<summary>Original research assignment</summary>
+
 **Question.** What would a quadratic relation at $G$ force the coefficients of a rational generating function to do? Compute the leading term that survives cancellation, then test whether its generating function could be rational. Use `approaches/periods/work/PER-proposal-<handle>-<date>-apery-square/`. This task starts directly from Zudilin's conductor-four recurrence.
 
 **Source statement checked.** Use the rational solutions $u_n,v_n$ in Zudilin, v3, (2)–(4), Theorem 1, with $(u_0,u_1)=(1,7/4)$ and $(v_0,v_1)=(0,13/8)$. For $r_n=u_nG-v_n$ and $\lambda=((1+\sqrt5)/2)^5$, the source gives $u_n^{1/n}\to\lambda$ and $|r_n|^{1/n}\to\lambda^{-1}$. This normalization matters. Equations (5) give common-denominator bounds. [Zudilin, arXiv:math/0201024v3](https://arxiv.org/pdf/math/0201024v3) · [Companion paper, v1, section 1 and Theorem 1](https://arxiv.org/pdf/math/0210423v1)
@@ -19,3 +24,5 @@ $$
 The first new terms are $u_2=649/64$ and $v_2=10699/1152$. Next write $G-v_n/u_n$ as the sum of $W_k/(u_ku_{k+1})$ for $k\ge n$. Prove the ratio limit $u_{n+1}/u_n\to\lambda$ from the recurrence or an applicable ratio theorem, and justify the interchange of limit and the resulting alternating tail using a uniform geometric majorant. Derive the signed asymptotic for $u_n r_n/W_n$.
 
 **Success or stopping rule.** Under the quadratic hypothesis, establish or refute $s_n\sim K(P)(-1)^n/n^2$ with an explicit nonzero constant. If it holds, explain why the rational-coefficient series of radius one with these decaying coefficients cannot be a rational function, by examining the contributions of boundary poles. If the ratio or majorant fails, record the precise failed estimate. An arithmetic theorem that *forces* rationality for this specific series would still be needed for a contradiction. Calegari, Dimitrov and Tang already quantified the denominator problem for the original linear families in Remark 11.1.17. Any proposed use of their holonomy bound on the squared recurrence must verify its own denominator type and continuation domain. [CDT, Remark 11.1.17 and Theorem 2.7.10](https://math.berkeley.edu/~ytang/L2chi.pdf)
+
+</details>
