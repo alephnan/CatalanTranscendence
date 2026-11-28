@@ -1,0 +1,31 @@
+Environment: Windows, CPython 3.12.2, Git 2.46.0.windows.1. Standard library only.
+Result directory: approaches/periods/work/PER-proposal-alephnan-20261128-triangle-growth/
+Submission base: 9563b902a69e74bb37496c33d32a129ca894df1f.
+
+python -B scripts/verify.py
+16 tests passed.
+tested=3617 certified_nonzero=3617 unresolved=0
+Saved ENC-0002 certificate: exact text match (line endings normalized)
+Local Markdown file links: 1670 resolved
+PASS: baseline replay and local file links; no new theorem or formal build certified.
+
+python -B approaches/periods/work/PER-proposal-alephnan-20261128-triangle-growth/replay.py
+73 raw moments checked against the linear-logarithm denominator
+7 positive-leading primitive pencils with positive rational G enclosures
+28 exact quadratic norms matched Sylvester resultants
+8 prime/order cases and 32 exact linear-remainder valuations
+Saved certificate matches exactly.
+
+At b441884d4bcfa520e344fdad63728950203e37c5 in the separate #89 checkout:
+python -B approaches/periods/work/PER-proposal-alephnan-20261127-triangle-spectrum/replay.py
+Matched 10 primitive pencils, 3 density moments, 5778 prime cases, 756 localization checks and 7 rate endpoints.
+
+At b37bf00c268ed0632f40b730d34f0919257468bf in the separate #90 checkout:
+python -B approaches/periods/work/PER-proposal-alephnan-20261128-triangle-rounding/arithmetic_replay.py
+12 primitive polynomials and enclosures, 36 off-grid checks, 22 exact prime valuations and scaled residues.
+24 signed quadratic resultants and norms.
+12288 unit reductions, 466 order-divisibility hits.
+Nonunit witnesses (j mod 3, p): [(0, 73), (1, 31), (2, 31)]
+Arithmetic certificate matches exactly.
+
+All listed checks are author checks. The infinite claims use the proofs and pinned inputs.
