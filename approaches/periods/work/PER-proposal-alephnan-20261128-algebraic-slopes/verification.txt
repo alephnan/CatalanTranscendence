@@ -1,0 +1,30 @@
+Environment: Windows, CPython 3.12.2; optional symbolic regeneration with SymPy 1.13.3.
+Submission base: 9563b902a69e74bb37496c33d32a129ca894df1f.
+
+python -B scripts/verify.py
+16 tests passed.
+tested=3617 certified_nonzero=3617 unresolved=0
+Saved ENC-0002 certificate: exact text match (line endings normalized)
+Local Markdown file links: 1671 resolved
+PASS: baseline replay and local file links; no new theorem or formal build certified.
+
+python -B approaches/periods/work/PER-proposal-alephnan-20261128-algebraic-slopes/replay.py
+397 exact rational evaluations matched the invariant (degree bound after clearing: 396).
+Finite-field gcd degrees over F_11: [0, 0, 0, 0]
+12 conics matched the sign and coefficient convention.
+
+python -B approaches/periods/work/PER-proposal-alephnan-20261128-algebraic-slopes/conic_check.py
+Inverse-jet numerator and denominator degrees: [(4, 2), (12, 10), (17, 15), (28, 26), (33, 31)]
+Degree-51 conic invariant generated symbolically; denominator and integral coefficients matched.
+
+At b37bf00c268ed0632f40b730d34f0919257468bf in the separate #90 checkout:
+python -B approaches/periods/work/PER-proposal-alephnan-20261128-triangle-rounding/rounding_recheck.py
+855 exact centered moments (orders 0 through 8).
+450 Taylor coefficient comparisons through order 3.
+13 positive integer coefficients recovered exactly.
+
+At b441884d4bcfa520e344fdad63728950203e37c5 in the separate #89 checkout:
+python -B approaches/periods/work/PER-proposal-alephnan-20261127-triangle-spectrum/replay.py
+Matched 10 primitive pencils, 3 density moments, 5778 prime cases, 756 localization checks and 7 rate endpoints.
+
+The finite-field and rational-function checks concern the explicit obstruction. The integral-points argument is a mathematical proof using Siegel's theorem. All computations here are author checks.
