@@ -1,0 +1,244 @@
+{
+  "operator_identity_points": 100,
+  "determinant_at_1": "-71/3704400000",
+  "original_series_checked_through": 36,
+  "pole_witnesses": [
+    {
+      "m": 16,
+      "odd_primes": 12,
+      "largest_witness_index": 34460
+    },
+    {
+      "m": 32,
+      "odd_primes": 20,
+      "largest_witness_index": 194508
+    },
+    {
+      "m": 67,
+      "odd_primes": 33,
+      "largest_witness_index": 1342809
+    },
+    {
+      "m": 128,
+      "odd_primes": 55,
+      "largest_witness_index": 21523360
+    },
+    {
+      "m": 647,
+      "odd_primes": 212,
+      "largest_witness_index": 1441277700240
+    }
+  ],
+  "centroid_drift_pairs": 511,
+  "rounding": "floor(x+1/2)",
+  "polynomial_order": "ascending, positive leading coefficient",
+  "G_enclosure_terms": "2*m+36",
+  "centroids": [
+    {
+      "m": 8,
+      "u": 1632515,
+      "v": 1495321,
+      "gcd": 1,
+      "primitive_polynomial": [
+        -1495321,
+        1632515
+      ],
+      "degree": 1,
+      "height": 1632515,
+      "l1_norm": 3127836,
+      "qG_minus_p_interval": [
+        "55129749/8388608",
+        "110259499/16777216"
+      ],
+      "strictly_inside_raw_triangle": false
+    },
+    {
+      "m": 16,
+      "u": 4259851724,
+      "v": 3901877543,
+      "gcd": 1,
+      "primitive_polynomial": [
+        -3901877543,
+        4259851724
+      ],
+      "degree": 1,
+      "height": 4259851724,
+      "l1_norm": 8161729267,
+      "qG_minus_p_interval": [
+        "1216021185/16777216",
+        "608010593/8388608"
+      ],
+      "strictly_inside_raw_triangle": true
+    },
+    {
+      "m": 32,
+      "u": 2988969854461819,
+      "v": 2737793548719435,
+      "gcd": 1,
+      "primitive_polynomial": [
+        -2737793548719435,
+        2988969854461819
+      ],
+      "degree": 1,
+      "height": 2988969854461819,
+      "l1_norm": 5726763403181254,
+      "qG_minus_p_interval": [
+        "4033949811/8388608",
+        "8067899623/16777216"
+      ],
+      "strictly_inside_raw_triangle": true
+    },
+    {
+      "m": 64,
+      "u": 141171622887951119780057830,
+      "v": 129308349439524438834165852,
+      "gcd": 2,
+      "primitive_polynomial": [
+        -64654174719762219417082926,
+        70585811443975559890028915
+      ],
+      "degree": 1,
+      "height": 70585811443975559890028915,
+      "l1_norm": 135239986163737779307111841,
+      "qG_minus_p_interval": [
+        "21703377905/16777216",
+        "10851688953/8388608"
+      ],
+      "strictly_inside_raw_triangle": true
+    },
+    {
+      "m": 128,
+      "u": 29040769041851305241056777304537888669671182868,
+      "v": 26600345270782718150824994368785831674738074337,
+      "gcd": 1,
+      "primitive_polynomial": [
+        -26600345270782718150824994368785831674738074337,
+        29040769041851305241056777304537888669671182868
+      ],
+      "degree": 1,
+      "height": 29040769041851305241056777304537888669671182868,
+      "l1_norm": 55641114312634023391881771673323720344409257205,
+      "qG_minus_p_interval": [
+        "104101459681/8388608",
+        "208202919363/16777216"
+      ],
+      "strictly_inside_raw_triangle": true
+    },
+    {
+      "m": 192,
+      "u": 2203661591655355374603130748346891410544959520446727595008999168036,
+      "v": 2018478199166113765766271137757222290006403169193474005069493895126,
+      "gcd": 6,
+      "primitive_polynomial": [
+        -336413033194352294294378522959537048334400528198912334178248982521,
+        367276931942559229100521791391148568424159920074454599168166528006
+      ],
+      "degree": 1,
+      "height": 367276931942559229100521791391148568424159920074454599168166528006,
+      "l1_norm": 703689965136911523394900314350685616758560448273366933346415510527,
+      "qG_minus_p_interval": [
+        "84016806743/16777216",
+        "10502100843/2097152"
+      ],
+      "strictly_inside_raw_triangle": true
+    }
+  ],
+  "tangent_pairs": [
+    {
+      "m": 16,
+      "u": 26624073274,
+      "v": 24386734643,
+      "gcd": 1,
+      "primitive_polynomial": [
+        -24386734643,
+        26624073274
+      ],
+      "degree": 1,
+      "height": 26624073274,
+      "l1_norm": 51010807917,
+      "qG_minus_p_interval": [
+        "3798673983/8388608",
+        "7597347967/16777216"
+      ],
+      "strictly_inside_raw_triangle": true
+    },
+    {
+      "m": 32,
+      "u": 9340530795193184,
+      "v": 8555604839748233,
+      "gcd": 1,
+      "primitive_polynomial": [
+        -8555604839748233,
+        9340530795193184
+      ],
+      "degree": 1,
+      "height": 9340530795193184,
+      "l1_norm": 17896135634941417,
+      "qG_minus_p_interval": [
+        "6307373059/4194304",
+        "25229492237/16777216"
+      ],
+      "strictly_inside_raw_triangle": true
+    },
+    {
+      "m": 64,
+      "u": 220580660762423624656340360,
+      "v": 202044295999256935678384144,
+      "gcd": 8,
+      "primitive_polynomial": [
+        -25255536999907116959798018,
+        27572582595302953082042545
+      ],
+      "degree": 1,
+      "height": 27572582595302953082042545,
+      "l1_norm": 52828119595210070041840563,
+      "qG_minus_p_interval": [
+        "1059819785/2097152",
+        "8478558281/16777216"
+      ],
+      "strictly_inside_raw_triangle": true
+    }
+  ],
+  "positive_realizations": [
+    {
+      "m": 16,
+      "N": 64,
+      "rounding_profile": "centroid",
+      "nontrivial_cyclic_steps": 85,
+      "positive_support_size": 48,
+      "mass_bit_length": 279,
+      "weight_sha256": "b2a5272ea6db0a0daae78ff97be84021725586c0649bc357696f93e89b7a0506",
+      "exact_coordinates_verified": true
+    },
+    {
+      "m": 16,
+      "N": 64,
+      "rounding_profile": "tangent",
+      "nontrivial_cyclic_steps": 85,
+      "positive_support_size": 48,
+      "mass_bit_length": 277,
+      "weight_sha256": "bafadf951c23ceaf180a8eba4d392c00cf441f80c69f47fa37d0ec56fb1fde9d",
+      "exact_coordinates_verified": true
+    },
+    {
+      "m": 32,
+      "N": 128,
+      "rounding_profile": "centroid",
+      "nontrivial_cyclic_steps": 158,
+      "positive_support_size": 95,
+      "mass_bit_length": 374,
+      "weight_sha256": "dae1d8a2f46d4f4cac927456bde177171a9e5e2bdcbb1c830c2fbd9c5f7462be",
+      "exact_coordinates_verified": true
+    },
+    {
+      "m": 32,
+      "N": 128,
+      "rounding_profile": "tangent",
+      "nontrivial_cyclic_steps": 158,
+      "positive_support_size": 95,
+      "mass_bit_length": 371,
+      "weight_sha256": "c3f4d54af7c64b09dae4f2ff70ca99fbe325fa090bce4833e5fe085e69866665",
+      "exact_coordinates_verified": true
+    }
+  ]
+}
