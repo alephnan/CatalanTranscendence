@@ -5,7 +5,7 @@ python -B scripts/verify.py
 16 tests passed.
 tested=3617 certified_nonzero=3617 unresolved=0
 Saved ENC-0002 certificate: exact text match (line endings normalized)
-Local Markdown file links: 1674 resolved
+Local Markdown file links: 1680 resolved
 PASS: baseline replay and local file links; no new theorem or formal build certified.
 
 python -B approaches/periods/work/PER-proposal-alephnan-20261128-prime-interval-norm/replay.py
@@ -15,6 +15,7 @@ Moving quadratic support primes: [7, 23, 47, 79, 167]
 13 exact reductions to one in the open interval (29, 89)
 Split fifth-power control primes: [31, 41, 71]
 9 nonzero formal prime-log coefficients in the triangular-weight identity
+4 signed rational exact-power cases, 33 coprime joins
 Saved certificate matches exactly.
 
 Predecessor replay in the separate checkout for #93:

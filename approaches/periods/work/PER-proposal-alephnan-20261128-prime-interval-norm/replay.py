@@ -2,8 +2,10 @@
 
 import argparse
 import json
+from fractions import Fraction
 from functools import cache
-from math import isqrt, prod
+from itertools import combinations
+from math import gcd, isqrt, prod
 from pathlib import Path
 
 
@@ -156,6 +158,51 @@ def check_triangular_weight(lo, hi):
     return {"endpoints": [lo, mid, hi], "main_term_area": half**2, "formal_log_terms": terms}
 
 
+def exact_integer_root(value, exponent):
+    if exponent == 1:
+        return value
+    lower = 1
+    upper = 1 << ((value.bit_length() + exponent - 1) // exponent)
+    while lower + 1 < upper:
+        middle = (lower + upper) // 2
+        if middle**exponent <= value:
+            lower = middle
+        else:
+            upper = middle
+    return lower if lower**exponent == value else None
+
+
+def check_exact_powers():
+    rows = []
+    for p, q, valuation, sign in ((2, 3, 6, 1), (3, 5, 30, -1),
+                                  (5, 7, 210, 1), (2, 7, 210, -1)):
+        value = sign * Fraction(p, q)**valuation
+        roots = {}
+        # The fixed q-valuation rules out all exponents larger than valuation.
+        for exponent in range(1, valuation + 2):
+            if sign < 0 and exponent % 2 == 0:
+                continue
+            numerator = exact_integer_root(abs(value.numerator), exponent)
+            denominator = exact_integer_root(value.denominator, exponent)
+            if numerator is not None and denominator is not None:
+                roots[exponent] = sign * Fraction(numerator, denominator)
+                assert roots[exponent]**exponent == value
+        maximum = max(roots)
+        assert all(maximum % exponent == 0 for exponent in roots)
+        joins = 0
+        for u, v in combinations(sorted(roots), 2):
+            if u == 1 or gcd(u, v) != 1:
+                continue
+            k = pow(u, -1, v)
+            ell = (1 - k * u) // v
+            combined = roots[u]**ell * roots[v]**k
+            assert combined**(u * v) == value and u * v in roots
+            joins += 1
+        rows.append({"signed_base_description": [sign, p, q], "valuation": valuation,
+                     "exact_exponents": sorted(roots), "maximum": maximum, "coprime_joins": joins})
+    return rows
+
+
 def certificate():
     choices = ((1, 1, 3), (6, -5, 5), (30, 11, 7), (210, -13, 9), (2310, 17, 13))
     rows = [check_kummer_class(degree, exponent, j, shift)
@@ -165,7 +212,7 @@ def certificate():
         assert any(row["counts"]["all_radicals_split"] for row in rows if row["degree"] == degree)
     return {"prime_limit": LIMIT, "cutoff": 5, "fields": ["Q(sqrt(2))", "Q(cuberoot(2))"],
             "moving_classes": rows, "interval_example": construct_interval(29, 89),
-            "triangular_weight": check_triangular_weight(29, 89)}
+            "triangular_weight": check_triangular_weight(29, 89), "exact_powers": check_exact_powers()}
 
 
 def main():
@@ -189,6 +236,8 @@ def main():
     print(f"Split fifth-power control primes: {interval['fifth_power_witnesses']}")
     terms = result["triangular_weight"]["formal_log_terms"]
     print(f"{len(terms)} nonzero formal prime-log coefficients in the triangular-weight identity")
+    powers = result["exact_powers"]
+    print(f"{len(powers)} signed rational exact-power cases, {sum(r['coprime_joins'] for r in powers)} coprime joins")
     print("Saved certificate written." if args.write else "Saved certificate matches exactly.")
 
 
