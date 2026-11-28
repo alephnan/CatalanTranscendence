@@ -1,0 +1,149 @@
+{
+  "rates": {
+    "scale": "pairs of millionths, lower and upper outward",
+    "rational_leading_lower_B": [
+      -315599255,
+      -315599254
+    ],
+    "primitive_Mahler_floor": [
+      1245306119,
+      1245306120
+    ],
+    "clearing_over_content_floor": [
+      888896087,
+      888896088
+    ],
+    "primitive_leading_floor": [
+      573296833,
+      573296834
+    ],
+    "degree_thresholds": {
+      "2": [
+        2452242745,
+        2452242746
+      ],
+      "3": [
+        1225700079,
+        1225700080
+      ],
+      "4": [
+        612428745,
+        612428746
+      ],
+      "5": [
+        244465945,
+        244465946
+      ]
+    },
+    "root_count_lower_per_p": {
+      "1/10": [
+        22016141,
+        22016142
+      ],
+      "50": [
+        15246199,
+        15246200
+      ],
+      "100": [
+        4663571,
+        4663572
+      ]
+    },
+    "one_root_endpoint": [
+      115695674,
+      115695675
+    ]
+  },
+  "ordered_weighted_product_and_layer_checks": 3,
+  "root_disk_center": "floor(2^1024 G) / 2^1024, restored with both radii",
+  "root_disk_center_numerator_hex": "0xea7cb89f409ae845215822e37d32d0c63ec43e1381c2ff8094a263e5a3ccd76f94dc058a46eec5858f924d663f739c42ec95f8da12f16bfc58bb20c7f2063a6c6f6de500cb94f358cfdec842b851f77bda255282ce0920a17ff4ff46738f8e5a7c6e6898f5a0182d43759a75680d01c68c37800513b3a8dd76669af919aece87",
+  "P_at_G_interval_format": "[l,u,e] denotes [l*2^e,u*2^e]",
+  "pencils": [
+    {
+      "index": 1,
+      "degree": 53,
+      "positive_primitive_height_bits": 9643,
+      "positive_primitive_length_bits": 9646,
+      "P_at_G_dyadic_interval": [
+        218982688062387,
+        218982688062388,
+        -562
+      ],
+      "log_q_per_index_squared_millionths": [
+        6651144941,
+        6651144942
+      ],
+      "log_M_Delta_equals_log_abs_raw_leading_per_index_squared_millionths": [
+        735871294,
+        735871295
+      ],
+      "complete_G_disk_counts_radius_2_to_minus_k": {
+        "10": 53,
+        "24": 53,
+        "30": 51,
+        "40": 50,
+        "60": 47,
+        "100": 41,
+        "200": 24,
+        "300": 10,
+        "350": 3,
+        "400": 0
+      },
+      "comparison_prime_squarefree": 1000003,
+      "raw_determinant_residues_at_minus_two_thirds_one_half_three": {
+        "1009": [
+          141,
+          573,
+          544
+        ],
+        "65537": [
+          46934,
+          36250,
+          35927
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "degree": 106,
+      "positive_primitive_height_bits": 39621,
+      "positive_primitive_length_bits": 39624,
+      "P_at_G_dyadic_interval": [
+        -191463017683807,
+        -191463017683806,
+        -1408
+      ],
+      "log_q_per_index_squared_millionths": [
+        6849039830,
+        6849039831
+      ],
+      "log_M_Delta_equals_log_abs_raw_leading_per_index_squared_millionths": [
+        724840050,
+        724840051
+      ],
+      "complete_G_disk_counts_radius_2_to_minus_k": {
+        "40": 106,
+        "50": 105,
+        "100": 99,
+        "200": 82,
+        "400": 49,
+        "600": 20,
+        "700": 7,
+        "800": 0
+      },
+      "comparison_prime_squarefree": 1000003,
+      "raw_determinant_residues_at_minus_two_thirds_one_half_three": {
+        "1009": [
+          995,
+          669,
+          782
+        ],
+        "65537": [
+          39553,
+          15041,
+          36572
+        ]
+      }
+    }
+  ]
+}
