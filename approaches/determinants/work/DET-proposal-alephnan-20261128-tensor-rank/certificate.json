@@ -1,0 +1,302 @@
+{
+  "diagonal": {
+    "spaces": 256,
+    "basis_rows": 23104
+  },
+  "two_place_products": 60,
+  "coarse_cells": {
+    "residue_comparisons": 36,
+    "distinct_coarse_directions": 7
+  },
+  "fixed_ray": {
+    "integer_cutoff": 4844179,
+    "rows": [
+      {
+        "n": 1,
+        "q1_bits": 5,
+        "q2_bits": 59,
+        "product_bits": 63,
+        "cutoff_bits": 23,
+        "meets_cutoff": false
+      },
+      {
+        "n": 2,
+        "q1_bits": 20,
+        "q2_bits": 138,
+        "product_bits": 157,
+        "cutoff_bits": 45,
+        "meets_cutoff": false
+      },
+      {
+        "n": 3,
+        "q1_bits": 33,
+        "q2_bits": 222,
+        "product_bits": 254,
+        "cutoff_bits": 67,
+        "meets_cutoff": false
+      },
+      {
+        "n": 4,
+        "q1_bits": 50,
+        "q2_bits": 306,
+        "product_bits": 356,
+        "cutoff_bits": 89,
+        "meets_cutoff": false
+      },
+      {
+        "n": 5,
+        "q1_bits": 59,
+        "q2_bits": 388,
+        "product_bits": 446,
+        "cutoff_bits": 112,
+        "meets_cutoff": false
+      },
+      {
+        "n": 6,
+        "q1_bits": 83,
+        "q2_bits": 467,
+        "product_bits": 550,
+        "cutoff_bits": 134,
+        "meets_cutoff": false
+      },
+      {
+        "n": 7,
+        "q1_bits": 99,
+        "q2_bits": 541,
+        "product_bits": 640,
+        "cutoff_bits": 156,
+        "meets_cutoff": false
+      },
+      {
+        "n": 8,
+        "q1_bits": 114,
+        "q2_bits": 636,
+        "product_bits": 749,
+        "cutoff_bits": 178,
+        "meets_cutoff": false
+      },
+      {
+        "n": 9,
+        "q1_bits": 133,
+        "q2_bits": 735,
+        "product_bits": 868,
+        "cutoff_bits": 200,
+        "meets_cutoff": false
+      },
+      {
+        "n": 10,
+        "q1_bits": 138,
+        "q2_bits": 809,
+        "product_bits": 946,
+        "cutoff_bits": 223,
+        "meets_cutoff": false
+      },
+      {
+        "n": 11,
+        "q1_bits": 143,
+        "q2_bits": 888,
+        "product_bits": 1030,
+        "cutoff_bits": 245,
+        "meets_cutoff": false
+      },
+      {
+        "n": 12,
+        "q1_bits": 173,
+        "q2_bits": 958,
+        "product_bits": 1130,
+        "cutoff_bits": 267,
+        "meets_cutoff": false
+      },
+      {
+        "n": 13,
+        "q1_bits": 187,
+        "q2_bits": 1039,
+        "product_bits": 1225,
+        "cutoff_bits": 289,
+        "meets_cutoff": false
+      },
+      {
+        "n": 14,
+        "q1_bits": 206,
+        "q2_bits": 1146,
+        "product_bits": 1352,
+        "cutoff_bits": 311,
+        "meets_cutoff": false
+      },
+      {
+        "n": 15,
+        "q1_bits": 222,
+        "q2_bits": 1212,
+        "product_bits": 1433,
+        "cutoff_bits": 334,
+        "meets_cutoff": false
+      },
+      {
+        "n": 16,
+        "q1_bits": 246,
+        "q2_bits": 1296,
+        "product_bits": 1542,
+        "cutoff_bits": 356,
+        "meets_cutoff": false
+      },
+      {
+        "n": 17,
+        "q1_bits": 258,
+        "q2_bits": 1369,
+        "product_bits": 1626,
+        "cutoff_bits": 378,
+        "meets_cutoff": false
+      },
+      {
+        "n": 18,
+        "q1_bits": 263,
+        "q2_bits": 1455,
+        "product_bits": 1718,
+        "cutoff_bits": 400,
+        "meets_cutoff": false
+      },
+      {
+        "n": 19,
+        "q1_bits": 289,
+        "q2_bits": 1539,
+        "product_bits": 1828,
+        "cutoff_bits": 422,
+        "meets_cutoff": false
+      },
+      {
+        "n": 20,
+        "q1_bits": 306,
+        "q2_bits": 1615,
+        "product_bits": 1921,
+        "cutoff_bits": 445,
+        "meets_cutoff": false
+      },
+      {
+        "n": 21,
+        "q1_bits": 336,
+        "q2_bits": 1696,
+        "product_bits": 2032,
+        "cutoff_bits": 467,
+        "meets_cutoff": false
+      },
+      {
+        "n": 22,
+        "q1_bits": 347,
+        "q2_bits": 1775,
+        "product_bits": 2121,
+        "cutoff_bits": 489,
+        "meets_cutoff": false
+      },
+      {
+        "n": 23,
+        "q1_bits": 346,
+        "q2_bits": 1883,
+        "product_bits": 2228,
+        "cutoff_bits": 511,
+        "meets_cutoff": false
+      },
+      {
+        "n": 24,
+        "q1_bits": 378,
+        "q2_bits": 1975,
+        "product_bits": 2353,
+        "cutoff_bits": 533,
+        "meets_cutoff": false
+      },
+      {
+        "n": 32,
+        "q1_bits": 492,
+        "q2_bits": 2643,
+        "product_bits": 3135,
+        "cutoff_bits": 711,
+        "meets_cutoff": false
+      },
+      {
+        "n": 48,
+        "q1_bits": 761,
+        "q2_bits": 3977,
+        "product_bits": 4738,
+        "cutoff_bits": 1066,
+        "meets_cutoff": false
+      },
+      {
+        "n": 64,
+        "q1_bits": 1003,
+        "q2_bits": 5275,
+        "product_bits": 6278,
+        "cutoff_bits": 1422,
+        "meets_cutoff": false
+      },
+      {
+        "n": 80,
+        "q1_bits": 1296,
+        "q2_bits": 6622,
+        "product_bits": 7918,
+        "cutoff_bits": 1777,
+        "meets_cutoff": false
+      },
+      {
+        "n": 96,
+        "q1_bits": 1550,
+        "q2_bits": 7876,
+        "product_bits": 9425,
+        "cutoff_bits": 2132,
+        "meets_cutoff": false
+      },
+      {
+        "n": 128,
+        "q1_bits": 2094,
+        "q2_bits": 10579,
+        "product_bits": 12672,
+        "cutoff_bits": 2843,
+        "meets_cutoff": false
+      },
+      {
+        "n": 192,
+        "q1_bits": 3174,
+        "q2_bits": 15913,
+        "product_bits": 19087,
+        "cutoff_bits": 4264,
+        "meets_cutoff": false
+      }
+    ],
+    "hits": 0,
+    "asymmetric_gain_over_B": [
+      "13/120",
+      "5/44",
+      "37/320",
+      "7/60",
+      "61/520",
+      "73/620",
+      "17/144",
+      "97/820",
+      "109/920"
+    ],
+    "squared_horizontal_prefactor_floor_millionths": [
+      [
+        7,
+        533218
+      ],
+      [
+        14,
+        551712
+      ],
+      [
+        28,
+        561348
+      ],
+      [
+        56,
+        566265
+      ],
+      [
+        112,
+        568750
+      ],
+      [
+        196,
+        569820
+      ]
+    ]
+  }
+}
