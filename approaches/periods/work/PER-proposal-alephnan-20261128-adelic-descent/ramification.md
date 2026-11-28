@@ -1,0 +1,19 @@
+# Ramification and scaling at the origin
+
+The same obstruction survives every fixed substitution \(z=c u^r\) with \(c\in K^\times,\ r\in\mathbb Z_{\ge1}\). Use \(H_{c,r}(u)=H(cu^r)\) and \(u\)-derivatives in the function field. For any non-base-algebraic \(K\)-Taylor row algebraic over \(K(u,H_{c,r},H_{c,r}')\), simultaneous meromorphy on the templates yields
+\[
+   L_\phi\le\frac{\log C_*+e\log2}{rd},\qquad \sigma_{\rm row}\ge1/r . \tag{7}
+\]
+Here \(e\in\{0,1\}\) is the dyadic matching indicator of [Proposition 3](places.md). Each comparison therefore changes by the same factor. The degree \(r\) may be selected separately for each hypothetical \(d\); the inequality is strict for all \(r\ge1,d\ge2\).
+
+[Recovery](recovery.md) persists over the rational variable \(u\). The finite extension \(\mathbb C(u)/\mathbb C(z)\) leaves the full affine differential Galois group unchanged: the compositum has the same transcendence degree five over \(\mathbb C(u)\), the group embeds in the same connected five-dimensional affine group, and the dimension of a Picard–Vessiot group equals the transcendence degree of its field. The independent-variable derivations differ by the nonzero rational multiplier \(cru^{r-1}\). The pure-transcendence chart over \(\mathbb C(u)(H_{c,r},H_{c,r}')\), maximality and linear descent now apply verbatim. In particular \(H_{c,r}\) can still be recovered by a \(K(u)\)-rational expression in any non-base-algebraic row and its successive derivatives. [Singer, Corollary 1.3.21](https://singer.math.ncsu.edu/papers/LMSlectures.pdf)
+
+First take \(c=1\). On an unmatched place the same proofs with the map \(\phi^r\) give meromorphy of \(E(\phi^r)\). The integral function \(E_r(u)=E(u^r)\) has an archimedean template with derivative approaching one. Namely
+\[
+                     \Phi_r(Q)=\big(\Phi(Q^r)\big)^{1/r}=Q+O(Q^{r+1}).
+\]
+The theta product for \(\theta_2\) and that for \(\theta_3\) show that \(\Phi(Q)\) has no zero in the unit disc except its simple zero at the origin. Thus the root with the stated initial coefficient is holomorphic on the disc, by taking a logarithm of the resulting nonvanishing quotient. Use \(\Phi_r(aQ)\), \(a\uparrow1\). The zero-type comparison of [Proposition 3](places.md) applied to \(E_r^j\) again bounds \(|\phi'(0)|\le1\) at every unmatched infinite or dyadic place. At odd places omission of the poles in the \(z\)-plane gives the same bound.
+
+At the distinguished real embedding the map \(y=1/2+i\phi^r\) still omits \(0,1\). Compose its Legendre lift with the half-plane-to-disc map \((\tau-i)/(\tau+i)\). Its expansion at the origin starts in degree \(r\) with coefficient of absolute value \(2|\phi'(0)|^r/(\pi F(1/2)^2)\). Schwarz's lemma with zero of order \(r\) bounds that coefficient by one. At a matched dyadic place the image condition \(|\phi^r|_2<2\) gives \(|\phi'(0)|^r\le2\). For arbitrary \(c\), apply these *single-place* statements to \(c^{1/r}\phi\), taking any root in the local completed algebraic closure. Summing subtracts \(r^{-1}\sum_\lambda\log|c|_\lambda=0\) by the product formula. The auxiliary single-place templates used to prove the bound are independently chosen at all other places; the local roots need no global compatibility.
+
+Finally the first nonintegral block for \(H_{c,r}\) starts in degree \(2rp\), and [the two residue formulas](arithmetic.md) hold with signed multiplier \(-\chi_{-4}(p)c^{2p}\) and \(E,E'\) replaced by \(E(cu^r),(E(cu^r))'\). Substitution in the coefficient identities gives this formula at every fixed offset, and differentiation reduces \(2rp+j+1\) to \(j+1\bmod p\). The algebraic implicit argument works with the initial integral cutoff \(2rp-1\). The nonzero scalar \(c^{2p}\) is a unit at all sufficiently large primes of \(K\), also when the residue degree exceeds one. Hence the two required widths are each at least \(1/(2r)\), proving (7).
