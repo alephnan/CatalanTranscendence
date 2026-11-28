@@ -13,6 +13,7 @@ The complete quadratic score therefore has normalized logarithm $2(\log H_n/n-\L
 | Evidence | Consequence |
 | --- | --- |
 | **Conditional** | If $\liminf_{n\to\infty}n^{-1}\log H_n<\Lambda$, a subsequence of nonzero primitive polynomials of degrees at most two has $H_n|P_n(G)|\to0$. The integer-resultant criterion excludes exact degree two for $G$. |
+| **Conditional** | If the shifted primitive growth rate falls below the all-degree threshold $2\Lambda/3=2.021066022494\ldots$ in the lower limit, Schmidt's theorem proves that $G$ is transcendental. |
 | **Obstructed** | On every sequence with $n^{-1}\log H_n\ge\Lambda+\epsilon$ for a fixed $\epsilon>0$, the score grows at least as $\exp((2\epsilon-o(1))n)$. In particular any scheme accepting superlinear $\log H_n$ for these primitive shifted witnesses can be retired. |
 | **Open** | The actual liminf of the primitive heights is unknown. At equality the subexponential factor decides the score. The arithmetic nature of $G$ remains open. |
 
@@ -64,3 +65,8 @@ python -B scripts/verify.py
 **Verification and review status.** On Windows with CPython 3.12.2 and Git 2.46.0.windows.1, the contribution replay and both named predecessor replays passed. The repository baseline passed all 16 tests, reproduced 3,617 finite exclusions and resolved 1,693 local Markdown links. The finite proof checks use rational arithmetic and exact integer comparisons. These are author checks. Independent human review is pending. No formal proof build was performed.
 
 **Integration and first remaining obligation.** The proposed registry entry records the exact primitive-height threshold for the shifted conductor-four type-I quadratics and the full-height upper bound for the original diagonal. Preserve the original #14, #29 and #38 packages and their credit. Retire only the shifted coefficient-norm strategy on sequences with primitive height above (20) by a fixed exponential margin. The first remaining arithmetic question is whether the shifted $H_n$ can be at most $\exp((\Lambda-\epsilon)n)$ at infinitely many actual indices. Measuring the specialization gcd of the jointly primitive shifted Taylor kernel, particularly its odd part, is a concrete test. A proof of $\liminf \log H_n/n>\Lambda$ would retire the full shifted coefficient-norm test. Scoped mathematical review is requested. Admission and integration belong to the maintainer.
+
+
+**All degrees.** Let $\lambda_*=\liminf n^{-1}\log H_n$ for the shifted primitive integer polynomials. The same exact analytic rate and Schmidt's theorem on approximation by polynomials imply that $\lambda_*<2\Lambda/3=2.021066022494\ldots$ would prove the transcendence of $G$. If $G$ had exact degree $d$, the necessary height floor is $2\Lambda/\min(d,3)$. The arithmetic inequality remains open. The campaign's separate primitive-height reader identified this corollary and checked the reverse partition comparison, both dual determinants, and the specialization identity; the coordinator verified the application of Schmidt. [All-degree proof, (31)–(32)](dual.md#4-a-single-primitive-height-condition-implies-transcendence)
+
+The all-degree cutoff was added to the rational-interval certificate. The updated replay reproduced it and the full baseline again passed, including 1,694 resolved local links.

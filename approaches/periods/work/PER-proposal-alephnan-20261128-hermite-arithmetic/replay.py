@@ -109,6 +109,9 @@ def equilibrium_checks():
         cutoff=decimal_band(
             e_lo / 2 + 3 * gamma_lo / 4, e_hi / 2 + 3 * gamma_hi / 4, 15
         ),
+        all_degree_cutoff=decimal_band(
+            e_lo / 3 + gamma_lo / 2, e_hi / 3 + gamma_hi / 2, 15
+        ),
         full_height=decimal_band(21 - 6 * ln2_hi - e_hi, 21 - 6 * ln2_lo - e_lo, 15),
         centered_moments=degree + 1,
     )

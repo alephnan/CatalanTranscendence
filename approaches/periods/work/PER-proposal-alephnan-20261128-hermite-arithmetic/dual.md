@@ -107,3 +107,22 @@ $$
                        \ge E_0+\gamma/2 .
 $$
 These are two coefficients of the raw specialization divided by $D_n$, up to signs. The upper bound (24) and the formula for its constant coefficient give the same limit for the full raw norm divided by $D_n$. Its evaluation divided by $D_n$ has absolute logarithmic rate $-\gamma$ by (17). Dividing the two proves (25), invariant under the actual primitive normalization.
+
+
+## 4. A single primitive-height condition implies transcendence
+
+Write $\lambda_*=\liminf_n n^{-1}\log H_n$ for the shifted primitive specializations. Then
+\[
+ \boxed{\quad \lambda_*<\frac{2\Lambda}{3}
+       =2.021066022494\ldots\quad\Longrightarrow\quad
+       G\text{ is transcendental over }\mathbb Q.\quad}                 \tag{31}
+\]
+The inequality itself is open. More generally if the real $G$ has algebraic degree $d\ge1$, its primitive heights must satisfy
+\[
+                   \lambda_*\ \ge\ \frac{2\Lambda}{\min(d,3)}.           \tag{32}
+\]
+The case $d=2$ recovers the stronger threshold $\Lambda$ specific to exact quadratic degree.
+
+Indeed $P_n(G)\ne0$ for every $n$, and (25) implies $H_n\to\infty$. Otherwise a bounded subsequence would repeat one of finitely many nonzero integer coefficient vectors, while its normalized value tends to zero. For a real algebraic $\xi$ of degree $d$, Schmidt's theorem gives $w_2(\xi)=\min(2,d-1)$. Thus, for every $\epsilon>0$ and all sufficiently large heights, every integer polynomial $P$ of degree at most two with $P(\xi)\ne0$ has $|P(\xi)|\ge \|P\|_1^{-\min(2,d-1)-\epsilon}$. Schmidt's coefficient maximum and the present coefficient sum differ by at most a factor three; one can also use the maximum-height inequality directly since the sum is at least the maximum. [Bugeaud–Evertse, *Approximation of complex algebraic numbers by algebraic numbers of bounded degree*, (1.1), real algebraic case and definition of $w_n$](https://journals.sns.it/index.php/annaliscienze/article/download/174/167/393) · [W. M. Schmidt, *Simultaneous approximation to algebraic numbers by rationals* (1970)](https://www.mathnet.ru/eng/mat617)
+
+If $\xi=G$, (25) now gives $(1+\min(2,d-1)+\epsilon)n^{-1}\log H_n\ge2\Lambda+o(1)$. Take the lower limit and then $\epsilon\downarrow0$ to get (32). Since the denominator on its right is at most three, (31) follows. The exact rate and Schmidt's theorem are enough for the implication in every degree. An upper bound at the scale $n^2$, or evidence at any finite set of indices, does not verify its hypothesis.
