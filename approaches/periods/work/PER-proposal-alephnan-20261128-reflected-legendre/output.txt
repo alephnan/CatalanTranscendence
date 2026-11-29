@@ -1,0 +1,7 @@
+41 Taylor coefficients match the original inhomogeneous recurrence
+a=2, b=3, q=-1: 169 reduced prefix checks, 1680 prime residues, 1096 nonzero
+a=-3, b=5, q=0: 169 reduced prefix checks, 1680 prime residues, 1036 nonzero
+pi*F(1/2)^2/2, scaled by 10^12: [2188439615226, 2188439615227]
+reflected a=b=1 residual f(1/6)-f(1/4), scaled by 10^25: [-1, 1]
+5832 primitive continued infinity directions checked modulo 2
+8816 weighted deletion comparisons, 120 equalities
