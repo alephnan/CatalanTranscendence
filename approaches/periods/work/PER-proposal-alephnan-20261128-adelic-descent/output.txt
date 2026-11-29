@@ -1,0 +1,8 @@
+156 normalized Catalan coefficients agree with the source x-ODE
+97 theta coefficients give E(Phi(Q)) = theta_3(tau)^2
+750 first-block comparisons, 358 exact double poles
+952 ramified/scaled comparisons, 182 exact double poles
+18648 quotient monodromy words agree with winding parity
+10^12 C_star between 2188439615226 and 2188439615227
+2 C_star < 9/2 < 1 + 2 + 2^2/2 < exp(2)
+quotient derivative bound < 10; 40 < exp(4)
