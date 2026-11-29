@@ -1,0 +1,11 @@
+w=7/8, x=-15/1024, N=256, residuals scaled by 10^20
+  B+(G/2)A-D-kappa*C   [-1, 1]
+  B-(G/2)A-D-kappa*C   [-85585349355792951277, -85585349355792951276]
+  Delta monodromy increment / i, powers 2,4,6,8: 1, 13/12, 1067/960, 30251/26880
+  Lie dimensions at (0,1) and (0,1,-1): 3 and 5 at powers (1,1,1), (2,3,5), (7,4,9)
+rank comparisons: 270 for D=0..8, m=0..D+1, e=1,2,3,5,infinity
+dimensions at m=D/2, in the same e order
+  D=2  7 4 1 1 1
+  D=4  22 9 1 1 1
+  D=6  50 16 1 1 1
+  D=8  95 25 1 1 1
