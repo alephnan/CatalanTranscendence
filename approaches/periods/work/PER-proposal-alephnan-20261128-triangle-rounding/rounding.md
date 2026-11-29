@@ -2,9 +2,9 @@
 
 ## Scope and dependencies
 
-Follow-up to [PR #89](https://github.com/alephnan/CatalanTranscendence/pull/89), submitted head `b441884d4bcfa520e344fdad63728950203e37c5`, `spectrum.md` (2), (6) and `primitive.md` (10), §3. Those claims are inherited, not independently accepted here; #89 was still open. [PR #12](https://github.com/alephnan/CatalanTranscendence/pull/12) at `c61c6abeb07d53eb105d6cd2a5dd77b571adabff`, proof (4), supplies the exact affine moments for a numerical cross-check. Refs #11. Canonical main at inspection was `9563b902a69e74bb37496c33d32a129ca894df1f`. The repository's GitHub issue/PR searches found #89 as the only open PR and no separate exceptional-slope contribution; this is not a literature novelty claim or a check of unpublished work. The proposed isolated write scope is `approaches/periods/work/PER-proposal-alephnan-20261128-triangle-rounding/`. Rafael Guevara directed the question; ChatGPT (GPT-6.2; effort not exposed) derived the proof and performed author checks. The repository's default 60-minute foreground budget applies; stopping rule is a rigorous rounding reduction and precise obstruction or gap.
+Rafael Guevara directed this order-one follow-up to PR #89. Sections 1–3 give the supplied ChatGPT analytic argument (GPT-6.2, effort unexposed). They use the density and root limit in #89, equations (2) and (6), at `b441884d4bcfa520e344fdad63728950203e37c5`. The primitive denominator estimates use equations (9)–(10) of the same revision. The affine moments come from #12, equations (4)–(5), at `c61c6abeb07d53eb105d6cd2a5dd77b571adabff`. [PR #89](https://github.com/alephnan/CatalanTranscendence/pull/89) · [PR #12](https://github.com/alephnan/CatalanTranscendence/pull/12) · [Assignment, dependencies and credit](README.md#assignment-and-dependencies)
 
-**Proved here:** arbitrary fixed-order beta expansions, first two inverse corrections and their signs, a polynomial lower bound for every rational slope, and the exact moving-target criterion. **Conditional on #89 and algebraicity:** the consequences for the primitive resultant below. **Open:** exponential cancellation at the particular irrational slope of a hypothetical smaller real quadratic conjugate. No proof of irrationality, algebraicity or transcendence of G is claimed.
+**Proved here.** The beta expectation has an expansion to every fixed order. The first two inverse corrections are negative, and at each rational slope $x\in(0,1/4)$ the expectation error is at least $c_x/m^2$ for every integer shift and all sufficiently large $m$. The companion arithmetic proof rules out bounded resultants for each fixed real quadratic irrational target and each limiting slope in $(0,1/4)$. Section 4 gives its conditional application to a conjugate of $G$ and identifies the remaining rate question. [Arithmetic proof](quadratic.md)
 
 ## 1. Uniform expansion
 
@@ -63,7 +63,7 @@ The numerator of delta0 is negative and its denominator positive for 0<r<1/2. Th
     262144,2121728,7462912,15029248,19411456,17648256,13108032,
     9472032,6502464,3477816,1229580,249318,21870.
 
-All are positive, so delta1<0 throughout the interval. The rational identities were checked by symbolic cancellation and independent rational jets; positivity is an exact integer certificate.
+All are positive, so delta1<0 throughout the interval. The positive coefficients give an exact integer certificate of the sign. Section 5 records the branch's symbolic cancellation and the original author's rational-jet checks.
 
 ## 3. Consequences for integer rounding
 
@@ -78,19 +78,41 @@ If x is irrational, exponentially good indices have natural density zero by equi
 
 For any fixed gamma>0, the set of x for which there are infinitely many integer pairs (m,h) with error < exp(-gamma*m) has Hausdorff dimension zero: on K, F' is bounded away from zero and each m has at most m+1 intervals of length O_K(exp(-gamma*m)); the sum of the s-th powers of these diameters converges for every s>0. Exhaust (0,1/4) by compact intervals. Conversely this set is a dense G_delta: for each lower cutoff on m the union of the open error intervals is dense, since the exact roots in x, F^{-1}(lambda(m,h)), approach any interior x by taking h/m->x (from the expansion). The Baire theorem applies. Taking the countable intersection over positive integer gamma even permits arbitrarily fast exponential rates along subsequences for some irrational slopes. This is not a construction at the specified algebraic-conjugate slope. It demonstrates why a uniform exclusion over all real slopes is false, despite the dimension-zero exceptional set.
 
-## 4. Primitive normalization and remaining gap
+## 4. Primitive resultants at an exceptional slope
 
-Assume G has fixed degree d>=2, primitive minimal polynomial T with positive leading coefficient c, and smaller real conjugate alpha. Set x=x_alpha from #89, so F(x)=G-alpha. The actual n=1 polynomial is P=A(X-r_m), where r_m=G-lambda(m,h) is rational, A is its reduced denominator, and P has integer coefficients with content one. At h/m->x, r_m->alpha and #89 (10) gives liminf log(A)/m>=2x. Since the other conjugate distances stay bounded above and below by positive constants,
+Assume $G$ has degree $d\ge2$ and primitive minimal polynomial $T$ with positive leading coefficient. Let $\alpha<G$ be a real conjugate and let $x=x_\alpha$ satisfy $F(x)=G-\alpha$. For the integer shift $h$ at $m=h+k$, write $P_{m,h}(X)=AX-B$ with $A=A_{m,h}>0$ and $\gcd(A,B)=1$. Its root is $B/A=G-\lambda(m,h)$. Along $m\to\infty$ with $h/m\to x$, #89 gives $B/A\to\alpha$ and $\liminf \log(A)/m\ge 2x$. The other roots of $T$ stay a positive distance from $B/A$, so
 
-    |Res(T,P)| = (C_alpha+o(1)) A^d |lambda-F(x)|,
-    C_alpha = c product_(beta!=alpha) |beta-alpha| > 0.
+$$
+R_{m,h}=|\operatorname{Res}(T,P_{m,h})|
+       =A^d|T(B/A)|
+       =\bigl(|T'(\alpha)|+o(1)\bigr)A^d|\lambda(m,h)-F(x)|.
+$$
 
-A bounded resultant thus requires dist(H_m,Z)=O(m A^(-d)); a rate tending to zero on the log/m scale requires limsup log(dist(H_m,Z))/m <= -2dx. The latter bound is only necessary, not sufficient, since the actual height may grow faster. The rational-slope theorem rules out bounded or zero-rate resultants at every rational exceptional slope, and gives liminf log|Res|/m>=2dx there.
+This identity and Section 3 show that bounded $R_{m,h}$ would require $\|H_m(x)\|_{\mathbb Z}=O(mA_{m,h}^{-d})$, where $\|t\|_{\mathbb Z}$ is the distance to the nearest integer. A subsequence with $\log R_{m,h}/m\to0$ would require $\limsup \log(\|H_m(x)\|_{\mathbb Z})/m\le-2dx$ along that subsequence. Sufficiency would also require control of the actual reduced denominator.
 
-For d>=3 there is a separate conditional obstruction from Roth's theorem (K. F. Roth, Rational approximations to algebraic numbers, Mathematika 2 (1955), 1-20, 168; see also Bugeaud, Extensions of the Cugiani-Mahler theorem, Theorem 1.1). For every epsilon>0 an algebraic irrational alpha admits |alpha-r_m| >= C(alpha,epsilon) A^(-2-epsilon). Choose epsilon<d-2; then liminf log|Res|/m >= 2x(d-2-epsilon), and letting epsilon decrease gives >=2x(d-2)>0. This uses the true reduced denominator, not an upper estimate. For d=2, the elementary quadratic norm bound is of order A^-2 and the resultant identity is precisely at the critical exponent; it does not improve to exponential divergence. No assertion that all irrational slopes fail is warranted.
+**Two positive rates under the algebraicity hypothesis.** At rational $x$, the lower bound of Section 3 gives $\liminf \log R_{m,h}/m\ge 2dx$. At any exceptional slope with $d\ge3$, Roth's theorem gives $|\alpha-B/A|\ge C_{\alpha,\varepsilon}A^{-2-\varepsilon}$ for each $\varepsilon>0$. Using $0<\varepsilon<d-2$ in the identity and letting $\varepsilon$ decrease gives $\liminf \log R_{m,h}/m\ge 2x(d-2)>0$. [Roth (1955), p. 2, Theorem](https://doi.org/10.1112/S0025579300000644)
 
-First remaining obligation: for a hypothetical quadratic conjugate alpha, establish whether the actual distance dist(H_m(x_alpha),Z) can be O(m/A^2) infinitely often (or, more finely, obtain the exact constant for a proposed resultant contradiction). A lower bound exp(-o(m)) would exclude the exceptional slope in this regime; a sufficiently small upper bound retaining A, nonvanishing, and constants could support a contradiction under algebraicity. A fixed-order expansion alone cannot resolve exponentially small values, and ordinary inhomogeneous equidistribution supplies no bound for this particular slope. A precise next step is an arithmetic bound on this moving target, possibly exploiting the exact rational root from #12 and the prime valuation conditions in #89 rather than truncating at a fixed order. No claim extends to n>1.
+**Proved here for quadratic targets.** For every fixed real quadratic irrational $\alpha$ and every sequence with $h/m\to x\in(0,1/4)$ and $m\to\infty$, the primitive pencil satisfies $A_{m,h}^2|\alpha-B/A_{m,h}|\to\infty$. This assertion uses the prime divisors of $A_{m,h}$ from #89 and the height bound derived from the affine moment recurrence in #12. It holds regardless of the arithmetic nature of $G$. [Fixed-level proof, (1)–(6)](quadratic.md)
 
-## 5. Checks and integration
+**Conditional application to $G$.** If $G$ is quadratic with smaller conjugate $\alpha$, take any nearest integer $h_m$ to $H_m(x_\alpha)$ and write $P_{m,h_m}(X)=A_mX-B_m$. The two-sided derivative estimate in Section 3 gives $|\alpha-B_m/A_m|\asymp_{x_\alpha}\|H_m(x_\alpha)\|_{\mathbb Z}/m$ for that same rounding, including either choice in a tie. Hence (7) gives
 
-Run `python -B replay.py` from this directory. On CPython 3.13.5 this passed 294 exact beta moment comparisons (orders 0–8), fixed-order coefficient identities through the second order, 49 rational derivative and inverse-correction comparisons, and the 13 positive integer coefficients. `replay.txt` records the output. Optional author checks used SymPy 1.14.0 to cancel both rational-function identities and mpmath at 70 digits with exact rational affine moments from #12 to check second-order convergence at 18 (x,delta,m) triples; they are exploratory numerical checks, not enclosures of P(G) or independent proof review. `optional_checks.txt` records these results; the optional script is separate from the standard-library replay. No new polynomial certificate is asserted. Repository baseline `python -B scripts/verify.py` and #89's package replay were not run: the local container cannot resolve github.com and no private repository checkout is mounted. The GitHub connector allowed reading and overlap searches. Do not mark ready or claim baseline success until those runs are available. No changes to shared code or registry are proposed directly; proposed registry entry is the order-one exceptional-slope expansion, rational-slope obstruction and moving-target criterion, crediting the #89 and #12 predecessors. Maintainer retains all acceptance/merge decisions.
+$$
+\frac{A_m^2}{m}\,\|H_m(x_\alpha)\|_{\mathbb Z}\longrightarrow\infty .
+$$
+
+For any fixed hypothetical degree $d\ge2$, (8) combines the exceptional-slope bounds with #89 away from those slopes to give $\min_{0\le h\le m}R_{m,h}\to\infty$ over integer shifts. Thus the order-one family cannot give a bounded resultant for such a $T$. [Applications (7)–(8)](quadratic.md#3-return-to-the-exact-rounding-target)
+
+**Open.** At a hypothetical quadratic exceptional slope in general, can $R_{m,h}$ tend to infinity with $\log R_{m,h}=o(m)$ along some $h/m\to x_\alpha$? Ruling out every such subsequence would give a positive lower exponential rate uniform over shifts approaching this fixed $x_\alpha$. The proof fixes the signed integer level $s=A^2T(B/A)$ before choosing the unit orbit and counting splitting primes. A bound for varying $s$ is the missing step in that argument. The arithmetic nature of $G$ remains open.
+
+## 5. Reproducing the checks
+
+Run the commands in the [claim review](README.md#reproduce) from the repository root. The [verification record](verification.txt) gives the outputs and the two predecessor replay commands.
+
+| File | What the run checks |
+| --- | --- |
+| [rounding_recheck.py](rounding_recheck.py) | 855 exact centered beta moments, 450 Taylor coefficients through order three, and all 13 positivity coefficients. |
+| [arithmetic_replay.py](arithmetic_replay.py) | The saved certificate for 12 primitive pencils and their enclosures, 22 prime valuations and residues, 24 signed quadratic resultants, and the unit and nonunit examples. [Exact certificate](arithmetic_certificate.json) |
+| [symbolic_recheck.py](symbolic_recheck.py) | SymPy 1.13.3 verifies three rational identities, including both inverse corrections. The 18 residuals computed with mpmath 1.3.0 are exploratory numerical checks. |
+| [scripts/verify.py](../../../../scripts/verify.py) | The 16 repository tests, the saved 3,617-case ENC-0002 certificate, and local Markdown links. |
+
+**Historical author checks (2026-11-28).** The supplied analytic note reports 294 moment comparisons and 49 derivative and inverse-correction comparisons on CPython 3.13.5. Those counts belong to the original author's run. Its original environment and file references are preserved in the [submitted note](https://github.com/alephnan/CatalanTranscendence/blob/b37bf00c268ed0632f40b730d34f0919257468bf/approaches/periods/work/PER-proposal-alephnan-20261128-triangle-rounding/rounding.md#5-checks-and-integration). The branch replays above use separate implementations. The infinite-index conclusions come from the proofs in Sections 1–4 and in [quadratic.md](quadratic.md).

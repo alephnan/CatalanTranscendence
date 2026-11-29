@@ -39,16 +39,32 @@ python -B approaches/periods/work/PER-proposal-alephnan-20261127-triangle-spectr
 Matched 10 primitive pencils, 3 density moments, 5778 prime cases, 756 localization checks and 7 rate endpoints.
 
 Supplied analytic note
-The original note was recovered in full (13,187 UTF-8 bytes with final LF) as rounding.md.
+The original submission at b37bf00c268ed0632f40b730d34f0919257468bf preserves the full supplied rounding.md (13,187 UTF-8 bytes with final LF).
 Its report of 294 moment comparisons and 49 derivative comparisons is the original author's record.
 The new scripts above implement separate checks from the formulas and are reproducible from this branch.
 
-The supplied ZIP could not be downloaded in this checkout. Its archived scripts were not run here.
+The supplied ZIP was unavailable to the original submission. The recorded branch replays above used separate scripts.
 
-Repository baseline on the contribution tree
+Repository baseline at the original submission b37bf00c268ed0632f40b730d34f0919257468bf
 python -B scripts/verify.py
 16 unit tests passed.
 tested=3617 certified_nonzero=3617 unresolved=0
 Saved ENC-0002 certificate: exact text match (line endings normalized)
 Local Markdown file links: 1671 resolved
 PASS: baseline replay and local file links; no new theorem or formal build certified.
+
+Replay after the review of b37bf00c268ed0632f40b730d34f0919257468bf
+Windows, CPython 3.12.2, SymPy 1.13.3, mpmath 1.3.0.
+The three package commands in README.md reproduced all the output above for
+rounding_recheck.py, arithmetic_replay.py, and symbolic_recheck.py.
+The 18 mpmath residuals are exploratory. The signed resultant and norm
+checks are finite examples of the identities in quadratic.md.
+Both predecessor commands reproduced their recorded outputs. For #12,
+pencil.py and replay.py on the PR branch match their blobs at the pinned revision.
+For #89, the replay used b441884d4bcfa520e344fdad63728950203e37c5.
+
+python -B scripts/verify.py
+16 unit tests passed.
+tested=3617 certified_nonzero=3617 unresolved=0
+Saved ENC-0002 certificate: exact text match (line endings normalized)
+Local Markdown file links: 1683 resolved
