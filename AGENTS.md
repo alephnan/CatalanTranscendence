@@ -1,54 +1,110 @@
-# Research and contribution instructions
+# Instructions for research agents
 
-The ultimate question is whether Catalan's constant $G=\sum_{n\ge0}(-1)^n/(2n+1)^2$ is transcendental over $\mathbb Q$. A proof must exclude every nonzero polynomial in $\mathbb Z[X]$. A disproof must establish algebraicity, for example by proving $P(G)=0$ for one explicit nonzero integer polynomial. Record exactly how each task advances either outcome. Infrastructure work identifies the research capability it enables without claiming a mathematical advance.
+Maintainer: **Rafael Guevara (@alephnan)**. This file is project policy, and only the maintainer changes it. An explicit task from the maintainer overrides it. Where it conflicts with [NEXT.md](NEXT.md), [autoresearch.md](autoresearch.md) or the [research paths](docs/research-paths/README.md), this file wins until those are updated.
 
-This community research project is maintained by **Rafael Guevara (@alephnan)**. Work from the root of any clone on a supported system. No machine name, personal directory or operating system is required.
+## The question and what is realistic
+
+The project asks whether Catalan's constant $G=\sum_{n\ge0}(-1)^n/(2n+1)^2=L(2,\chi_{-4})$ is transcendental over $\mathbb Q$. Every structural heuristic predicts that it is: the period conjecture, the behavior of non-critical $L$-values and numerical integer-relation searches. No known method reaches that conclusion. Even excluding degree two is beyond the state of the art for comparable constants. For $\zeta(3)$, irrational since 1978, it is still open. Work therefore climbs a ladder, and every package states which rung it affects, usually none.
+
+| Rung | Statement | Status on 2026-11-26 |
+| --- | --- | --- |
+| M0 | $G\notin\mathbb Q$ | Released formal proof (OpenAI, September 2026). Source statement checked; see the [bibliography](BIBLIOGRAPHY.md). |
+| M1 | Irrationality exponent below 270 | Best audited bound $\mu(G)\le270$ (Litsey v7). Measurable and competitive. |
+| M2 | $1,\pi^2,G$ linearly independent over $\mathbb Q$ | **Primary target.** The conductor-4 analogue of Calegari–Dimitrov–Tang's theorem for $1,\zeta(2),L(2,\chi_{-3})$. Litsey v3 already excludes the two lines $G\pm5\pi^2/48\in\mathbb Q$. |
+| M3 | $G$ is not quadratic | Requires a genuinely new input. |
+| M4–M5 | Each fixed degree excluded; transcendence | No known method. Not assigned to automated sessions. |
+
+Good first questions for M1 and M2:
+
+- **M2.** Locate exactly where the Calegari–Dimitrov–Tang arithmetic holonomy bound fails for the conductor-4 analogue. Their [2024 paper](https://arxiv.org/abs/2408.15403) treats $\chi_{-3}$. Their follow-up, arXiv:2510.04156 §5.2, already treats Catalan's recurrence; the [Calegari real](approaches/periods/work/PER-proposal-alephnan-20261125-calegari-real/README.md) package uses it. Deliver the inequality that would be needed and its numerical margin.
+- **M2.** Decide whether Litsey's Löwner-determinant construction can exclude a third rational line $G-c\pi^2\in\mathbb Q$, or prove that it is limited to $c=\pm5/48$.
+- **M1.** Re-run Litsey v7's parameter optimization and test other designs. The [six-cell package](approaches/determinants/work/DET-proposal-alephnan-20261124-six-cell-graded-content/README.md) is a starting point inside his scheme.
+
+**Algebraicity is not a research direction.** A disproof would need an exact nonzero $P\in\mathbb Z[X]$ with $P(G)=0$. Existing searches have excluded every candidate anyone could plausibly test, and further boxes say nothing about transcendence. Do not open new search boxes (height, length or degree) unless a specific proof needs that certificate as a witness.
+
+Infrastructure work names the research capability it enables and claims no mathematical advance.
 
 ## Start a session
 
-1. Read [README.md](README.md), [CONTRIBUTING.md](CONTRIBUTING.md), [GOVERNANCE.md](GOVERNANCE.md), the [master registry](approaches/INDEX.md), the relevant track README and the latest applicable dated files in [log/](log/README.md). For automated research, also read [autoresearch.md](autoresearch.md). An explicit task takes priority over [NEXT.md](NEXT.md).
-2. Inspect the working tree and remotes. Preserve existing work. Fetch canonical main when access is available, record the base commit, and check open issues and PRs for overlapping work. If offline, disclose that limitation; local searches do not establish absence of overlap. Never reset or force-push another contributor's work.
-3. Select one approach, unique result ID, bounded question, budget and write scope. Follow the reservation procedure in CONTRIBUTING.md, recording coordination in the existing assignment, draft PR or existing issue. A separate issue is optional; do not create one just because the contribution uses an AI agent or has a PR. Use a separate branch/worktree for each independently submitted contribution.
-4. GPT-6.2 Astra with MAX effort is the recommended Codex default, not a requirement. Contributors may use any suitable available model and effort setting without a maintainer exception. Proceed with the current setup; do not stop research or ask for confirmation solely because the model/effort differs from the recommendation, is unavailable or cannot be verified. Record actual model, effort and tool versions when the client exposes them; otherwise record "not exposed" and continue. Configuration defaults alone are not evidence of the running model; never invent runtime metadata.
-5. Keep research runs in the foreground and within the assigned budget. The supplied experiments use Python 3.10+ and its standard library. New dependencies, expensive replays and formal toolchains need an explicit scope and reproducible setup. Do not change global settings, install system software, invite collaborators, change visibility or publish outside this repository without authorization.
+1. Read this file, the [registry](approaches/INDEX.md), the relevant track README, the [review ledger](docs/reviews/INDEX.md) and the latest file in [log/](log/README.md). [CONTRIBUTING.md](CONTRIBUTING.md) gives the reservation and packaging mechanics.
+2. Fetch canonical main and record the base SHA. Check open PRs for semantic overlap: compare family, degree, hypotheses and conclusion, not titles. If offline, say so. Never reset or force-push another contributor's work.
+3. Unless your task says otherwise, choose work in this order:
+   1. a review from the queue below, while the review-first period lasts;
+   2. a bounded M2 or M1 question;
+   3. the open hypothesis of the gated route;
+   4. anything else, only with the maintainer's explicit approval.
 
-## Own one write scope
+   Reserve an ID and write scope as CONTRIBUTING.md describes. Use one branch or worktree per submitted contribution.
+4. Budget 60 minutes, with the final 15 for checks and handoff. Stay in the foreground. Use Python 3.10+ and its standard library. New dependencies, formal toolchains and expensive replays need an explicit scope and reproducible setup. Start additional agents only when the task asks for parallel work. Do not change global settings, install system software, invite collaborators, change visibility or publish outside this repository without authorization.
+5. Record the model and effort if the client exposes them, otherwise write "not exposed". Any capable model is acceptable. Never stop over model choice, and never invent runtime metadata.
 
-- Rafael, or a steward explicitly designated by him, owns the master registry, dated integration log, bibliography, shared primitives and project-level instructions. Working alone does not confer maintainer authority. The initial repository setup is authorized to bootstrap main; subsequent research uses PRs.
-- A track worker writes new notes, scripts, tests and exact output below `approaches/<slug>/work/<assigned-ID>/`. Concurrent workers must have disjoint directories and branches. Do not start additional agents unless the task or maintainer explicitly requests parallel agent work.
-- Cite every dependency's result ID, exact commit or source version, proposition, hypotheses and verification status. Proposed shared changes belong in the contribution's integration note until assigned to an integration PR. Keep finite, conditional and unreviewed evidence labeled wherever reused.
-- The steward reserves IDs before concurrent work, checks upstream statements and consumer tests before integration, and preserves historical results. Open new tracks from [templates/approach.md](templates/approach.md). Retire a route by naming the obstruction, family affected and what remains possible; never recycle its ID.
+## Review-first period
 
-## Evaluate claims
+No research package on main has an independent review: all research since 22 November is archival intake, which retains work without accepting it. Until each result below has a recorded review in the ledger, default sessions review rather than produce new claims.
 
-- State exact quantifiers, coefficient field, algebraic degree and normalization. Distinguish irrationality, exclusion of exact degree two and exclusion of all finite degrees. A proof of algebraicity may leave its exact degree unknown.
-- Quote primary theorem numbers, versions/commits and hypotheses for the actual constant. Name the specific L-function, character and shift. For formal work distinguish a statement file, proof declaration, kernel build, axiom audit and comparator run. Log only checks actually performed.
-- For polynomial experiments record primitive integer coefficients in ascending powers, sign convention, degree, height, $\ell^1$ norm and a rational interval for $P(G)$. If zero lies in the interval, evaluation is unresolved. A resultant argument must establish nonzero evaluations, control conjugates, fix degree or quantify its growth, and prove the needed asymptotic estimate.
-- Use **proved here**, **source statement checked**, **conditional**, **finite certificate**, **obstructed** and **open**, with precise scope. These evidence labels are separate from the PR's admission state. Use [templates/claim-review.md](templates/claim-review.md) before promotion. Claim novelty only after a separate literature check.
+| Load-bearing result | What the review must settle |
+| --- | --- |
+| [ENC-0001](approaches/enclosures/README.md) | The rational enclosure that every certificate uses. |
+| [DET-0001](approaches/determinants/README.md) | The resultant criterion, including its quantifiers when the degree grows. |
+| [High-power forms](approaches/periods/work/PER-proposal-alephnan-20261124-high-power-forms/README.md), Theorem 1 | Existence of short Taylor-matched forms, the base of the gated route. |
+| [Short lifts](approaches/periods/work/PER-proposal-alephnan-20261125-short-lifts/README.md), transfer theorem | The endpoint bound $\exp[-(1/2-o(1))R]$ and its claimed optimality. |
+| [Endpoint characters](approaches/periods/work/PER-proposal-alephnan-20261124-endpoint-characters/README.md), all-index criterion | The claim that a stated sequence of forms would prove transcendence. |
 
-## Automated research and PRs
+A review checks every step of the proof against its stated quantifiers, tests small cases for counterexamples and checks each source statement. Rerunning replay scripts is not a review. Use [templates/pr-review.md](templates/pr-review.md) and bind the review to the full commit SHA. Record the reviewer's independence: a human; an AI from a different model family than the author's, with no authoring context; or the same model family, which counts only as advisory. The outcome is one of: validated to a stated scope, changes requested, or refuted.
 
-- One PR answers one bounded question. Include the result ID in its title and use the [PR template](.github/pull_request_template.md). Useful negative results, independent checks and precise handoffs are welcome.
-- For a bounded assignment, use the PR as the contribution record. Create an issue within authorized scope only for a distinct discussion, coordination across contributions or unresolved handoff; reuse an existing issue when applicable. Keep revisions and review feedback in the existing PR. Use `Refs #...` for continuing work and `Closes #...` only to propose closure for full resolution on a maintainer-approved merge. Missing an issue is not a reason to stop or request permission to submit an already authorized PR.
-- Push a feature branch and open/update a draft PR when submission is part of the user's assignment or existing maintainer authorization. Do not repeatedly ask for already authorized steps. An assignment to investigate locally alone is not permission to message others or publish.
-- Include the human contributor, actual AI assistance, base commit, exact dependencies, claim review, replay commands, bounds, output, remaining obligations and proposed registry/credit entries. Never call an agent self-check independent review.
-- Mark ready when the declared submission scope is complete and applicable checks pass. A complete obstruction or archival package can be ready while the ultimate mathematical problem remains open.
-- Automated reviews are advisory. Agents must not self-approve, enable auto-merge, merge, close other contributors' PRs, bypass branch rules or change accepted claims without explicit maintainer authorization for that action. Existing authorization remains valid within its stated scope.
-- Record reviews against the **full reviewed commit SHA** in [docs/reviews/INDEX.md](docs/reviews/INDEX.md). New commits invalidate affected approvals/checks; recheck changed claims and dependents. Reuse unaffected evidence only with explicit coverage. Do not rerun unchanged blocked reviews merely to generate activity.
-- Archival merges retain work; they do not validate theorems. Only scoped maintainer review can promote results into accepted notes, shared code or the project summary. Green CI is reproducibility evidence, not a proof of transcendence or algebraicity.
-- Before handoff, refresh canonical main, resolve relevant conflicts without overwriting frozen evidence, and report the result ID, branch/PR and head SHA, changed paths, status, verified conclusion and first remaining obligation. The steward updates the registry, review ledger, credit and dated log on integration.
+## Closed and gated routes
 
-## Reproduce from the project root
+A closed route gets no new packages unless the proposal names a new ingredient that changes the rate inequality behind its obstruction. The obstructions are themselves unreviewed, so closing a route is a prioritization decision, not a theorem. Never recycle the ID of a retired route.
+
+| Closed route | Why | Representative packages |
+| --- | --- | --- |
+| Partial-sum tails: fixed shifts and Hankel determinants | Tails decay polynomially while denominators grow like $e^{4k}$. | [DET-0002](approaches/determinants/README.md) · [Fixed shifts](approaches/determinants/work/DET-proposal-alephnan-20261122-fixed-shifts/README.md) |
+| Litsey prime-index pencils with absolute conjugate estimates or signed top Taylor blocks | The absolute budget needs content above $25.66p^2$; constructed graded divisors give about $0.0117p^2$. An all-shape barrier covers the absolute estimates. | [Conjugate minors](approaches/determinants/work/DET-proposal-alephnan-20261123-conjugate-minors/README.md) · [Signed conjugate](approaches/determinants/work/DET-proposal-signed-conjugate-followup/README.md) · [Prime parameters](approaches/determinants/work/DET-proposal-alephnan-20261125-prime-parameters/README.md) |
+| Positive even mixed-moment pencil, every shift | The quadratic score is at least $e^{(0.07-o(1))n^2}$. | [Design optimization](approaches/determinants/work/DET-proposal-alephnan-20261124-design-optimization/README.md) |
+| Triangle-moment Hankel families | The value $4^{-n^2}$ loses to content $e^{2n^2}$. | [Triangle Hankel](approaches/periods/work/PER-proposal-alephnan-20261122-triangle-hankel/README.md) |
+| Euler products and GRH inputs | Reduced denominators outgrow the error. | [Beta GRH](approaches/periods/work/PER-proposal-alephnan-20261122-beta-grh/README.md) · [Euler height](approaches/periods/work/PER-proposal-alephnan-20261124-euler-exact-height/README.md) |
+| Base-4096 truncations with Ridout's theorem | Reduced denominators grow too fast for the criterion. | [Ridout BBP](approaches/enclosures/work/ENC-proposal-alephnan-20261123-ridout-bbp/README.md) |
+| Mahler functional equations for integral pullbacks | Logarithmic monodromy excludes them. | [Mahler pullbacks](approaches/periods/work/PER-proposal-alephnan-20261123-mahler-pullbacks/README.md) |
+| Fixed operator combinations of Apéry-type recurrences; square series | Fourth powers of odd primes survive in the denominators. Calegari's sequence converges only logarithmically. | [Apéry square](approaches/periods/work/PER-proposal-alephnan-20261123-apery-square/README.md) · [Square poles](approaches/periods/work/PER-proposal-alephnan-20261123-square-poles/README.md) · [Calegari real](approaches/periods/work/PER-proposal-alephnan-20261125-calegari-real/README.md) |
+| Shrinking-argument dilogarithm formulas; fixed G-function interpolation of tails | Finite-intersection theorems. | [Small arguments](approaches/periods/work/PER-proposal-alephnan-20261125-small-argument-families/README.md) · [Tail interpolation](approaches/periods/work/PER-proposal-alephnan-20261125-tail-interpolation/README.md) |
+| Finite exclusion boxes | They carry no information about transcendence. | [Length 17](approaches/enclosures/work/ENC-proposal-alephnan-20261124-digit-block-exclusion/README.md) · [Height $10^6$](approaches/enclosures/work/ENC-proposal-alephnan-20261123-lattice-height/README.md) |
+
+**Gated route: Taylor-matched short forms.** This covers the 24–26 November periods packages built on high-power forms, short lifts, contact floor, endpoint characters and their successors. The analytic side is saturated. The transfer bound is claimed optimal, and conditional multiplicity theorems exist in many variants: "if $G$ had minimal polynomial $A$, then $A^{k+1}$ divides every late endpoint." What remains open is arithmetic. At unboundedly many indices, one needs a nonzero endpoint free of every fixed low-degree factor, for example an irreducible or squarefree residue, whose degree plus log-height is $o(R)$. This is the classical barrier for Siegel-type methods at G-function values: arithmetic cost outgrows analytic gain unless the point is very close to the origin. New packages on this route must prove or refute that hypothesis at unbounded indices. Do not add conditional multiplicity variants, reformulations or finite witnesses at small indices.
+
+## Rate check before any proof
+
+Every new family gets a rate check first. It is the first section of the package's note and the first paragraph of its PR.
+
+1. **Name the criterion and its threshold.**
+   - *Linear forms.* Take $L_n$ in $1,\theta_1,\dots,\theta_r$ with integer coefficients of size $e^{\sigma n+o(n)}$ and $0<|L_n|=e^{-\tau n+o(n)}$. A Nesterenko-type criterion gives $\dim_{\mathbb Q}\ge1+\tau/\sigma$; check its exact hypotheses in the source. Irrationality needs $\tau>0$, and M2 needs $\tau>\sigma$.
+   - *DET-0001 at exact degree $t$, bounded polynomial degree.* The test needs $\log|P_n(G)|+(t-1)\log\|P_n\|_1\to-\infty$.
+   - *Growing degree or Siegel-type auxiliary polynomials.* Also budget, term by term, the Liouville cost of the degree and the values at the other conjugates.
+2. **Estimate every exponent** after clearing all denominators and removing content. Give the leading order analytically, and compute it numerically at three or more sizes.
+3. **Decide.** If the margin is negative by a fixed factor, stop. Write a note of at most 300 words in your work directory giving the family, exponents, threshold and numbers. Do not write a proof package; several such notes may share one PR. If the margin is positive or $o(1)$, proceed.
+
+A full obstruction proof is worth writing only when the rate check was inconclusive, or when the obstruction covers a whole class someone would plausibly try next.
+
+## Claims and evidence
+
+- Use the evidence labels **proved here**, **source statement checked**, **conditional**, **finite certificate**, **obstructed** and **open**, each with its exact scope. Labels are separate from the PR's admission state.
+- State quantifiers, coefficient field, algebraic degree and normalization. Distinguish irrationality, exclusion of exact degree two and exclusion of all finite degrees. Name the specific L-function, character and shift.
+- Cite each dependency by result ID and commit, with its theorem, hypotheses and review status: validated, advisory or unreviewed. A main theorem may use an unreviewed result only as an explicit hypothesis. Do not build on a result that is itself conditional on an unreviewed one.
+- For polynomials, record primitive integer coefficients in ascending powers, sign convention, degree, height, $\ell^1$ norm and a rational interval for $P(G)$. An interval containing zero is unresolved.
+- For formal work, distinguish the statement file, proof declaration, kernel build, axiom audit and comparator run. Log only checks actually performed. Claim novelty only after a separate literature check.
+
+## Writing and PRs
+
+- A package README has at most 400 words. Its first sentence says what is proved, about which number, with which evidence label, and which rung it affects. Put long arguments in a separate proof note.
+- A PR title names the actual object. A result about $f(u)$ at $u\ne1$, about $\pi^2$ or about a family of polynomials must not read as progress on $G$.
+- One PR answers one bounded question. Use the [PR template](.github/pull_request_template.md) and the [claim review](templates/claim-review.md). Write only in your assigned `approaches/<track>/work/<ID>/` directory. Open new tracks from [templates/approach.md](templates/approach.md). The maintainer, or a steward he designates, owns the registry, log, bibliography, shared code and this file.
+- Push a branch and open a draft PR only when the task authorizes submission. Never self-approve, merge, enable auto-merge, close other contributors' PRs or change accepted claims. Never call an agent's self-check an independent review.
+- Merges are archival and validate nothing. Green CI is reproducibility evidence, not mathematics. New commits invalidate reviews of the affected claims and their dependents.
+- At handoff, refresh main and report the result ID, branch, head SHA, changed paths, evidence label, rung affected and first remaining obligation.
+
+## Reproduce
 
 ```sh
 python -B scripts/verify.py
 ```
 
-This runs the existing 16-test baseline, checks the saved finite certificate and checks local Markdown file links. The individual commands remain:
-
-```sh
-python -B -m unittest -v shared.tests.test_catalan approaches.enclosures.tests.test_scan approaches.determinants.tests.test_lift
-python -B -m approaches.enclosures.scan --terms 64 --height 10
-```
-
-Also run contribution-specific commands from its claim review. The baseline alone does not validate new research packages.
+This runs the 16-test baseline, checks the saved ENC-0002 certificate and checks local Markdown links. It does not validate new packages; also run each package's own replay from its claim review.
