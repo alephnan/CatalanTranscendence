@@ -28,3 +28,25 @@ python -B approaches/periods/work/PER-proposal-alephnan-20261127-triangle-spectr
 Matched 10 primitive pencils, 3 density moments, 5778 prime cases, 756 localization checks and 7 rate endpoints.
 
 The finite-field and rational-function checks concern the explicit obstruction. The integral-points argument is a mathematical proof using Siegel's theorem. All computations here are author checks.
+
+Dependency recheck for the review of PR #96 at f4b7361034bbc2bafb40c615faeabd0ab89c1c40
+2026-11-29 UTC
+
+Compared rounding.md §§1–3 at the original #90 source b37bf00c268ed0632f40b730d34f0919257468bf
+and the final #90 head 131af6aedef296d8cdae23be742b4daa10c40c5e. Only the description
+of the sign checks in §2 changed. The fixed-order inverse expansion, bounded-shift
+derivative estimate, strict sign of d_1 and rational-slope lower bound agree.
+The final head and squash c1af4f717fab5c5af6b34261754d8841bf323830 contain the same
+rounding.md Git blob, 2bfbd5da9916562a2f951cdc36b1afd24b495cad.
+
+The #89 package at b441884d4bcfa520e344fdad63728950203e37c5 matches its squash
+0da55f72098ffec6f93d8f69b7dfdf96d522ea6e and the copy at the #90 squash.
+At the #90 squash on main, both predecessor replay commands above reproduced their
+recorded output, including all 13 sign coefficients and 5,778 prime cases.
+
+On the revised #96 branch, Linux with CPython 3.12.14 and SymPy 1.14.0, all three
+package and baseline commands above passed. scripts/verify.py ran 16 tests,
+matched all 3,617 ENC-0002 cases to the saved certificate and resolved 1,671 links.
+replay.py matched all 397 rational evaluations and 12 conics. The four gcd degrees
+over F_11 were zero. conic_check.py reproduced the degree-51 invariant, its
+denominator and all its integer coefficients.
