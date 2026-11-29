@@ -1,0 +1,636 @@
+{
+  "separation": {
+    "same_row": 22176,
+    "different_row": 3040,
+    "bottom_paths": 152,
+    "integer_means": 6800,
+    "centered_odd_means": 3328,
+    "largest_excess_n_k_gap": [
+      13,
+      16,
+      32,
+      32
+    ]
+  },
+  "tensor": {
+    "exact_form_products": 40,
+    "polynomials": [
+      {
+        "n_k_m_ell": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "ascending": [
+          2603,
+          -5316,
+          2700
+        ],
+        "degree": 2,
+        "height": 5316,
+        "l1": 10619,
+        "P_G_times_2_to_72_outward": [
+          -4684967284742794937623,
+          -4684967284742794937622
+        ],
+        "W": 5,
+        "tensor_upper_log2": [
+          13,
+          14
+        ]
+      },
+      {
+        "n_k_m_ell": [
+          1,
+          1,
+          1,
+          3
+        ],
+        "ascending": [
+          24901531,
+          -54452100,
+          29767500
+        ],
+        "degree": 2,
+        "height": 54452100,
+        "l1": 109121131,
+        "P_G_times_2_to_72_outward": [
+          19339679161400841784933,
+          19339679161400841784934
+        ],
+        "W": 8,
+        "tensor_upper_log2": [
+          41,
+          42
+        ]
+      },
+      {
+        "n_k_m_ell": [
+          1,
+          0,
+          2,
+          1
+        ],
+        "ascending": [
+          10363531,
+          -21129732,
+          10716300
+        ],
+        "degree": 2,
+        "height": 21129732,
+        "l1": 42209563,
+        "P_G_times_2_to_72_outward": [
+          1529268431817479003231025,
+          1529268431817479003231026
+        ],
+        "W": 4,
+        "tensor_upper_log2": [
+          54,
+          55
+        ]
+      },
+      {
+        "n_k_m_ell": [
+          1,
+          2,
+          5,
+          3
+        ],
+        "ascending": [
+          5994205085645170769359,
+          -13086345519487092654900,
+          7142416420658592937500
+        ],
+        "degree": 2,
+        "height": 13086345519487092654900,
+        "l1": 26222967025790856361759,
+        "P_G_times_2_to_72_outward": [
+          -2333427495789117001926965846828,
+          -2333427495789117001926965846827
+        ],
+        "W": 4,
+        "tensor_upper_log2": [
+          194,
+          195
+        ]
+      },
+      {
+        "n_k_m_ell": [
+          2,
+          1,
+          5,
+          2
+        ],
+        "ascending": [
+          783276774634810243620373,
+          -1710073471258684558007100,
+          933370977851664925072500
+        ],
+        "degree": 2,
+        "height": 1710073471258684558007100,
+        "l1": 3426721223745159726699973,
+        "P_G_times_2_to_72_outward": [
+          7284235290090768658483435137578652,
+          7284235290090768658483435137578653
+        ],
+        "W": 12,
+        "tensor_upper_log2": [
+          223,
+          224
+        ]
+      },
+      {
+        "n_k_m_ell": [
+          2,
+          1,
+          10,
+          7
+        ],
+        "ascending": [
+          88742297501101628915653000255363917447946856017,
+          -193744860414625087655518006534965179477620140300,
+          105747404197379659265562545197001309235827062500
+        ],
+        "degree": 2,
+        "height": 193744860414625087655518006534965179477620140300,
+        "l1": 388234562113106375836733551987330406161394058817,
+        "P_G_times_2_to_72_outward": [
+          862457936064487832641343015421664584933756571,
+          862457936064487832641343015421664584933756572
+        ],
+        "W": 12,
+        "tensor_upper_log2": [
+          450,
+          451
+        ]
+      },
+      {
+        "n_k_m_ell": [
+          3,
+          2,
+          15,
+          10
+        ],
+        "ascending": [
+          19717272081918547991877523698814426547001140341007385480091653886568836305437,
+          -43052411767813047120264413512871022834886535873451982659192027482434145113500,
+          23501097810644264408203367048792453419330166201672086122704164688309207812500
+        ],
+        "degree": 2,
+        "height": 43052411767813047120264413512871022834886535873451982659192027482434145113500,
+        "l1": 86270781660375859520345304260477902801217842416131454261987846057312189231437,
+        "P_G_times_2_to_72_outward": [
+          422608892010924683753413934175077381143243892045223744713748725,
+          422608892010924683753413934175077381143243892045223744713748726
+        ],
+        "W": 17,
+        "tensor_upper_log2": [
+          757,
+          758
+        ]
+      },
+      {
+        "n_k_m_ell": [
+          4,
+          0,
+          5,
+          4
+        ],
+        "ascending": [
+          2569997301580075337952932704591,
+          -5615479683268713796869976144500,
+          3067473716692826151344070937500
+        ],
+        "degree": 2,
+        "height": 5615479683268713796869976144500,
+        "l1": 11252950701541615286166979786591,
+        "P_G_times_2_to_72_outward": [
+          -269714800626573906167610024753956082064,
+          -269714800626573906167610024753956082063
+        ],
+        "W": 28,
+        "tensor_upper_log2": [
+          281,
+          282
+        ]
+      },
+      {
+        "n_k_m_ell": [
+          5,
+          1,
+          5,
+          8
+        ],
+        "ascending": [
+          64442959915877584927637606862738116402147,
+          -140710479369785274366642571858511611712100,
+          76809937929289697054059932812386056187500
+        ],
+        "degree": 2,
+        "height": 140710479369785274366642571858511611712100,
+        "l1": 281963377214952556348340111533635784301747,
+        "P_G_times_2_to_72_outward": [
+          -553068536994957455008776837148607916666644,
+          -553068536994957455008776837148607916666643
+        ],
+        "W": 34,
+        "tensor_upper_log2": [
+          366,
+          367
+        ]
+      },
+      {
+        "n_k_m_ell": [
+          7,
+          6,
+          8,
+          3
+        ],
+        "ascending": [
+          1118907289080897340900653567934726469523989691975228308478277,
+          -2443120781377783104373227687588790694720053815555647773957500,
+          1333631304990194000311465513330906393117156780360226170312500
+        ],
+        "degree": 2,
+        "height": 2443120781377783104373227687588790694720053815555647773957500,
+        "l1": 4895659375448874445585346768854423557361200287891102252748277,
+        "P_G_times_2_to_72_outward": [
+          674296173495376584644390137672118246670491339575700646,
+          674296173495376584644390137672118246670491339575700647
+        ],
+        "W": 46,
+        "tensor_upper_log2": [
+          562,
+          563
+        ]
+      }
+    ]
+  },
+  "common_reductions": {
+    "simultaneously_protected": 1057,
+    "coarse_numerator_exceptions": 13,
+    "positive_examples_n_k_m_ell_p": [
+      [
+        12,
+        0,
+        12,
+        6,
+        23
+      ],
+      [
+        12,
+        0,
+        12,
+        12,
+        19
+      ],
+      [
+        15,
+        0,
+        15,
+        7,
+        29
+      ],
+      [
+        16,
+        0,
+        16,
+        8,
+        31
+      ],
+      [
+        19,
+        0,
+        19,
+        9,
+        37
+      ]
+    ],
+    "only_one_denominator_divisible_examples_n_k_m_ell_p": [
+      [
+        31,
+        0,
+        41,
+        20,
+        23
+      ]
+    ]
+  },
+  "fixed_ray": {
+    "integer_cutoff": 3051642,
+    "rows_tested": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      24,
+      32,
+      48,
+      64,
+      96,
+      112,
+      128,
+      144,
+      160,
+      176,
+      192
+    ],
+    "finite_cutoff_hits": 0,
+    "nonzero_4_by_4_determinants": 17,
+    "shared_squared_primes": 3,
+    "samples": [
+      {
+        "n": 1,
+        "q1_bits": 5,
+        "q2_bits": 59,
+        "common_divisor_bits": 5,
+        "Q_bits": 63,
+        "cutoff_bits": 22,
+        "meets_integer_cutoff": false,
+        "first_scalar_upper_log2": [
+          5,
+          6
+        ],
+        "second_scalar_upper_log2": [
+          84,
+          85
+        ],
+        "tensor_upper_log2": [
+          171,
+          172
+        ],
+        "shared_interval_primes_checked": []
+      },
+      {
+        "n": 2,
+        "q1_bits": 20,
+        "q2_bits": 138,
+        "common_divisor_bits": 20,
+        "Q_bits": 157,
+        "cutoff_bits": 44,
+        "meets_integer_cutoff": false,
+        "first_scalar_upper_log2": [
+          26,
+          27
+        ],
+        "second_scalar_upper_log2": [
+          207,
+          208
+        ],
+        "tensor_upper_log2": [
+          450,
+          451
+        ],
+        "shared_interval_primes_checked": []
+      },
+      {
+        "n": 4,
+        "q1_bits": 50,
+        "q2_bits": 306,
+        "common_divisor_bits": 50,
+        "Q_bits": 356,
+        "cutoff_bits": 87,
+        "meets_integer_cutoff": false,
+        "first_scalar_upper_log2": [
+          74,
+          75
+        ],
+        "second_scalar_upper_log2": [
+          480,
+          481
+        ],
+        "tensor_upper_log2": [
+          1076,
+          1077
+        ],
+        "shared_interval_primes_checked": []
+      },
+      {
+        "n": 8,
+        "q1_bits": 114,
+        "q2_bits": 636,
+        "common_divisor_bits": 114,
+        "Q_bits": 749,
+        "cutoff_bits": 173,
+        "meets_integer_cutoff": false,
+        "first_scalar_upper_log2": [
+          175,
+          176
+        ],
+        "second_scalar_upper_log2": [
+          1008,
+          1009
+        ],
+        "tensor_upper_log2": [
+          2303,
+          2304
+        ],
+        "shared_interval_primes_checked": []
+      },
+      {
+        "n": 16,
+        "q1_bits": 246,
+        "q2_bits": 1296,
+        "common_divisor_bits": 241,
+        "Q_bits": 1542,
+        "cutoff_bits": 345,
+        "meets_integer_cutoff": false,
+        "first_scalar_upper_log2": [
+          386,
+          387
+        ],
+        "second_scalar_upper_log2": [
+          2067,
+          2068
+        ],
+        "tensor_upper_log2": [
+          4778,
+          4779
+        ],
+        "shared_interval_primes_checked": []
+      },
+      {
+        "n": 32,
+        "q1_bits": 492,
+        "q2_bits": 2643,
+        "common_divisor_bits": 470,
+        "Q_bits": 3135,
+        "cutoff_bits": 690,
+        "meets_integer_cutoff": false,
+        "first_scalar_upper_log2": [
+          775,
+          776
+        ],
+        "second_scalar_upper_log2": [
+          4240,
+          4241
+        ],
+        "tensor_upper_log2": [
+          9774,
+          9775
+        ],
+        "shared_interval_primes_checked": []
+      },
+      {
+        "n": 64,
+        "q1_bits": 1003,
+        "q2_bits": 5275,
+        "common_divisor_bits": 990,
+        "Q_bits": 6278,
+        "cutoff_bits": 1379,
+        "meets_integer_cutoff": false,
+        "first_scalar_upper_log2": [
+          1588,
+          1589
+        ],
+        "second_scalar_upper_log2": [
+          8462,
+          8463
+        ],
+        "tensor_upper_log2": [
+          19588,
+          19589
+        ],
+        "shared_interval_primes_checked": []
+      },
+      {
+        "n": 96,
+        "q1_bits": 1550,
+        "q2_bits": 7876,
+        "common_divisor_bits": 1509,
+        "Q_bits": 9425,
+        "cutoff_bits": 2068,
+        "meets_integer_cutoff": false,
+        "first_scalar_upper_log2": [
+          2472,
+          2473
+        ],
+        "second_scalar_upper_log2": [
+          12622,
+          12623
+        ],
+        "tensor_upper_log2": [
+          29424,
+          29425
+        ],
+        "shared_interval_primes_checked": []
+      },
+      {
+        "n": 128,
+        "q1_bits": 2094,
+        "q2_bits": 10579,
+        "common_divisor_bits": 2044,
+        "Q_bits": 12672,
+        "cutoff_bits": 2758,
+        "meets_integer_cutoff": false,
+        "first_scalar_upper_log2": [
+          3351,
+          3352
+        ],
+        "second_scalar_upper_log2": [
+          16982,
+          16983
+        ],
+        "tensor_upper_log2": [
+          39643,
+          39644
+        ],
+        "shared_interval_primes_checked": []
+      },
+      {
+        "n": 160,
+        "q1_bits": 2643,
+        "q2_bits": 13256,
+        "common_divisor_bits": 2550,
+        "Q_bits": 15899,
+        "cutoff_bits": 3447,
+        "meets_integer_cutoff": false,
+        "first_scalar_upper_log2": [
+          4240,
+          4241
+        ],
+        "second_scalar_upper_log2": [
+          21296,
+          21297
+        ],
+        "tensor_upper_log2": [
+          49795,
+          49796
+        ],
+        "shared_interval_primes_checked": []
+      },
+      {
+        "n": 192,
+        "q1_bits": 3174,
+        "q2_bits": 15913,
+        "common_divisor_bits": 3081,
+        "Q_bits": 19087,
+        "cutoff_bits": 4136,
+        "meets_integer_cutoff": false,
+        "first_scalar_upper_log2": [
+          5093,
+          5094
+        ],
+        "second_scalar_upper_log2": [
+          25568,
+          25569
+        ],
+        "tensor_upper_log2": [
+          59790,
+          59791
+        ],
+        "shared_interval_primes_checked": []
+      }
+    ]
+  },
+  "log_rates": {
+    "scale": 1000000,
+    "outward_intervals": {
+      "nearby_row_height_lower": [
+        613318,
+        613319
+      ],
+      "nearby_row_distance_lower": [
+        561022,
+        561023
+      ],
+      "slope_5_over_7_real_rate": [
+        4514965,
+        4514966
+      ],
+      "slope_5_over_7_phi": [
+        -74189,
+        -74188
+      ],
+      "fixed_pair_height_cutoff": [
+        14931190,
+        14931191
+      ],
+      "illustrative_mixed_saving": [
+        745177,
+        745178
+      ],
+      "illustrative_large_denominator_minus_det_lower": [
+        2227270,
+        2227271
+      ]
+    }
+  }
+}
