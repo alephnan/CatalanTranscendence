@@ -1,0 +1,70 @@
+Verification on Windows with CPython 3.12.2 and Git 2.46.0.windows.1
+Base 9563b902a69e74bb37496c33d32a129ca894df1f
+The contribution-specific scripts below were run in the new isolated checkout.
+All new arithmetic and symbolic checks are author checks. Independent review is pending.
+
+rounding_recheck.py
+855 exact centered moments (orders 0 through 8).
+450 Taylor coefficient comparisons through order 3.
+13 positive integer coefficients recovered exactly.
+
+arithmetic_replay.py
+12 primitive polynomials and enclosures, 36 off-grid checks, 22 exact prime valuations and scaled residues.
+24 signed quadratic resultants and norms.
+12288 unit reductions, 466 order-divisibility hits.
+Nonunit witnesses (j mod 3, p): [(0, 73), (1, 31), (2, 31)]
+Arithmetic certificate matches exactly.
+
+symbolic_recheck.py
+SymPy 1.13.3, mpmath 1.3.0
+Three rational-function identities matched, including both inverse corrections.
+x=1/16, delta=0: 0.36640599, 0.17057324, 0.083031491
+x=1/16, delta=1: 8.2560635, 4.1447669, 2.0819406
+x=1/9, delta=0: 7.2986918, 2.8731531, 1.1433861
+x=1/9, delta=1: 23.404036, 9.4197122, 3.8827915
+x=4/25, delta=0: 33.545846, 12.552722, 5.1379869
+x=4/25, delta=1: 65.360679, 24.501948, 10.11466
+18 exploratory absolute residuals |m^2*(lambda-F-C1/m)-C2|.
+Each row uses m = denominator(x) times 8, 16, 32 respectively.
+
+Predecessor #12 on the submission base
+python -B approaches/periods/work/PER-proposal-alephnan-20261122-triangle-hankel/replay.py
+36 primitive polynomials, 72 off-grid determinants, 252 prime exponents (106 positive)
+10 triangle-integral enclosures, 112 Jacobi ratios, 0 unresolved signs
+799 reduced determinants at h=2n through n=48, 768 nonsingular
+Saved certificate matches exactly.
+
+Predecessor #89 in a clean checkout of b441884d4bcfa520e344fdad63728950203e37c5
+python -B approaches/periods/work/PER-proposal-alephnan-20261127-triangle-spectrum/replay.py
+Matched 10 primitive pencils, 3 density moments, 5778 prime cases, 756 localization checks and 7 rate endpoints.
+
+Supplied analytic note
+The original submission at b37bf00c268ed0632f40b730d34f0919257468bf preserves the full supplied rounding.md (13,187 UTF-8 bytes with final LF).
+Its report of 294 moment comparisons and 49 derivative comparisons is the original author's record.
+The new scripts above implement separate checks from the formulas and are reproducible from this branch.
+
+The supplied ZIP was unavailable to the original submission. The recorded branch replays above used separate scripts.
+
+Repository baseline at the original submission b37bf00c268ed0632f40b730d34f0919257468bf
+python -B scripts/verify.py
+16 unit tests passed.
+tested=3617 certified_nonzero=3617 unresolved=0
+Saved ENC-0002 certificate: exact text match (line endings normalized)
+Local Markdown file links: 1671 resolved
+PASS: baseline replay and local file links; no new theorem or formal build certified.
+
+Replay after the review of b37bf00c268ed0632f40b730d34f0919257468bf
+Windows, CPython 3.12.2, SymPy 1.13.3, mpmath 1.3.0.
+The three package commands in README.md reproduced all the output above for
+rounding_recheck.py, arithmetic_replay.py, and symbolic_recheck.py.
+The 18 mpmath residuals are exploratory. The signed resultant and norm
+checks are finite examples of the identities in quadratic.md.
+Both predecessor commands reproduced their recorded outputs. For #12,
+pencil.py and replay.py on the PR branch match their blobs at the pinned revision.
+For #89, the replay used b441884d4bcfa520e344fdad63728950203e37c5.
+
+python -B scripts/verify.py
+16 unit tests passed.
+tested=3617 certified_nonzero=3617 unresolved=0
+Saved ENC-0002 certificate: exact text match (line endings normalized)
+Local Markdown file links: 1683 resolved
