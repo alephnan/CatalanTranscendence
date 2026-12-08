@@ -1,0 +1,7 @@
+28 original jointly primitive contact triples / prime pairs, 4 <= n <= 22
+84 scaled evaluations modulo p^3 agree with the full rational systems
+s=30 Gaussian component gcd = 315143225344 = 2^29 * 587
+n=323, p=587: projected rank 59 in 60 columns
+last J-coordinate = 1, scaled evaluations modulo 587^2 = [8805, 305240, 65744]
+evaluations divided by 587 modulo 587 = [15, 520, 112]
+v_587(d_323) = 1
