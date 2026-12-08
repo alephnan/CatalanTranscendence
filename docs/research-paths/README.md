@@ -1,8 +1,10 @@
 # Research paths for Catalan’s constant
 
-For the real $G=L(2,\chi_{-4})$, the most direct all-degree questions now concern primitive integer heights. Three families below give explicit sufficient inequalities for transcendence. Their infinite occurrence remains open.
+[AGENTS.md](../../AGENTS.md) governs new assignments. Start with the five load-bearing reviews in the [review ledger](../reviews/INDEX.md). Once those reviews are recorded, prioritize bounded M2 (rational linear independence of $1,\pi^2,G$) or M1 (irrationality exponent) questions, then the gated arithmetic question. This page records other open questions and scoped obstructions; it does not assign them by default.
 
-As of November 29, 2026, eighteen of the twenty submissions indexed below have merged within their recorded scopes. The order-one algebraic-slope extension (#96) and the Hermite–Padé specialization study (#109) are pending admission.
+Three families below give explicit sufficient inequalities for transcendence of the real $G=L(2,\chi_{-4})$. Whether those inequalities hold infinitely often remains open.
+
+As of November 29, 2026, eighteen of the twenty submissions indexed below had merged as archival intake, not mathematical validation. At that snapshot, the order-one algebraic-slope extension (#96) and the Hermite–Padé specialization study (#109) were still open.
 
 ## Active questions
 
