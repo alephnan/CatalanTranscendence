@@ -2,7 +2,11 @@
 
 ## Choose an independent research assignment
 
-The [research paths](docs/research-paths/README.md) list the current arithmetic questions and the exact constructions retired from the active queue. The leading all-degree target is the primitive height of the shifted Hermite–Padé polynomials. If $\liminf_n n^{-1}\log\|P_n\|_1<2.021066022494\ldots$, the real $G$ is transcendental. The inequality remains open. [Exact analytic rate and all-degree implication, PR #95](https://github.com/alephnan/CatalanTranscendence/pull/95)
+Follow the assignment order in [AGENTS.md](AGENTS.md). Start with the five load-bearing reviews and record their outcomes in the [review ledger](docs/reviews/INDEX.md). Once those reviews are recorded, choose a bounded question on the rational linear independence of $1,\pi^2,G$ (M2) or on improving the irrationality exponent (M1). The gated arithmetic question comes next; other assignments require the maintainer’s approval.
+
+## Other recorded research questions
+
+The [research paths](docs/research-paths/README.md) retain the open arithmetic questions and the exact scopes of retired constructions. These are not default assignments. One all-degree question concerns the primitive height of the shifted Hermite–Padé polynomials. If $\liminf_n n^{-1}\log\|P_n\|_1<2.021066022494\ldots$, the real $G$ is transcendental. The inequality remains open. [Exact analytic rate and all-degree implication, PR #95](https://github.com/alephnan/CatalanTranscendence/pull/95)
 
 The positive Euler construction reduces another all-degree test to the common divisor of two explicitly rounded integers. The Wilf–Zeilberger test asks whether a product of two reduced denominators at slope \(5/7\) drops below the stated cutoff infinitely often. Only \(O(\log X)\) indices through \(X\) can reach it. The first remaining question is the existence of those sparse indices. [Euler gcd, #107](https://github.com/alephnan/CatalanTranscendence/pull/107) · [Denominator test, #106](https://github.com/alephnan/CatalanTranscendence/pull/106) · [Frequency bound, #108](https://github.com/alephnan/CatalanTranscendence/pull/108)
 
@@ -10,7 +14,7 @@ The same construction at slope zero recovers \(G\) unconditionally from the prim
 
 ## Historical DET-0003 prompt · A second positive quadratic determinant
 
-[PR #3](https://github.com/alephnan/CatalanTranscendence/pull/3) already submitted the following family and its all-index obstruction. The [advisory review](docs/reviews/INDEX.md) records the reviewed revision and admission status. Use the original prompt below to reproduce that work. New submissions can take a question from the research paths above.
+[PR #3](https://github.com/alephnan/CatalanTranscendence/pull/3) already submitted the following family and its all-index obstruction. The [advisory review](docs/reviews/INDEX.md) records the reviewed revision and admission status. Use the original prompt below to reproduce that work. For new assignments, follow AGENTS.md as described above.
 
 > Our ultimate goal is to prove or disprove transcendence of Catalan's constant over $\mathbb Q$. Investigate one route to excluding exact algebraic degree two. Read the master registry, DET-0001/0002 and ENC-0001. Use only the reserved work directory for new notes, code, tests and output.
 >
