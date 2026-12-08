@@ -2,11 +2,19 @@
 
 ## Choose an independent research assignment
 
-The [research paths](docs/research-paths/README.md) give five bounded questions, each with a source, a first calculation, a stopping rule and its own proposed write scope. Start with the [prime-index determinant](docs/research-paths/conjugate.md) for an attempt at exact degree two, or the [lattice certificate](docs/research-paths/lattice.md) for a finite result. The [base-4096 assignment](docs/research-paths/ridout.md) tests a criterion that can reach every degree.
+Follow the assignment order in [AGENTS.md](AGENTS.md). Start with the five load-bearing reviews and record their outcomes in the [review ledger](docs/reviews/INDEX.md). Once those reviews are recorded, choose a bounded question on the rational linear independence of $1,\pi^2,G$ (M2) or on improving the irrationality exponent (M1). The gated arithmetic question comes next; other assignments require the maintainer’s approval.
+
+## Other recorded research questions
+
+The [research paths](docs/research-paths/README.md) retain the open arithmetic questions and the exact scopes of retired constructions. These are not default assignments. One all-degree question concerns the primitive height of the shifted Hermite–Padé polynomials. If $\liminf_n n^{-1}\log\|P_n\|_1<2.021066022494\ldots$, the real $G$ is transcendental. The inequality remains open. [Exact analytic rate and all-degree implication, PR #95](https://github.com/alephnan/CatalanTranscendence/pull/95)
+
+The positive Euler construction reduces another all-degree test to the common divisor of two explicitly rounded integers. The Wilf–Zeilberger test asks whether a product of two reduced denominators at slope \(5/7\) drops below the stated cutoff infinitely often. Only \(O(\log X)\) indices through \(X\) can reach it. The first remaining question is the existence of those sparse indices. [Euler gcd, #107](https://github.com/alephnan/CatalanTranscendence/pull/107) · [Denominator test, #106](https://github.com/alephnan/CatalanTranscendence/pull/106) · [Frequency bound, #108](https://github.com/alephnan/CatalanTranscendence/pull/108)
+
+The same construction at slope zero recovers \(G\) unconditionally from the prime factors cancelled in two consecutive rational approximants. Its proof identifies the limiting prime distribution and the rate of convergence. The arithmetic nature of the resulting growth base \(e^G\) remains open. The prime-index Litsey pencil separately targets exact degree two. [Adjacent denominators, #110](https://github.com/alephnan/CatalanTranscendence/pull/110) · [Prime-index pencil, #94](https://github.com/alephnan/CatalanTranscendence/pull/94)
 
 ## Historical DET-0003 prompt · A second positive quadratic determinant
 
-[PR #3](https://github.com/alephnan/CatalanTranscendence/pull/3) already submitted the following family and its all-index obstruction. The [advisory review](docs/reviews/INDEX.md) records the reviewed revision and admission status. Use the original prompt below to reproduce that work. New submissions can take a question from the research paths above.
+[PR #3](https://github.com/alephnan/CatalanTranscendence/pull/3) already submitted the following family and its all-index obstruction. The [advisory review](docs/reviews/INDEX.md) records the reviewed revision and admission status. Use the original prompt below to reproduce that work. For new assignments, follow AGENTS.md as described above.
 
 > Our ultimate goal is to prove or disprove transcendence of Catalan's constant over $\mathbb Q$. Investigate one route to excluding exact algebraic degree two. Read the master registry, DET-0001/0002 and ENC-0001. Use only the reserved work directory for new notes, code, tests and output.
 >

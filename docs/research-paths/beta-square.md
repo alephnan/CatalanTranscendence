@@ -1,5 +1,10 @@
 # Change the series representing the square of G
 
+**Archived assignment.** The optimized quadratic multipliers first fail at $3p-1$. The subsequent mixed-product theorem finds a fourth-power denominator at a linear index throughout the specified finite class. Its hypotheses and admissible corrections determine the boundary of that obstruction. [Original optimization](../../approaches/periods/work/PER-proposal-alephnan-20261123-square-poles/README.md) · [Finite mixed-product obstruction](../../approaches/periods/work/PER-proposal-alephnan-20261123-mixed-beta-denominators/README.md)
+
+<details>
+<summary>Original research assignment</summary>
+
 **Question.** Can one keep the exact value $G^2$ at $x=-1$ while delaying the first coefficient with four powers of a large prime in its reduced denominator? This asks about a new auxiliary series. PR #14 studies the integer minors of a Padé system for the original beta series. Use `approaches/periods/work/PER-proposal-<handle>-<date>-square-poles/`. [PR #14, pinned head 197485b204f1210b8e10878d62db4da1871cd3d7](../../approaches/periods/work/PER-proposal-alephnan-20261122-beta-grh/quadratic-pilot.md)
 
 For $|x|<1$, set
@@ -24,3 +29,5 @@ $$
 for every sufficiently large prime $p$, with $v_p(0)=+\infty$. Expand $p^4[x^n]V\bmod p$ at the first and second sets of coincident indices. Derive the rational linear constraints on the six unknown coefficients. Exclude primes in their fixed denominators before reducing. Check direct rational convolution for $p=7,13,17$ first. The supplied example $W=-2x/9,\ Z=22/9$ passes through $3p-4$ at those three primes and fails at $3p-3$. Preserve failed coefficients and indices.
 
 **Success or stopping rule.** Produce an endpoint-preserving pair and an all-large-prime proof for this range, or prove the finite system inconsistent. The payoff is a quantitative test of a denominator-saving mechanism for a prospective relation $a+bG+cG^2=0$. Calegari–Dimitrov–Tang Theorem 2.8.4 requires coefficients cleared by $\operatorname{lcm}(1,\ldots,n)\operatorname{lcm}(1,\ldots,\lfloor n/2\rfloor)$, as well as specific continuation and holomorphy hypotheses. At $n\asymp p$ this multiplier supplies at most two powers of $p$. Even the target saving leaves further arithmetic work. The factor $A(x^3)$ also introduces possible singularities at the nonreal cube roots of unity. A future application must account for them and for the specialization at $-1$. [CDT, Theorem 2.8.4](https://math.berkeley.edu/~ytang/L2chi.pdf)
+
+</details>
