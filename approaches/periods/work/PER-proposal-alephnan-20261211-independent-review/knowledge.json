@@ -1,0 +1,66 @@
+[
+ {
+  "id": "PER-20261211.independent-review",
+  "family": "Independent review of the five priority proofs",
+  "target": "none",
+  "rung": "none",
+  "evidence": "source statement checked",
+  "statement": "At the revisions tabulated in review.md, a different-family AI reviewer with no authoring context re-derived five results and found each valid in its stated scope. (1) ENC-0001: for all integers k,N ≥ 0 the rational endpoints satisfy L_N < u_k < U_N with width at most 1/((2k+1)²·2^(N+1)), and shared/catalan.py returns exactly these endpoints. (2) DET-0001: |P(α)|·||P||₁^(t−1) ≥ C_Q^(−m) for every exact degree t ≥ 1 and every integer P of degree m with P(α) ≠ 0. With unbounded degrees m_n the inequality excludes degree t when log|P_n(G)| + (t−1)·log||P_n||₁ + m_n·log C is unbounded below for every fixed C ≥ 1; the family Q = X²−3X+1, P = X^m shows that a vanishing score alone does not suffice. (3) PR #46 Theorem 1, with s, λ, h and j fixed. (4) PR #59 estimates (1)–(4), the uniform bound (2) for M/n → 0 including R = o(log n), its corollary, and optimality of 1/2 among bounds homogeneous in H. (5) The PR #55 all-index criterion as a conditional implication whose antecedent is open.",
+  "delta": "PRs #113–#115 gave same-family advisory readings of the same five results. This review comes from a different model family. It adds reviewer-written exact checks: closed forms for the moments I_n and for the Taylor coefficients of the germ, which give the dyadic clearing constant C_s = s; an equality case for DET-0001; tests of the transfer estimates on least-norm matching forms; reducible controls for the cyclotomic residue; and the pointwise complex form of estimates (3)–(4) that PR #71 uses.",
+  "decision": "Rafael can record an independent verdict for each priority proof and decide whether the review-first period ends. Researchers can cite the five statements in the reviewed scopes. Budget a growing-degree resultant test against C^m for every fixed C, and read the optimality of 1/2 as a statement about homogeneous bounds only.",
+  "next": "Rafael records the admission decisions in the ledger. The mathematical obligation is unchanged: integral matching forms with the prescribed residue, m → ∞, m = o(n) and log H = o(n) at unbounded indices. The theorems of PR #71 still need their own review beyond the complex-disk step checked here.",
+  "sources": [
+   {
+    "path": "approaches/periods/work/PER-proposal-alephnan-20261211-independent-review/review.md",
+    "locator": "Receipts 1–5 with their scientific verdicts, and The complex-disk step that #71 takes from #59"
+   },
+   {
+    "path": "approaches/periods/work/PER-proposal-alephnan-20261211-independent-review/challenge.py",
+    "locator": "section_enc, section_det, section_high_power, section_transfer and section_all_index"
+   },
+   {
+    "path": "approaches/periods/work/PER-proposal-alephnan-20261211-independent-review/output.txt",
+    "locator": "The five sections of the saved replay"
+   }
+  ],
+  "depends_on": [
+   {
+    "id": "ENC-0001.enclosure",
+    "revision": "c649041dd2d6aa77df1a6449609fa6e38ba6243d",
+    "path": "approaches/enclosures/README.md",
+    "use": "Reviewed object: the strict enclosure of every shifted tail, its two recurrences and the width bound. The implementation in shared/catalan.py at the same revision was compared with direct binomial sums."
+   },
+   {
+    "id": "DET-0001.resultant",
+    "revision": "c649041dd2d6aa77df1a6449609fa6e38ba6243d",
+    "path": "approaches/determinants/README.md",
+    "use": "Reviewed object: the resultant inequality and the bounded-degree criterion. The growing-degree quantifier in the statement is this review's reading of the same inequality."
+   },
+   {
+    "id": "PR46.short-forms",
+    "revision": "09479d835e9a1f30092e1bb0c38cc734252e2ee7",
+    "path": "approaches/periods/work/PER-proposal-alephnan-20261124-high-power-forms/forms.md",
+    "use": "Reviewed object: Theorem 1 and its proof. The archival blob equals the submitted one at 1a9d79e75ff466367fc2e6b30490efa346dba136. The dyadic input was replaced by an independent closed form."
+   },
+   {
+    "id": "PR59.transfer",
+    "revision": "a375227d07614cea9ab99e0314b726efc1d31626",
+    "path": "approaches/periods/work/PER-proposal-alephnan-20261125-short-lifts/transfer.md",
+    "use": "Reviewed object: estimates (1)–(4), the uniform bound (2) and the homogeneous optimality of 1/2. The archival blob equals the submitted one at 18a70ba4ff7777011e41a6f7c4ba28c7d8f83e29."
+   },
+   {
+    "id": "PR55.all-index",
+    "revision": "ff7d7f97fa96e3cc3152f13491749e486b392da3",
+    "path": "approaches/periods/work/PER-proposal-alephnan-20261124-endpoint-characters/low-contact.md",
+    "use": "Reviewed object: the criterion at every index, as a conditional implication. The archival blob equals the submitted one at c522c75a030044e72f0db776f30f9023692465c7."
+   },
+   {
+    "id": "PR55.branch-bound",
+    "revision": "ff7d7f97fa96e3cc3152f13491749e486b392da3",
+    "path": "approaches/periods/work/PER-proposal-alephnan-20261124-endpoint-characters/cyclotomic.md",
+    "use": "Checked input of the transfer and of the criterion: |F| < 4/3 on both banks of the slit, endpoint estimate (1) and the moving-degree resultant inequality."
+   }
+  ],
+  "supersedes": []
+ }
+]
