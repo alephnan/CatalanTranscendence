@@ -1,0 +1,15 @@
+Source differential identities: 48 coefficients; disk boundary: 25 rational points.
+Actual germ: (n,M,m,a,q,H)=(6,3,5,1,3,2025); source coefficients 0,0,0 then -63337/2646.
+Raw endpoint (0, -1072, 0, 0, 1350); primitive (0, -536, 0, 0, 675); degree 4, H=675, length 1211.
+Primitive value in (-159/10, -79/5); raw value in (-159/5, -158/5).
+Center extraction on finite contact: 573252/222467; higher centered row occupies powers 0 through 5.
+Repeated roots: 20 (D,q) pairs; first live orders D and 2D; recovered 28/9. Constant and late-row controls passed.
+Integer translations: 72 Euler isolations and 24 exact leading-coefficient height examples.
+Shifted differential formula: 21 rational (shift,stride) tests, including the singular half-integer.
+Kernel and sieve control: consecutive determinant 1, stride determinant 8, 32 distinct outputs; convex lattice point (1,1,1) absent.
+Rate profiles D=2, n=t^4, M=t^3, a=q=t, m=3t, H<=2^t:
+t | R | (m+log H)/R upper bound | R/(1536*D^3)
+4096 | 16777216 | 1/1024 | 4096/3
+65536 | 4294967296 | 1/16384 | 1048576/3
+1048576 | 1099511627776 | 1/262144 | 268435456/3
+The profiles compare scales. The implicit D-dependent constants give no finite cutoff here.
