@@ -1,0 +1,48 @@
+[
+  {
+    "id": "PER-20261211.trace-series",
+    "family": "Inverse tangent integrals scaled by inverse pairs of algebraic units",
+    "target": "M3",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "For every fixed odd K >= 3 there are rational Taylor series Z_K, A_K, B_K of values G, G, G at -1, 1, 1, respectively, by continuation on common neighborhoods of the tangent closed unit disks. For every fixed P(t,Y) in Q[t,Y] of Y-degree m >= 1, the reduced Taylor prefix denominator log-rate of P(t,U(t)) is 4 H_m/K for U=Z_K and 2 H_m/K for U=A_K or B_K. Equation (1) clears every prefix for integral P. For m >= 2 the two-lcm condition of CDT Theorem 2.8.4 fails. B_K has rational positive-order jets at 1.",
+    "delta": "The square-lcm-rates theorem has infimum 4 for its radial diagonal and arctangent corrections. These continued series retain a common domain while permitting algebraic scalings, with rate 6/K for Z_K squared in the same Taylor variable.",
+    "decision": "Use the all-index clearing for a new family in denominator-sensitive estimates. Check coefficientwise holonomy hypotheses separately.",
+    "next": "Obtain nonzero specialized evaluations at G with analytically and arithmetically adequate height after paying the growth of these series.",
+    "sources": [
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-trace-series/proof.md",
+        "locator": "Theorem in §2, equations (1)–(8), proof in §§3–6"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-trace-series/scope.md",
+        "locator": "Assignment and stopping rule"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "PER-20261211.joint-traces",
+    "family": "Products of inverse-paired trace series for all powers of Catalan's constant",
+    "target": "M5",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "For nondecreasing odd K_i >= 3 let S_a=sum_{i<=a} K_i. The family U_j=product_{i<=j} B_{K_i} from the trace theorem has U_j(1)=G^j, sup norm at most C^{S_j} on a fixed closed disk about 1 of radius greater than 1, and exact joint prefix denominator log-rate 2 sum_{a>=1} 1/S_a, possibly infinite. Taking K_i=K(2i-1) gives pi^2/(3K) simultaneously for all j.",
+    "delta": "The single-function powers in the trace theorem pay a harmonic sum growing with the number of powers. Different delays at the same value give a summable cost.",
+    "decision": "Budget the whole list of power values at once, allowing the number of terms to grow while tracking the analytic cost separately.",
+    "next": "Control the height and nonvanishing of endpoint polynomials for the varying products, whose Taylor relations differ from powers of a single function.",
+    "sources": [
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-trace-series/joint.md",
+        "locator": "Theorem and proof, equation (9)"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-trace-series/proof.md",
+        "locator": "Construction (2)–(7) and all-index bound (8) used in (9)"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  }
+]
