@@ -12,7 +12,7 @@ Start at [NEXT.md](NEXT.md) for assignments and [AGENTS.md](AGENTS.md) for mathe
 
 The default session is 60 minutes with the last 15 for checks. Pin sources to the actual version and theorem. For a new family, clear denominators, remove content, compute the three-size rate check and compare the analytical exponent with the required threshold before expanding a search. For a review, attack the strongest quantifier and try a boundary case. For a claimed counterexample, verify that it satisfies *every* premise.
 
-When Rafael requests parallel work, the lead gives workers distinct questions, a common base, a time limit and one expected return each. A scout can check prior art, a constructor can work on the selected proof, and a challenger can try to falsify the pivotal implication from the statement and cited inputs. Read-only work can share a checkout. Writers use separate scopes. The lead reconciles disagreements by tracing the disputed inference and records unresolved objections. Workers return findings to the lead. One bounded contribution gets at most one submission. Reviewer independence follows [AGENTS.md](AGENTS.md).
+One agent can run the whole session. When Rafael requests parallel work, the lead chooses the smallest team that can resolve distinct uncertainties within the assignment's time and compute budget. Give each worker a common base, one question, a deadline and an expected return. A scout can check prior art while a challenger tests a pivotal implication. Keep one writer per package. Stop or redirect dependent work as soon as a counterexample, duplicate or failed rate settles the question. The lead reconciles disagreements against the cited inference and returns one handoff for the question. Reviewer independence follows [AGENTS.md](AGENTS.md).
 
 ## Decide what to retain
 
@@ -28,7 +28,7 @@ For an admissible package, add its claim rows in `knowledge.json` beside the pro
 
 ## Verify and hand off
 
-Run `python -B scripts/verify.py`, `python -B scripts/knowledge.py check --base <base-sha>` and the relevant package replay. For a dependency, open the cited file at its pinned revision and read the exact proposition. With the history available, `check --pins` checks those file references locally. Compare outputs with the written proof. Distinguish checks you ran, results supplied by others, and exploratory calculations. If an input changes, use `impact` and inspect the exact claims that rely on it. Keep unverified inputs visible as hypotheses.
+Run `python -B scripts/verify.py`, `python -B scripts/knowledge.py check --base <base-sha> --pins` and the relevant package replay. Use a clone with the cited history for the pin check. Open each dependency file at its pinned revision and read the proposition. Compare the replay with the written proof. Distinguish checks you ran, results supplied by others and exploratory calculations. If an input changes, use `impact` and search the older packages for additional consumers. Keep unverified inputs visible as hypotheses.
 
 Refresh main and the overlap search. Return the result ID, base, branch, submitted head if one exists, owned paths, evidence label, rung actually affected, checks and first open obligation. An authorized submission starts as a draft. If the result adds nothing durable, report the local stop directly.
 

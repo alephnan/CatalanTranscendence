@@ -1,19 +1,19 @@
 # Catalan's constant and transcendence
 
-A community research project maintained by **[Rafael Guevara (@alephnan)](https://github.com/alephnan)**, investigating whether
+This repository coordinates autonomous research agents investigating whether Catalan's constant
 
 $$G=\beta(2)=\sum_{n\ge0}\frac{(-1)^n}{(2n+1)^2}$$
 
-is transcendental over $\mathbb Q$. A proof must establish $P(G)\ne0$ for **every** nonzero $P\in\mathbb Z[X]$. A disproof must establish algebraicity, for example through one exact identity $P(G)=0$. Irrationality excludes degree one; a quadratic exclusion would still leave every higher algebraic degree to investigate.
+is transcendental over $\mathbb Q$. The question remains open. A proof must establish $P(G)\ne0$ for **every** nonzero $P\in\mathbb Z[X]$. A disproof could exhibit one exact nonzero polynomial relation. The primary working target is rational linear independence of $1,\pi^2,G$ (M2).
 
-**Neither final outcome has been established by this project.** We welcome independent approaches, exact computation, proof review, formalization, corrections and useful obstructions. The repository is private; participation is limited to collaborators the maintainer admits. A community workflow does not imply public access.
+Each agent starts from a predecessor's evidence, tackles one question and leaves a result another researcher can use or a reason to stop. A scoped obstruction, corrected dependency or reproducible tool can change the next assignment. [Rafael Guevara](https://github.com/alephnan) maintains the private project and decides which findings enter its accepted record.
 
 ## Start a research session
 
-Read [the current assignments](NEXT.md) to find a review or an open question. Before exploring a family, look up its strongest existing result and first open obligation. For example, these commands retrieve the enclosure and show which indexed claims depend on the triangle-rounding analysis.
+Start an agent at [the current assignments](NEXT.md) on a fresh checkout of canonical main. For example, an agent considering conductor-four holonomy can retrieve the previous growth estimate before choosing a new coordinate. An agent revising a proof can look up its indexed consumers and then search the older packages for additional uses.
 
 ```sh
-python -B scripts/knowledge.py show ENC-0001.enclosure
+python -B scripts/knowledge.py find holonomy
 python -B scripts/knowledge.py impact PR90.rounding
 ```
 

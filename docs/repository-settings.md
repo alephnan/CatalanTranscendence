@@ -31,7 +31,7 @@ GitHub does not allow authors to approve their own PR. The maintainer may need a
 
 ## CI scope
 
-The workflow runs the mathematical baseline, workflow regression tests, the saved ENC-0002 comparison, claim-index validation and local Markdown file-link checks on Linux/Python 3.10 and Windows/Python 3.12. On a PR, GitHub tests the integration merge and checks changed packages against its base parent. A proof review records the submitted head separately. Jobs have a 10-minute limit, read-only contents access and no persisted checkout credentials. [GitHub pull request event](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#pull_request)
+The workflow runs the mathematical baseline, workflow regression tests, the saved ENC-0002 comparison, claim-index validation and local Markdown file-link checks on Linux/Python 3.10 and Windows/Python 3.12. Both jobs fetch repository history and resolve the pinned dependency files at their exact commits. For a PR, GitHub tests the integration merge and checks changed packages against its base. A proof review records the submitted head separately. Jobs have a 10-minute limit, read-only contents access and no persisted checkout credentials. [GitHub pull request event](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#pull_request)
 
 New package-specific tests must be supplied and actually run by the contributor/reviewer; the baseline does not discover every research package automatically. Expand the workflow only when the new checks and their cost are reviewed.
 

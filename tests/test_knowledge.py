@@ -100,7 +100,9 @@ class CatalogTests(unittest.TestCase):
         self.assertIn("ENC-0001", single)
         self.assertNotIn("DET-LIFT", single)
         self.assertIn("replacement recorded by ENC-REFINED", single)
-        self.assertIn("No matching records", self.ok("find", "Euler", "unrelated"))
+        no_matches = self.ok("find", "Euler", "unrelated")
+        self.assertIn("No matching records in the index", no_matches)
+        self.assertIn("historical packages and open PRs", no_matches)
         self.assertEqual(len(self.ok("find").splitlines()), 4)
         status, detail, notice = self.run_cli("show", old["id"])
         self.assertEqual(status, 0, notice)
@@ -110,6 +112,9 @@ class CatalogTests(unittest.TestCase):
         self.assertIn("Transitive dependent claims: DET-LIFT, DET-USE", impact)
         self.assertIn("Later replacements: ENC-REFINED", impact)
         self.assertIn("Directly supersedes: ENC-0001", self.ok("impact", changed["id"]))
+        no_consumers = self.ok("impact", later["id"])
+        self.assertIn("Transitive dependent claims: (none)", no_consumers)
+        self.assertIn("historical packages and open PRs", no_consumers)
         self.fails("unknown record", "show", "UNLISTED")
 
     def test_bad_shape_and_self_promotion(self):
@@ -273,6 +278,40 @@ class CatalogTests(unittest.TestCase):
         self.save(knowledge.LEGACY, [old, consumer])
         self.fails("safe repository-relative", "check")
 
+    def test_pinned_source_can_move_out_of_the_worktree_and_is_verified_at_its_edition(self):
+        item = record("ORIGINAL")
+        first = self.baseline()
+        source = item["sources"][0]
+        source["revision"] = first
+        self.save(knowledge.LEGACY, [item])
+        (self.root / PROOF).unlink()
+        self.assertEqual(json.loads(self.ok("show", "ORIGINAL"))["sources"][0]["revision"], first)
+        self.ok("check", "--pins")
+        for field, value, message in (("revision", "deadbee", "40-hex"),
+                                      ("revision", "f" * 40, "unavailable locally"),
+                                      ("path", "missing.md", "missing historical path"),
+                                      ("path", "docs/proofs", "not a regular file")):
+            with self.subTest(value=value):
+                self.save(knowledge.LEGACY, [dict(item, sources=[dict(source, **{field: value})])])
+                self.fails(message, "check", "--pins")
+
+    def test_historical_pin_covers_a_restored_document_only_if_its_contents_match(self):
+        proof, manifest = FAMILY + "/proof.md", FAMILY + "/knowledge.json"
+        item = record("ARCHIVED", proof)
+        original = "The archived finite calculation.\n"
+        self.file(proof, original)
+        self.save(manifest, [item])
+        first = self.baseline()
+        item["sources"][0]["revision"] = first
+        self.save(manifest, [item])
+        (self.root / proof).unlink()
+        self.git("add", FAMILY)
+        self.git("commit", "--quiet", "-m", "Preserve the accessible historical edition")
+        self.file(proof, "A new theorem under the old name.\n")
+        self.fails("new research document needs a source citation", "check", "--base", "HEAD", "--pins")
+        self.file(proof, original)
+        self.ok("check", "--base", "HEAD", "--pins")
+
     def test_new_or_modified_packages_require_record_only_while_present(self):
         old = FAMILY + "/old.md"
         self.file(old, "Historical uncatalogued note\n")
@@ -306,6 +345,161 @@ class CatalogTests(unittest.TestCase):
         self.assertIn(fork, self.ok("check", "--base", "upstream-change"))
         self.file(FAMILY + "/proof.md", "New work still needs its own claim record\n")
         self.fails("requires knowledge.json", "check", "--base", "upstream-change")
+        self.save(FAMILY + "/knowledge.json", [record("PARALLEL-RESULT", FAMILY + "/proof.md")])
+        parallel = self.ok("check", "--base", "upstream-change")
+        self.assertIn(fork, parallel)
+        self.assertNotIn("UPSTREAM-RESULT", parallel)
+
+    def test_claim_identity_survives_source_edits_and_manifest_moves(self):
+        proof = FAMILY + "/proof.md"
+        manifest = FAMILY + "/knowledge.json"
+        self.file(proof, "The finite case.\n")
+        old = record("FINITE", proof)
+        self.save(manifest, [old])
+        base = self.baseline()
+        self.file(proof, "A replacement proof asserting a bound at all indices.\n")
+        for field, value in (("statement", "The bound holds at every index."),
+                             ("evidence", "proved here"), ("rung", "M2")):
+            with self.subTest(field=field):
+                self.save(manifest, [dict(old, **{field: value})])
+                self.fails(f"changed stable claim fields {field}", "check", "--base", base)
+
+        (self.root / manifest).unlink()
+        (self.root / proof).unlink()
+        moved = dict(record("FINITE"), statement="The bound holds at every index.")
+        self.save(knowledge.LEGACY, [record("ENC-0001"), moved])
+        self.fails("changed stable claim fields statement", "check", "--base", base)
+
+    def test_proof_typos_and_routing_edits_show_preexisting_and_current_consumers(self):
+        proof = FAMILY + "/proof.md"
+        manifest = FAMILY + "/knowledge.json"
+        self.file(proof, "The rational endponts for twelve indices.\n")
+        old = record("FINITE", proof)
+        self.save(manifest, [old])
+        direct, further = record("DIRECT"), record("FURTHER")
+        direct["depends_on"] = [dict(dependency("FINITE"), path=proof)]
+        further["depends_on"] = [dependency("DIRECT")]
+        other = record("UNRELATED")
+        self.save(knowledge.LEGACY, [direct, further, other])
+        base = self.baseline()
+
+        self.file(proof, "The rational endpoints for twelve indices.\n")
+        output = self.ok("check", "--base", base)
+        self.assertIn(f"Recheck FINITE (changed previously cited files {proof})", output)
+        self.assertIn("Indexed downstream claims at base or now: DIRECT, FURTHER", output)
+        self.assertNotIn("UNRELATED", output)
+
+        self.save(manifest, [dict(old, family="interval arithmetic", target="M1", delta="Compared all twelve.",
+                                  statement=old["statement"].replace("twelve", "\n  twelve"),
+                                  decision="Apply the bound separately.", next="Check the next index.")])
+        direct["depends_on"] = []
+        new_user = record("NEW-USER")
+        new_user["depends_on"] = [dict(dependency("FINITE"), path=proof)]
+        self.save(knowledge.LEGACY, [direct, further, other, new_user])
+        self.assertIn("Indexed downstream claims at base or now: DIRECT, FURTHER, NEW-USER",
+                      self.ok("check", "--base", base))
+
+    def test_changed_path_named_only_in_pinned_use_reports_consumers_before_intake_error(self):
+        proof = FAMILY + "/archived.md"
+        self.file(proof, "The edition originally used by a consumer.\n")
+        old, direct = record("FINITE"), record("DIRECT")
+        direct["depends_on"] = [dict(dependency("FINITE"), path=proof)]
+        self.save(knowledge.LEGACY, [old, direct])
+        base = self.baseline()
+        self.file(proof, "A new edition.\n")
+        code, output, error = self.run_cli("check", "--base", base)
+        self.assertNotEqual(code, 0)
+        self.assertIn("changed research package requires knowledge.json", error)
+        self.assertIn(f"Recheck FINITE (changed working copies of pinned inputs {proof})", output)
+        self.assertIn("Indexed downstream claims at base or now: DIRECT", output)
+
+    def test_versioned_replacement_requires_the_old_proof_even_with_other_evidence(self):
+        proof, replay = FAMILY + "/proof.md", FAMILY + "/replay.py"
+        manifest = FAMILY + "/knowledge.json"
+        original = "Proposition 1. Twelve finite cases.\n"
+        self.file(proof, original)
+        self.file(replay, "# Supporting computation\n")
+        old = record("FINITE", proof)
+        old["sources"].append({"path": replay, "locator": "finite_case()"})
+        self.save(manifest, [old])
+        base = self.baseline()
+
+        new_proof = FAMILY + "/stronger.md"
+        self.file(new_proof, "The proof of the stronger statement.\n")
+        replacement = dict(record("ALL", new_proof), statement="The bound holds at every index.",
+                           evidence="proved here", supersedes=["FINITE"])
+        self.save(manifest, [old, replacement])
+        self.ok("check", "--base", base)
+        self.file(proof, "This copy lost the original finite proof.\n")
+        self.fails("replacement must retain its earlier evidence", "check", "--base", base)
+        archived = FAMILY + "/archive/proof-v1.md"
+        self.file(archived, "An unrelated proof cited at the same locator.\n")
+        old["sources"][0]["path"] = archived
+        self.save(manifest, [old, replacement])
+        self.fails("replacement must retain its earlier evidence", "check", "--base", base)
+        self.file(archived, original)
+        self.assertIn("Recheck FINITE", self.ok("check", "--base", base))
+        self.git("add", FAMILY)
+        self.ok("check", "--base", base)
+        self.assertEqual(json.loads(self.ok("show", "FINITE"))["sources"][0]["path"], archived)
+        self.assertIn("Later replacements: ALL", self.ok("impact", "FINITE"))
+
+        self.git("commit", "--quiet", "-m", "Version the replacement and retain its original proof")
+        admitted = self.git("rev-parse", "HEAD").strip()
+        (self.root / archived).unlink()
+        old["sources"][0]["path"] = new_proof
+        self.save(manifest, [old, replacement])
+        self.fails("replacement must retain its earlier evidence", "check", "--base", admitted, "--pins")
+        self.save(manifest, [old, dict(replacement, supersedes=[])])
+        self.fails("retain earlier supersedes links to FINITE", "check", "--base", admitted, "--pins")
+
+        # A pinned edition lets a live shared file evolve and retains the original proof after its archive moves.
+        old["sources"][0].update(path=proof, revision=base)
+        self.file(proof, "Independent maintenance of the live document.\n")
+        self.save(manifest, [old, replacement])
+        self.ok("check", "--base", admitted, "--pins")
+        self.git("add", FAMILY)
+        self.git("commit", "--quiet", "-m", "Pin the retained edition by its original commit")
+        pinned = self.git("rev-parse", "HEAD").strip()
+        self.file(proof, "Another unrelated change to the live document.\n")
+        self.ok("check", "--base", pinned, "--pins")
+        old["sources"][0]["revision"] = admitted
+        self.save(manifest, [old, replacement])
+        self.fails("replacement must retain its earlier evidence", "check", "--base", pinned, "--pins")
+
+    def test_new_document_in_indexed_package_needs_its_owning_package_citation(self):
+        manifest, proof = FAMILY + "/knowledge.json", FAMILY + "/original.md"
+        old = record("FINITE", proof)
+        self.file(proof, "The finite result.\n")
+        self.save(manifest, [old])
+        base = self.baseline()
+        for name in ("README.md", "claim-review.md", "replay.py", "data/points.csv", "output.txt"):
+            self.file(FAMILY + "/" + name, "Package support.\n")
+        supporting = self.ok("check", "--base", base)
+        self.assertIn("Inspect added files without a direct claim citation", supporting)
+        self.assertIn("data/points.csv", supporting)
+
+        added = FAMILY + "/notes/theorem.md"
+        self.file(added, "An additional result.\n")
+        self.fails("new research document needs a source citation", "check", "--base", base)
+        old["next"] = "Read " + added
+        self.save(manifest, [old])
+        self.fails("new research document needs a source citation", "check", "--base", base)
+
+        other_package = "approaches/determinants/work/DET-other"
+        other_proof = other_package + "/proof.tex"
+        other = record("OTHER", other_proof)
+        other["sources"].append({"path": added, "locator": "Lemma 2"})
+        self.file(other_proof, "A separate contributor's proof.\n")
+        self.save(other_package + "/knowledge.json", [other])
+        self.fails("new research document needs a source citation", "check", "--base", base)
+        self.git("add", FAMILY, other_package)
+        self.fails("new research document needs a source citation", "check", "--base", base)
+
+        old["sources"].append({"path": added, "locator": "Lemma 2, an independent finite bound"})
+        self.save(manifest, [old])
+        self.ok("check", "--base", base)
+        self.assertEqual(self.git("diff", base, "--", knowledge.LEGACY), "")
 
     def test_removed_records_remain_discoverable_across_package_moves(self):
         proof = FAMILY + "/proof.md"

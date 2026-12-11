@@ -1,0 +1,8 @@
+Mixed raw S, m=18, 5 primes, 77 partial derivative rows, 48 with exact valuation two
+Top column n=64 m=2 M=56 p=11 first unit at 46, 33 signed section rows, 5 positive multiples
+Top column n=100 m=6 M=75 p=13 first unit at 39, 26 signed section rows, 5 positive multiples
+Top column n=168 m=6 M=160 p=19 first unit at 106, 76 signed section rows, 7 positive multiples
+Collision control p=23: 3 terms in one class, jet zero through 149 mod 529
+Rate illustration k=6: s log s=4.805330e+03, s^(4/3)/log(2n)^(2/3)=4.625216e+02
+Rate illustration k=18: s log s=7.661248e+09, s^(4/3)/log(2n)^(2/3)=9.627341e+09
+Rate illustration k=54: s log s=3.449737e+27, s^(4/3)/log(2n)^(2/3)=3.699040e+32

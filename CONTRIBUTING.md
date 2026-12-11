@@ -40,7 +40,7 @@ When the assignment includes submission, push the scoped branch and open a **dra
 
 One PR should have one scientific or maintenance purpose. Separate shared-code refactors from unreviewed research unless required by a clearly explained dependency. Link any existing related issue, predecessor PRs and overlapping work. An absent issue does not block submission or review. Keep follow-ups within the same scope in the existing PR instead of opening duplicates.
 
-Run `python -B scripts/verify.py`, `python -B scripts/knowledge.py check --base <base-sha>` and the package-specific checks. Refresh main and the overlap search before handoff. Mark ready when the declared scope is complete, the evidence can be inspected and applicable checks pass. Identify any unrun check and its consequence. For exceptional archival intake, identify the consumer, preservation cost and first remaining gap.
+Run `python -B scripts/verify.py`, `python -B scripts/knowledge.py check --base <base-sha> --pins` and the package-specific checks. Refresh main and the overlap search before handoff. Mark ready when the declared scope is complete, the evidence can be inspected and applicable checks pass. Identify any unrun check and its consequence. For exceptional archival intake, identify the consumer, preservation cost and first remaining gap.
 
 For review revisions, identify the changed claim and affected dependencies, update tests/output and report the new head commit. Fetch canonical main before submission and at the start of a new research round. Resolve conflicts without erasing another contribution or rewriting frozen evidence. Prefer follow-up commits; never force-push another contributor's branch.
 
@@ -61,6 +61,8 @@ Record scientific review qualification separately from decision authority. A hum
 For a maintainer-authored PR, GitHub cannot provide self-approval. Seek another qualified collaborator's review when available. Until then, a documented maintainer exception may permit integration after checks; label it self-reviewed and list remaining verification. This is not independent mathematical endorsement or standing permission for an agent to bypass rules.
 
 On integration the steward records the claim ID and scope, decision, review qualification, exact reviewed head and any distinct merge SHA in the ledger. Record the consequence for the next researcher and the first remaining obligation. Confirm that the cited files and propositions survived a squash. Update the registry, credits and dated log where the decision changes them. When a premise changes, use the index to find downstream claims, recheck the cited scope and leave unresolved uses provisional. Credit and link earlier work.
+
+For tooling and documentation, the merged PR provides a permanent maintenance receipt linking the checked head, CI jobs, decision and integration commit. Link that receipt from the ledger when the capability affects future assignments. The PR and Git history supply the final SHA after integration.
 
 ## Credit, conduct and access
 

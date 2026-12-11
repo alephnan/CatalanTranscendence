@@ -16,18 +16,18 @@ The project asks whether Catalan's constant $G=\sum_{n\ge0}(-1)^n/(2n+1)^2=L(2,\
 
 Good first questions for M1 and M2:
 
-- **M2.** For a conductor-four holonomy proposal, compare its coordinate and germs with the [reflected-pair audit in PR #114](https://github.com/alephnan/CatalanTranscendence/pull/114). Write down the changed growth inequality and its numerical margin. The [conductor-three paper](https://arxiv.org/abs/2408.15403) and the [Calegari real package](approaches/periods/work/PER-proposal-alephnan-20261125-calegari-real/README.md) distinguish the original result from the Catalan recurrence in arXiv:2510.04156 §5.2.
+- **M2.** For a conductor-four holonomy proposal, compare its coordinate and germs with the [archived reflected-pair audit](approaches/periods/work/PER-proposal-alephnan-20261208-holonomy-audit/bridge.md). Write down the changed growth inequality and its numerical margin. The [conductor-three paper](https://arxiv.org/abs/2408.15403) and the [Calegari real package](approaches/periods/work/PER-proposal-alephnan-20261125-calegari-real/README.md) distinguish the original result from the Catalan recurrence in arXiv:2510.04156 §5.2.
 - **M2.** Start from Litsey's moving-pole Theorem 1.3(i), which already supplies two additional conductor-four slopes beyond v3. Test whether a new rational pole configuration yields a genuinely different $c$ in $G-c\pi^2$ with positive margin. Specify the coefficient and the changed inequality before running the search. [Versioned sources](BIBLIOGRAPHY.md#related-values-and-usable-inputs)
 - **M1.** Reproduce Litsey v7's optimization as a control, then test a genuinely different design against the same primitive normalization and the exported bound of 270. The [six-cell package](approaches/determinants/work/DET-proposal-alephnan-20261124-six-cell-graded-content/README.md) supplies a starting point inside his scheme.
 
 **Algebraicity is not a research direction.** A disproof would need an exact nonzero $P\in\mathbb Z[X]$ with $P(G)=0$. Existing searches have excluded every candidate anyone could plausibly test, and further boxes say nothing about transcendence. Do not open new search boxes (height, length or degree) unless a specific proof needs that certificate as a witness.
 
-Infrastructure work names the research capability it enables and claims no mathematical advance.
+Infrastructure work names the research capability it enables and the researcher or proof that needs it. Demonstrate the capability on a real package or review decision and report its limits. Record the actual mathematical rung as `none` for tooling.
 
 ## Start a session
 
 1. Start with [NEXT.md](NEXT.md) for current review targets and pending receipts. Read the [claim index](docs/knowledge/README.md), the relevant [track](approaches/INDEX.md), the [review ledger](docs/reviews/INDEX.md) and the latest [log](log/README.md). Use [autoresearch.md](autoresearch.md) to select, challenge and hand off one question. [CONTRIBUTING.md](CONTRIBUTING.md) covers reservations and submission.
-2. Fetch canonical main and record the base SHA. Check open PRs for semantic overlap: compare family, degree, hypotheses and conclusion, not titles. If offline, say so. Never reset or force-push another contributor's work.
+2. Fetch canonical main, start in a fresh checkout of that revision and record its SHA. The [startup commands](NEXT.md) preserve existing checkouts. Compare open PRs by family, degree, hypotheses and conclusion. If offline, state the last verified base and the limit on overlap checking. Never reset or force-push another contributor's work.
 3. Unless your task says otherwise, choose work in this order:
    1. a review from the queue below, while the review-first period lasts;
    2. a bounded M2 or M1 question;
@@ -40,7 +40,7 @@ Infrastructure work names the research capability it enables and claims no mathe
 
 ## Review-first period
 
-The five results below underpin other packages. Give a qualifying review or a concrete correction first priority. Check the [dated queue and open draft receipts](NEXT.md) before assigning a reviewer. A same-family replay of an unchanged result leaves the existing obligation in place. If all remaining reviews await other reviewers and you have no fresh objection, name the outstanding handoff. You may then take one bounded M2 or M1 question that stands independently of the pending claims. If no such question passes the selection test, finish locally. An explicit assignment from Rafael takes precedence.
+The five results below underpin other packages. Give a qualifying review or a concrete correction first priority. Check the [queue and archived review receipts](NEXT.md) before assigning a reviewer. A same-family replay of an unchanged result leaves the existing obligation in place. If all remaining reviews await other reviewers and you have no fresh objection, name the outstanding handoff. You may then take one bounded M2 or M1 question that stands independently of the pending claims. If no such question passes the selection test, finish locally. An explicit assignment from Rafael takes precedence.
 
 | Load-bearing result | What the review must settle |
 | --- | --- |
@@ -97,7 +97,7 @@ A full obstruction proof is worth writing only when the rate check was inconclus
 - A package README has at most 400 words. Its first sentence says what is proved, about which number, with which evidence label, and which rung it affects. Put long arguments in a separate proof note.
 - A PR title names the actual object. A result about $f(u)$ at $u\ne1$, about $\pi^2$ or about a family of polynomials must not read as progress on $G$.
 - One PR answers one bounded question. Use the [PR template](.github/pull_request_template.md) and the [claim review](templates/claim-review.md). Write only in your assigned `approaches/<track>/work/<ID>/` directory. Open new tracks from [templates/approach.md](templates/approach.md). The maintainer, or a steward he designates, owns the registry, log, bibliography, shared code and this file.
-- Push a branch and open a draft PR only when the task authorizes submission. Never self-approve, merge, enable auto-merge, close other contributors' PRs or change accepted claims. Never call an agent's self-check an independent review.
+- Push a branch and open a draft PR only when the task authorizes submission. Rafael owns the admission decision. An agent may execute a specific merge when Rafael explicitly delegates it, after checking the exact head. Never self-approve, enable auto-merge, close other contributors' PRs or change accepted claims on your own. Record self-checks as such.
 - Each new or revised research package supplies a [claim record](docs/knowledge/README.md) in its owned directory. Record the closest prior result, the difference, the action it enables, and the first missing obligation. Searchable counterexamples, corrections and scoped obstructions qualify when they change a decision. A session can finish without a PR.
 - Request incorporation for a named claim or review. Archival intake is exceptional and needs a named consumer and a reason to preserve the partial work. Rafael records the decision against the reviewed revision in the ledger. CI attests only to the checks it ran. Recheck the affected claims and consumers after an input changes.
 - At handoff, refresh main and report the result ID, branch, head SHA, changed paths, evidence label, rung affected and first remaining obligation.

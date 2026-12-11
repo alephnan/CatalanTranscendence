@@ -2,7 +2,7 @@
 
 Every approach serves the same decision about $G$ over $\mathbb Q$. Transcendence requires excluding every nonzero integer polynomial. A disproof requires proving algebraicity. Rafael Guevara (@alephnan) maintains this registry, or explicitly delegates a steward to integrate changes through PRs. The steward coordinates ID allocation and cross-track dependency review; Rafael owns final acceptance. See [governance](../GOVERNANCE.md) and [contribution procedure](../CONTRIBUTING.md).
 
-Start new work at the [priority reviews and dated PR snapshot](../NEXT.md). Retrieve a claim, its dependencies and the next obligation through the [knowledge index](../docs/knowledge/README.md). The table below identifies track ownership and historical assignments.
+Start new work at the [priority reviews and current assignments](../NEXT.md). Retrieve a claim, its dependencies and the next obligation through the [knowledge index](../docs/knowledge/README.md). The table below identifies track ownership and historical assignments.
 
 | Approach | Direction and current result | Scope history |
 | --- | --- | --- |

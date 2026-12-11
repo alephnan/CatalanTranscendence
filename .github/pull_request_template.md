@@ -20,4 +20,4 @@ For a new family, open with its criterion, normalized rate margin and stopping d
 
 Choose scoped incorporation, maintenance, changes to an existing record, or exceptional archival intake. For archival intake name the downstream consumer, the cost of reconstruction and the exact gap. For a duplicate, link the existing result and conclude the handoff locally.
 
-The reviewer records the precise scope and submitted head. Rafael records the admission decision. Before dispatch, refresh main, run the shared verifier and changed-package check, and record the task-specific replay or source check.
+The reviewer records the precise scope and submitted head. Rafael records the admission decision. Before dispatch, refresh main, run the shared verifier and the changed-package check with `--pins`, and record the task-specific replay or source check.

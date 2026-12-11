@@ -275,11 +275,13 @@
     "sources": [
       {
         "path": "BIBLIOGRAPHY.md",
+        "revision": "90e0210427f5454bebd07085dac1b4af0a9188f6",
         "locator": "Related values and usable inputs, Litsey v3 Theorem 1.6(i) and the Calegari–Dimitrov–Tang conductor-three entry"
       },
       {
         "path": "AGENTS.md",
-        "locator": "M2 milestone and current source baseline for rational slopes"
+        "revision": "90e0210427f5454bebd07085dac1b4af0a9188f6",
+        "locator": "M2 milestone and the two Litsey v3 rational slopes recorded at this revision"
       }
     ],
     "depends_on": [],
@@ -379,5 +381,158 @@
     "supersedes": [
       "Litsey-v3.shifted-lines"
     ]
+  },
+  {
+    "id": "PR81.real-connection",
+    "family": "Calegari's real conductor-four recurrence",
+    "target": "none",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "On the positive real branch 0 < 1+16x < 1, the solutions A,B,C,D in CDT v1 §5.2 have B+(G/2)A = D+(π²/16)C, with B(0)=0 and B′(0)=1. For A_n=[x^n]A and B_n=[x^n]B the error G−(−2B_n/A_n) is asymptotic to π³/(8 log n).",
+    "delta": "The integral in equation (3) fixes the sign of GA/2 in the real connection. PR #36 also derives this sign. Equation (2) in #81 gives the higher-order expansion of the reciprocal error.",
+    "decision": "Use the positive sign with these branch and series conventions. The original rational approximants converge logarithmically. A reflected construction uses the connection at both cusps.",
+    "next": "For a proposed change of variable, identify the starting and ending germs on the chosen real path. The existing conic construction is PR99.reflected-mixed-germ.",
+    "sources": [
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261125-calegari-real/real.md",
+        "locator": "Equations (1)–(4) and (7), real connection and coefficient error. Archived in 54d408c1f184580878e8d9729bd36da3ae35e712."
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261124-number-field-holonomy/real.md",
+        "locator": "Sections 1–2, earlier Wronskian derivation and logarithmic approximation, at d1204df97ccc48baab2d7d14cbf88f1694564508."
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261208-holonomy-audit/checks.txt",
+        "locator": "Overlap and dependency status, #36 and #81. Same-family readers rechecked the real sign in #114. The interior interval and coefficient replay are recorded under Commands and outputs."
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "PR99.reflected-mixed-germ",
+    "family": "Reflected Legendre germs for the conductor-four holonomy test",
+    "target": "M2",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "Put w=4z/(1+4z²) and v=(1−4z²)/(1+4z²). For fixed nonzero rational a,b and rational q, the reflected Legendre germ f_q of equation (3) has rational Taylor coefficients at 0. Along 0<z<1/2 it extends holomorphically at 1/2 exactly when q=aπ²/16+bG/2. Its branches have logarithmic squares at ±i/2.",
+    "delta": "Reflection in t↦1−t, where t=w², supplies two different forcings. Their rational combination puts the two periods into one cusp regularity condition.",
+    "decision": "Check proposed extra germs against #99's Theorem 3. In this coordinate it obstructs the basic CDT positivity test for rational Taylor germs in the single reflected solution field that are independent over Q(z) and include a transcendental row. Equation (8) treats tuples algebraic over that field.",
+    "next": "For a new coordinate, function field or nonarchimedean contribution, quantify the change in conformal size and denominator cost. PR #114 rechecks the explicit reflected pair. The field-wide statements still need a scoped review.",
+    "sources": [
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261128-reflected-legendre/construction.md",
+        "locator": "Equations (1)–(4), positive path, mixed germ and logarithmic squares. Archived in 6eb423131ba613e8c33a065b61dc25dd29d9fdde."
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261128-reflected-legendre/holonomy.md",
+        "locator": "Theorem 3 for the single reflected field and inequality (8) for tuples algebraic over it, with CDT v1 Theorem 2.1 and its ordinary denominator array."
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261208-holonomy-audit/checks.txt",
+        "locator": "Overlap and dependency status for #99 and same-family checks of the explicit pair."
+      }
+    ],
+    "depends_on": [
+      {
+        "id": "PR81.real-connection",
+        "revision": "9563b902a69e74bb37496c33d32a129ca894df1f",
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261125-calegari-real/real.md",
+        "use": "Equation (4) divided by √t gives the two expressions for h(t) in #99 equation (1), fixing the signs of both period coefficients."
+      }
+    ],
+    "supersedes": []
+  },
+  {
+    "id": "PR114.reflected-pair-holonomy",
+    "family": "Arithmetic holonomy of the reflected conductor-four pair",
+    "target": "M2",
+    "rung": "none",
+    "evidence": "obstructed",
+    "statement": "For the reflected pair 1,K in the coordinate u=4z/(1+4z²), take K=aA+bB+cJ with integers a,b,c and bc≠0 as in the cited construction. The least ordinary CDT denominator cost is τ=3/2. Every admissible disk map has |φ′(0)|≤C*=πF(1/2)²/2<2.188439615227, where F is the Gauss hypergeometric function with parameters (1/2,1/2,1). The required log|φ′(0)|>τ misses by at least 0.716811214, even assuming a=bG/2+cπ²/16.",
+    "delta": "PR #114 identifies K as a rational multiple of #99's mixed germ and rederives the two-row obstruction. The aligned double-pole residues at p+1 and p+2 have determinant 16χ₋₄(p) modulo every odd prime p.",
+    "decision": "Stop this pair's ordinary CDT test at the strict positivity condition, before estimating the boundary integral. PR #99 gives the comparison for proposals that add germs in the same reflected field.",
+    "next": "For a changed family or coordinate, derive its denominator cost and exhibit an admissible map with log|φ′(0)| above that cost. A rank contradiction then requires an integral bound and enough independent meromorphic germs under the hypothetical relation.",
+    "sources": [
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261208-holonomy-audit/bridge.md",
+        "locator": "Rate check, One mixed germ, The two parity rows and The analytic ceiling. Archived in 8b1e4071caf412554d9d88e1ac0be90f05bf94ea."
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261208-holonomy-audit/checks.txt",
+        "locator": "People and independence, same-family advisory checks of the conductor-four proof. The C*, deficit and parity certificates are under Commands and outputs."
+      }
+    ],
+    "depends_on": [
+      {
+        "id": "PR99.reflected-mixed-germ",
+        "revision": "569e5fa33e1a4afba0a98fa384bffe916f0a7030",
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261128-reflected-legendre/construction.md",
+        "use": "Equation (3) identifies the reflected family. With #114's notation K=w f_a, whose reflected and unreflected forcing coefficients are c and b. The audit derives its pair estimate directly from the source equations."
+      }
+    ],
+    "supersedes": []
+  },
+  {
+    "id": "PR28.six-cell-divisor",
+    "family": "Graded content of Litsey's unshifted determinant for G",
+    "target": "M1",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "For Litsey v7's unshifted (58,9,3,5,3)N pencil and every integer N≥79, six prime-ratio cells give a common divisor E_N of the specified integer polynomial Q_N. The limit of log(E_N)/N² is 293172431280257/25025499251142390 (about 0.01171494835). For every prime N<p≤2N the coefficient of X^j in Q_N/E_N is still divisible by p^(2j) for all j≥0.",
+    "delta": "The six cells include the one-cell rate 11/1911 from #25. The later coupled two-cell calculation in #40 increases the constructed rate to about 0.01182350241472. The full coefficient gcd remains open.",
+    "decision": "Use the fixed design as an M1 control. Section 4 reports a limiting exponent of 269.728882215… after the six-cell saving with Litsey's fixed real estimates. The source theorem indexed as Litsey-v7.measure exports 270.",
+    "next": "For a different determinant design, recompute the cleared denominator, the grading after content removal and the inequalities in Litsey v7 §8. Compare the resulting exponent under the same rational-approximation quantifiers.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261124-six-cell-graded-content/cells.md",
+        "locator": "Equations (1)–(2) and §4, computed divisor and within-design measure. Submitted in c76ab3d591f58605b89852f1bb109bc0f009c227. Uses Litsey v7 Proposition 2.2, Proposition 3.4 and §8."
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261124-off-index-content/proof.md",
+        "locator": "Sections 1–4, the digit identity, paired rows and one-cell divisor used by #28, at d89f626f069a622891c4a55d9d7edffe873fa603."
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261124-six-cell-graded-content/README.md",
+        "locator": "Claim review, Inputs, source status and scope, and Adversarial checks and limits. The listed calculations are author self-checks."
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-second-overlap-syzygy/README.md",
+        "locator": "The coupled-cell theorem and additive 1/9212 divisor gain, PR #40 at 2a0e496f29013372d70747c63a5362e5b1b26684."
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "PR115.lower-band-survival",
+    "family": "Primitive coefficients of shifted Hermite–Padé endpoints in a prime band",
+    "target": "M3",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "Let F(z)=Σ_{j≥0}(−z)^j/(2j+1)². For integer n≥1 take jointly primitive A,B,C in Z[z] of degree at most n with C(0)=0 and A+BF+CF²=O(z^(3n+1)). At z=1 divide the endpoint by d=gcd(A(1),B(1),C(1))>0 and choose positive leading sign to get a+bX+cX². For every prime p>5 with n<p≤(4n+1)/3, if v_p(d)≤2 then p²|b and p⁴|c. Removing all four powers from nonzero c requires p⁶|d.",
+    "delta": "With τ=v_p(d), Theorem 1 bounds the loss from the guaranteed primitive valuations 2 and 4 by max(0,τ−2) on this lower band. The proof uses the contact equations and the actual three-coefficient gcd.",
+    "decision": "Count loss only beyond the second gcd power on the stated interval. PR #116 gives a different law on additional bands. At n=44 and p=17, outside #115's interval, it exhibits τ=1 and primitive valuations (0,1,3).",
+    "next": "On exact-quadratic endpoints, sum log p over odd p≤2n+1 with p³|d and again over lower-band p with p⁵|d. An eventual upper bound of (7/3−Λ/2−δ)n for some δ>0 would obstruct a vanishing quadratic score under the archived real-rate and nonvanishing assumptions, where 7/3−Λ/2≈0.817533816462. Linear degree drops require a separate estimate.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261208-primitive-height-audit/band.md",
+        "locator": "Rate check and statement, Theorem 1, equation (1), and the specialization congruence (2). Archived in 90e0210427f5454bebd07085dac1b4af0a9188f6."
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261208-primitive-height-audit/criteria.md",
+        "locator": "Conditional analytic input and necessary prime mass, equations (5)–(7). The degree interpretation assumes #38 §2 at af6d32c31100d385f2724ba8c069b1099d35a5d0 and #95 equation (25) at 8f99afcdfd32b2a2a2ed98eee70ab4a94c006bc8."
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261208-primitive-height-audit/checks.md",
+        "locator": "Record, Versions and overlap, and Finite certificates. The same-family checks include n=9,p=11 and n=27,p=29 with primitive valuations (0,2,4)."
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-proportional-prime-bands/comparison.md",
+        "locator": "Advisory checks and finite evidence, n=44,p=17. Archived in 192f2e1f0906e312a425256d53d4870006a540b6."
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
   }
 ]
