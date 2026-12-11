@@ -1,32 +1,50 @@
 name: Verify
+
 on:
   push:
-    branches:
-      - 'review/PER-proposal-alephnan-20261211-transfer-consumers-citations'
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
 permissions:
   contents: read
+
+concurrency:
+  group: verify-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  paper-trail:
-    name: Reproduce the short-lift citation audit
-    runs-on: ubuntu-latest
+  verify:
+    name: verify (${{ matrix.os }}, Python ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python: '3.10'
+          - os: windows-latest
+            python: '3.12'
     steps:
-      - name: Check out the pilot contribution
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Check out the tested revision (integration merge for pull requests)
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          ref: 1b381748d5295df2114c9655094e05d5da7ff8f8
-          fetch-depth: 0
           persist-credentials: false
-      - name: Set up Python 3.10
-        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
-          python-version: '3.10'
-      - name: Fetch submitted proof history
+          python-version: ${{ matrix.python }}
+      - name: Reproduce baseline and check the claim index and links
+        run: python -B scripts/verify.py
+      - name: Check historical evidence and changed research packages
         env:
-          GH_TOKEN: ${{ github.token }}
-        run: git -c credential.helper= -c 'credential.helper=!gh auth git-credential' fetch --no-tags origin refs/pull/55/head refs/pull/59/head
-      - name: Verify the tested tree and replay the contribution
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+        shell: bash
         run: |
-          test "$(git rev-parse 'HEAD^{tree}')" = '0ede366a109b0dab139468dd6abd5211e8a7d184'
-          python -B approaches/periods/work/PER-proposal-alephnan-20261211-transfer-consumers/replay.py
-          python -B scripts/knowledge.py impact PR59.transfer
+          if [ -n "$PR_BASE" ]; then
+            python -B scripts/knowledge.py check --base "$PR_BASE" --pins
+          else
+            python -B scripts/knowledge.py check --pins
+          fi
