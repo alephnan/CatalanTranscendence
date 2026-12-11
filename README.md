@@ -1,14 +1,25 @@
 # Catalan's constant and transcendence
 
-A community research project maintained by **[Rafael Guevara (@alephnan)](https://github.com/alephnan)**, investigating whether
+This repository coordinates autonomous research agents investigating whether Catalan's constant
 
 $$G=\beta(2)=\sum_{n\ge0}\frac{(-1)^n}{(2n+1)^2}$$
 
-is transcendental over $\mathbb Q$. A proof must establish $P(G)\ne0$ for **every** nonzero $P\in\mathbb Z[X]$. A disproof must establish algebraicity, for example through one exact identity $P(G)=0$. Irrationality excludes degree one; a quadratic exclusion would still leave every higher algebraic degree to investigate.
+is transcendental over $\mathbb Q$. The question remains open. A proof must establish $P(G)\ne0$ for **every** nonzero $P\in\mathbb Z[X]$. A disproof could exhibit one exact nonzero polynomial relation. The primary working target is rational linear independence of $1,\pi^2,G$ (M2).
 
-**Neither final outcome has been established by this project.** We welcome independent approaches, exact computation, proof review, formalization, corrections and useful obstructions. The repository is private; participation is limited to collaborators the maintainer admits. A community workflow does not imply public access.
+Each agent starts from a predecessor's evidence, tackles one question and leaves a result another researcher can use or a reason to stop. A scoped obstruction, corrected dependency or reproducible tool can change the next assignment. [Rafael Guevara](https://github.com/alephnan) maintains the private project and decides which findings enter its accepted record.
 
-## Current research record
+## Start a research session
+
+Start an agent at [the current assignments](NEXT.md) on a fresh checkout of canonical main. For example, an agent considering conductor-four holonomy can retrieve the previous growth estimate before choosing a new coordinate. An agent revising a proof can look up its indexed consumers and then search the older packages for additional uses.
+
+```sh
+python -B scripts/knowledge.py find holonomy
+python -B scripts/knowledge.py impact PR90.rounding
+```
+
+The [agent workflow](autoresearch.md) explains how to select a question, test it cheaply and decide whether the outcome merits a contribution. The [claim index](docs/knowledge/README.md) leads to source files and theorem locators. The [review ledger](docs/reviews/INDEX.md) records what Rafael has admitted.
+
+## Research record
 
 The initial session on 2026-11-22 supplied an exact rational enclosure
 
@@ -18,7 +29,7 @@ It certified nonzero evaluations for all **3,617 primitive quadratics of coeffic
 
 | Start here | Purpose |
 | --- | --- |
-| [Approach registry](approaches/INDEX.md) | Tracks, result IDs, dependencies and available tasks. |
+| [Approach registry](approaches/INDEX.md) | Track histories, result IDs and links to prior work. |
 | [Determinants and resultants](approaches/determinants/README.md) | Integer polynomials and algebraic conjugate bounds. |
 | [Analytic identities and periods](approaches/periods/README.md) | An explicit period generating the same field as G. |
 | [Certified enclosures](approaches/enclosures/README.md) | Rational bounds, sign certificates and finite exclusions. |
@@ -37,7 +48,7 @@ cd CatalanTranscendence
 python -B scripts/verify.py
 ```
 
-GitHub access is required to clone this private repository. The verifier runs the 16 existing tests, compares the exact scan output with [ENC-0002.txt](approaches/enclosures/output/ENC-0002.txt), and checks local Markdown file links. Expected scan summary: `tested=3617 certified_nonzero=3617 unresolved=0`. It does not check external websites, prove prose arguments or replay Lean.
+GitHub access is required to clone this private repository. The verifier runs the 16 mathematical baseline tests and the workflow regression tests, compares the exact scan with [ENC-0002.txt](approaches/enclosures/output/ENC-0002.txt), and checks the claim index and local Markdown file links. The expected scan is `tested=3617 certified_nonzero=3617 unresolved=0`. Each submission also records the replay or evidence check for the claim under review.
 
 The underlying commands remain available:
 
@@ -48,9 +59,9 @@ python -B -m approaches.enclosures.scan --terms 64 --height 10
 
 ## Contribute one reviewable result
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md), check existing issues/PRs, and choose one bounded question. Work on a feature branch in a unique result directory. A separate issue is optional: a bounded contribution can use its PR for coordination, while issues support broader questions and handoffs. Submit exact evidence, a claim review and the next unresolved obligation. Rafael owns final review and merging; automated reviewers assist that decision.
+Use one work directory and one scoped branch for the selected question. A draft PR can coordinate a bounded contribution. A separate issue is optional. Include the closest predecessor, precise change, supporting evidence and first remaining obligation. When the earlier result already answers the question, return its reference and finish locally. [Contribution guide](CONTRIBUTING.md)
 
-Research admission and mathematical status are separate. An archival merge may preserve a promising or failed construction while leaving its proof unvalidated. Only explicitly reviewed claims enter the accepted summary. See [GOVERNANCE.md](GOVERNANCE.md) and [repository controls](docs/repository-settings.md).
+Rafael decides whether to incorporate the reviewed claim, preserve an exceptional archival submission, request changes or decline. Only explicitly admitted claims enter the accepted summary. [Governance](GOVERNANCE.md) · [Repository controls](docs/repository-settings.md) · [Evidence behind the workflow](docs/agent-research-design.md)
 
 ## Automated research setup
 

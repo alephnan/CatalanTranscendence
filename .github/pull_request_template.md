@@ -1,34 +1,23 @@
-## Contribution
+## What changes for the next researcher?
 
-Use this PR as the record for a bounded contribution. A separate issue is optional; do not create one just to complete this template.
+For a new family, open with its criterion, normalized rate margin and stopping decision. For a review, correction or infrastructure change, open with the specific research decision or capability affected.
 
-- Result ID / track (or maintenance ID):
-- Related issue, if any:
-- Predecessor PRs/results:
-- Assigned question, owner, scope, budget and stopping condition (or link to the existing assignment):
-- Human contributor and AI assistance (actual model/effort if known):
-- Base commit and owned paths:
-- Requested admission: validated incorporation / archival intake / maintenance
+| Question | Answer |
+| --- | --- |
+| Which result ID, exact claim and rung does this touch? | |
+| What did the closest predecessor already establish? Give the ID, revision and theorem or section. | |
+| What did this contribution add? Who can use it, and for which decision? | |
+| What is the first unresolved obligation or reopening condition? | |
 
-State the concrete claim/change and its implication toward proving or disproving transcendence of G. Name degree, family, quantifiers and assumptions. Do not equate finite certificates with a general theorem.
+## Evidence to review
 
-## Evidence and dependencies
+- Base revision, branch, owned paths and link to the package's `knowledge.json` and claim review, or to the infrastructure change / review receipt.
+- Dependency revisions, propositions, assumptions and review standing. Identify affected consumers for a correction.
+- Commands and results actually obtained, with file paths. Identify supplied evidence, exploratory computations and checks still to run.
+- Human contributor, AI assistance, reviewer role and independence. Credit predecessors. Include a related issue only when it already serves the question.
 
-- Claim-review path:
-- Exact dependency revisions, propositions and review states:
-- Commands, bounds, environment and output paths:
-- Checks performed vs. supplied or not run:
-- Review independence / self-check disclosure:
+## Decision requested
 
-## Limits and next question
+Choose scoped incorporation, maintenance, changes to an existing record, or exceptional archival intake. For archival intake name the downstream consumer, the cost of reconstruction and the exact gap. For a duplicate, link the existing result and conclude the handoff locally.
 
-State unresolved obligations, possible counterexamples, conditional inputs and the next feasible step. For archival intake, explain why preservation is useful and what is unvalidated. Link an issue when it serves a distinct ongoing question or handoff; use `Refs #...` for partial progress, and `Closes #...` only to propose closure for full resolution on a maintainer-approved merge. Keep review revisions in this PR.
-
-## Integration and credit
-
-Propose registry/review/credit entries, identify affected shared-code consumers and credit predecessors. The maintainer records the final reviewed head SHA and admission decision.
-
-- [ ] The declared scope is complete and applicable checks pass (or an unavailable check is explained for maintainer disposition).
-- [ ] `python -B scripts/verify.py` and contribution-specific commands/output are recorded.
-- [ ] Prior evidence is preserved; credentials and unrelated personal files are excluded.
-- [ ] Evidence labels and limits are accurate; self-checks are not called independent approval.
+The reviewer records the precise scope and submitted head. Rafael records the admission decision. Before dispatch, refresh main, run the shared verifier and the changed-package check with `--pins`, and record the task-specific replay or source check.

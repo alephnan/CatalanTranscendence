@@ -1,13 +1,39 @@
 # Review and admission ledger
 
-Record reviews against full commit SHAs. A merged commit may differ from the submitted head after a squash; preserve both. Use [the review template](../../templates/pr-review.md). Repository state and scientific verification are independent.
+Record the proof revision, checked scope, reviewer’s independence and scientific verdict. Preserve both the submitted head and the archival squash. Rafael records the admission decision against the reviewed revision. When a dependency changes, identify the claims that use it and reopen the affected reviews. [Assignment policy](../../AGENTS.md#review-first-period) · [Review template](../../templates/pr-review.md) · [Claim index](../knowledge/README.md)
+
+## Priority proof reviews archived on December 11, 2026
+
+Rafael directed these reviews. The three submissions entered canonical main on December 11 UTC. Each reviewer used the same model family as the original authors. All five proofs still await independent review. The verdicts below give the advisory readers’ conclusions at the named revisions.
+
+| Original proof and source revision | Advisory verdict and scope | Archived receipt |
+| --- | --- | --- |
+| [ENC-0001](https://github.com/alephnan/CatalanTranscendence/blob/c649041dd2d6aa77df1a6449609fa6e38ba6243d/approaches/enclosures/README.md) · `c649041dd2d6aa77df1a6449609fa6e38ba6243d` | Validated to scope. Both rational bounds for the shifted tail are strict for every $k,N\ge0$, including the empty sum. | [#114 enclosure review](../../approaches/periods/work/PER-proposal-alephnan-20261208-holonomy-audit/ENC-0001-review.md) |
+| [DET-0001](https://github.com/alephnan/CatalanTranscendence/blob/c649041dd2d6aa77df1a6449609fa6e38ba6243d/approaches/determinants/README.md) · `c649041dd2d6aa77df1a6449609fa6e38ba6243d` | Validated to scope. For each fixed target degree, the resultant uses a nonzero evaluation. A growing auxiliary degree incurs the minimal polynomial’s leading-coefficient and conjugate costs. | [#115 resultant review](../../approaches/determinants/work/DET-proposal-alephnan-20261208-primitive-height-audit/det-review.md) |
+| [High-power forms, Theorem 1](https://github.com/alephnan/CatalanTranscendence/blob/1a9d79e75ff466367fc2e6b30490efa346dba136/approaches/periods/work/PER-proposal-alephnan-20261124-high-power-forms/forms.md) · `1a9d79e75ff466367fc2e6b30490efa346dba136` | Validated to scope. With the theorem’s parameters fixed, sufficiently large $n$ give the stated contact, centered height, derivative bounds and a nonzero raw endpoint polynomial. Nonvanishing of its value at $G$ is a separate obligation. | [#113, Theorem 1](../../approaches/periods/work/PER-proposal-alephnan-20261208-endpoint-lift-audit/review.md#high-power-forms-theorem-1) |
+| [Short lifts, transfer and optimality](https://github.com/alephnan/CatalanTranscendence/blob/18a70ba4ff7777011e41a6f7c4ba28c7d8f83e29/approaches/periods/work/PER-proposal-alephnan-20261125-short-lifts/transfer.md) · `18a70ba4ff7777011e41a6f7c4ba28c7d8f83e29` | Changes requested for the source citations. The reader validated the sparse transfer on the principal real branch and optimality of the $1/2$ constant for homogeneous bounds on all matching forms with unrestricted height. | [#113, short lifts](../../approaches/periods/work/PER-proposal-alephnan-20261208-endpoint-lift-audit/review.md#short-lifts-transfer-and-optimality) |
+| [Endpoint characters, all-index criterion](https://github.com/alephnan/CatalanTranscendence/blob/c522c75a030044e72f0db776f30f9023692465c7/approaches/periods/work/PER-proposal-alephnan-20261124-endpoint-characters/low-contact.md) · `c522c75a030044e72f0db776f30f9023692465c7` | Validated to conditional scope. At fixed ratio with positive decay, one unbounded sequence of raw endpoints of exact degree $m\to\infty$ with the prescribed residue and $m+\log H=o(n)$ would exclude every fixed hypothetical degree of $G$. Existence of that sequence remains open. | [#113, endpoint characters](../../approaches/periods/work/PER-proposal-alephnan-20261208-endpoint-lift-audit/review.md#endpoint-characters-all-index-criterion) |
+
+| Review submission | Submitted head | Archival squash on main |
+| --- | --- | --- |
+| [#113, Taylor forms and endpoint lifts](https://github.com/alephnan/CatalanTranscendence/pull/113) | `e74e2805da10e1de0a054f9f81be94b0e9361594` | `707595b84bec44a2d4e0ef5cf33c5f9dfed9723d` |
+| [#114, enclosure and reflected holonomy](https://github.com/alephnan/CatalanTranscendence/pull/114) | `d4795c606575d88eebb67bc79890a3d08e9b561a` | `8b1e4071caf412554d9d88e1ac0be90f05bf94ea` |
+| [#115, resultant and primitive heights](https://github.com/alephnan/CatalanTranscendence/pull/115) | `245927dc041f04e42e477b67e595e21000844cc6` | `90e0210427f5454bebd07085dac1b4af0a9188f6` |
+
+### Source correction for short lifts
+
+The original #59 `README.md` (line 15), `transfer.md` (line 3) and `sparse-lifts.md` (lines 23 and 40) still cite `33d24ee9c3bbf806f7750468172ec5da28035d5d`. That revision predates three of the #55 proof files. For those dependencies use the submitted #55 head `c522c75a030044e72f0db776f30f9023692465c7`. It contains the [principal-branch bound and modular argument](https://github.com/alephnan/CatalanTranscendence/blob/c522c75a030044e72f0db776f30f9023692465c7/approaches/periods/work/PER-proposal-alephnan-20261124-endpoint-characters/cyclotomic.md), the [fixed-ratio all-index criterion](https://github.com/alephnan/CatalanTranscendence/blob/c522c75a030044e72f0db776f30f9023692465c7/approaches/periods/work/PER-proposal-alephnan-20261124-endpoint-characters/low-contact.md) and the [reflected contact and denominator estimates](https://github.com/alephnan/CatalanTranscendence/blob/c522c75a030044e72f0db776f30f9023692465c7/approaches/periods/work/PER-proposal-alephnan-20261124-endpoint-characters/reflected-contact.md). The [#113 receipt](../../approaches/periods/work/PER-proposal-alephnan-20261208-endpoint-lift-audit/review.md#short-lifts-transfer-and-optimality) records this correction.
+
+## Research workflow maintenance
+
+PR #120 covers autonomous research assignments, the claim index and their checks. The PR tracks the tested head, hosted checks and integration status. This entry covers infrastructure only. [PR #120](https://github.com/alephnan/CatalanTranscendence/pull/120)
+
+## Inherited baseline and setup
 
 | Result / submission | Reviewed source | Admission and evidence | Remaining obligation |
 | --- | --- | --- | --- |
 | ENC-0001/0002, DET-0001/0002, PER-0001 | Original snapshot at `9478d0c40d45ecc2168cc81b63ea6ddce3b2b275` and [2026-11-22 log](../../log/2026-11-22.md). | Inherited initial record. Mathematical labels remain as stated in the track notes. Baseline computation reproduced during setup; no new independent mathematical/formal audit. | Independent review at a pinned repository revision before a community claim promotion. |
-| [INFRA-0001](INFRA-0001.md) | Community setup at `2de19a4fc449fb2f53c7ee91b8fbcff5f9edbe58`; original research at `9478d0c40d45ecc2168cc81b63ea6ddce3b2b275`. | User-authorized infrastructure bootstrap; local and hosted CI passed, self-checked, no new mathematics. Final README cleanup and MIT licensing follow the maintainer's explicit instructions. [Remote activation status](../repository-settings.md). | Local Git connection needs metadata write access; DET-0003 remains the first suggested mathematical task. |
-
-For each PR, add the result/PR, reviewed head, review path, mathematical scope, admission decision, decision actor and merged SHA when known. Do not invent a review or merge ID. Archive-only packages remain explicitly unvalidated. Reopen affected consumers when a dependency is corrected.
+| [INFRA-0001](INFRA-0001.md) | Community setup at `2de19a4fc449fb2f53c7ee91b8fbcff5f9edbe58`; original research at `9478d0c40d45ecc2168cc81b63ea6ddce3b2b275`. | User-authorized infrastructure bootstrap; local and hosted CI passed, self-checked, no new mathematics. Final README cleanup and MIT licensing follow the maintainer's explicit instructions. [Remote activation status](../repository-settings.md). | At setup, local Git metadata write access was pending and DET-0003 was the first suggested task. Its submission was subsequently archived. [DET-0003 record](../../approaches/determinants/work/DET-0003/README.md) |
 
 ## Advisory reviews of issues 1 and 2
 

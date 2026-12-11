@@ -1,0 +1,538 @@
+[
+  {
+    "id": "ENC-0001.enclosure",
+    "family": "Rational moment enclosures",
+    "target": "none",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "For every pair of integers k,N ≥ 0, put a = 2k+1. The positive-moment recurrence gives rational endpoints L_N < u_k < U_N with U_N−L_N ≤ 1/(a²·2^(N+1)), where u_k is the alternating tail starting at 1/a² and u_0 = G. The empty truncation N = 0 is included.",
+    "delta": "The finite geometric remainder gives strict lower and upper endpoints with geometric decay in N. Both endpoints can be computed with rational arithmetic for any shift.",
+    "decision": "Use k = 0 for sign certificates at G. Increase N whenever a resulting polynomial interval still contains zero.",
+    "next": "Independently check the two recurrence formulas, strictness after integration and the empty truncation against the original alternating series.",
+    "sources": [
+      {
+        "path": "approaches/enclosures/README.md",
+        "locator": "ENC-0001 · A rational interval for every shifted tail, recurrence for J_n and I_n and bounds for L_N and U_N"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "DET-0001.resultant",
+    "family": "Integer resultants",
+    "target": "M4",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "For an algebraic α of exact degree t with primitive irreducible polynomial Q, and P in Z[X] of degree m with P(α) ≠ 0, |P(α)|·||P||₁^(t−1) ≥ C_Q^(−m). Here C_Q is |lc(Q)| times the product of max(1,|β|) over the other conjugates β. For each fixed t, nonzero values at G with bounded m and scores tending to zero would exclude that degree.",
+    "delta": "The integer resultant accounts for the leading coefficient of Q and every other conjugate. Its exponent m identifies the additional cost when witness degrees grow.",
+    "decision": "Use the bounded-degree score for a family with a common degree bound. Include the factor C_Q^m explicitly for a growing-degree family.",
+    "next": "Independently audit the nonvanishing premise and the order of quantifiers in t and the degree bound. Check a nonmonic minimal polynomial as a control.",
+    "sources": [
+      {
+        "path": "approaches/determinants/README.md",
+        "locator": "DET-0001 · What a small polynomial value would have to beat, resultant product and bounded-degree criterion"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "PR46.short-forms",
+    "family": "Taylor-matched short forms",
+    "target": "M5",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "Put f(u) = F(u/(2−u)), where F(z) = Σ_{k≥0}(−z)^k/(2k+1)² near zero. Fix an integer s ≥ 1, 1 < λ < s+1 and h > (2H_s λ²+λ log 2)/(s+1−λ), where H_s is the s-th harmonic sum. For all sufficiently large n there exists P in Z[y,X] of bidegree at most (n,s) and maximum coefficient at most exp(hn), such that P(u−1,f(u)) vanishes to order at least floor(λn) at zero and W(X) = P(0,X) is a nonzero polynomial. W(G) may vanish.",
+    "delta": "Theorem 1 supplies short forms at every large index and removes common powers of y to retain a nonzero endpoint polynomial. For each fixed derivative order j, the real endpoint bound for the matched function is at most exp((h−λ log 2+log 3)n+o(n)).",
+    "decision": "Use the existence and height estimate when budgeting a new endpoint construction. A degree-exclusion argument still needs arithmetic control of W at G.",
+    "next": "Check the counting inequality and division by the largest common y power in Theorem 1. For the arithmetic route, exhibit a short endpoint excluding a fixed low-degree factor at unbounded indices.",
+    "sources": [
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261124-high-power-forms/forms.md",
+        "locator": "Theorem 1, equation (1), and Counting, normalization and plentiful short solutions"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "PR55.branch-bound",
+    "family": "Taylor-matched short forms",
+    "target": "M5",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "Continue F(z) = Σ(−z)^k/(2k+1)² from zero on the principal slit plane C ∖ (−∞,−1]. The map z = 4v/(1−v)² takes |v| < 1 onto this domain, where |F(z)| < 4/3. The proof bounds the limiting values on both sides of the slit. Put f(u) = F(u/(2−u)), G = f(1) and W(X) = P(0,X). If P(y,X) has bidegree at most (n,s), maximum coefficient magnitude H in the centered basis y = u−1 and P(u−1,f(u)) = O(u^M) at zero, then |W(G)| ≤ (n+1)(s+1)H(4/3)^s 4^n(3−√8)^M.",
+    "delta": "The bound gives uniform control on every power F^j used by a matched form, including near either side of the slit. PR #59 cites 33d24ee9c3bbf806f7750468172ec5da28035d5d, which predates this proof. Its source is PR #55 head c522c75a030044e72f0db776f30f9023692465c7 and archival squash ff7d7f97fa96e3cc3152f13491749e486b392da3, with identical proof blob c3cecfa081333374546ee6422aa686313d08a64b.",
+    "decision": "Use C = 4/3 for conformal transfer on this branch, or use the finite endpoint inequality at a specified contact ratio. The arithmetic conditions on residues and lift heights enter in separate claims.",
+    "next": "Independently check the boundary values on both slit banks and the passage from the disk maximum to equation (1), including the point at infinity.",
+    "sources": [
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261124-endpoint-characters/cyclotomic.md",
+        "locator": "A uniform bound at fixed profiles, both boundary values of F and equation (1)"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261124-endpoint-characters/replay_cyclotomic.py",
+        "locator": "check_uniform_cutoff(), exact rational comparisons on [1,2] and the tail estimate for r ≥ 2"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "PR59.transfer",
+    "family": "Taylor-matched short forms",
+    "target": "M5",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "Let P be a nonzero integral matching form of bidegree at most (n,m) in (u−1,X), centered height H and order of vanishing at least M at zero after substituting X = F(u/(2−u)), where F(z) = Σ_{k≥0}(−z)^k/(2k+1)². Write W(X) = P(0,X). If M/n → 0, R = M²/n → ∞ and m+log H = o(R), the archived transfer gives |W(G)| ≤ exp(−(1/2−o(1))R). The coefficient 1/2 is optimal for a bound homogeneous in H over all matching forms.",
+    "delta": "The uniform estimate removes the n+1 factor in the earlier finite bound. It covers slowly growing R, including R = o(log n). A scalar extremal polynomial limits uniform improvement.",
+    "decision": "Budget the arithmetic cost of the selected forms against R/2. The scalar extremal comparison leaves open stronger estimates restricted to a prescribed modular endpoint.",
+    "next": "Audit the homogeneous scalar comparison and equation (2) when R = o(log n). For the branch input, follow the corrected historical path in the dependency row and advisory receipt #113.",
+    "sources": [
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261125-short-lifts/transfer.md",
+        "locator": "A bound uniform at contact just above square root, equation (2), and The leading constant and its limitation"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261124-continuation-jets/scalar.md",
+        "locator": "Proposition (9), the scalar minimum used for homogeneous optimality"
+      }
+    ],
+    "depends_on": [
+      {
+        "id": "PR55.branch-bound",
+        "revision": "ff7d7f97fa96e3cc3152f13491749e486b392da3",
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261124-endpoint-characters/cyclotomic.md",
+        "use": "Only the uniform bound |F(z)| < 4/3 on the principal slit plane is used in the conformal charts, including the contracted chart. The sparse transfer rate is proved in PR #59."
+      }
+    ],
+    "supersedes": []
+  },
+  {
+    "id": "PR55.all-index",
+    "family": "Taylor-matched short forms",
+    "target": "M5",
+    "rung": "none",
+    "evidence": "conditional",
+    "statement": "Let f(u) = F(u/(2−u)), where F(z) = Σ_{k≥0}(−z)^k/(2k+1)² near zero. Fix p = 5. Along unbounded n take M = floor(19n/24) and m = 2·3^(j−1) → ∞ with m = o(n). If there are integral P(y,X) of bidegree at most (n,m) with P(u−1,f(u)) = O(u^M) at zero, centered log-height o(n), and P(0,X) exactly 1+X^(m/2)+X^m modulo 5, then G is transcendental. The unrestricted-height congruence with the same contact is attainable at every n.",
+    "delta": "For this fixed contact ratio the real endpoint decays exponentially. The full-degree irreducible reduction supplies a nonzero resultant against every fixed candidate minimal polynomial once m exceeds its degree.",
+    "decision": "Ask whether the same integral form satisfies the height, contact and raw endpoint conditions along an unbounded sequence. A local lift with unrestricted height addresses only the congruence.",
+    "next": "Review the positive real exponent, preservation of raw degree modulo 5 and moving-degree conjugate cost. Prove or refute existence of the prescribed short lifts along unbounded indices.",
+    "sources": [
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261124-endpoint-characters/low-contact.md",
+        "locator": "A criterion at every index, p = 5 and λ = 19/24"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261124-endpoint-characters/cyclotomic.md",
+        "locator": "A single sequence of growing degrees suffices conditionally"
+      }
+    ],
+    "depends_on": [
+      {
+        "id": "PR55.branch-bound",
+        "revision": "ff7d7f97fa96e3cc3152f13491749e486b392da3",
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261124-endpoint-characters/cyclotomic.md",
+        "use": "Equation (1) bounds |W(G)| for the same centered height and raw endpoint. With M = floor(19n/24) it gives the positive exponent (19/24)log(3+√8)−log 4. The modular degree and nonzero resultant are checked separately."
+      }
+    ],
+    "supersedes": []
+  },
+  {
+    "id": "PR90.rounding",
+    "family": "Order-one triangle determinants",
+    "target": "M3",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "Let x lie in (0,1/4) and H_m(x) be the real shift where the order-one beta expectation equals its limiting density F(x). For large m the shift has an inverse expansion to every fixed order. The minimum expectation error over integer shifts is comparable to dist(H_m(x),Z)/m. For each fixed rational x the error is at least c_x/m².",
+    "delta": "The limiting density of PR #89 located the candidate slope. The revised analytic argument supplies the derivative and signed inverse correction needed to obtain a quantitative rounding bound at rational slopes.",
+    "decision": "Reuse sections 1–3 for fixed-order inversion and the rational-slope estimate. Section 4 and the companion fixed-level quadratic argument concern a separate arithmetic claim.",
+    "next": "For a slope arising from a hypothetical smaller quadratic conjugate, inspect the nearest shifts on the exceptional totals isolated in archival PR #117. A uniform exponential rate there remains open.",
+    "sources": [
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261128-triangle-rounding/rounding.md",
+        "locator": "Sections 1–3, uniform expansion, exact real rounding target and consequences for integer rounding"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261127-triangle-spectrum/spectrum.md",
+        "locator": "Sections 1 and 3, equations (2) and (6), the density and the root limit"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "PR96.algebraic-slopes",
+    "family": "Order-one triangle determinants",
+    "target": "M3",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "For each irrational algebraic x in (0,1/4), let t = [Q(√x):Q] and E = max(2t−2,4). The archived theorem gives dist(H_m(x),Z) ≥ c_x m^(−E) for all sufficiently large m. Integer expectation errors are consequently at least a constant times m^(−E−1). Exponential cancellation infinitely often would force the slope to be transcendental.",
+    "delta": "The inverse-power lower bound extends the rational-slope estimate in PR #90 to irrational algebraic slopes through an auxiliary algebraic curve. Its constants can depend on x and are ineffective.",
+    "decision": "Apply the bound when the slope is known to be algebraic. A hypothetical algebraic conjugate of G does not by itself establish the arithmetic nature of its associated slope.",
+    "next": "Identify an arithmetic restriction on the actual conjugate's slope that excludes it from the exceptional transcendental set.",
+    "sources": [
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261128-algebraic-slopes/proof.md",
+        "locator": "Theorem (1) and sections 1–4, rational auxiliary equations through the conditional resultant application"
+      }
+    ],
+    "depends_on": [
+      {
+        "id": "PR90.rounding",
+        "revision": "c1af4f717fab5c5af6b34261754d8841bf323830",
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261128-triangle-rounding/rounding.md",
+        "use": "Sections 1–3 give the fixed-order inverse expansion, the derivative comparison and the negative second displacement yielding the rational-slope bound."
+      }
+    ],
+    "supersedes": []
+  },
+  {
+    "id": "PR38.shifted-nonvanishing",
+    "family": "Shifted Hermite–Padé endpoints",
+    "target": "M3",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "For every n ≥ 1 the shifted rational type-I system for 1,F,F², with F(z) = Σ(−z)^k/(2k+1)², C(0) = 0, deg A,B,C ≤ n and remainder of order at least 3n+1, has a unique solution up to scale. In the same scale as its first surviving Taylor coefficient T_n, the endpoint polynomial P_n(X) = A(1)+B(1)X+C(1)X² satisfies 2^(−2n−1) < P_n(G)/T_n < 1.",
+    "delta": "The positivity argument supplies nonvanishing at every positive argument for the shifted family. The original diagonal prescribes order 3n+2 with unrestricted C(0) and requires a separate nonvanishing argument at G.",
+    "decision": "Use shifted nonvanishing under a common scaling of P_n and T_n. Primitive specialization and the size of its coefficients are separate arithmetic inputs.",
+    "next": "Check the sign argument in the shifted measure representation and whether any proposed height estimate tracks all three specialized coefficients after removal of their common divisor.",
+    "sources": [
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261124-hermite-normality/kernels.md",
+        "locator": "Section 2, A shifted family with quantitative nonvanishing at every positive argument, equations (4)–(5)"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "PR95.height-threshold",
+    "family": "Shifted Hermite–Padé endpoints",
+    "target": "M5",
+    "rung": "none",
+    "evidence": "conditional",
+    "statement": "For the positive-leading primitive shifted specialization, let H_n = ||P_n||₁ and λ* = liminf log(H_n)/n. Assume shifted nonvanishing and the archived normalized real rate log(|P_n(G)|/H_n) = −2Λn+o(n), where Λ ≈ 3.031599033741. Then λ* < Λ excludes exact degree two and λ* < 2Λ/3 (approximately 2.021066022494) implies transcendence. The actual λ* is open.",
+    "delta": "The archived rate narrows the earlier interval for the real remainder to a single exponential rate relative to primitive coefficient norm. This yields strict numerical thresholds for the remaining arithmetic estimate.",
+    "decision": "Compare the primitive norm on the same shifted indices to the relevant threshold. Include the gcd of all three specialized coefficients. Equality leaves the subexponential factors decisive.",
+    "next": "Use the fifth-power gcd conditions in archival PR #116 to test a fixed saving below Λ infinitely often, or prove liminf log(H_n)/n > Λ to retire the quadratic coefficient-norm test for this family.",
+    "sources": [
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261128-hermite-arithmetic/dual.md",
+        "locator": "Opening equations (25)–(26), section 3 proof of (25), and section 4 equations (31)–(32)"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261128-hermite-arithmetic/README.md",
+        "locator": "Dependencies, scope and review, shifted primitive convention and the bounded-degree resultant input"
+      }
+    ],
+    "depends_on": [
+      {
+        "id": "PR38.shifted-nonvanishing",
+        "revision": "59862086250feb1f399e84e334775eec7586938b",
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261124-hermite-normality/kernels.md",
+        "use": "The shifted solution gives P_n(G) ≠ 0 for every n and uses the same scale for the first surviving Taylor coefficient."
+      },
+      {
+        "id": "DET-0001.resultant",
+        "revision": "9563b902a69e74bb37496c33d32a129ca894df1f",
+        "path": "approaches/determinants/README.md",
+        "use": "For the exclusion of exact degree two, apply the bounded-degree score with nonzero P_n(G) and ||P_n||₁. The all-degree implication uses Schmidt's separate theorem."
+      }
+    ],
+    "supersedes": []
+  },
+  {
+    "id": "Litsey-v7.measure",
+    "family": "Litsey's irrationality measure for unshifted Catalan's constant",
+    "target": "M1",
+    "rung": "none",
+    "evidence": "source statement checked",
+    "statement": "The repository's audit of Litsey v7, Theorem 1.1, records |G−a/b| > b^(−270) for every integer a and every sufficiently large positive integer b. The published bound is μ(G) ≤ 270. The audit records the Lean statement and the limits of the available formal checks.",
+    "delta": "The versioned source distinguishes the exported exponent 270 from the internal numerical threshold near 269.78696.",
+    "decision": "Compare an M1 design with the published bound of 270. Identify a proved exponent strictly below 270 under the same quantifiers before claiming an improvement.",
+    "next": "For a candidate design, account for denominator clearing and primitive content in the final irrationality-measure inequality.",
+    "sources": [
+      {
+        "path": "BIBLIOGRAPHY.md",
+        "locator": "Irrationality of G, Litsey v7 paragraphs on Theorem 1.1, section 8 and the pinned Lean wrapper"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "Litsey-v3.shifted-lines",
+    "family": "Löwner determinants for two π²-shifts of Catalan's constant",
+    "target": "M2",
+    "rung": "none",
+    "evidence": "source statement checked",
+    "statement": "The versioned audit of Litsey v3, Theorem 1.6(i), records μ(G + 5π²/48) ≤ 31.1973 and μ(G − 5π²/48) ≤ 31.1973. The project identifies the two corresponding exclusions G − cπ² ∉ Q at c = 5/48 and c = −5/48.",
+    "delta": "These statements concern two specified rational slopes. The conductor-three independence theorem in the same bibliography concerns a different character.",
+    "decision": "Use the versioned v3 theorem for the original two coefficients. Consult the moving-pole successor before proposing an M2 slope.",
+    "next": "Compare the prospective coefficient with all four slopes in Litsey-moving.catalan-lines and inspect the new theorem's parameter range.",
+    "sources": [
+      {
+        "path": "BIBLIOGRAPHY.md",
+        "revision": "90e0210427f5454bebd07085dac1b4af0a9188f6",
+        "locator": "Related values and usable inputs, Litsey v3 Theorem 1.6(i) and the Calegari–Dimitrov–Tang conductor-three entry"
+      },
+      {
+        "path": "AGENTS.md",
+        "revision": "90e0210427f5454bebd07085dac1b4af0a9188f6",
+        "locator": "M2 milestone and the two Litsey v3 rational slopes recorded at this revision"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "PR3.shifted-obstruction",
+    "family": "Shifted two-by-two Catalan tail determinant",
+    "target": "M3",
+    "rung": "none",
+    "evidence": "obstructed",
+    "statement": "For the primitive positive-leading P_k proportional to det(H_k + J H_(k+2) J) defined in PR #3, the source gives deg(P_k) = 2 and P_k(G) > 0 for every k ≥ 0, and ||P_k||₁ |P_k(G)| > 1/576 for every k ≥ 5. This rules out a vanishing quadratic resultant score for this family.",
+    "delta": "PR #3 treats a different determinant from DET-0002. The archived #86 records a stronger elementary bound k⁴/576 for k ≥ 5. PR #7 reports exp(16k + o(k)) for the same score. All three lead to the same decision about this family.",
+    "decision": "Stop extending the nine-index scan to seek a vanishing score. A proposed change must identify how its normalization or determinant alters the proved lower bound, and address the wider fixed-shift obstruction in #7.",
+    "next": "For a proposed replacement, determine which fixed-shift hypothesis fails and whether the new primitive score can tend to zero before computing a larger table.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261122-jshift/proof.md",
+        "locator": "Statement and normalization, claims 1 and 4, and sections 2–4"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261122-fixed-shifts/README.md",
+        "locator": "Opening score formula for PR #3 and Claim for review"
+      },
+      {
+        "path": "docs/reviews/2026-11-26-branch-backlog.md",
+        "locator": "Archival review table, PR #86 DET-0003 shifted determinant"
+      }
+    ],
+    "depends_on": [
+      {
+        "id": "ENC-0001.enclosure",
+        "revision": "9563b902a69e74bb37496c33d32a129ca894df1f",
+        "path": "approaches/enclosures/README.md",
+        "use": "The positive shifted-tail integral represents the moment matrices used for the all-index positivity bound."
+      },
+      {
+        "id": "DET-0001.resultant",
+        "revision": "9563b902a69e74bb37496c33d32a129ca894df1f",
+        "path": "approaches/determinants/README.md",
+        "use": "At fixed target degree two and bounded polynomial degree, the sufficient criterion requires nonzero evaluations with score tending to zero."
+      }
+    ],
+    "supersedes": []
+  },
+  {
+    "id": "ENC-0002.quadratic-scan",
+    "family": "Finite rational-interval certificates for quadratic polynomials",
+    "target": "M3",
+    "rung": "none",
+    "evidence": "finite certificate",
+    "statement": "At 64 terms, rational interval Horner evaluation certified P(G) ≠ 0 for all 3,617 primitive integer quadratics a + bX + cX² with |a|, |b| ≤ 10 and 1 ≤ c ≤ 10. The positive leading term counts each sign pair once. The saved output lists zero unresolved evaluations.",
+    "delta": "ENC-0001 supplies a bound on G. ENC-0002 applies it uniformly to every polynomial in this finite degree-and-height range and freezes the exact output.",
+    "decision": "Use the saved output as the regression reference for the repository verifier. Further height ranges require a proof step that consumes the resulting witness.",
+    "next": "When the enclosure or scan changes, reconcile its exact output with ENC-0002, including the primitive count, signs and unresolved cases.",
+    "sources": [
+      {
+        "path": "approaches/enclosures/README.md",
+        "locator": "ENC-0002, Fixed-degree experiment, Horner enclosure and primitive enumeration"
+      },
+      {
+        "path": "approaches/enclosures/output/ENC-0002.txt",
+        "locator": "terms, height, degree, tested, certified_nonzero and unresolved fields"
+      },
+      {
+        "path": "scripts/verify.py",
+        "locator": "main, saved ENC-0002 certificate comparison"
+      }
+    ],
+    "depends_on": [
+      {
+        "id": "ENC-0001.enclosure",
+        "revision": "9563b902a69e74bb37496c33d32a129ca894df1f",
+        "path": "approaches/enclosures/README.md",
+        "use": "The strict rational endpoints at k = 0 and N = 64 enclose the argument for each finite Horner evaluation."
+      }
+    ],
+    "supersedes": []
+  },
+  {
+    "id": "Litsey-moving.catalan-lines",
+    "family": "Conductor-four Löwner determinants with moving poles",
+    "target": "M2",
+    "rung": "none",
+    "evidence": "source statement checked",
+    "statement": "For both choices of sign, Litsey's Theorem 1.3(i) states μ(24G ± 13π²/6) ≤ 247.841 and μ(G ± 5π²/48) ≤ 18.856. In the paper's all-denominators convention finiteness implies irrationality. Division by 24 gives irrationality for G ± 13π²/144.",
+    "delta": "The December 9 moving-pole preprint adds the two slopes ±13/144 and improves the earlier upper bound of 31.1973 on both ±5/48 shifts to 18.856.",
+    "decision": "Treat the four signed coefficients as known cases when screening a rational-line proposal. The full conductor-four independence question requires all rational slopes.",
+    "next": "For a different rational pole configuration, derive its actual coefficient of π² and test the normalized rate margin. Check the parameter against Theorem 1.3(i) before preparing a package.",
+    "sources": [
+      {
+        "path": "BIBLIOGRAPHY.md",
+        "locator": "Related values and usable inputs, Litsey moving poles v1, Theorem 1.3(i) and normalization by 24"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": [
+      "Litsey-v3.shifted-lines"
+    ]
+  },
+  {
+    "id": "PR81.real-connection",
+    "family": "Calegari's real conductor-four recurrence",
+    "target": "none",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "On the positive real branch 0 < 1+16x < 1, the solutions A,B,C,D in CDT v1 §5.2 have B+(G/2)A = D+(π²/16)C, with B(0)=0 and B′(0)=1. For A_n=[x^n]A and B_n=[x^n]B the error G−(−2B_n/A_n) is asymptotic to π³/(8 log n).",
+    "delta": "The integral in equation (3) fixes the sign of GA/2 in the real connection. PR #36 also derives this sign. Equation (2) in #81 gives the higher-order expansion of the reciprocal error.",
+    "decision": "Use the positive sign with these branch and series conventions. The original rational approximants converge logarithmically. A reflected construction uses the connection at both cusps.",
+    "next": "For a proposed change of variable, identify the starting and ending germs on the chosen real path. The existing conic construction is PR99.reflected-mixed-germ.",
+    "sources": [
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261125-calegari-real/real.md",
+        "locator": "Equations (1)–(4) and (7), real connection and coefficient error. Archived in 54d408c1f184580878e8d9729bd36da3ae35e712."
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261124-number-field-holonomy/real.md",
+        "locator": "Sections 1–2, earlier Wronskian derivation and logarithmic approximation, at d1204df97ccc48baab2d7d14cbf88f1694564508."
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261208-holonomy-audit/checks.txt",
+        "locator": "Overlap and dependency status, #36 and #81. Same-family readers rechecked the real sign in #114. The interior interval and coefficient replay are recorded under Commands and outputs."
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "PR99.reflected-mixed-germ",
+    "family": "Reflected Legendre germs for the conductor-four holonomy test",
+    "target": "M2",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "Put w=4z/(1+4z²) and v=(1−4z²)/(1+4z²). For fixed nonzero rational a,b and rational q, the reflected Legendre germ f_q of equation (3) has rational Taylor coefficients at 0. Along 0<z<1/2 it extends holomorphically at 1/2 exactly when q=aπ²/16+bG/2. Its branches have logarithmic squares at ±i/2.",
+    "delta": "Reflection in t↦1−t, where t=w², supplies two different forcings. Their rational combination puts the two periods into one cusp regularity condition.",
+    "decision": "Check proposed extra germs against #99's Theorem 3. In this coordinate it obstructs the basic CDT positivity test for rational Taylor germs in the single reflected solution field that are independent over Q(z) and include a transcendental row. Equation (8) treats tuples algebraic over that field.",
+    "next": "For a new coordinate, function field or nonarchimedean contribution, quantify the change in conformal size and denominator cost. PR #114 rechecks the explicit reflected pair. The field-wide statements still need a scoped review.",
+    "sources": [
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261128-reflected-legendre/construction.md",
+        "locator": "Equations (1)–(4), positive path, mixed germ and logarithmic squares. Archived in 6eb423131ba613e8c33a065b61dc25dd29d9fdde."
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261128-reflected-legendre/holonomy.md",
+        "locator": "Theorem 3 for the single reflected field and inequality (8) for tuples algebraic over it, with CDT v1 Theorem 2.1 and its ordinary denominator array."
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261208-holonomy-audit/checks.txt",
+        "locator": "Overlap and dependency status for #99 and same-family checks of the explicit pair."
+      }
+    ],
+    "depends_on": [
+      {
+        "id": "PR81.real-connection",
+        "revision": "9563b902a69e74bb37496c33d32a129ca894df1f",
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261125-calegari-real/real.md",
+        "use": "Equation (4) divided by √t gives the two expressions for h(t) in #99 equation (1), fixing the signs of both period coefficients."
+      }
+    ],
+    "supersedes": []
+  },
+  {
+    "id": "PR114.reflected-pair-holonomy",
+    "family": "Arithmetic holonomy of the reflected conductor-four pair",
+    "target": "M2",
+    "rung": "none",
+    "evidence": "obstructed",
+    "statement": "For the reflected pair 1,K in the coordinate u=4z/(1+4z²), take K=aA+bB+cJ with integers a,b,c and bc≠0 as in the cited construction. The least ordinary CDT denominator cost is τ=3/2. Every admissible disk map has |φ′(0)|≤C*=πF(1/2)²/2<2.188439615227, where F is the Gauss hypergeometric function with parameters (1/2,1/2,1). The required log|φ′(0)|>τ misses by at least 0.716811214, even assuming a=bG/2+cπ²/16.",
+    "delta": "PR #114 identifies K as a rational multiple of #99's mixed germ and rederives the two-row obstruction. The aligned double-pole residues at p+1 and p+2 have determinant 16χ₋₄(p) modulo every odd prime p.",
+    "decision": "Stop this pair's ordinary CDT test at the strict positivity condition, before estimating the boundary integral. PR #99 gives the comparison for proposals that add germs in the same reflected field.",
+    "next": "For a changed family or coordinate, derive its denominator cost and exhibit an admissible map with log|φ′(0)| above that cost. A rank contradiction then requires an integral bound and enough independent meromorphic germs under the hypothetical relation.",
+    "sources": [
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261208-holonomy-audit/bridge.md",
+        "locator": "Rate check, One mixed germ, The two parity rows and The analytic ceiling. Archived in 8b1e4071caf412554d9d88e1ac0be90f05bf94ea."
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261208-holonomy-audit/checks.txt",
+        "locator": "People and independence, same-family advisory checks of the conductor-four proof. The C*, deficit and parity certificates are under Commands and outputs."
+      }
+    ],
+    "depends_on": [
+      {
+        "id": "PR99.reflected-mixed-germ",
+        "revision": "569e5fa33e1a4afba0a98fa384bffe916f0a7030",
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261128-reflected-legendre/construction.md",
+        "use": "Equation (3) identifies the reflected family. With #114's notation K=w f_a, whose reflected and unreflected forcing coefficients are c and b. The audit derives its pair estimate directly from the source equations."
+      }
+    ],
+    "supersedes": []
+  },
+  {
+    "id": "PR28.six-cell-divisor",
+    "family": "Graded content of Litsey's unshifted determinant for G",
+    "target": "M1",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "For Litsey v7's unshifted (58,9,3,5,3)N pencil and every integer N≥79, six prime-ratio cells give a common divisor E_N of the specified integer polynomial Q_N. The limit of log(E_N)/N² is 293172431280257/25025499251142390 (about 0.01171494835). For every prime N<p≤2N the coefficient of X^j in Q_N/E_N is still divisible by p^(2j) for all j≥0.",
+    "delta": "The six cells include the one-cell rate 11/1911 from #25. The later coupled two-cell calculation in #40 increases the constructed rate to about 0.01182350241472. The full coefficient gcd remains open.",
+    "decision": "Use the fixed design as an M1 control. Section 4 reports a limiting exponent of 269.728882215… after the six-cell saving with Litsey's fixed real estimates. The source theorem indexed as Litsey-v7.measure exports 270.",
+    "next": "For a different determinant design, recompute the cleared denominator, the grading after content removal and the inequalities in Litsey v7 §8. Compare the resulting exponent under the same rational-approximation quantifiers.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261124-six-cell-graded-content/cells.md",
+        "locator": "Equations (1)–(2) and §4, computed divisor and within-design measure. Submitted in c76ab3d591f58605b89852f1bb109bc0f009c227. Uses Litsey v7 Proposition 2.2, Proposition 3.4 and §8."
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261124-off-index-content/proof.md",
+        "locator": "Sections 1–4, the digit identity, paired rows and one-cell divisor used by #28, at d89f626f069a622891c4a55d9d7edffe873fa603."
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261124-six-cell-graded-content/README.md",
+        "locator": "Claim review, Inputs, source status and scope, and Adversarial checks and limits. The listed calculations are author self-checks."
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-second-overlap-syzygy/README.md",
+        "locator": "The coupled-cell theorem and additive 1/9212 divisor gain, PR #40 at 2a0e496f29013372d70747c63a5362e5b1b26684."
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "PR115.lower-band-survival",
+    "family": "Primitive coefficients of shifted Hermite–Padé endpoints in a prime band",
+    "target": "M3",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "Let F(z)=Σ_{j≥0}(−z)^j/(2j+1)². For integer n≥1 take jointly primitive A,B,C in Z[z] of degree at most n with C(0)=0 and A+BF+CF²=O(z^(3n+1)). At z=1 divide the endpoint by d=gcd(A(1),B(1),C(1))>0 and choose positive leading sign to get a+bX+cX². For every prime p>5 with n<p≤(4n+1)/3, if v_p(d)≤2 then p²|b and p⁴|c. Removing all four powers from nonzero c requires p⁶|d.",
+    "delta": "With τ=v_p(d), Theorem 1 bounds the loss from the guaranteed primitive valuations 2 and 4 by max(0,τ−2) on this lower band. The proof uses the contact equations and the actual three-coefficient gcd.",
+    "decision": "Count loss only beyond the second gcd power on the stated interval. PR #116 gives a different law on additional bands. At n=44 and p=17, outside #115's interval, it exhibits τ=1 and primitive valuations (0,1,3).",
+    "next": "On exact-quadratic endpoints, sum log p over odd p≤2n+1 with p³|d and again over lower-band p with p⁵|d. An eventual upper bound of (7/3−Λ/2−δ)n for some δ>0 would obstruct a vanishing quadratic score under the archived real-rate and nonvanishing assumptions, where 7/3−Λ/2≈0.817533816462. Linear degree drops require a separate estimate.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261208-primitive-height-audit/band.md",
+        "locator": "Rate check and statement, Theorem 1, equation (1), and the specialization congruence (2). Archived in 90e0210427f5454bebd07085dac1b4af0a9188f6."
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261208-primitive-height-audit/criteria.md",
+        "locator": "Conditional analytic input and necessary prime mass, equations (5)–(7). The degree interpretation assumes #38 §2 at af6d32c31100d385f2724ba8c069b1099d35a5d0 and #95 equation (25) at 8f99afcdfd32b2a2a2ed98eee70ab4a94c006bc8."
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261208-primitive-height-audit/checks.md",
+        "locator": "Record, Versions and overlap, and Finite certificates. The same-family checks include n=9,p=11 and n=27,p=29 with primitive valuations (0,2,4)."
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-proportional-prime-bands/comparison.md",
+        "locator": "Advisory checks and finite evidence, n=44,p=17. Archived in 192f2e1f0906e312a425256d53d4870006a540b6."
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  }
+]

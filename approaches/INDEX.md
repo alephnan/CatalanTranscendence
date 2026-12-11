@@ -2,11 +2,13 @@
 
 Every approach serves the same decision about $G$ over $\mathbb Q$. Transcendence requires excluding every nonzero integer polynomial. A disproof requires proving algebraicity. Rafael Guevara (@alephnan) maintains this registry, or explicitly delegates a steward to integrate changes through PRs. The steward coordinates ID allocation and cross-track dependency review; Rafael owns final acceptance. See [governance](../GOVERNANCE.md) and [contribution procedure](../CONTRIBUTING.md).
 
-| Approach | Direction and current result | Next write scope |
+Start new work at the [priority reviews and current assignments](../NEXT.md). Retrieve a claim, its dependencies and the next obligation through the [knowledge index](../docs/knowledge/README.md). The table below identifies track ownership and historical assignments.
+
+| Approach | Direction and current result | Scope history |
 | --- | --- | --- |
-| [Determinants and resultants](determinants/README.md) · DET | Seek a sequence that excludes a fixed algebraic degree, then cover every degree. DET-0001 gives the criterion. DET-0002 proves an obstruction for one quadratic family. | [DET-0003](determinants/work/DET-0003/README.md) is archived. New assignments can use the [research paths](../docs/research-paths/README.md). |
-| [Analytic identities and periods](periods/README.md) · PER | Determine the arithmetic nature of an explicit integral generating the same field as $G$. An exact algebraic relation or a transcendence theorem transfers back. PER-0001 gives the reduction. | `periods/work/PER-0002/` is available for an independent derivation of the period identity. |
-| [Certified computation](enclosures/README.md) · ENC | Certify nonzero polynomial values, disqualify candidate relations, and evaluate witnesses for proposed proofs. ENC-0001 proves the enclosure. ENC-0002 exhausts one finite box. | `enclosures/work/ENC-0003/` is available for the next named family or certificate. |
+| [Determinants and resultants](determinants/README.md) · DET | Seek a sequence that excludes a fixed algebraic degree, then cover every degree. DET-0001 gives the criterion. DET-0002 proves an obstruction for one quadratic family. | [DET-0003](determinants/work/DET-0003/README.md) is archived. The [research paths](../docs/research-paths/README.md) describe subsequent work. |
+| [Analytic identities and periods](periods/README.md) · PER | Determine the arithmetic nature of an explicit integral generating the same field as $G$. An exact algebraic relation or a transcendence theorem transfers back. PER-0001 gives the reduction. | `periods/work/PER-0002/` was proposed for a separate derivation of the period identity. |
+| [Certified computation](enclosures/README.md) · ENC | Certify nonzero polynomial values, disqualify candidate relations, and evaluate witnesses for proposed proofs. ENC-0001 proves the enclosure. ENC-0002 exhausts one finite box. | `enclosures/work/ENC-0003/` was proposed for a further certificate. A new finite exclusion requires a named proof that consumes the witness. |
 
 The write scopes above are relative to `approaches/` and are created on assignment. The former DET-0003 reservation now contains its archived submission. Record the owner and scope in a shared assignment, draft PR or existing issue before concurrent work; a separate task issue is optional. The initial research results below retain their recorded evidence; migration into GitHub is not a new independent proof review.
 

@@ -1,6 +1,6 @@
 # Research paths for Catalan’s constant
 
-[AGENTS.md](../../AGENTS.md) governs new assignments. Start with the five load-bearing reviews in the [review ledger](../reviews/INDEX.md). Once those reviews are recorded, prioritize bounded M2 (rational linear independence of $1,\pi^2,G$) or M1 (irrationality exponent) questions, then the gated arithmetic question. This page records other open questions and scoped obstructions; it does not assign them by default.
+This catalog records open arithmetic questions, archived work and the scope of known obstructions. For a new assignment, refresh the five priority reviews and check their receipts. After the review-first period, bounded M2 (rational linear independence of $1,\pi^2,G$) and M1 (irrationality exponent) questions have priority, followed by the gated arithmetic question. [Dated queue and live PRs](../../NEXT.md) · [Knowledge index](../knowledge/README.md) · [Review decisions](../reviews/INDEX.md) · [Assignment policy](../../AGENTS.md)
 
 Three families below give explicit sufficient inequalities for transcendence of the real $G=L(2,\chi_{-4})$. Whether those inequalities hold infinitely often remains open.
 
@@ -33,7 +33,7 @@ For the WZ families above, retire positive-density searches for the numerical cu
 
 ## Completed finite benchmark
 
-The [original lattice card](lattice.md) asks for a quadratic certificate through height $10^6$. The archived computations already cover every nonzero polynomial of degree at most two through height $2^{4094}$, and degree at most 64 through height $2^{79}$. These are finite exclusions. To advance this line, specify a new range or explain how the proposed argument would remove the height restriction. [Certified ranges](../../approaches/enclosures/work/ENC-proposal-alephnan-20261124-lattice-height/README.md)
+The archived computations already cover every nonzero polynomial of degree at most two through height $2^{4094}$, and degree at most 64 through height $2^{79}$. The original task requested a quadratic certificate through height $10^6$. To propose another finite box, identify the proof step that needs its witness and explain why the existing certificates cannot supply it. A proposed unbounded argument should identify how it removes the height restriction. [Original lattice card](lattice.md) · [Certified ranges](../../approaches/enclosures/work/ENC-proposal-alephnan-20261124-lattice-height/README.md)
 
 ## November 28 submissions
 
