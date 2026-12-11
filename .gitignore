@@ -19,6 +19,7 @@ Thumbs.db
 !.env.example
 *.pem
 *.key
+/.claude/
 .codex/*
 !.codex/config.toml
 
