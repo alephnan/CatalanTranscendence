@@ -1,0 +1,139 @@
+[
+  {
+    "id": "DET-20261211.quarter-shift",
+    "family": "Conductor-four Löwner determinants with a negative integral quarter shift",
+    "target": "M2",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "Let G = L(2, χ₋₄) be Catalan’s constant. For (c, M) in {(1/48, 209.4), (13/144, 107.4), (1/16, 115.5), (5/48, 17.57)}, for each sign, every sufficiently large positive integer q and every integer p satisfy |G ± cπ² − p/q| > q^(−M). In particular each of these eight numbers is irrational. The rational determinant polynomials have degree at most r and the argument covers every sufficiently large integer r with the specified rounding.",
+    "delta": "Litsey-moving.catalan-lines records the two pairs ±13/144 and ±5/48 in Litsey v1. DET-20261211.moving-pole-sixteenth treats ±1/16 conditionally, and its package reports a negative search margin at s = −3. Moving the quarter progression across zero requires signed prime hits and positive real correction sites. This gives a positive margin at ±1/48 and smaller exponent bounds at the other three pairs. The proof derives the estimates without assuming the preprint’s theorems.",
+    "decision": "Review the ±1/48 pair as an additional conductor-four case. Use the signed arithmetic and explicit logarithmic trial when comparing other pole speeds. The finite set of slopes does not settle M2 or bound the algebraic degree of G.",
+    "next": "Independently check the signed block congruence, the arc construction and the site cost for the four rows, especially the repeated trial location in row two. A uniform margin over all rational slopes remains open.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-quarter-shift/README.md",
+        "locator": "Statement, four rate margins, predecessors and claim review"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-quarter-shift/proof.md",
+        "locator": "Sections 1–3.3, theorem, nonvanishing, common clearing integer and conversion to rational approximation"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-quarter-shift/field.md",
+        "locator": "Sections 1–5, particularly the arc, equations (3)–(6) and interval verification"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-quarter-shift/cases.py",
+        "locator": "CASES, four choices of weights, speeds, trial and certified thresholds"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-quarter-shift/arithmetic.py",
+        "locator": "block_matrix, affine_savings and denominator"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-quarter-shift/curve.py",
+        "locator": "Trial.verify_box and Trial.verify"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-quarter-shift/replay.py",
+        "locator": "main, strict rational inequalities"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-quarter-shift/output.txt",
+        "locator": "Four rows of outward rate bounds and gaps"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-moving-pole-slopes/proof.md",
+        "locator": "Comparison only with DET-20261211.moving-pole-sixteenth, §2 Theorem A and §6 searches",
+        "revision": "911a02b79f7af729b75ed60541571262508b1b17"
+      },
+      {
+        "path": "BIBLIOGRAPHY.md",
+        "locator": "Comparison only with Litsey-moving.catalan-lines, Theorem 1.3(i) of hexagon:2612.00901v1",
+        "revision": "fe3b5abcf1024f6a8de7fff023a392ad07505226"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "DET-20261211.quarter-weights",
+    "family": "Conductor-four Löwner determinants with a negative integral quarter shift",
+    "target": "M2",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "Fix the first, second or third rate and trial tuple in the table of proof.md §1. Take weights proportional to (1, s, −1−s) for any rational s other than 0 and −1, and first class 1/4 or 3/4. For exactly the saving rule of §3.3 and trial value D₀ of field.md (6), D₀ > Λ holds precisely at s in {−3, −1/3} in rows one and two, and at s = −4 in row three. The statement concerns this sufficient inequality only.",
+    "delta": "DET-20261211.moving-pole-generic-gap compares selected ratios and published points. Here a maximal minor of each larger residue block, with rational roots controlled by modular witnesses, lets a finite certificate cover every rational ratio at three signed parameter choices, without a height cutoff.",
+    "decision": "Stop changing just the three nonzero weights at these three points when using this test. Change the speeds, the denominator estimate or the trial before seeking further slopes.",
+    "next": "Check the relaxation for larger blocks and the prime witnesses for 209 block types. Any extension to other parameter cells needs fresh rank and sign bounds.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-quarter-shift/proof.md",
+        "locator": "§3.4, proposition and exceptional list F"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-quarter-shift/field.md",
+        "locator": "Equation (6) and §5 intervals for D₀"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-quarter-shift/weights.py",
+        "locator": "analyze, exclude_roots, envelope and classify"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-quarter-shift/arithmetic.py",
+        "locator": "partition, affine_savings and upper_integral"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-quarter-shift/finite.py",
+        "locator": "determinant and interpolate for polynomial minors"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-quarter-shift/output.txt",
+        "locator": "Outside-list bounds and all eleven active exceptions per row"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-moving-pole-slopes/proof.md",
+        "locator": "Comparison only with DET-20261211.moving-pole-generic-gap, Observation C and §6",
+        "revision": "911a02b79f7af729b75ed60541571262508b1b17"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "DET-20261211.quarter-controls",
+    "family": "Conductor-four Löwner determinants with a negative integral quarter shift",
+    "target": "M2",
+    "rung": "none",
+    "evidence": "finite certificate",
+    "statement": "For all four rows of proof.md §1, first pole 1/4 or 3/4 and r = 12, 18, 24, the undeleted primitive determinant has degree r and a dyadic interval excluding zero at ξ. Exactly one of the 24 absolute primitive values exceeds one (row three, 3/4, r = 12). For all odd primes √M* < p ≤ M* as defined in §4 the congruences hold and the two kernel bounds on the saving hold in all 394 tests, with the maximum attained in 377. Two tests include a negative-index hit. At r = 12, 18, all 256 primitive minors (including undeleted ones) retain degree r − |I| modulo 65537 and the gcd in each group is constant over that field. Of 3646 valuation tests on those minors, 3502 are equalities and none fails.",
+    "delta": "DET-20261211.moving-pole-content tested nonnegative shifts at a comparison point. These diagnostics use each of the actual signed rows, both orientations and rounded shifts, with interval evaluation after primitive normalization.",
+    "decision": "Use these exact records to check the sign of negative hits, finite normalization and the implementation of the block congruence before relying on the asymptotic argument.",
+    "next": "The deletion checks stop at r = 18. Uniformity at unbounded indices requires the proof of sections 2–3 and the contour estimate.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-quarter-shift/proof.md",
+        "locator": "§1 three-size table and §4 range of prime checks"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-quarter-shift/finite.py",
+        "locator": "pencil, enclose, record, --details and --deletions"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-quarter-shift/primes.py",
+        "locator": "check_pencil, direct hits and valuation comparison"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-quarter-shift/finite.txt",
+        "locator": "24 primitive determinant summaries and SHA-256 digests"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-moving-pole-slopes/proof.md",
+        "locator": "Comparison only with DET-20261211.moving-pole-content, §1 finite sizes and §5 check 4",
+        "revision": "911a02b79f7af729b75ed60541571262508b1b17"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  }
+]
