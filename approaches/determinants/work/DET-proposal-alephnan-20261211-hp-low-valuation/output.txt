@@ -1,0 +1,20 @@
+317 offset matrices agree with the unshifted projection and modular rank.
+n=51 p=53 k=2 raw valuations=(0, 2, 4) actual gcd valuation=0
+n=67 p=73 k=6 raw valuations=(1, 3, 5) actual gcd valuation=1
+n=97 p=101 k=4 raw valuations=(1, 3, 5) actual gcd valuation=1
+n=70 p=73 k=3 raw valuations=(0, 2, 4) actual gcd valuation=0
+n=70 p=79 k=9 raw valuations=(0, 2, 4) actual gcd valuation=0
+Local tables agree through saturation. Artificial (exp M5, exp M6) = (143, 13).
+n=21 exp(M5)=1 exp(M6)=1 exp(B)=support^2/4225 B/n=3.070718 log(H_n)/n=227.200583
+n=44 exp(M5)=1 exp(M6)=1 exp(B)=support^2/85 B/n=3.465418 log(H_n)/n=479.982276
+n=70 exp(M5)=1 exp(M6)=1 exp(B)=support^2/15035 B/n=3.461184 log(H_n)/n=767.331747
+13 archived primitive quadratic records checked against the lower-band law.
+X=1000 H=10 certified/all=1355/1356 inert=658 mean(4U_n/n)=0.027519
+Omitted pairs (k, p, capped gcd digit or None)=[(10, 1471, 1)]
+Window products exp(M5)=1 and exp(M6)=1. Each pair has bonus weight 2.
+X=8000 H=20 certified/all=17106/17109 inert=8539 mean(4U_n/n)=0.006937
+Omitted pairs (k, p, capped gcd digit or None)=[(3, 8293, 1), (5, 9539, 1), (17, 8563, 1)]
+Window products exp(M5)=1 and exp(M6)=1. Each pair has bonus weight 2.
+X=27000 H=30 certified/all=76202/76203 inert=38087 mean(4U_n/n)=0.003066
+Omitted pairs (k, p, capped gcd digit or None)=[(26, 50051, 1)]
+Window products exp(M5)=1 and exp(M6)=1. Each pair has bonus weight 2.
