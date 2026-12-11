@@ -1,0 +1,48 @@
+[
+  {
+    "id": "PER-20261211.transfer-consumers",
+    "family": "Provenance of the Taylor-matched short-lift transfer at Catalan's constant",
+    "target": "none",
+    "rung": "none",
+    "evidence": "source statement checked",
+    "statement": "At Git revision 8e50019bc59c395b04e60c07185ce56965639647, the approaches/**/*.md files contain six package-qualified links to the #59 transfer proof. Four are in proof passages of #68, #71 and #72, one is the #113 advisory review and one is a comparison in #119. Among explicit file links to the early #55 endpoint-characters package at 33d24ee9c3bbf806f7750468172ec5da28035d5d, fourteen cite a file absent there and three cite a file already present with its later contents. The two additional missing source titles beyond the #113 correction are odd-square-fibers.md and dyadic-weights.md. The accompanying map records the exact locations, including three directory links and two textual mentions.",
+    "delta": "The #113 receipt at archival revision 707595b84bec44a2d4e0ef5cf33c5f9dfed9723d locates three predecessor files for #59. This map traces the dependency into the archived users of #59, distinguishes their use of the homogeneous bound, chart or scalar comparison, and verifies two additional source titles and three early file links by Git blob identity.",
+    "decision": "Reviewers of #71 and #72 can reopen the indicated estimates, including the complex extension and the Euclidean lower bound. Readers of #72 and #77 can retrieve the first-fiber divisor or dyadic identity from the completed #55. In #65 retain the historical fixed-prime pivot and n=12 factor when repairing the branch-bound reference.",
+    "next": "An independent reviewer still needs to verify #59 equation (2) for R=o(log n), its homogeneous sharpness and the extension used on both complex disks in #71 before accepting the derivative consequences. This source audit establishes neither that review nor existence of short factor-avoiding lifts at unbounded indices.",
+    "sources": [
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-transfer-consumers/README.md",
+        "locator": "Historical control and Replay, including the proof and documentary uses of #59"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-transfer-consumers/citations.tsv",
+        "locator": "All 28 records, with kind, original path, line, target and review use at the frozen base"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-transfer-consumers/replay.py",
+        "locator": "discover, compare_sites and check, including submitted and archival blobs and the #65 raw residue"
+      }
+    ],
+    "depends_on": [
+      {
+        "id": "PR59.transfer",
+        "revision": "a375227d07614cea9ab99e0314b726efc1d31626",
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261125-short-lifts/transfer.md",
+        "use": "Locates the homogeneous estimate (2), boundary estimates (3)-(4), and the separate sharpness comparison in the four downstream proof passages. The submitted proof at 18a70ba4ff7777011e41a6f7c4ba28c7d8f83e29 has the same blob."
+      },
+      {
+        "id": "PR55.branch-bound",
+        "revision": "ff7d7f97fa96e3cc3152f13491749e486b392da3",
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261124-endpoint-characters/cyclotomic.md",
+        "use": "Identifies the two-bank principal-branch bound actually cited by #59, #65, #68 and #72. Source routing is the only claim about these applications."
+      },
+      {
+        "id": "PR55.all-index",
+        "revision": "ff7d7f97fa96e3cc3152f13491749e486b392da3",
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261124-endpoint-characters/low-contact.md",
+        "use": "Identifies the later all-index criterion summarized in #59's directory citation, distinct from the selected-index result at the early revision."
+      }
+    ],
+    "supersedes": []
+  }
+]
