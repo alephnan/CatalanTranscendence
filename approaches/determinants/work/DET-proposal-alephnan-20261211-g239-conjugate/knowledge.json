@@ -1,0 +1,86 @@
+[
+  {
+    "id": "DET-20261211.g239-fixed-input",
+    "family": "G239 prime-index Catalan pencil",
+    "target": "M3",
+    "rung": "none",
+    "evidence": "conditional",
+    "statement": "Assume the reduction (3) of Litsey's G239 pencil at N=4p. For each fixed algebraic x and every sufficiently large prime p, at every place over p normalized by v(p)=1, v(Delta_(4p)(x))=-464p. A fixed finite set of inputs can be treated simultaneously. The exceptional set can depend on the inputs.",
+    "delta": "The G239 source uses a root-free Frobenius class for varying rational inputs. The three constant terms of the 232-row seeds suffice for all late primes at fixed algebraic inputs. The predecessor in PR #10 used the 58-row v7 seeds.",
+    "decision": "The actual-conjugate researcher can use all sufficiently large prime indices for any fixed hypothetical minimal polynomial, including every conjugate at those indices.",
+    "next": "Obtain a signed Archimedean upper bound on the actual determinant at the other fixed conjugate.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-g239-conjugate/proof.md",
+        "locator": "Section 2, fixed algebraic inputs and the specialization of (3)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-g239-conjugate/base_residues.py",
+        "locator": "base_matrices and seed_edges reconstruct the three rational-part determinants"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-g239-conjugate/seeds.json",
+        "locator": "Ascending coefficients of the three mod-1429 seed polynomials, copied from the pinned Stored.lean"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-g239-conjugate/README.md",
+        "locator": "Statement, finite certificate and scope for the determinant track"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "DET-20261211.g239-primitive-height",
+    "family": "G239 prime-index Catalan pencil",
+    "target": "M3",
+    "rung": "none",
+    "evidence": "conditional",
+    "statement": "Assume the pinned G239 reduction, disk decay, and stated mixed-moment pencil. For the positive-leading primitive integer representative P_N at N=4p, liminf log M(P_N)/N^2 is at least S(S/265.483-1/8)/(2d)>1325.46063, with d=211/4 and S=6519.75127+(3961 log 2-6027)/8. The same lower bound holds for the maximum coefficient height on the logarithmic N^2 scale. To bound the length of the paper's Q_N divided by content(Q_N)^2 by exp((58.600231-epsilon) N^2) requires log content(Q_N)/N^2 at least 1266.86040+epsilon-o(1) along those primes.",
+    "delta": "PR #94 treated the v7 integer design. Here the stride four changes the maximal multiplicity per N to 1/8, the raw leading coefficient bound to (3961 log 2-6027)/8, and the G239 conjugate budget to 58.600231.",
+    "decision": "Use the new content threshold before pursuing a coefficientwise bound for G239. A signed pointwise estimate can still succeed independently of this height bound.",
+    "next": "Compare the full signed evaluation Q_N(alpha)/content(Q_N)^2 with the certified exponent 58.600231 on unbounded prime indices for each fixed hypothetical quadratic conjugate.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-g239-conjugate/proof.md",
+        "locator": "Sections 1 and 3, equations (1), (2), (4), with attribution of the discriminant argument"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-g239-conjugate/replay.py",
+        "locator": "rate_checks, finite_top_floor and exact squarefreeness check"
+      }
+    ],
+    "depends_on": [
+      {
+        "id": "DET-0001.resultant",
+        "revision": "911a02b79f7af729b75ed60541571262508b1b17",
+        "path": "approaches/determinants/README.md",
+        "use": "The integer Sylvester resultant product at exact degree two gives a^m times the two signed evaluations. Its leading-coefficient cost is retained for m=211p."
+      }
+    ],
+    "supersedes": []
+  },
+  {
+    "id": "DET-20261211.prescribed-quadratic-rates",
+    "family": "Quadratic evaluations of primitive binary forms with prescribed prime reduction",
+    "target": "M3",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "For every fixed real quadratic xi with other conjugate xi', every choice of degree-m polynomials T_p over F_p with nonzero constant, m=211p, N=4p, and every 0<t<s with s+t<(211/4)265.483, there are primitive positive-leading R_N in Z[p^2 X] realizing R_N(Y/p^2)=T_p(Y) modulo p. The log magnitudes at xi and xi' divided by N^2 tend to -t and s respectively, the log length divided by N^2 tends to s, and the disk of radius exp(-265.483N) about xi has upper exponent at most -t. This holds for all sufficiently large primes.",
+    "delta": "The earlier v7 quadratic control imposed a constant-term unit and local grading. This construction prescribes the entire modular polynomial, permits independent center and conjugate rates, and matches the G239 raw disk and denominator budgets in an explicit application.",
+    "decision": "A full moving-prime determinant certificate and these analytic budgets do not force the conjugate estimate. An M3 attempt must use additional information from the actual Catalan matrix or its arithmetic at other primes.",
+    "next": "Find a constraint on the signed G239 moment determinant that distinguishes it from these primitive comparison polynomials, or prove additional content sufficient for the normalized resultant.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-g239-conjugate/quadratic-control.md",
+        "locator": "Equation (1), construction by unimodular substitution and the G239 budget example"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-g239-conjugate/replay.py",
+        "locator": "quadratic_control verifies the complete degree-211 substitutions at the actual witness prime"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  }
+]
