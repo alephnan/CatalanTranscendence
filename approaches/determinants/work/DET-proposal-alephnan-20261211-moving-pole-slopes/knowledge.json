@@ -1,0 +1,124 @@
+[
+  {
+    "id": "DET-20261211.moving-pole-sixteenth",
+    "family": "Conductor-four Löwner determinants with moving poles",
+    "target": "M2",
+    "rung": "none",
+    "evidence": "conditional",
+    "statement": "Assume the following statements of Litsey's preprint hexagon:2612.00901v1: Theorems 3.1, 3.2, 4.1(i)-(ii), 4.6 and 6.1, Corollary 7.3, Proposition 7.4, and the line-10 curve certificate, namely that for α = 1/16 and three simple poles with speeds 0, 5/98, 16/113 the published polynomial M satisfies (F1)-(F4) with D₀ > 3.60144389 and 2U(x₁) < 7.378336. Then the configuration with simple poles 1/4, 1/2, 1 and weights 1, -4, 3 has number 8G - π²/2 and content constant Λ = 91869360949980329572733/25758123109952038041600 < 3.60144389, so μ(G - π²/16) ≤ 211.858. With the pole 3/4 in place of 1/4 the number is -8G - π²/2, Λ is the same, and μ(G + π²/16) ≤ 211.858. In the source's convention a finite exponent implies irrationality. G is Catalan's constant L(2, χ₋₄). The statement concerns the two shifted constants G ∓ π²/16 only and is separate from any claim about the algebraic degree of G.",
+    "delta": "Litsey-moving.catalan-lines records the four slopes ±5/48 and ±13/144 of Theorem 1.3(i). This adds the pair ±1/16 inside the same construction. Only the weights change: the decay certificate is the published one for line 10, which by the source's Remark 6.2 and Section 8.2 depends neither on the weights nor on the first pole, and the content constant is recomputed exactly. The gain comes from primes p ≡ 1 mod 4, where the partial sum 16·1 + 4·(-4) of the diagonal entries vanishes.",
+    "decision": "Treat ±1/16 as a conditionally known pair when screening a rational-line proposal, pending review of the source. A search for further lines in this family can start from weight ratios at which partial sums of the block entries vanish. Do not read the result as evidence about the algebraic degree of G or about linear independence of 1, π², G.",
+    "next": "Verify the content law and the line-10 curve for this configuration independently of this package: review the source's Theorems 4.1 and 4.6 and certify the curve with interval arithmetic, or instantiate the formal development reported in the source's Section 9 at weights (1, -4, 3). The source preprint is unreviewed.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-moving-pole-slopes/proof.md",
+        "locator": "Section 1 (rate check), Section 2 (hypotheses H1-H4 and Theorem A) and Section 3 (proof)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-moving-pole-slopes/output.txt",
+        "locator": "Section 2, line 10 of the table and the exact fraction"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-moving-pole-slopes/README.md",
+        "locator": "Statement and predecessor; Dependencies and evidence"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-moving-pole-slopes/replay.py",
+        "locator": "Section 2 (assertions on the exact fraction, the mirror pole and the margin)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-moving-pole-slopes/decay.py",
+        "locator": "Curve.solve and Curve.evaluate: float replication of the line-10 curve data, used as a check only"
+      }
+    ],
+    "depends_on": [
+      {
+        "id": "Litsey-moving.catalan-lines",
+        "revision": "8e50019bc59c395b04e60c07185ce56965639647",
+        "path": "BIBLIOGRAPHY.md",
+        "use": "Identifies the source preprint, its Theorem 1.3(i) and the four slopes already stated there. The theorems of the preprint are used as explicit hypotheses H1-H4; none of them is reviewed in this repository."
+      }
+    ],
+    "supersedes": []
+  },
+  {
+    "id": "DET-20261211.moving-pole-content",
+    "family": "Conductor-four Löwner determinants with moving poles",
+    "target": "M2",
+    "rung": "none",
+    "evidence": "finite certificate",
+    "statement": "Let Λ denote formula (4.5) of hexagon:2612.00901v1 for a simple-pole configuration, with κ taken as the largest of the bounds of Theorem 4.1(i) and of Theorem 4.1(ii) over λ in {0, ∞, a generic value, the special values of the blocks}, capped at zero, and x* = max(α, max q_a g_a). Computed in exact rational arithmetic by content.py: (1) the sixteen values of the source's Table 4, lines 1-16, are reproduced exactly; (2) for poles 1/4, 1/2, 1 with weights 1, -4, 3, speeds 0, 5/98, 16/113 and α = 1/16, Λ = 91869360949980329572733/25758123109952038041600 = 3.566617045731..., and the pole 3/4 gives the same value; (3) at the nine published three-pole parameter points (lines 1, 3, 4, 6, 7, 10, 12, 13, 14) the differences between the published D and this Λ, rounded to six decimals, are -0.040496, +0.025804, -0.005865, +0.000363, +0.005157, +0.034827, +0.022506, +0.025303, +0.014752.",
+    "delta": "The source tabulates Λ for its nineteen lines only. This is an independent implementation of its formula, validated against all sixteen simple-pole lines and evaluated at weights that the source does not consider.",
+    "decision": "Use content.py to screen a proposed weight ratio or parameter point in the three-pole family before any decay computation. For exact determinants at r = 16, 24, 32 the p-adic valuations respect the bound, with equality at 80 of 85 prime tests.",
+    "next": "The program implements Theorem 4.1(i)-(ii) only. Multiple poles, the pivots of the source's Theorem 4.4 and an independent proof of the divisibility law are not covered.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-moving-pole-slopes/content.py",
+        "locator": "Configuration.kappa_integral and Configuration.content_constant"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-moving-pole-slopes/output.txt",
+        "locator": "Sections 1, 2 and 4"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-moving-pole-slopes/proof.md",
+        "locator": "Proposition B and Section 5"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-moving-pole-slopes/smallcase.py",
+        "locator": "determinant_polynomial, gauss_valuation and kernel_bound"
+      }
+    ],
+    "depends_on": [
+      {
+        "id": "Litsey-moving.catalan-lines",
+        "revision": "8e50019bc59c395b04e60c07185ce56965639647",
+        "path": "BIBLIOGRAPHY.md",
+        "use": "Identifies the preprint whose formula (4.5), Table 4 and published constants D are evaluated and compared."
+      }
+    ],
+    "supersedes": []
+  },
+  {
+    "id": "DET-20261211.moving-pole-generic-gap",
+    "family": "Conductor-four Löwner determinants with moving poles",
+    "target": "M2",
+    "rung": "none",
+    "evidence": "finite certificate",
+    "statement": "For simple poles 1/4, 1/2, 1 with generic weights (two unrelated rational stand-ins give equal exact values), the content constant Λ of formula (4.5) of hexagon:2612.00901v1 exceeds the published decay constant D at each of the nine published three-pole parameter points: D - Λ ≤ -0.114392 at every point, asserted in exact rational arithmetic. Rounded to six decimals the differences are -0.225252, -0.143286, -0.151029, -0.160956, -0.146210, -0.114393, -0.118844, -0.118349, -0.117916 at lines 1, 3, 4, 6, 7, 10, 12, 13, 14; the largest is the line-10 value -0.11439253991197..., which is greater than its rounding -0.114393. At these nine points the published decay bounds and this sufficient denominator estimate therefore do not establish linear independence of 1, π², G. This does not rule out other parameters, or sharper decay or denominator estimates, for the three-pole construction. Among the weight ratios s = (weight of 1/2)/(weight of 1/4) in a grid of 91 rationals and 128 coincidence candidates at the line-10 parameters, exactly eight differ from the generic Λ (s = -5, -4, -3, -2, -2/3, -4/9, -1/3, -7/27), and only s = -4 and s = -1/3 have D - Λ > 0.",
+    "delta": "The source proves the generic (whole-plane) statement at denominators 3 and 5 and only special lines at denominator 4, without giving the generic margin there. This records that margin at the published points and the tested weight ratios.",
+    "decision": "Do not cite the published three-pole certificates for M2: at the nine published points a proof by this criterion needs a smaller generic Λ or a larger D by about 0.114, that is 3% of D. This describes these points and these sufficient estimates and is not an obstruction for the construction. An uncertified float local search gives -0.1135 at best.",
+    "next": "Classify all weight ratios whose content constant differs from the generic one, including those at which a larger block determinant vanishes, and decide whether other pole sets of conductor four change the generic constant.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-moving-pole-slopes/output.txt",
+        "locator": "Section 3"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-moving-pole-slopes/replay.py",
+        "locator": "Section 3 (exact rational assertion of the bound -0.114392 at the nine points)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-moving-pole-slopes/explore-output.txt",
+        "locator": "GRID, COINCIDENCES and SEARCH generic"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-moving-pole-slopes/proof.md",
+        "locator": "Observation C and Section 6"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-moving-pole-slopes/explore.py",
+        "locator": "grid, coincidences and search"
+      }
+    ],
+    "depends_on": [
+      {
+        "id": "Litsey-moving.catalan-lines",
+        "revision": "8e50019bc59c395b04e60c07185ce56965639647",
+        "path": "BIBLIOGRAPHY.md",
+        "use": "Identifies the preprint whose published constants D and formula (4.5) are compared."
+      }
+    ],
+    "supersedes": []
+  }
+]
