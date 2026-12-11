@@ -1,0 +1,40 @@
+[
+ {
+  "id": "DET-20261211.moving-pole-slope",
+  "family": "Conductor-four Löwner determinants with moving poles, weights (1, -4, 3)",
+  "target": "M2",
+  "rung": "none",
+  "evidence": "conditional",
+  "statement": "Assume Theorems 3.2, 4.1 and 4.6, Corollary 7.3, Remark 6.2 and the Table 9 line 10 decay certificate (D0 = 3.60144389303, rho = 7.37833519) of Litsey, Löwner determinants with moving poles and irrationality measures, Hexagon 2612.00901v1. For simple poles at 1/4, 1/2, 1 with weights (1, -4, 3), speeds (0, 5/98, 16/113) and alpha = 1/16, the denominator constant of formula (4.5) is at most the exact rational 91869360949980329572733/25758123109952038041600 = 3.566617045..., which is below D0. Hence mu(G - pi^2/16) <= 211.858, and with the pole 3/4 in place of 1/4 also mu(G + pi^2/16) <= 211.858, in the source's all-denominators convention. In particular G - pi^2/16 and G + pi^2/16 are irrational. With the line 14 certificate (alpha = 14/213, speeds (0, 7/211, 4/27), D0 = 3.59439433272) the constant is 116140038471174841451/32444591051205693360 and the bound is 500.023. The denominator constants are finite certificates computed in this package; the decay constants are the source's and were not recomputed.",
+  "delta": "Litsey-moving.catalan-lines records the slopes ±5/48 and ±13/144 from Theorem 1.3(i). The weights (1, -4, 3) are not in the source. They add the slopes ±1/16, by recomputing only the weight-dependent denominator constant and reusing the weight-independent decay certificate. The same code reproduces 15 exact rationals of the source's Table 4.",
+  "decision": "Treat ±1/16 as conditional known cases when screening a rational-line proposal at conductor four. Do not expect M2 from the tabulated energy lines: generic weights miss by 0.114 and the next special weights (1, -3, 2) miss by 0.0225.",
+  "next": "An independent reader confirms that Corollary 7.3 of the source carries no condition on the weights, then computes D0 for speeds tuned to (1, -4, 3) and to (1, -3, 2).",
+  "sources": [
+   {
+    "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-moving-pole-slope/note.md",
+    "locator": "Sections 1 to 6: rate check, conditional statement, inputs from the source, denominator constant, checks and limits"
+   },
+   {
+    "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-moving-pole-slope/replay.py",
+    "locator": "Config.Lambda, finite_test and report"
+   },
+   {
+    "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-moving-pole-slope/output.txt",
+    "locator": "Sections A to F of the saved replay"
+   },
+   {
+    "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-moving-pole-slope/grid.txt",
+    "locator": "Exploratory grid of 500 weights on energy line 10; seven lie below the generic value"
+   }
+  ],
+  "depends_on": [
+   {
+    "id": "Litsey-moving.catalan-lines",
+    "revision": "1be33fd53ea63f7f7a38b94f0451f272b2b13177",
+    "path": "BIBLIOGRAPHY.md",
+    "use": "Source and predecessor: the audited statement of Theorem 1.3(i) with the four known slopes, and the versioned preprint whose Theorems 3.2, 4.1, 4.6, Corollary 7.3, Remark 6.2 and Tables 2, 4 and 9 are assumed or replayed here."
+   }
+  ],
+  "supersedes": []
+ }
+]

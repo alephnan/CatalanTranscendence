@@ -1,0 +1,94 @@
+A. Table 4 of the paper, exact comparison (lines 6 and 10 at the generic weight t = 7/11)
+  line 1  Lambda = 3.707595416  equal to the published rational
+  line 2  Lambda = 3.087034648  equal to the published rational
+  line 3  Lambda = 3.269709209  equal to the published rational
+  line 4  Lambda = 3.135116679  equal to the published rational
+  line 5  Lambda = 3.101199705  equal to the published rational
+  line 6  Lambda = 3.470457904  equal to the published rational
+  line 7  Lambda = 3.358207006  equal to the published rational
+  line 9  Lambda = 3.588895732  equal to the published rational
+  line 10 Lambda = 3.590419450  equal to the published rational
+  line 11 Lambda = 3.619239374  equal to the published rational
+  line 12 Lambda = 3.557955519  equal to the published rational
+  line 13 Lambda = 3.564569398  equal to the published rational
+  line 14 Lambda = 3.564632350  equal to the published rational
+  line 15 Lambda = 3.489540225  equal to the published rational
+  line 16 Lambda = 2.869460637  equal to the published rational
+  15 of 15 equal
+B. Weights (1, -4, 3) on the poles 1/4, 1/2, 1: xi = 8G - pi^2/2 = 8 (G - pi^2/16)
+  energy line 1  Lambda=4.377266493 D0=4.336775765 margin=-0.040490729
+  energy line 3  Lambda=3.687405703 D0=3.713219277 margin=0.025813573 mu<=266.424
+  energy line 4  Lambda=3.665664964 D0=3.659806009 margin=-0.005858956
+  energy line 6  Lambda=3.894165807 D0=3.894529234 margin=0.000363426 mu<=19509.717
+  energy line 7  Lambda=3.773363180 D0=3.778526123 margin=0.005162942 mu<=1352.503
+  energy line 10 Lambda=3.566617045 D0=3.60144389303 margin=0.034826847 mu<=211.858
+     exact Lambda = 91869360949980329572733/25758123109952038041600
+  energy line 12 Lambda=3.619166867 D0=3.641672684 margin=0.022505816 mu<=325.269
+  energy line 13 Lambda=3.621296108 D0=3.646599128 margin=0.025303019 mu<=289.635
+  energy line 14 Lambda=3.579642544 D0=3.59439433272 margin=0.014751788 mu<=500.023
+     exact Lambda = 116140038471174841451/32444591051205693360
+  pole 3/4 in place of 1/4 (xi = -8 (G + pi^2/16)), energy line 10: Lambda = 91869360949980329572733/25758123109952038041600
+C. Other weights (1, t, -1-t) on 1/4, 1/2, 1: 8 (G + s pi^2), s = 5/48 + t/24
+  energy line 10 t=0            s=5/48     Lambda=3.321302664 D0=3.60144389303 margin=0.280141228 mu<=26.338
+  energy line 10 t=-1/3         s=13/144   Lambda=3.576242900 D0=3.60144389303 margin=0.025200992 mu<=292.780
+  energy line 10 t=-4           s=-1/16    Lambda=3.566617045 D0=3.60144389303 margin=0.034826847 mu<=211.858
+  energy line 10 t=-3           s=-1/48    Lambda=3.623956472 D0=3.60144389303 margin=-0.022512580
+  energy line 10 t=-2           s=1/48     Lambda=3.651902186 D0=3.60144389303 margin=-0.050458294
+  energy line 10 t=-5           s=-5/48    Lambda=3.685339632 D0=3.60144389303 margin=-0.083895740
+  energy line 10 t=-2/3         s=11/144   Lambda=3.702550570 D0=3.60144389303 margin=-0.101106678
+  energy line 10 t=-4/9         s=37/432   Lambda=3.715172845 D0=3.60144389303 margin=-0.113728953
+  energy line 10 t=-7/27        s=121/1296 Lambda=3.696263864 D0=3.60144389303 margin=-0.094819972
+  energy line 10 t=1/3          s=17/144   Lambda=3.715836429 D0=3.60144389303 margin=-0.114392537
+  energy line 10 t=7/9          s=59/432   Lambda=3.715836429 D0=3.60144389303 margin=-0.114392537
+  energy line 10 t=1            s=7/48     Lambda=3.715836429 D0=3.60144389303 margin=-0.114392537
+  energy line 10 t=3            s=11/48    Lambda=3.715836429 D0=3.60144389303 margin=-0.114392537
+  energy line 10 t=15           s=35/48    Lambda=3.715836429 D0=3.60144389303 margin=-0.114392537
+  energy line 10 t=7/11         s=23/176   Lambda=3.715836429 D0=3.60144389303 margin=-0.114392537
+  energy line 10 t=1000003/1000 s=1002503/24000 Lambda=3.715836429 D0=3.60144389303 margin=-0.114392537
+  energy line 14 t=0            s=5/48     Lambda=3.341143319 D0=3.59439433272 margin=0.253251012 mu<=29.127
+  energy line 14 t=-1/3         s=13/144   Lambda=3.564632350 D0=3.59439433272 margin=0.029761982 mu<=247.841
+  energy line 14 t=-4           s=-1/16    Lambda=3.579642544 D0=3.59439433272 margin=0.014751788 mu<=500.023
+  energy line 14 t=-3           s=-1/48    Lambda=3.617914636 D0=3.59439433272 margin=-0.023520304
+  energy line 14 t=-2           s=1/48     Lambda=3.647638691 D0=3.59439433272 margin=-0.053244360
+  energy line 14 t=-5           s=-5/48    Lambda=3.680146580 D0=3.59439433272 margin=-0.085752248
+  energy line 14 t=-2/3         s=11/144   Lambda=3.698698324 D0=3.59439433272 margin=-0.104303992
+  energy line 14 t=-4/9         s=37/432   Lambda=3.711890107 D0=3.59439433272 margin=-0.117495776
+  energy line 14 t=-7/27        s=121/1296 Lambda=3.692794137 D0=3.59439433272 margin=-0.098399805
+  energy line 14 t=1/3          s=17/144   Lambda=3.712310164 D0=3.59439433272 margin=-0.117915832
+  energy line 14 t=7/9          s=59/432   Lambda=3.712310164 D0=3.59439433272 margin=-0.117915832
+  energy line 14 t=1            s=7/48     Lambda=3.712310164 D0=3.59439433272 margin=-0.117915832
+  energy line 14 t=3            s=11/48    Lambda=3.712310164 D0=3.59439433272 margin=-0.117915832
+  energy line 14 t=15           s=35/48    Lambda=3.712310164 D0=3.59439433272 margin=-0.117915832
+  energy line 14 t=7/11         s=23/176   Lambda=3.712310164 D0=3.59439433272 margin=-0.117915832
+  energy line 14 t=1000003/1000 s=1002503/24000 Lambda=3.712310164 D0=3.59439433272 margin=-0.117915832
+D. Weights (1, -4, 3), energy line 14, speeds (0, 7/211, 4/27) assigned to (1/4, 1/2, 1) in each order
+  speeds (0, 7/211, 4/27) Lambda=3.579642544 D0=3.59439433272 margin=0.014751788 mu<=500.023
+  speeds (0, 4/27, 7/211) Lambda=3.610458767 D0=3.59439433272 margin=-0.016064436
+  speeds (7/211, 0, 4/27) Lambda=3.652655190 D0=3.59439433272 margin=-0.058260859
+  speeds (7/211, 4/27, 0) Lambda=3.680561299 D0=3.59439433272 margin=-0.086166967
+  speeds (4/27, 0, 7/211) Lambda=3.983503244 D0=3.59439433272 margin=-0.389108912
+  speeds (4/27, 7/211, 0) Lambda=3.983908833 D0=3.59439433272 margin=-0.389514501
+E. Two poles with weights (1, -1); the second pole moves
+  poles 1/4, 1/2  xi = 8 (G + pi^2/16)  energy line 2  Lambda=4.356723956 D0=4.013557596 margin=-0.343166361
+  poles 1/4, 1/2  xi = 8 (G + pi^2/16)  energy line 9  Lambda=3.714777059 D0=3.606688442 margin=-0.108088618
+  poles 1/4, 1/2  xi = 8 (G + pi^2/16)  energy line 11 Lambda=4.050384190 D0=3.795751883 margin=-0.254632308
+  poles 1/4, 1/2  xi = 8 (G + pi^2/16)  energy line 15 Lambda=4.146560821 D0=3.905651600 margin=-0.240909222
+  poles 1/4, 1/2  xi = 8 (G + pi^2/16)  energy line 16 Lambda=4.271860543 D0=3.952897529 margin=-0.318963015
+  poles 1/4, 1  xi = 8 (G + 5 pi^2/48)  energy line 2  Lambda=3.595170727 D0=4.013557596 margin=0.418386868 mu<=19.152
+  poles 1/4, 1  xi = 8 (G + 5 pi^2/48)  energy line 9  Lambda=3.326807244 D0=3.606688442 margin=0.279881197 mu<=26.360
+  poles 1/4, 1  xi = 8 (G + 5 pi^2/48)  energy line 11 Lambda=3.386334285 D0=3.795751883 margin=0.409417597 mu<=18.943
+  poles 1/4, 1  xi = 8 (G + 5 pi^2/48)  energy line 15 Lambda=3.489540225 D0=3.905651600 margin=0.416111374 mu<=18.856
+  poles 1/4, 1  xi = 8 (G + 5 pi^2/48)  energy line 16 Lambda=3.680793044 D0=3.952897529 margin=0.272104484 mu<=23.469
+F. Finite test: alpha = 1/2, speeds (0, 1/4, 1/2) at (1/4, 1/2, 1), primes p > r with p^2 beyond the numerators
+  r=8  weights (1, -4, 3)   primes=14 violations=0  sum of valuations=-80  sum of bounds=-87
+  r=8  weights (3, -1, -2)  primes=14 violations=0  sum of valuations=-75  sum of bounds=-78
+  r=8  weights (1, 7, -8)   primes=14 violations=0  sum of valuations=-83  sum of bounds=-90
+  r=8  weights (1, 0, -1)   primes=14 violations=0  sum of valuations=-62  sum of bounds=-70
+  r=12 weights (1, -4, 3)   primes=20 violations=0  sum of valuations=-193  sum of bounds=-195
+  r=12 weights (3, -1, -2)  primes=20 violations=0  sum of valuations=-173  sum of bounds=-178
+  r=12 weights (1, 7, -8)   primes=20 violations=0  sum of valuations=-199  sum of bounds=-199
+  r=12 weights (1, 0, -1)   primes=20 violations=0  sum of valuations=-148  sum of bounds=-158
+  r=16 weights (1, -4, 3)   primes=25 violations=0  sum of valuations=-335  sum of bounds=-341
+  r=16 weights (3, -1, -2)  primes=25 violations=0  sum of valuations=-288  sum of bounds=-297
+  r=16 weights (1, 7, -8)   primes=25 violations=0  sum of valuations=-346  sum of bounds=-346
+  r=16 weights (1, 0, -1)   primes=25 violations=0  sum of valuations=-265  sum of bounds=-281
