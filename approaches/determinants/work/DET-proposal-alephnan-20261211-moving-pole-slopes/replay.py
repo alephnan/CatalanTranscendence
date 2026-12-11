@@ -7,7 +7,8 @@ Sections
   1. Control: the exact content constants of Litsey's Table 4, lines 1-16, are reproduced.
   2. The new configuration 1/4 : 1/2 : 1 with weights 1 : -4 : 3 (and its 3/4 mirror) at the
      published three-pole parameter points; margins against the published D and rho.
-  3. Other weights at the same points (generic, Litsey's 3 : -1 : -2, and two near misses).
+  3. Other weights at the same points (generic, Litsey's 3 : -1 : -2, and two near misses),
+     with an exact rational assertion of the generic-weight bound of Observation C.
   4. Small exact determinants at three sizes: p-adic valuations against the bound of
      Theorem 4.1, and the finite-size values of both exponents.
   5. Numerical replication of the published curves (lines 10, 14, 15).
@@ -43,6 +44,13 @@ def ceil_decimal(x, places=3):
     if n != scaled:
         n += 1
     return f"{n // 10 ** places}.{n % 10 ** places:0{places}d}"
+
+
+def truncate_decimal(x, places):
+    """Exact decimal expansion of a rational, truncated toward zero (integer arithmetic only)."""
+    sign = "-" if x < 0 else ""
+    n = abs(x.numerator) * 10 ** places // x.denominator
+    return f"{sign}{n // 10 ** places}.{n % 10 ** places:0{places}d}"
 
 
 # ---------------------------------------------------------------------------------------------
@@ -148,6 +156,9 @@ sys.stdout.flush()
 print()
 print("3. OTHER WEIGHTS 1 : s : -1-s AT THE SAME POINTS (margins D_published - Lambda)")
 OTHERS = [("generic", T_A), ("s=-1/3", F(-1, 3)), ("s=-3", F(-3)), ("s=-2", F(-2))]
+# Observation C of proof.md states D - Lambda_gen <= GENERIC_BOUND at the nine points below.
+GENERIC_BOUND = F(-114392, 10 ** 6)
+generic_exact = {}
 print("   line    " + "".join(f"{name:>12s}" for name, _ in OTHERS) + "      s=-4 (new)")
 best = {name: None for name, _ in OTHERS}
 for line, alpha, gh, g1, d_text, rho_text in POINTS:
@@ -156,6 +167,7 @@ for line, alpha, gh, g1, d_text, rho_text in POINTS:
         lam = three_pole(F(1, 4), (1, s, -1 - s), alpha, gh, g1).content_constant()
         if name == "generic":
             assert lam == three_pole(F(1, 4), (1, T_B, -1 - T_B), alpha, gh, g1).content_constant()
+            generic_exact[line] = dec(d_text) - lam
         margin = float(dec(d_text) - lam)
         best[name] = margin if best[name] is None else max(best[name], margin)
         cells.append(f"{margin:+12.6f}")
@@ -163,7 +175,21 @@ for line, alpha, gh, g1, d_text, rho_text in POINTS:
     sys.stdout.flush()
 print("   largest margin per column: " + ", ".join(f"{k} {v:+.6f}" for k, v in best.items()))
 assert best["generic"] < 0 and best["s=-3"] < 0 and best["s=-2"] < 0 and best["s=-1/3"] > 0
-print("   generic weights (the whole plane, i.e. M2): negative at every published point")
+# Exact rational check of the bound stated in Observation C (the six-decimal columns above are
+# rounded displays: the line-10 entry rounds to -0.114393 but is larger than -0.114393).
+assert sorted(generic_exact) == [line for line, *_rest in POINTS]
+assert all(m <= GENERIC_BOUND for m in generic_exact.values())
+largest_generic = max(generic_exact.values())
+assert largest_generic == generic_exact[10]
+assert F(-114393, 10 ** 6) < largest_generic <= GENERIC_BOUND
+print(f"   exact generic margin at line 10: D - Lambda_gen = {largest_generic.numerator}/"
+      f"{largest_generic.denominator} = {truncate_decimal(largest_generic, 20)}...")
+print(f"   exact check: D - Lambda_gen <= {truncate_decimal(GENERIC_BOUND, 6)} at all nine points, "
+      "largest at line 10;")
+print("   the line-10 value is greater than -0.114393, which is only its six-decimal rounding")
+print("   generic weights: negative at every published point, so the published D and this")
+print("   sufficient estimate of Lambda do not establish independence of 1, pi^2, G there;")
+print("   other parameters and sharper estimates are not ruled out")
 print("   s=-1/3 is Litsey's 3 : -1 : -2 (slope 13/144); s=-3 and s=-2 are negative everywhere here")
 
 # ---------------------------------------------------------------------------------------------

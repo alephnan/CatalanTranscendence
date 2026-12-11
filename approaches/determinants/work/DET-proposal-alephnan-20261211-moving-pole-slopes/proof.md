@@ -17,13 +17,13 @@ with the upper signs for $a_1=\tfrac14$ and the lower signs for $a_1=\tfrac34$. 
 - (a) an integer $1\le c_r\le e^{(\Lambda+\varepsilon)r^2}$ clears the denominators of every $P_I$ with $|I|\le d/2$, and
 - (b) $|P_I(x)|\le e^{-(D-\varepsilon)r^2}$ for all real $x$ with $|x-\xi|\le e^{-\rho r}$,
 
-and $D>\Lambda$, then $\mu(\xi)\le\rho/(D-\Lambda)$. The scale is $n=r^2$: after clearing denominators the integer polynomials are of size $e^{-(D-\Lambda)r^2}$ near $\xi$. Irrationality of one number $G-c\pi^2$ needs $D-\Lambda>0$ for its weights. M2 needs the same inequality with the content constant $\Lambda_{\rm gen}$ of generic weights, which then covers every rational slope at once (this is how [L] obtains Theorems 1.1 and 1.2 at denominators 5 and 3).
+and $D>\Lambda$, then $\mu(\xi)\le\rho/(D-\Lambda)$. The scale is $n=r^2$: after clearing denominators the integer polynomials are of size $e^{-(D-\Lambda)r^2}$ near $\xi$. The criterion is sufficient only: $\Lambda$ is an upper estimate for the denominators and $D$ a lower estimate for the decay, so a negative difference $D-\Lambda$ proves nothing about $\xi$. Irrationality of one number $G-c\pi^2$ follows from $D-\Lambda>0$ for its weights. M2 would follow from the same inequality with the content constant $\Lambda_{\rm gen}$ of generic weights, which then covers every rational slope at once (this is how [L] obtains Theorems 1.1 and 1.2 at denominators 5 and 3).
 
 **The changed inequality, fixed before the search.** By [L] Remark 6.2 and §8.2 the decay rate $D$ and the radius $\rho$ depend only on $(\alpha,g_{1/2},g_1)$ and the multiplicities, not on the weights or on $a_1$. The content constant of [L] Theorem 4.6 depends on the weights only through exact coincidences among finitely many rational partial sums. A new slope therefore needs a ratio $s\notin\{0,-\tfrac13\}$ and a rational point with
 
 $$\Lambda(s;\alpha,g_{1/2},g_1)<D(\alpha,g_{1/2},g_1).\tag{$*$}$$
 
-**Exponents at leading order.** $\Lambda$ is the exact rational number (4.5) of [L]; $D$ and $\rho$ are the published constants of [L] Table 3 at the nine published three-pole parameter points. Column 5 is the new configuration, the last column is generic weights on the same poles $\tfrac14,\tfrac12,1$.
+**Exponents at leading order.** $\Lambda$ is the exact rational number (4.5) of [L]; $D$ and $\rho$ are the published constants of [L] Table 3 at the nine published three-pole parameter points. Column 5 is the new configuration, the last column is generic weights on the same poles $\tfrac14,\tfrac12,1$. The differences are rounded to six decimals for display; a rounded entry is not a bound (see Observation C for line 10).
 
 | [L] line | $(\alpha,g_{1/2},g_1)$ | $D$ | $\rho$ | $\Lambda(1:-4:3)$ | $D-\Lambda$ | $\rho/(D-\Lambda)$ | $D-\Lambda_{\rm gen}$ |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -47,7 +47,7 @@ $$\Lambda(s;\alpha,g_{1/2},g_1)<D(\alpha,g_{1/2},g_1).\tag{$*$}$$
 
 At this point the asymptotic constants are $\Lambda=5.2295$ (exact rational, rounded) and $D_0=4.9904$ (float), so the predicted limit of the last exponent column is at most $\Lambda-D_0=+0.239$: the point has negative margin, as the finite sizes also show. The table tests the two formulas, not the margin of the certificate. The denominator exponent stays below $\Lambda$ and the decay exponent increases towards $D_0$. For every prime $p$ with $p^2$ above the largest numerator the exact valuation $v_p(P)$ is at least the bound of [L] Theorem 4.1, with equality at 80 of the 85 prime tests. At the eight tests in which $\lambda=-4$ is the maximizer (§4), $v_p$ is larger than for the comparison weights $7:-11:4$ seven times and equal once.
 
-**Decision.** Inequality $(*)$ holds at seven of the nine published points for $s=-4$; the best is line 10 with $D-\Lambda=0.0348$, about 1% of $D$. The margin is positive, so the package proceeds. For generic weights the margin is at most $-0.114$ at every published point and $-0.1135$ at the best point of a local float search (§7), so **M2 is not reached and no rung changes**.
+**Decision.** Inequality $(*)$ holds at seven of the nine published points for $s=-4$; the best is line 10 with $D-\Lambda=0.0348$, about 1% of $D$. The margin is positive, so the package proceeds. For generic weights the difference is at most $-0.114392$ at every published point (exact, Observation C) and $-0.1135$ at the best point of a local float search (§6). At the tested points the published decay bounds and this sufficient denominator estimate therefore do not establish M2; other parameters and sharper estimates are not ruled out. **M2 is not reached and no rung changes.**
 
 ## 2. Statements
 
@@ -66,7 +66,13 @@ $$\Lambda=\frac{91869360949980329572733}{25758123109952038041600}=3.566617045731
 
 and the same value results with $\tfrac34$ in place of $\tfrac14$. The same program reproduces all sixteen simple-pole constants of [L] Table 4 as exact rational numbers.
 
-**Observation C (finite certificate).** With generic weights on $\tfrac14,\tfrac12,1$, $D-\Lambda_{\rm gen}\le-0.114393$ at each of the nine published points. Theorem A is therefore a statement about two more rational lines, not about the plane spanned by $G$ and $\pi^2$.
+**Observation C (finite certificate).** With generic weights on $\tfrac14,\tfrac12,1$, the published decay constant $D$ and the value $\Lambda_{\rm gen}$ of (4.5) evaluated as in H2,
+
+$$D-\Lambda_{\rm gen}\le-0.114392$$
+
+at each of the nine published points. The largest value is the one at line 10, $-0.11439253991197\ldots$; the entry $-0.114393$ in the table of §1 is its six-decimal rounding and is not an upper bound. `replay.py` asserts the bound in exact rational arithmetic.
+
+*Scope.* At these nine points the published decay bounds and this sufficient denominator estimate do not establish the linear independence of $1,\pi^2,G$. Observation C does not rule out other parameters, or sharper decay or denominator estimates, for the three-pole construction. Theorem A concerns the two shifted constants $G\mp\pi^2/16$ only. It is conditional on H1–H4 and is separate from any claim about the algebraic degree of $G$.
 
 ## 3. Proof of Theorem A
 
@@ -94,7 +100,7 @@ The eight ratios found to differ from generic weights are those at which a parti
 
 1. **Control.** The sixteen exact values of [L] Table 4, lines 1–16, are reproduced as equal rational numbers. Seven of these lines have special weights. Lines 6 and 10 use a rational stand-in for the parameter $t$.
 2. **Proposition B** and the table of §1, in exact arithmetic against the published decimals of $D$ and $\rho$; equality of $\Lambda$ for $a_1=\tfrac14$ and $a_1=\tfrac34$; the identity $\xi_+=8G-\pi^2/2$ in floating point.
-3. **Observation C**, with two unrelated rational stand-ins for generic weights giving equal $\Lambda$ at all nine points, and the columns $s=-\tfrac13,-3,-2$.
+3. **Observation C**, with two unrelated rational stand-ins for generic weights giving equal $\Lambda$ at all nine points; the bound $D-\Lambda_{\rm gen}\le-\tfrac{114392}{10^6}$ at all nine points, the location of the largest value at line 10 and the strict inequality $-0.114393<D-\Lambda_{\rm gen}$ there, as exact rational comparisons; and the columns $s=-\tfrac13,-3,-2$.
 4. **Small exact determinants** at $r=16,24,32$: the valuations and exponents of §1. At the primes where $\lambda=-4$ is the maximizer the comparison weights $7:-11:4$ are also printed.
 5. **Curves.** A float re-implementation (`decay.py`) of [L] (7.5)–(7.6) reproduces the published $x_2$, $M(0)$, $M'(0)$, $\lambda$, $2U(x_1)$ and $D_0$ of lines 10, 14 and 15 to the printed digits, and finds one real zero of $M$ and a complex pair in (F1).
 
@@ -114,5 +120,6 @@ The checks do not replace H1–H4. Check 1 tests the implementation of (4.5), no
 1. Theorem A inherits the status of [L]. Its landing page marks the preprint as primarily AI-generated and not human-checked. Nothing here reviews its proofs.
 2. **First obligation.** Verify H2 and H4 for this configuration independently of this package: review [L] Theorems 4.1 and 4.6 and certify the line-10 curve with interval arithmetic, or instantiate the formal development reported in [L] §9 at weights $(1,-4,3)$.
 3. The set of special ratios is not classified. A kernel can also grow when a larger block determinant vanishes, which the two scans of §6 do not enumerate. Whether the family yields further slopes is open.
-4. M2 needs $D>\Lambda_{\rm gen}$. The gap is about $0.11$, or 3% of $D$, and special weights cannot close it for all slopes.
-5. Novelty is not claimed. No literature search was made beyond [L] and the repository bibliography.
+4. This criterion would give M2 from $D>\Lambda_{\rm gen}$. At the nine published points the difference is about $-0.11$, or 3% of $D$, for the published $D$ and the estimate (4.5) evaluated as in H2. Both are sufficient estimates, so this records that the published data do not prove M2; it is not an obstruction. Other parameter points, other pole sets, the pivots of [L] Theorem 4.4, a sharper content law and a better decay bound are not ruled out. Special weights give individual slopes only.
+5. Theorem A is about the irrationality of the two shifted constants $G-\pi^2/16$ and $G+\pi^2/16$, conditional on [L]. It is separate from any claim about the algebraic degree of $G$: it says nothing about M3, algebraicity or transcendence.
+6. Novelty is not claimed. No literature search was made beyond [L] and the repository bibliography.
