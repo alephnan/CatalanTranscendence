@@ -1,0 +1,71 @@
+== 1. ENC-0001: strict rational enclosure of the shifted tail ==
+shifts k=[0, 1, 2, 3, 7, 20, 55, 200]; truncations N=[0, 1, 2, 3, 5, 8, 16, 32, 64, 128]
+80 pairs: shared routine == direct binomial sums; independent accelerated interval strictly inside; width bound holds, with equality exactly at N=0
+closed form I_n = J_n * sum_(i<=n) 1/(a+2i), J_n = 2^n n!/(a(a+2)...(a+2n)), equals the binomial sums for all n <= 128 at every shift
+40 adjacent shifts: (2k+1)^-2 lies strictly inside [L_k+L_{k+1}, U_k+U_{k+1}] at N=48
+k=0, N=64: floor(10^22 L)=9159655941772190150455, ceil(10^22 U)=9159655941772190150547
+independent control: 9159655941772190150546035149323841107741 < 10^40 G < 9159655941772190150546035149323841107742
+interval Horner step used with the enclosure: 240 random integer polynomials on 4 intervals (two straddling or left of zero) agree with an independent routine and contain 5 exact rational values each
+
+== 2. DET-0001: resultant lower bound ==
+660 random pairs (deg Q <= 5, deg P <= 6): |Res| is a nonzero integer equal to |a|^m prod|P(alpha_j)| numerically; zero resultants met: 0
+smallest observed |P(alpha)| h^(t-1) C_Q^m over deg Q >= 2, deg P >= 1: 1.325 (the theorem says >= 1)
+t=1 (120 exact cases): P(p/q) != 0 implies |P(p/q)| >= q^(-m), with |Res| = q^m |P(p/q)| exactly
+equality case: Q=X^2-3X+1, P=X^m has Res=1 for m=1,5,20,60, so |P(alpha)| ||P||_1 = C_Q^(-m) -> 0 with nonzero values:
+  with unbounded degree a vanishing score does not exclude degree two; the factor C_Q^m is necessary
+
+== 3. PR #46 Theorem 1: Taylor data, clearing and endpoint estimate ==
+48 coefficients: binomial transform == explicit composition (first 14) == closed form
+  [t^k]E = -2^(k-1)(k-1)!/(3*5*...*(2k+1)) * sum_(i<=k) 1/(2i+1); all negative for k>=1; partial absolute sum = 2 - mu_47, mu_47 = 0.37415
+|[u^r] f^a| <= 2^a 2^-r for a<=4, r<48; 2160 translated entries obey both column bounds 2^a 3^i 2^-r and 2^(a+i)
+dyadic place: v_2([u^r]f) >= r-2-s_2(r-1) for 1<=r<48; min_r v_2([u^r]f^a) for a=1..4: [-1, -2, -3, -4] (so C_s = s clears the prime 2)
+odd clearing: D_s(k) clears the odd denominators of [u^r] f^b for all b<=s<= 4, r<=k<48 (11760 cases)
+log D_s(k) / (4 H_s k) at k=1000, 4000, 16000: s=1 ['0.99376', '0.99737', '0.99642'], s=2 ['0.99265', '0.99744', '0.99835'], s=4 ['0.9956', '0.99581', '0.99898']
+decay regime (min over lambda of c(s,lambda) - rate): with Theorem 1's own rate L it is 0.00777 at s=98 and -0.00139 at s=99;
+  with the conformal rate A(lambda) of the PR #59 estimate (1) it is 0.0466 at s=12 and -0.0324 at s=13. Decay first appears at s=99, resp. s=13
+matched forms (bidegree (n,s), contact M): explicit bound B1 = U H 2^s 3^n 2^(1-M), conformal bound B2 = (n+1)(s+1) H (4/3)^s exp(-n A(M/n))
+  (s,n,M)=(1,6,10): kernel dim 4; 4 integer forms pass B1, 4 of them (those with P(0,X) != 0 before stripping y) also the tail identity R(1)=W(G); extremal form: log(|W(G)|/H) = -13.18 <= log(B2/H) = -6.383 <= log(B1/H) = 3.6856
+  (s,n,M)=(2,5,10): kernel dim 8; 4 integer forms pass B1, 4 of them (those with P(0,X) != 0 before stripping y) also the tail identity R(1)=W(G); extremal form: log(|W(G)|/H) = -14.482 <= log(B2/H) = -7.2303 <= log(B1/H) = 3.5314
+  (s,n,M)=(3,4,10): kernel dim 10; 4 integer forms pass B1, 4 of them (those with P(0,X) != 0 before stripping y) also the tail identity R(1)=W(G); extremal form: log(|W(G)|/H) = -16.422 <= log(B2/H) = -8.2235 <= log(B1/H) = 3.2313
+  (s,n,M)=(2,8,14): kernel dim 13; 4 integer forms pass B1, 4 of them (those with P(0,X) != 0 before stripping y) also the tail identity R(1)=W(G); extremal form: log(|W(G)|/H) = -18.094 <= log(B2/H) = -9.7169 <= log(B1/H) = 4.4601
+
+== 4. PR #59 transfer: charts, branch bound, estimates (1)-(4), sharpness ==
+conformal chart, rho in {0.05, 0.3, 1, 2.5, 8}: inverse maps reproduce (q,b) on 2000 interior points; phi'(0)=(1+k^2)^2, phi(zeta_0)=-1 and phi(zeta_*)=c/(1-c) hold numerically;
+  max |zeta^n w^(i-n)| over samples = 0.999946 (<= 1); min |w| at |zeta|=1-1e-9 = 1 (boundary values have |w| >= 1)
+branch bound: D(q)+D(1/q) = pi^2/4 + (pi i/2) log q checked by quadrature at 4 first-quadrant points (max defect 4.2e-13)
+  100 exact rational comparisons R^2+I^2 < 16/9 on [1,2] reproduced (smallest margin 0.007501); numerical maximum of the two-bank modulus 1.30946 at r = 1.163 < 4/3
+scalar extremum: least squared norm = (n-M)!(n+M)!/(n!)^2 exactly in all 189 cases 0<=M<=n<=18
+fixed-ratio estimate (1) and uniform estimate (4) on extremal forms; margins are log(bound) - log|W(G)| and must be >= 0
+  scalar (n,M)=(24,6), R=1.5: log H = 0.40547; margin (1) = 2.872; margin (4) at c=1/8, 1/(8(1+R)) = 3.085, 4.062
+  scalar (n,M)=(36,9), R=2.25: log H = 0.81093; margin (1) = 3.294; margin (4) at c=1/8, 1/(8(1+R)) = 3.208, 4.391
+  scalar (n,M)=(48,12), R=3: log H = 1.0986; margin (1) = 3.487; margin (4) at c=1/8, 1/(8(1+R)) = 3.213, 4.534
+  scalar (n,M)=(48,24), R=12: log H = 5.5367; margin (1) = 3.364; margin (4) at c=1/8, 1/(8(1+R)) = 4.344, 5.85
+  scalar (n,M)=(60,10), R=1.667: log H = 0.51083; margin (1) = 3.787; margin (4) at c=1/8, 1/(8(1+R)) = 3.104, 4.13
+  mixed (n,m,M)=(12,1,6): log(|W(G)|/H) = -0.50424; margin (1) = 2.534; margin (4) = 3.711, 5.063
+  mixed (n,m,M)=(20,1,6): log(|W(G)|/H) = 0.0362; margin (1) = 3.086; margin (4) = 3.529, 4.604
+  mixed (n,m,M)=(20,2,8): log(|W(G)|/H) = -0.26145; margin (1) = 3.369; margin (4) = 4.034, 5.401
+  mixed (n,m,M)=(30,1,8): log(|W(G)|/H) = -0.14043; margin (1) = 3.485; margin (4) = 3.567, 4.726
+  mixed (n,m,M)=(16,3,16): log(|W(G)|/H) = -7.2137; margin (1) = 3.924; margin (4) = 7.105, 8.639
+pointwise form of (3)-(4) at complex y, the extension PR #71 uses: |E(y)| <= (4/c)(m+1) H C^m |1+w|^-2 |h|^-(n+2) |Blaschke|^M holds at all 560 sampled points
+  with |y| = c/2 or c/4, for c = 1/(8(1+R)) and c = 1/16, on the ten forms above; smallest margin 3.762
+  complex expansions on |T-1| = 2/9, rho = 0.2, 0.1, 0.05: |log|1/h_T| - rho^2 Re(1/T)/2| <= 0.503 rho^4 and |log|(b(T)+b(0))/(b(T)-b(0))| - rho Re(1/T)| <= 0.51 rho^3
+expansions behind (2): e1 = (log(1/h_T) - rho^2/(2T))/rho^4 and e2 = (log((b(T)+b(0))/(b(T)-b(0))) - rho/T)/rho^3
+  T = 1.00000001: (e1, e2) at rho = 0.2, 0.05, 0.0125: (-0.3036, -0.2854), (-0.3119, -0.2913), (-0.3125, -0.2916)
+  T = 1.05: (e1, e2) at rho = 0.2, 0.05, 0.0125: (-0.2787, -0.2576), (-0.286, -0.2627), (-0.2865, -0.263)
+  T = 1.33333333: (e1, e2) at rho = 0.2, 0.05, 0.0125: (-0.1886, -0.1612), (-0.1931, -0.1639), (-0.1933, -0.1641)
+sharpness squeeze, scalar extremal B (never constructed): lower = (4) with |W(G)| = 1, upper = log ||B||_2 from the exact formula
+  (n,M)=(10000,400), R=16, M/n=0.04: 0.099821 <= log H(B)/R <= 0.50011
+  (n,M)=(1000000,10000), R=100, M/n=0.01: 0.41798 <= log H(B)/R <= 0.50001
+  (n,M)=(100000000,200000), R=400, M/n=0.002: 0.47604 <= log H(B)/R <= 0.5
+  (n,M)=(10000000000,4000000), R=1600, M/n=0.0004: 0.49314 <= log H(B)/R <= 0.5
+same squeeze with R < log n (the slowly growing regime of (2)); here upper = M^2/(2(n-M)) >= log ||B||_2 analytically
+  (n,M)=(10^100,1*10^51), R=100, log n=230.3: 0.41798 <= log H(B)/R <= 0.5
+  (n,M)=(10^400,2*10^201), R=400, log n=921: 0.47604 <= log H(B)/R <= 0.5
+
+== 5. PR #55 all-index criterion: residue, endpoint estimate, resultant step ==
+p = 2, 5, 41: ord(p mod 3^j) = 2*3^(j-1) for j <= 10, and Rabin's test confirms S_j irreducible mod p for j <= 4 (degrees 2, 6, 18, 54)
+controls: S_1 is reducible mod 7 (7 = 1 mod 3); S_2 is reducible mod 17 although 17 = -1 mod 3, because v_3(17^2-1) = 2
+L_lambda at 7/8, 4/5, 19/24: ['0.15611', '0.023903', '0.0092138']; L_lambda > 0 exactly when lambda > log 4 / log(3+sqrt 8) = 0.78644
+full-slit chart: a(v)(u(v)-1) = (v-x)/(1-xv) and |a(v)| <= 1 on 2000 disk points, so |a^n (u-1)^i| <= 1 for 0 <= i <= n
+100 random integral lifts W = S_j + p V (j = 2, 3; deg W = m exactly): 800 resultants with irreducible Q of degree < m are all nonzero integers
+degree control: (1+5X) S_j is congruent to S_j mod 5 but has degree m+1, outside the box, and vanishes at -1/5; the bound deg_X P <= m is used
