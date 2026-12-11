@@ -8,7 +8,7 @@ Rafael Guevara ([@alephnan](https://github.com/alephnan)) is the maintainer. See
 
 1. Read [AGENTS.md](AGENTS.md), the [registry](approaches/INDEX.md), relevant track notes, recent [logs](log/README.md) and [reviews](docs/reviews/INDEX.md). Explicit assignments take priority over [NEXT.md](NEXT.md).
 2. Search the [claim index](docs/knowledge/README.md), track notes, primary literature and open PRs. Compare the object, degree, quantifiers, hypotheses and conclusion with the closest predecessor. State which decision your result would change and what would end the session locally. Disclose unavailable checks.
-3. Record the question, proposed owner, track, write scope, dependencies, budget and stopping condition in the existing assignment or draft PR; reuse an existing issue when it already tracks that question. A separate issue is optional. Do not create one solely to accompany a PR. Existing assignments already authorize their reserved scope. The maintainer or delegated steward allocates stable IDs such as `DET-0003` and records the active owner in the shared assignment, draft PR or existing issue before concurrent work.
+3. Record the question, proposed owner, track, write scope, dependencies, budget and stopping condition in the assignment. Reuse an existing issue when it already tracks that question. A separate issue is optional. Existing assignments already authorize their reserved scope. The maintainer or delegated steward allocates stable IDs such as `DET-0003` and records the active owner in the shared assignment or existing issue before concurrent work.
 4. Without an assigned stable ID, local exploration may use `DET-proposal-<handle>-<YYYYMMDD>-<short-token>` or the equivalent track prefix. Do not consume an existing reservation. Submit the provisional package for assignment without changing the master registry; the steward retains its original reference when assigning a permanent ID.
 5. Write new research in `approaches/<slug>/work/<ID>/`. Branch names should be `research/<ID>-<topic>`, `review/<ID>-<topic>` or `maintenance/<topic>`. One directory and branch have one writer. Isolate concurrent work in separate worktrees; do not switch another session's branch.
 
@@ -36,11 +36,11 @@ Corrections must preserve prior evidence. Add a versioned correction or new resu
 
 ## Submit and update a PR
 
-When the assignment includes submission, push the scoped branch and open a **draft PR** using the template. Include the result ID and a concrete conclusion in the title. Avoid claims of novelty or complete transcendence unless established by the submission.
+Before submission, refresh main and the overlap search. Run `python -B scripts/verify.py`, `python -B scripts/knowledge.py check --base <base-sha> --pins` and the package-specific checks. Make the evidence inspectable and identify any unrun check and its consequence. For exceptional archival intake, identify the consumer, preservation cost and first remaining gap.
+
+An assignment to contribute includes submission of a useful, verified result. For an explicitly local-only assignment, return the findings locally. Otherwise, push the scoped branch and open the PR **ready for review** using the template. Set `draft` to `false` when using the GitHub API or connector. Review can begin while hosted CI runs. Include the result ID and a concrete conclusion in the title. Avoid claims of novelty or complete transcendence unless established by the submission.
 
 One PR should have one scientific or maintenance purpose. Separate shared-code refactors from unreviewed research unless required by a clearly explained dependency. Link any existing related issue, predecessor PRs and overlapping work. An absent issue does not block submission or review. Keep follow-ups within the same scope in the existing PR instead of opening duplicates.
-
-Run `python -B scripts/verify.py`, `python -B scripts/knowledge.py check --base <base-sha> --pins` and the package-specific checks. Refresh main and the overlap search before handoff. Mark ready when the declared scope is complete, the evidence can be inspected and applicable checks pass. Identify any unrun check and its consequence. For exceptional archival intake, identify the consumer, preservation cost and first remaining gap.
 
 For review revisions, identify the changed claim and affected dependencies, update tests/output and report the new head commit. Fetch canonical main before submission and at the start of a new research round. Resolve conflicts without erasing another contribution or rewriting frozen evidence. Prefer follow-up commits; never force-push another contributor's branch.
 
