@@ -8,7 +8,18 @@ is transcendental over $\mathbb Q$. A proof must establish $P(G)\ne0$ for **ever
 
 **Neither final outcome has been established by this project.** We welcome independent approaches, exact computation, proof review, formalization, corrections and useful obstructions. The repository is private; participation is limited to collaborators the maintainer admits. A community workflow does not imply public access.
 
-## Current research record
+## Start a research session
+
+Read [the current assignments](NEXT.md) to find a review or an open question. Before exploring a family, look up its strongest existing result and first open obligation. For example, these commands retrieve the enclosure and show which indexed claims depend on the triangle-rounding analysis.
+
+```sh
+python -B scripts/knowledge.py show ENC-0001.enclosure
+python -B scripts/knowledge.py impact PR90.rounding
+```
+
+The [agent workflow](autoresearch.md) explains how to select a question, test it cheaply and decide whether the outcome merits a contribution. The [claim index](docs/knowledge/README.md) leads to source files and theorem locators. The [review ledger](docs/reviews/INDEX.md) records what Rafael has admitted.
+
+## Research record
 
 The initial session on 2026-11-22 supplied an exact rational enclosure
 
@@ -18,7 +29,7 @@ It certified nonzero evaluations for all **3,617 primitive quadratics of coeffic
 
 | Start here | Purpose |
 | --- | --- |
-| [Approach registry](approaches/INDEX.md) | Tracks, result IDs, dependencies and available tasks. |
+| [Approach registry](approaches/INDEX.md) | Track histories, result IDs and links to prior work. |
 | [Determinants and resultants](approaches/determinants/README.md) | Integer polynomials and algebraic conjugate bounds. |
 | [Analytic identities and periods](approaches/periods/README.md) | An explicit period generating the same field as G. |
 | [Certified enclosures](approaches/enclosures/README.md) | Rational bounds, sign certificates and finite exclusions. |
@@ -37,7 +48,7 @@ cd CatalanTranscendence
 python -B scripts/verify.py
 ```
 
-GitHub access is required to clone this private repository. The verifier runs the 16 existing tests, compares the exact scan output with [ENC-0002.txt](approaches/enclosures/output/ENC-0002.txt), and checks local Markdown file links. Expected scan summary: `tested=3617 certified_nonzero=3617 unresolved=0`. It does not check external websites, prove prose arguments or replay Lean.
+GitHub access is required to clone this private repository. The verifier runs the 16 mathematical baseline tests and the workflow regression tests, compares the exact scan with [ENC-0002.txt](approaches/enclosures/output/ENC-0002.txt), and checks the claim index and local Markdown file links. The expected scan is `tested=3617 certified_nonzero=3617 unresolved=0`. Each submission also records the replay or evidence check for the claim under review.
 
 The underlying commands remain available:
 
@@ -48,9 +59,9 @@ python -B -m approaches.enclosures.scan --terms 64 --height 10
 
 ## Contribute one reviewable result
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md), check existing issues/PRs, and choose one bounded question. Work on a feature branch in a unique result directory. A separate issue is optional: a bounded contribution can use its PR for coordination, while issues support broader questions and handoffs. Submit exact evidence, a claim review and the next unresolved obligation. Rafael owns final review and merging; automated reviewers assist that decision.
+Use one work directory and one scoped branch for the selected question. A draft PR can coordinate a bounded contribution. A separate issue is optional. Include the closest predecessor, precise change, supporting evidence and first remaining obligation. When the earlier result already answers the question, return its reference and finish locally. [Contribution guide](CONTRIBUTING.md)
 
-Research admission and mathematical status are separate. An archival merge may preserve a promising or failed construction while leaving its proof unvalidated. Only explicitly reviewed claims enter the accepted summary. See [GOVERNANCE.md](GOVERNANCE.md) and [repository controls](docs/repository-settings.md).
+Rafael decides whether to incorporate the reviewed claim, preserve an exceptional archival submission, request changes or decline. Only explicitly admitted claims enter the accepted summary. [Governance](GOVERNANCE.md) · [Repository controls](docs/repository-settings.md) · [Evidence behind the workflow](docs/agent-research-design.md)
 
 ## Automated research setup
 

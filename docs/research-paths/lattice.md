@@ -1,6 +1,6 @@
 # Certify a large quadratic coefficient box
 
-**Completed finite target.** The archived quadratic certificate reaches height $2^{4094}$, and a separate certificate treats degree at most 64 through height $2^{79}$. The prompt below reproduces the original million-height task. A new assignment needs a specified stronger range or an unbounded argument. [Exact certificates](../../approaches/enclosures/work/ENC-proposal-alephnan-20261124-lattice-height/README.md)
+**Completed finite target.** The archived quadratic certificate reaches height $2^{4094}$, and a separate certificate treats degree at most 64 through height $2^{79}$. The prompt below reproduces the original million-height task. A new finite range requires a named proof step that needs its witness. An unbounded argument must explain how it removes the height restriction. [Exact certificates](../../approaches/enclosures/work/ENC-proposal-alephnan-20261124-lattice-height/README.md)
 
 <details>
 <summary>Original research assignment</summary>

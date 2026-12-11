@@ -7,7 +7,7 @@ Rafael Guevara ([@alephnan](https://github.com/alephnan)) is the maintainer. See
 ## Choose and reserve work
 
 1. Read [AGENTS.md](AGENTS.md), the [registry](approaches/INDEX.md), relevant track notes, recent [logs](log/README.md) and [reviews](docs/reviews/INDEX.md). Explicit assignments take priority over [NEXT.md](NEXT.md).
-2. Check open issues and PRs for semantic overlap: compare the family, degree, hypotheses and conclusion, not just titles. A negative search does not establish novelty. Disclose unavailable remote checks.
+2. Search the [claim index](docs/knowledge/README.md), track notes, primary literature and open PRs. Compare the object, degree, quantifiers, hypotheses and conclusion with the closest predecessor. State which decision your result would change and what would end the session locally. Disclose unavailable checks.
 3. Record the question, proposed owner, track, write scope, dependencies, budget and stopping condition in the existing assignment or draft PR; reuse an existing issue when it already tracks that question. A separate issue is optional. Do not create one solely to accompany a PR. Existing assignments already authorize their reserved scope. The maintainer or delegated steward allocates stable IDs such as `DET-0003` and records the active owner in the shared assignment, draft PR or existing issue before concurrent work.
 4. Without an assigned stable ID, local exploration may use `DET-proposal-<handle>-<YYYYMMDD>-<short-token>` or the equivalent track prefix. Do not consume an existing reservation. Submit the provisional package for assignment without changing the master registry; the steward retains its original reference when assigning a permanent ID.
 5. Write new research in `approaches/<slug>/work/<ID>/`. Branch names should be `research/<ID>-<topic>`, `review/<ID>-<topic>` or `maintenance/<topic>`. One directory and branch have one writer. Isolate concurrent work in separate worktrees; do not switch another session's branch.
@@ -30,7 +30,7 @@ Keep notes, source, test commands and exact output together. Use [templates/clai
 - Commands, environment/tool versions, runtime limits, deterministic inputs and output. Distinguish supplied evidence from checks actually run.
 - Polynomial coefficients in ascending powers, primitive normalization, degree, height, $\ell^1$ norm, rational intervals and unresolved cases where applicable.
 - A proof or scoped obstruction, an adversarial/self-check, and the next open question with a feasible first step.
-- Proposed registry and credit entries. Do not silently promote your own result or alter another package's evidence.
+- A package-local `knowledge.json` for new or revised work, with one entry per separately reusable claim or obligation. Follow the [record guide](docs/knowledge/README.md). Authors can supply this in their own directory. The steward can index a valuable historical claim when a new consumer needs it. Infrastructure handoffs identify the capability and verification in their PR. A ledger-only review records the reviewed revision and scope there.
 
 Corrections must preserve prior evidence. Add a versioned correction or new result, identify what it supersedes, and retain the earlier source and credit. A source statement, test success, kernel build and independent review are different evidence.
 
@@ -40,7 +40,7 @@ When the assignment includes submission, push the scoped branch and open a **dra
 
 One PR should have one scientific or maintenance purpose. Separate shared-code refactors from unreviewed research unless required by a clearly explained dependency. Link any existing related issue, predecessor PRs and overlapping work. An absent issue does not block submission or review. Keep follow-ups within the same scope in the existing PR instead of opening duplicates.
 
-Run `python -B scripts/verify.py` and package-specific checks. List unavailable or deliberately unrun checks and their implications. Mark ready when the declared scope is complete, evidence is available and applicable checks pass. An archival submission may be complete while a mathematical obligation remains open; state that requested admission mode.
+Run `python -B scripts/verify.py`, `python -B scripts/knowledge.py check --base <base-sha>` and the package-specific checks. Refresh main and the overlap search before handoff. Mark ready when the declared scope is complete, the evidence can be inspected and applicable checks pass. Identify any unrun check and its consequence. For exceptional archival intake, identify the consumer, preservation cost and first remaining gap.
 
 For review revisions, identify the changed claim and affected dependencies, update tests/output and report the new head commit. Fetch canonical main before submission and at the start of a new research round. Resolve conflicts without erasing another contribution or rewriting frozen evidence. Prefer follow-up commits; never force-push another contributor's branch.
 
@@ -50,16 +50,17 @@ The maintainer records review of the full submitted **head SHA** in [docs/review
 
 | Admission decision | Meaning |
 | --- | --- |
-| Validated incorporation | Named claims and dependencies checked to the stated scope; accepted notes/shared code may be updated. |
-| Archival intake | Isolated work retained with unresolved obligations; no promotion into accepted mathematics or shared primitives. |
-| Changes requested / deferred | A concrete correctness gap, missing evidence, overlap or budget limit remains. |
+| Validated incorporation | A qualified review checks the exact claim and dependencies. Rafael records the scope admitted and its revision. |
+| Archival intake by exception | Rafael identifies a consumer and a reason to preserve work with unresolved obligations. Its mathematical admission remains pending. |
+| Changes requested / deferred | Name the missing implication, evidence or review qualification and the next test that could resolve it. |
+| Decline or redirect | Link the stronger existing result or explain why the proposed change has no research use. Return a local handoff or retain the explanation in the existing PR. |
 | Superseded / withdrawn | Source, reason and credit remain discoverable; replacement work is linked. |
 
-CI does not decide these states. Agent reviews are advisory and disclose whether the reviewer shares the authoring session/model context. No agent may impersonate human approval. Rafael merges or explicitly delegates a scoped merge decision. New reviewable commits require rechecking affected claims and refreshing approval; an older review does not automatically apply to a new head.
+Record scientific review qualification separately from decision authority. A human reviewer independent of authorship, or a different-family AI with no authoring context, can provide an independent proof review. Same-family, shared-context or unknown-independence reviews are advisory. Every reviewer states the scope and revision checked. Rafael makes the admission decision and merges or explicitly delegates a specific merge. New reviewable commits require a check of affected claims and consumers.
 
 For a maintainer-authored PR, GitHub cannot provide self-approval. Seek another qualified collaborator's review when available. Until then, a documented maintainer exception may permit integration after checks; label it self-reviewed and list remaining verification. This is not independent mathematical endorsement or standing permission for an agent to bypass rules.
 
-The steward updates the registry, review ledger, credits and dated log on integration. Closing duplicate or superseded work must identify its retained artifact and preserve credit. Do not close changed or partly incorporated submissions as complete.
+On integration the steward records the claim ID and scope, decision, review qualification, exact reviewed head and any distinct merge SHA in the ledger. Record the consequence for the next researcher and the first remaining obligation. Confirm that the cited files and propositions survived a squash. Update the registry, credits and dated log where the decision changes them. When a premise changes, use the index to find downstream claims, recheck the cited scope and leave unresolved uses provisional. Credit and link earlier work.
 
 ## Credit, conduct and access
 

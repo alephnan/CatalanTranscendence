@@ -1,19 +1,13 @@
-# [Result ID] - Review of [PR number]
+# [Result ID] · Review of [PR or result]
 
-**Record** - [Date, reviewer, human/agent role, independence from author, AI assistance and maintainer delegation if any.]
+**Subject.** Give the full committed revision, base, proof file and exact theorem or sections. Name the predecessor and its revision. Record the reviewer, relevant expertise or model family, any authoring context and whether the review qualifies as independent under AGENTS.md.
 
-**Revision** - [Full reviewed PR head SHA, base SHA, source paths/propositions, dependency versions and previous review being extended. Keep merged commit SHA separate if squash merging.]
+**Statement fidelity.** Restate the intended claim, hypotheses, quantifiers and rung. Compare it with the proof, its nearest existing result and the cited theorem in each dependency. Name the new decision it supports.
 
-**Claim and limits** - [Exact quantified claim, coefficient field, degree/family, assumptions, mathematical evidence label and implication to transcendence or algebraicity. For maintenance, name the behavior and state no new mathematical claim.]
+**Challenge.** Record the strongest counterexample attempt or alternative derivation, boundary cases and the specific inference inspected. Identify which evidence you produced, which the author supplied and which checks remain open. For a formal result, also compare the compiled statement against the intended mathematics.
 
-**Evidence checked** - [Commands, bounds, environment, output, exit codes, independent derivations and adversarial checks actually performed. Distinguish supplied evidence, read statements and unrun checks.]
+**Changes and consumers.** Pin earlier reviewed versions. For a correction identify the changed premise and each affected consumer, including what evidence still applies. For a squash record both SHAs and inspect the affected files.
 
-**Changes since previous review** - [Changed claims/files, affected consumers, checks invalidated and evidence reused with exact coverage. Do not claim an older review covers an uninspected new head.]
+**Scientific verdict.** Choose validated to a stated scope, changes requested, or refuted. Name the scope, remaining obligation, and whether the verdict is independent or advisory. For maintenance record only the capability tested.
 
-**Obligations and objections** - [Concrete missing steps, correctness concerns, known limits, first next question.]
-
-**Recommendation** - [Validated incorporation to stated scope / archival intake without proof acceptance / changes requested / deferred / superseded. Agent recommendations are advisory.]
-
-**Maintainer decision** - [Decision, actor, date, exact accepted head and any scoped exception. Leave pending until actually decided. Record merge SHA/PR separately after merging.]
-
-**Integration** - [Registry changes, evidence retained, dependency labels, contributor credit and dated log entry.]
+**Admission recommendation.** State why the change should be incorporated, revised, declined, or exceptionally archived. Leave the actual decision to Rafael. The steward records the decision, actor, date, reviewed head, any merge SHA and predecessor credit in the ledger.

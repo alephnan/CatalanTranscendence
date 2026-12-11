@@ -1,19 +1,39 @@
-# Bounded automated research
+# Running a research session
 
-Use this guide for open-ended research contributions. Explicit tasks take precedence. The goal is to prove or disprove transcendence of Catalan's constant over $\mathbb Q$; a useful session may deliver only a lemma, audit, finite certificate, obstruction or handoff.
+Start at [NEXT.md](NEXT.md) for assignments and [AGENTS.md](AGENTS.md) for mathematical priorities, rate thresholds and authority. The session succeeds when the next researcher can make a better decision. Sometimes the entire handoff is the ID of an earlier result and the reason it already answers the question.
 
-1. Read [AGENTS.md](AGENTS.md), [CONTRIBUTING.md](CONTRIBUTING.md), the [registry](approaches/INDEX.md), relevant track notes and recent [reviews](docs/reviews/INDEX.md). Check canonical main and open issues/PRs for changed priorities and overlap. Record access limitations.
-2. Select one assigned question or a task from [NEXT.md](NEXT.md). Reserve an ID/scope using CONTRIBUTING.md. Record the owner, scope, success criterion, first falsifiable test, dependencies and stopping rule in the existing assignment or draft PR, or reuse an existing issue. A separate issue is optional; do not create one solely to accompany the contribution.
-3. Unless assigned otherwise, budget **60 minutes**, reserving the final quarter for verification and handoff. Keep work in the foreground. Do not launch recurring/background research, paid compute, extra agents or a formal-toolchain installation merely because this guide exists.
-4. Use the current model/effort or another suitable available setup. GPT-6.2 Astra with MAX effort is recommended only; model availability or unverifiable runtime selection must not block the session or trigger a confirmation request. Record the actual environment, base commit and model/effort when exposed (otherwise "not exposed"). Preserve failed constructions and exact output in the package.
-5. Stop at the budget or a proved obstruction to the chosen family. Changing mechanisms needs a new bounded question and overlap check. Finite failure is not an all-index obstruction.
-6. Produce a [claim review](templates/claim-review.md), run baseline and relevant package checks, and identify the first remaining obligation. A precise local handoff is valid; do not manufacture a PR-sized conclusion.
-7. If submission is authorized, push the scoped branch and open/update one draft PR. Link related issues when they exist. Create an issue only within authorized scope for a distinct discussion, coordination across contributions or unresolved handoff. Keep revisions and review feedback in the PR. Mark ready when its declared scope is complete. Do not merge or self-approve. When assigned review work, consult the review ledger and do not repeat unchanged blocked reviews.
+## Select one question
 
-For separately authorized repeated sessions, fetch canonical main at each new round and before major pivots/submission. Preserve ongoing work, pin the refreshed base for new tasks and read changed instructions/dependencies. Fetching does not update the working tree or validate pending work.
+1. Pin canonical main and read the relevant track, the [claim index](docs/knowledge/README.md), the [review ledger](docs/reviews/INDEX.md) and live PRs. Search by mathematical object, synonyms and theorem. Compare the family, degree, index quantifier, assumptions and conclusion. A search miss calls for reading the track and primary literature. Record inaccessible sources.
+2. For an open brief, compare plausible approaches before building anything. For each, name the closest result, the missing input, the cheapest test and the research decision either outcome would change. Prefer a question a reviewer can settle within the budget. The [review queue](NEXT.md) takes priority. For an assigned question, apply the same test within its scope.
+3. Record the chosen question, baseline, success threshold, first falsifier, budget and stopping rule in the current assignment or working note. Name the person or result that needs the answer. Use the existing thread for coordination. Reserve a single writer and work directory as described in [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Optional assignment prompt
+## Investigate and challenge
 
-This prompt grants submission authority only when a user actually gives it to an agent. Reading the example grants nothing.
+The default session is 60 minutes with the last 15 for checks. Pin sources to the actual version and theorem. For a new family, clear denominators, remove content, compute the three-size rate check and compare the analytical exponent with the required threshold before expanding a search. For a review, attack the strongest quantifier and try a boundary case. For a claimed counterexample, verify that it satisfies *every* premise.
 
-> Contribute one bounded result to this private CatalanTranscendence repository. Read current AGENTS.md, CONTRIBUTING.md, the registry and autoresearch.md first. Follow my explicit task, if any; otherwise choose a non-overlapping question from NEXT.md. Use a suitable available model and effort setting; GPT-6.2 Astra/MAX is a recommendation, not a prerequisite. Work within a 60-minute budget, with the final quarter for checks. Preserve evidence and predecessor credit in your assigned directory. You may push your scoped feature branch, open/update a draft PR and post task-related status in that PR or its existing issue. Report the exact result, review state and next obligation. Do not merge, close others' submissions, invite collaborators, change visibility or publish outside this repository.
+When Rafael requests parallel work, the lead gives workers distinct questions, a common base, a time limit and one expected return each. A scout can check prior art, a constructor can work on the selected proof, and a challenger can try to falsify the pivotal implication from the statement and cited inputs. Read-only work can share a checkout. Writers use separate scopes. The lead reconciles disagreements by tracing the disputed inference and records unresolved objections. Workers return findings to the lead. One bounded contribution gets at most one submission. Reviewer independence follows [AGENTS.md](AGENTS.md).
+
+## Decide what to retain
+
+| Finding at the stopping point | Disposition |
+| --- | --- |
+| A stronger or equivalent result already covers the claim, the rate misses by a fixed factor on a familiar family, or the run exhausts its budget without new evidence | End locally with the closest reference and the reason to stop. |
+| A new negative rate check would save someone on a live assignment a repeat calculation | Add the normalized margin, tested range and reopening condition to the existing authorized handoff. Label a finite observation at its tested scope. |
+| A predecessor's receipt or proof needs correction, or another draft already owns the same question | Send the correction through the existing authorized submission, identifying the proposition, revision and affected consumers. With local-only authority, return the finding to the requester. |
+| A proof settles a named subproblem, a counterexample breaks a stated inference, a class-wide obstruction changes the queue, or a review resolves a real obligation | Prepare the smallest reviewable contribution. State what future workers can do differently. A finite certificate qualifies when a named proof needs that witness. |
+| Partial work is expensive to reconstruct and already has a named downstream use | Explain the preservation cost, consumer and remaining gap. Rafael may select exceptional archival intake. Otherwise retain a local handoff. |
+
+For an admissible package, add its claim rows in `knowledge.json` beside the proof or receipt. Cite the precise prior result, evidence file and section, first open obligation and any downstream rows that need rechecking. An author records evidence. Rafael records admission in the ledger. Use the [index guide](docs/knowledge/README.md) for the distinction and commands.
+
+## Verify and hand off
+
+Run `python -B scripts/verify.py`, `python -B scripts/knowledge.py check --base <base-sha>` and the relevant package replay. For a dependency, open the cited file at its pinned revision and read the exact proposition. With the history available, `check --pins` checks those file references locally. Compare outputs with the written proof. Distinguish checks you ran, results supplied by others, and exploratory calculations. If an input changes, use `impact` and inspect the exact claims that rely on it. Keep unverified inputs visible as hypotheses.
+
+Refresh main and the overlap search. Return the result ID, base, branch, submitted head if one exists, owned paths, evidence label, rung actually affected, checks and first open obligation. An authorized submission starts as a draft. If the result adds nothing durable, report the local stop directly.
+
+## Assignment to give an agent
+
+> Starting at NEXT.md, investigate one bounded question on the current canonical main. Identify the closest prior claim, the decision your answer would change, and the cheapest test that could end the investigation. Follow AGENTS.md and return the exact evidence and remaining obligation. A local stop with a source is successful. Use the time budget and submission authority in this assignment.
+
+[Design evidence and examples from this repository](docs/agent-research-design.md)

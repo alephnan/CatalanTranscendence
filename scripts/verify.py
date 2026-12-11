@@ -1,4 +1,4 @@
-"""Replay the existing baseline and check local Markdown file targets (stdlib)."""
+"""Replay the mathematical baseline and check the research records (stdlib)."""
 
 from pathlib import Path
 import re
@@ -48,11 +48,16 @@ def check_links() -> int:
 
 def main() -> int:
     print(f"Python {sys.version.split()[0]}; platform={sys.platform}", flush=True)
-    tests = run("-m", "unittest", "-v", *BASELINE_TESTS)
-    print(tests.stdout, end="")
-    print(tests.stderr, end="")
-    if tests.returncode:
-        return tests.returncode
+    for arguments in (
+        ("-m", "unittest", "-v", *BASELINE_TESTS),
+        ("-m", "unittest", "discover", "-s", "tests", "-p", "test_knowledge.py", "-v"),
+        ("scripts/knowledge.py", "check"),
+    ):
+        checked = run(*arguments)
+        print(checked.stdout, end="")
+        print(checked.stderr, end="")
+        if checked.returncode:
+            return checked.returncode
 
     scan = run("-m", "approaches.enclosures.scan", "--terms", "64", "--height", "10")
     print(scan.stdout, end="")
@@ -65,7 +70,7 @@ def main() -> int:
 
     print("Saved ENC-0002 certificate: exact text match (line endings normalized)")
     print(f"Local Markdown file links: {check_links()} resolved")
-    print("PASS: baseline replay and local file links; no new theorem or formal build certified.")
+    print("PASS: baseline replay, claim-index structure and local file links.")
     return 0
 
 

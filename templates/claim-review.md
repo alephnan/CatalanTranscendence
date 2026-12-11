@@ -1,19 +1,13 @@
-# [Result ID] · [One precise claim]
+# [Result ID] · [The precise claim]
 
-**Record** - [Date, result ID, track, human contributor, AI assistance, assigned owner, reviewer or self-check, write scope, assignment or PR and related issue if any, base commit and full reviewed revision. A separate issue is optional. Record model/effort when exposed by the client, otherwise "not exposed"; this does not block research. Do not substitute a configured model for actual runtime information.]
+Use this as the package README (maximum 400 words). Put the complete proof or long replay in a linked file. Use the opening sentence to name the evidence label, mathematical object and rung actually affected.
 
-**Statement** — [Write the complete quantified proposition and its target constant. State whether it concerns irrationality, exact degree, transcendence or an explicit algebraic relation. Say which implication leads toward the project goal.]
+**Statement and predecessor.** Give the exact claim, quantifiers, field, normalization and hypotheses. What did the nearest source already establish, and for which family? Give its revision and theorem locator.
 
-**Inputs** — [List definitions, hypotheses and imported results by ID. Link each primary source and identify its theorem, version and coefficient field. State confidence about the source separately from proof verification.]
+**Decision changed.** Say which estimate, review, route or downstream proof can now proceed or stop. For a new family, put the criterion and threshold, normalized exponents, three sizes and stop/proceed result in the first section of the proof note.
 
-**Proof or experiment** — [Give numbered reasoning or exact replay commands. For a finite search, specify all index and height bounds, normalization, coverage, intervals and unresolved cases. Link the raw output. For formal verification, record the theorem, revision, axioms, toolchain, command and actual run status.]
+**Dependencies and evidence.** Name exact source versions, theorem numbers and review states. Give actual commands, environment, bounds and paths. Identify any supplied or unrun checks. For formal work separate statement correspondence, declaration, build, axioms and comparator. For a finite certificate identify its consumer and full range.
 
-**Adversarial check** — [Test endpoint and sign conventions, denominator clearing, primitive content, nonzero evaluations, conjugate bounds, exceptional cases and every finite-to-infinite inference that applies. Try one independent calculation or counterexample.]
+**Challenge and limit.** State the strongest inference attacked, the result, any remaining objection and the first falsifiable next step. Identify affected claims in the adjacent `knowledge.json`.
 
-**Verdict and next obligation** — [Proved here / source statement checked / conditional / finite certificate / obstructed / open. Give the degree and exact family covered, a limitation, and the next falsifiable step.]
-
-**Integration note** — [Proposed registry entry, dependency reviews needed, shared changes requested and files owned by this result.]
-
-**Admission and credit** - [Requested archival intake or validated incorporation; maintainer decision when available; predecessor and reviewer credit. A merge or green CI does not itself validate the claim.]
-
-**Open next questions** - [One feasible next step, why it matters for the ultimate question, blockers and a stopping condition.]
+**Provenance and handoff.** Record assignment, owner, scope, base, credit and AI assistance. Name the requested admission and any affected consumers. The reviewer binds the review to a subsequent submitted head. The steward records Rafael's decision.

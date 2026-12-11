@@ -10,7 +10,7 @@
 | Delegated steward | Reserves IDs, coordinates scopes, checks dependencies and prepares integration within an explicit assignment. Delegation does not automatically authorize merges or access changes. |
 | Contributor | Owns a bounded package, preserves source and credit, supplies reproducible evidence and responds to review. |
 | Reviewer | Checks a stated revision, attacks gaps and records coverage and limitations. Discloses independence and AI assistance. |
-| Automated agent | Performs assigned work under a responsible human. Its reviews are advisory unless a maintainer explicitly delegates a specific action. |
+| Automated agent | Performs assigned work under a responsible human. Records review qualification and evidence. Rafael retains authority over admission and merging. |
 
 One person may hold several roles but must disclose self-review. Working alone does not grant maintainer authority.
 
@@ -20,7 +20,7 @@ Evidence labels are **proved here**, **source statement checked**, **conditional
 
 Separately, the review ledger records proposed, under review, archived without full validation, validated to a stated scope, superseded or withdrawn work. A merge, GitHub approval or green CI check is not a theorem. Unvalidated arguments in an archived package remain labeled when cited.
 
-Accepted summaries change only after the maintainer reviews the relevant argument and dependencies. An alleged transcendence proof must address every nonzero integer polynomial. An algebraicity claim needs an exact nonzero polynomial relation. Numerical proximity establishes neither.
+The [claim index](docs/knowledge/README.md) records what a package says and where to inspect it. Rafael records the scope admitted and the reviewed revision in the [ledger](docs/reviews/INDEX.md) before accepted summaries change. An alleged transcendence proof must address every nonzero integer polynomial. An algebraicity claim needs an exact nonzero polynomial relation.
 
 ## Decisions and disagreements
 
@@ -30,7 +30,7 @@ Corrections preserve history. Link replaced claims, identify consumers and reope
 
 ## Merge policy
 
-After initial bootstrap, changes enter main through PRs. Record the reviewed SHA and admission mode. Automated submissions require a maintainer decision; auto-merge is disabled by policy. A scoped authorization may let an agent execute a specific merge after its conditions are checked, but does not cover future revisions or other PRs.
+Changes enter main through PRs. For each submission Rafael checks the closest prior claim, the change in knowledge or capability, its intended consumer and the proof or verification receipt. He may incorporate a reviewed claim, request a correction, redirect a duplicate, or decline a submission. Archival preservation requires a named downstream use and a reason that retaining the unfinished work is worth its cost. Record the reviewed SHA and admission mode. An agent may execute a specific merge only under explicit delegation for that revision.
 
 Configure passing checks, stale-review dismissal, resolved conversations and code-owner review on main where supported. [CODEOWNERS](.github/CODEOWNERS) designates Rafael. Written policy and actual provider enforcement are separate; [repository settings](docs/repository-settings.md) records activation and any limitations.
 
