@@ -1,0 +1,104 @@
+[
+  {
+    "id": "PER-20261211.cubic-periods",
+    "family": "Conjugate Legendre recurrence over Q(√3) from a three-cycle and two Landen transforms",
+    "target": "M2",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "The two ratios of (1) converge to G/2 ± √3 π²/32 with exact real exponential rate log((5+3√3)/(3√3−5)). In the dyadic completion both converge to the single ρ of (11), with the stated all-index valuations. For every prime ℓ>3 the two coefficient blocks obey (9) through degree ℓ²−1. Within an ℓ-block the two-row cross determinant is integral at every place over ℓ, so ℓ² bₙ/aₙ is constant modulo ℓ² at unit indices in the range (9).",
+    "delta": "Adding the Landen columns to the reflected pair in #99 and #130 permits order-three descent. The exponential rates at both real signs go beyond the fixed shifts of #81. The Cartier calculation resolves the sign at every odd prime above three.",
+    "decision": "Use the simultaneous real and dyadic error exponents and signed residues for (1) when estimating denominators of projected approximations.",
+    "next": "Determine whether a combination across moving indices can exploit the exact prime-block residues without losing the real exponent.",
+    "sources": [
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-cartier-periods/proof.md",
+        "locator": "Rate check, Theorem 1 and real limits (1)–(4)"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-cartier-periods/descent.md",
+        "locator": "Landen columns and descent (5)–(8)"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-cartier-periods/cartier.md",
+        "locator": "Signed prime blocks (9)–(10)"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-cartier-periods/dyadic.md",
+        "locator": "Dyadic limit and precision (11)–(12)"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-cartier-periods/replay.py",
+        "locator": "Symbolic operator identities and finite controls for local congruences"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-cartier-periods/output.txt",
+        "locator": "Finite controls for the identities and local congruences"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-cartier-periods/scope.md",
+        "locator": "Source checks and comparisons"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-cartier-periods/density.md",
+        "locator": "Full block congruence following (13)"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "PER-20261211.cubic-projections",
+    "family": "Reduced denominators of all fixed rational slope projections of the conjugate cubic recurrence",
+    "target": "M2",
+    "rung": "none",
+    "evidence": "obstructed",
+    "statement": "For every fixed rational r and every ε>0, the reduced approximation pₙ/qₙ in Theorem 2 to G/2+rπ²/32 satisfies log qₙ ≥ (H+3/2−ε)n with O_{r,ε}(X^{2/3}) exceptions for n≤X. H=log(5+3√3)+log(2)/2. The constant 3/2 improves to 2 outside the explicit exceptional slopes, including for r=0. The joint primitive multiplier of the four coordinates has log rate 2+log(2)/2 in natural density.",
+    "delta": "The joint arithmetic bound and the reduced rational projections are distinct. Wronskian identities, the dyadic numerator of a difference, and shared prime-square denominators give a lower bound after every cancellation, also for gaps increasing proportionally to the index.",
+    "decision": "Stop direct irrationality tests on these primitive projections along positive-density sequences and all subsequences with counting function not O(X^{2/3}).",
+    "next": "Decide whether the exceptional indices can support a sparse successful sequence of primitive linear forms.",
+    "sources": [
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-cartier-periods/proof.md",
+        "locator": "Rate check, Theorem 2 and slope elimination"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-cartier-periods/descent.md",
+        "locator": "Landen columns and descent (5)–(8)"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-cartier-periods/cartier.md",
+        "locator": "Signed prime blocks (9)–(10)"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-cartier-periods/dyadic.md",
+        "locator": "Dyadic limit and precision (11)–(12)"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-cartier-periods/density.md",
+        "locator": "Exceptional slopes, transfer polynomials, (13)–(15) and joint height"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-cartier-periods/replay.py",
+        "locator": "controls, catalan_interval and witness"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-cartier-periods/output.txt",
+        "locator": "Reduced denominator and joint rates at three sizes"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-cartier-periods/witnesses.json",
+        "locator": "Three primitive degree-one controls for G"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-cartier-periods/scope.md",
+        "locator": "Prime number theorem source and witness normalization"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-cartier-periods/README.md",
+        "locator": "Primitive slope thresholds and decision"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  }
+]
