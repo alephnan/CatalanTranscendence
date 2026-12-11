@@ -1,0 +1,62 @@
+Verification record • 2026-12-11 UTC
+CPython 3.12.16 on Linux, Git 2.56.1, Python standard library.
+Canonical main 569e5fa33e1a4afba0a98fa384bffe916f0a7030
+Canonical tree df61a8d9adb1bc7e5283c356e89d4f55bfd2f4dc
+Run these commands from the repository root.
+
+pkg=approaches/enclosures/work/ENC-proposal-alephnan-20261211-wz-exceptional-indices
+
+$ python -B scripts/verify.py
+Selected output from the baseline run
+Python 3.12.16; platform=linux
+Ran 16 tests in 0.070s
+OK
+tested=3617 certified_nonzero=3617 unresolved=0
+Saved ENC-0002 certificate: exact text match (line endings normalized)
+Local Markdown file links: 2056 resolved
+PASS: baseline replay and local file links; no new theorem or formal build certified.
+
+$ python -B "$pkg/replay.py"
+Certified rates: 4.5149653403 < A < 4.5149653404; 2.1832944334 < h < 2.1832944335
+Original cutoff: 15.3932883359 < log(4844179) < 15.3932883360; both symmetric thresholds < 15.396
+A valid fixed symmetric bidegree for the integer test: d=10000000
+94 protected cells; 90 ratio boxes; minimum in [9.14, 9.15]
+Exact minimum surplus: 10986044677742442293641820226931250592397273080077/1683186918039120616116696772959519719183160685620000
+Ratio 3 common-square lower rate: 1312/1365
+Ratio 10 protected common-square rate < 6.656; rate models pass
+Separate three-block certificate: endpoint surpluses per 5n in units of 1e-5 (rounded down): 99543 994 20887 12080 11511 795
+
+$ python -B "$pkg/witness.py"
+n=1: middle determinant orders at 5n-1,5n,5n+1 = 30, zero, 35
+n=2: middle determinant orders at 5n-1,5n,5n+1 = 67, zero, 75
+n=7: middle determinant orders at 5n-1,5n,5n+1 = 267, zero, 272
+27 determinant controls: 24 nonzero, 3 identical middle rows
+Rows 70,126 at p=79: both valuations 2; p^2 R residues 21,41
+n=7: product/cutoff bits 640/156; 36 carry instances, 0 absent
+n=14: product/cutoff bits 1352/311; 66 carry instances, 0 absent
+n=28: product/cutoff bits 2707/622; 123 carry instances, 0 absent
+34 exceptional vertical step pairs; p=43,u=m=0 residues 21,9
+Unequal slopes at n=7: product bits 355, above the symmetric cutoff
+Unequal slopes at n=14: product bits 766, above the symmetric cutoff
+Unequal slopes at n=28: product bits 1523, above the symmetric cutoff
+
+Archived #106 replay on the same base
+$ python -B approaches/determinants/work/DET-proposal-alephnan-20261128-tensor-rank/replay.py
+Rectangular spaces and rows: {'spaces': 256, 'basis_rows': 23104}
+Exact products: 60 Coarse cells: {'residue_comparisons': 36, 'distinct_coarse_directions': 7}
+Cutoff hits: 0 of 31
+Final denominator row: {'n': 192, 'q1_bits': 3174, 'q2_bits': 15913, 'product_bits': 19087, 'cutoff_bits': 4264, 'meets_cutoff': False}
+
+Archived #108 integral control at the prescribed rational slope
+$ python -B -c 'from fractions import Fraction; from runpy import run_path; print(run_path("approaches/enclosures/work/ENC-proposal-alephnan-20261128-carry-cancellation/replay.py")["integral"](Fraction(5,7))["Lambda_times_10_to_6_outward"])'
+[11524524, 11524666]
+
+Frozen Git blobs for the proof and two focused replays
+1bed363408e420493cfe3a626d7b91f1c30f6a62  arithmetic.md
+f97ecd2a4301f4d66f8130e95e1a7037660e999a  replay.py
+6cb57cd2c20884251c0d277e5b15a0e5981b5121  witness.py
+
+Scope. The ratio-box and three-block outputs certify strict rational rate
+inequalities in two different partitions. The listed finite endpoint outputs
+check the determinant, residue, and cancellation calculations. The arithmetic
+prime theorem is asymptotic; these runs supply no effective starting index.
