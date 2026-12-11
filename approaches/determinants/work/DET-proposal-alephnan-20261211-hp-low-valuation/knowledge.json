@@ -1,0 +1,68 @@
+[
+  {
+    "id": "DET-20261211.hp-offset-unit",
+    "family": "Actual specialization gcd in the shifted Catalan Hermite–Padé family",
+    "target": "M5",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "For k≥1, p>47 prime, p≥6k+1 and n=p−k, let D_k be the absolute reduced numerator of the offset determinant R_k in proof.md. It is positive. For any nonzero jointly primitive integral shifted contact triple of degree at most n with C(0)=0 and A+BF+CF²=O(z^(3n+1)), p∤D_k forces the three primitive endpoint valuations (0,2,4) and a one-dimensional rational contact kernel. If (13/p)=−1 the endpoint is irreducible over Q. With full projected row rank and nonzero endpoints, an explicit matrix modulo p² computes min(2,v_p(d_n)) in O(k³) modular operations.",
+    "delta": "The lower-band projection in PR #115 treated n=p−2 explicitly. Translating both row sets and all free columns produces one rational matrix for every offset; a positive moment measure proves its augmented determinant is always nonzero.",
+    "decision": "For an arbitrary prime in the stated range, test the precomputed offset numerator before a full contact solve. For a flagged regular prime, resolve the first two actual gcd digits in 2k−1 coordinates.",
+    "next": "Control the divisors of D_k lying in the actual prime interval at proportional offsets. A divisibility flag alone does not give fifth- or sixth-power cancellation.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-hp-low-valuation/proof.md",
+        "locator": "A determinant for each offset and Two actual gcd digits at a regular prime"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261208-primitive-height-audit/rank.md",
+        "revision": "90e0210427f5454bebd07085dac1b4af0a9188f6",
+        "locator": "Projecting the next contact equations, lower part and the n=p−2 determinant"
+      }
+    ],
+    "depends_on": [
+      {
+        "id": "PR115.lower-band-survival",
+        "revision": "90e0210427f5454bebd07085dac1b4af0a9188f6",
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261208-primitive-height-audit/band.md",
+        "use": "Gives the two lower-band contact reductions and the specialization direction. The proof rederives them on p≥6k+1, p>47."
+      }
+    ],
+    "supersedes": []
+  },
+  {
+    "id": "DET-20261211.hp-unit-mass",
+    "family": "Actual specialization gcd in the shifted Catalan Hermite–Padé family",
+    "target": "M5",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "For integer X^(1/4)≤H≤sqrt(X), summed over X≤n<2X, the absolute errors from H in certified unit-prime log mass on (n,n+H] and from H/2 in its (13/p)=−1 part are each O_A(XH/(log X)^A+H³) for fixed A≥1. The same estimates hold for actual gcd-unit mass. All but O_A(X/(log X)^A) indices in the block have an irreducible quadratic specialization. At H=floor(sqrt(X)/8), at least (1/2−o(1))X indices have actual unit mass ≥(3/4−o(1))H, including inert mass ≥(1/4−o(1))H.",
+    "delta": "PR #116 recorded the cubic cost of an unrestricted determinant average and a one-prime quadratic ray. The offset lemma certifies actual units. Summing its numerator size in a window first gives O(H³) exceptional log mass against XH available, and Theorem 1.2 of Koukoulopoulos controls each fixed mod-13 class.",
+    "decision": "Rule out positive-density linear or reducible endpoint families. Separate a proved square-root-scale supply of retained powers from the proportional log mass needed for the all-degree threshold.",
+    "next": "Prove proportional control of actual M5+M6−B on every candidate quadratic sequence, with a separate M3+M4 bound for linear drops, or bound the actual primitive height above on an unbounded winning sequence.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-hp-low-valuation/proof.md",
+        "locator": "A determinant for each offset and Weighted incidence and the degree of the endpoint"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-hp-low-valuation/budget.md",
+        "locator": "Fifth and sixth powers, the pointwise maximum, the order of limits and finite evidence"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-proportional-prime-bands/proof.md",
+        "revision": "192f2e1f0906e312a425256d53d4870006a540b6",
+        "locator": "Rate and statement, local relation (3) and Prime mass and order of limits"
+      }
+    ],
+    "depends_on": [
+      {
+        "id": "PR115.lower-band-survival",
+        "revision": "90e0210427f5454bebd07085dac1b4af0a9188f6",
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261208-primitive-height-audit/band.md",
+        "use": "The endpoint direction on the lower band gives the mod-13 discriminant test. The local calculation is repeated in the offset lemma."
+      }
+    ],
+    "supersedes": []
+  }
+]
