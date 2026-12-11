@@ -1,0 +1,135 @@
+2026-12-08 UTC. Advisory research and reproducibility record.
+
+Canonical main, reviewed full commit
+  c649041dd2d6aa77df1a6449609fa6e38ba6243d
+Canonical Git tree
+  f48fb5b37153aa70fbb3e55aede022bbf0ea7c96
+Local review branch
+  review/PER-proposal-alephnan-20261208-holonomy-audit
+Only repository write scope
+  approaches/periods/work/PER-proposal-alephnan-20261208-holonomy-audit/
+Environment
+  Linux, CPython 3.12.14, Git 2.56.1, Python standard library.
+
+The canonical head agreed across the authenticated GitHub branch API, git ls-remote
+and the fresh single-branch clone. The original workspace had no project files.
+The coordinator read AGENTS.md, CONTRIBUTING.md, the registry, the enclosures and
+periods track READMEs, the review ledger, the latest log, the review template,
+the existing Calegari-real, single-forcing and reflected packages, and open work.
+Rafael retains authority over admission, the public record and scientific claims.
+
+Overlap and dependency status at the pinned revision
+
+  ENC-0001 original snapshot 9478d0c40d45ecc2168cc81b63ea6ddce3b2b275.
+  Track blob 66d3581a04adf03c9c1eb69e570afd37db6f6a5e.
+  Shared implementation blob 1fb285e1a947e624dbaa0fae11925d95e20126b0.
+  Test blob 5c7a1cb95180533c30141ee44f68d0921a0cffff.
+  This receipt is same-family advisory. It checks only the enclosure.
+
+  #36, number-field holonomy, submitted 7cc46a2c7ca9ea9a6f208fc3fb89062b4ced3940,
+  incorporated at d1204df97ccc48baab2d7d14cbf88f1694564508.
+  #81, Calegari-real, submitted a0d623c385d03a67dd8437dc2cb3c71e9cea2808,
+  archived at 54d408c1f184580878e8d9729bd36da3ae35e712.
+  Both treatments of the real sign are unreviewed inputs if taken on authority.
+  The audit rederives the sign directly from the published definitions.
+
+  #91, single-forcing descent, submitted 8beb787df6e60467e8b67c56ebc63f6d35105933,
+  archived at f234f5d63a9bc6c588d3aa5880371537be737d5a.
+  #99, reflected Legendre, submitted b5d0e9e4d1aaf96a0b80527033ce74861f7f56b2,
+  archived at 6eb423131ba613e8c33a065b61dc25dd29d9fdde.
+  #99 already constructs the reflected mixed germ and gives broader obstruction
+  claims. This audit derives the explicit pair from the source equations, checks
+  the separate signed even/odd residues, and uses the source uniformization.
+  Its reasoning is independent of the unreviewed nonlinear classification, the
+  dyadic irrationality argument, and the many-row results. No novelty claim.
+
+  #96 (open) b11839ddb2275fd3b51fc6406d08d671f2c5905c
+    real algebraic slopes in the order-one triangle moment.
+  #109 (open) 516ded2a60d23b6ac859a529455732b6f25d0ed1
+    a cube divisibility test for Hermite–Pade specialization minors.
+  #111 (open) c095b1617370de77dd7043efd45dafc7e4fac95a
+    roadmap and archival routing, including the earlier holonomy work.
+  Each head had successful Ubuntu and Windows verify checks. None is a proof
+  input. Open issues #9, #11 and #13 cover other families. No Litsey line was
+  tested. External proof and source inputs are identified in the two notes.
+
+People and independence
+
+  Rafael Guevara directed the assignment. The coordinator was sole repository
+  writer. Ten separate Codex subagents worked in batches, with a maximum of six
+  subagent slots alongside the coordinator. Two read ENC analytically and
+  computationally. The other assignments covered the conductor-three comparison,
+  real branch, parity-gauge investigation, rank criterion, complementary-branch
+  geometry, complementary-column arithmetic, contour quadrature, and manuscript
+  version/attribution. These were separate derivations by the same model family.
+  The two ENC readers subsequently cross-checked the contour and conductor-four
+  proofs independently of the authors of those calculations. Their mathematical
+  review status is the same-family advisory status stated above.
+  No human or different-family mathematical review, formal kernel check, or
+  scientific admission took place. Upstream source lemmas treated as inputs
+  include CDT functional rank, denominator types, pullback and holonomy theorems,
+  the modular Hauptmodul and Legendre uniformization as described in reference.md
+  and bridge.md. All interval programs here use the ordinary CPython interpreter
+  with assertions active.
+
+Commands and outputs (repository root, exit status zero for each)
+  p=approaches/periods/work/PER-proposal-alephnan-20261208-holonomy-audit
+
+python -B scripts/verify.py
+Ran 16 tests in 0.071s
+tested=3617 certified_nonzero=3617 unresolved=0
+Saved ENC-0002 certificate: exact text match (line endings normalized)
+Local Markdown file links: 2023 resolved
+PASS: baseline replay and local file links; no new theorem or formal build certified.
+
+python -B "$p/replay.py"
+ENC: 30 strict independent containments; 12 shift sums
+N=64 outward integers at scale 10^22: 9159655941772190150455 9159655941772190150547
+Centered integral at scale 10^28: 9159655941772190150546035149 9159655941772190150546035150
+CDT reference using J <= 11.845, rank cap at scale 10^9: 13993752895 13993752896
+Conductor 4 C* at scale 10^12: 2188439615226 2188439615227
+3/2 - log(C*) at scale 10^9: 716811214 716811215
+Real connection (D+pi^2 C/16-B)/A at x=-15/1024, scale 10^8: 45798279 45798280
+N=16, log(prefix denominator)/N times 10^6: even (581745, 581746), odd (1339427, 1339428)
+N=32, log(prefix denominator)/N times 10^6: even (669713, 669714), odd (1821118, 1821119)
+N=64, log(prefix denominator)/N times 10^6: even (910559, 910560), odd (1818073, 1818074)
+p=3: aligned rows [(1, 2), (2, 0), (1, 1)]; determinant mod p=2
+p=5: aligned rows [(4, 4), (4, 0), (1, 4)]; determinant mod p=1
+p=7: aligned rows [(1, 6), (3, 0), (4, 4)]; determinant mod p=5
+Parity: both cumulative denominator controls through 254; 62 odd prime powers
+
+python -B "$p/contour.py" --grid
+v2 literal contour: two distinct preimages of -1/72 certified
+psi(-.11+.57i) in (-.384,-.383) + i(.115,.117); second q within 1/200
+Chicago contour inverse moduli at scale 10^6 (d, lower, upper): [(1, 1002151, 1002152), (-1, 1004514, 1004515), (3, 1002112, 1002113), (-3, 1003785, 1003786), (5, 1004952, 1004953), (-5, 1003853, 1003854)]
+floating quadrature, arXiv v2, n=256: 12.120522
+floating quadrature, Chicago, n=256: 11.840597
+floating quadrature, arXiv v2, n=512: 12.119493
+floating quadrature, Chicago, n=512: 11.842032
+floating quadrature, arXiv v2, n=1024: 12.119516
+floating quadrature, Chicago, n=1024: 11.842437
+
+python -B "$p/reference_integral.py"
+sorted mesh upper, times 10^6: 11315630
+integral upper, times 10^6: 11440630
+rank bound, times 10^6: 13877263
+
+python -B approaches/periods/work/PER-proposal-alephnan-20261125-calegari-real/replay.py --check
+Selected lines from the matched frozen output
+(D + pi^2 C/16 - B)/A at x=-11/576, scaled by 10^12: [457982797088, 457982797089]
+exact signs, strict monotonicity, dyadic denominator valuations and consecutive determinants through n=1024
+all-index dyadic checks: 16512 cases, n=1..128, N=1..2n
+
+python -B approaches/periods/work/PER-proposal-alephnan-20261128-reflected-legendre/replay.py --check
+41 Taylor coefficients match the original inhomogeneous recurrence
+a=2, b=3, q=-1: 169 reduced prefix checks, 1680 prime residues, 1096 nonzero
+a=-3, b=5, q=0: 169 reduced prefix checks, 1680 prime residues, 1036 nonzero
+pi*F(1/2)^2/2, scaled by 10^12: [2188439615226, 2188439615227]
+reflected a=b=1 residual f(1/6)-f(1/4), scaled by 10^25: [-1, 1]
+5832 primitive continued infinity directions checked modulo 2
+8816 weighted deletion comparisons, 120 equalities
+
+The original canonical tree's baseline also passed before any edit, with 2,002
+local Markdown file links. No results from the floating grid are used to certify
+a rank bound. The global ENC bound and the all-prime control have analytic
+proofs in the notes, in addition to the finite checks above.
