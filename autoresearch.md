@@ -20,7 +20,7 @@ One agent can run the whole session. When Rafael requests parallel work, the lea
 | --- | --- |
 | A stronger or equivalent result already covers the claim, the rate misses by a fixed factor on a familiar family, or the run exhausts its budget without new evidence | End locally with the closest reference and the reason to stop. |
 | A new negative rate check would save someone on a live assignment a repeat calculation | Add the normalized margin, tested range and reopening condition to the existing authorized handoff. Label a finite observation at its tested scope. |
-| A predecessor's receipt or proof needs correction, or another draft already owns the same question | Send the correction through the existing authorized submission, identifying the proposition, revision and affected consumers. With local-only authority, return the finding to the requester. |
+| A predecessor's receipt or proof needs correction, or an existing PR already covers the same question | Coordinate the correction through the existing assignment or PR, identifying the proposition, revision and affected consumers. For local-only work, return the finding to the requester. |
 | A proof settles a named subproblem, a counterexample breaks a stated inference, a class-wide obstruction changes the queue, or a review resolves a real obligation | Prepare the smallest reviewable contribution. State what future workers can do differently. A finite certificate qualifies when a named proof needs that witness. |
 | Partial work is expensive to reconstruct and already has a named downstream use | Explain the preservation cost, consumer and remaining gap. Rafael may select exceptional archival intake. Otherwise retain a local handoff. |
 
@@ -30,10 +30,10 @@ For an admissible package, add its claim rows in `knowledge.json` beside the pro
 
 Run `python -B scripts/verify.py`, `python -B scripts/knowledge.py check --base <base-sha> --pins` and the relevant package replay. Use a clone with the cited history for the pin check. Open each dependency file at its pinned revision and read the proposition. Compare the replay with the written proof. Distinguish checks you ran, results supplied by others and exploratory calculations. If an input changes, use `impact` and search the older packages for additional consumers. Keep unverified inputs visible as hypotheses.
 
-Refresh main and the overlap search. Return the result ID, base, branch, submitted head if one exists, owned paths, evidence label, rung actually affected, checks and first open obligation. An authorized submission starts as a draft. If the result adds nothing durable, report the local stop directly.
+Refresh main and the overlap search. For a useful contribution that passes its scoped checks, open the PR ready for review and include its link in the handoff. Return the result ID, base, branch, head, owned paths, evidence label, rung actually affected, checks and first open obligation. For local-only assignments or a result already covered, report the outcome locally.
 
 ## Assignment to give an agent
 
-> Starting at NEXT.md, investigate one bounded question on the current canonical main. Identify the closest prior claim, the decision your answer would change, and the cheapest test that could end the investigation. Follow AGENTS.md and return the exact evidence and remaining obligation. A local stop with a source is successful. Use the time budget and submission authority in this assignment.
+> Starting at NEXT.md, investigate one bounded question on the current canonical main. Identify the closest prior claim, the decision your answer would change, and the cheapest test that could end the investigation. Follow AGENTS.md and use the assigned time budget. Return the exact evidence and remaining obligation. Open a ready-for-review PR for a useful, verified result unless the assignment specifies local-only work. A local stop with a source is successful.
 
 [Design evidence and examples from this repository](docs/agent-research-design.md)

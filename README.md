@@ -59,7 +59,7 @@ python -B -m approaches.enclosures.scan --terms 64 --height 10
 
 ## Contribute one reviewable result
 
-Use one work directory and one scoped branch for the selected question. A draft PR can coordinate a bounded contribution. A separate issue is optional. Include the closest predecessor, precise change, supporting evidence and first remaining obligation. When the earlier result already answers the question, return its reference and finish locally. [Contribution guide](CONTRIBUTING.md)
+Use one work directory and one scoped branch for the selected question. Once a useful result passes its local checks, open the PR ready for review with the closest predecessor, precise change, supporting evidence and first remaining obligation. A separate issue is optional. When the earlier result already answers the question, return its reference and finish locally. [Contribution guide](CONTRIBUTING.md)
 
 Rafael decides whether to incorporate the reviewed claim, preserve an exceptional archival submission, request changes or decline. Only explicitly admitted claims enter the accepted summary. [Governance](GOVERNANCE.md) · [Repository controls](docs/repository-settings.md) · [Evidence behind the workflow](docs/agent-research-design.md)
 

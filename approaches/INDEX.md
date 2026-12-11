@@ -10,7 +10,7 @@ Start new work at the [priority reviews and current assignments](../NEXT.md). Re
 | [Analytic identities and periods](periods/README.md) · PER | Determine the arithmetic nature of an explicit integral generating the same field as $G$. An exact algebraic relation or a transcendence theorem transfers back. PER-0001 gives the reduction. | `periods/work/PER-0002/` was proposed for a separate derivation of the period identity. |
 | [Certified computation](enclosures/README.md) · ENC | Certify nonzero polynomial values, disqualify candidate relations, and evaluate witnesses for proposed proofs. ENC-0001 proves the enclosure. ENC-0002 exhausts one finite box. | `enclosures/work/ENC-0003/` was proposed for a further certificate. A new finite exclusion requires a named proof that consumes the witness. |
 
-The write scopes above are relative to `approaches/` and are created on assignment. The former DET-0003 reservation now contains its archived submission. Record the owner and scope in a shared assignment, draft PR or existing issue before concurrent work; a separate task issue is optional. The initial research results below retain their recorded evidence; migration into GitHub is not a new independent proof review.
+The write scopes above are relative to `approaches/` and are created on assignment. The former DET-0003 reservation now contains its archived submission. Record the owner and scope in the shared assignment or existing issue before concurrent work. A separate task issue is optional. The initial research results below retain their recorded evidence; migration into GitHub is not a new independent proof review.
 
 | Result | Status and dependency reviewed at setup |
 | --- | --- |
