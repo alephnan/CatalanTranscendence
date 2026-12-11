@@ -1,0 +1,94 @@
+[
+  {
+    "id": "PER-20261211.reflected-rigidity",
+    "family": "Algebraic correspondences of the reflected Legendre equation",
+    "target": "M2",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "For fixed nonzero real a,b, take two nonconstant algebraic substitutions Z_j over C(x), w_j=4Z_j/(1+4Z_j²), v_j=(1−4Z_j²)/(1+4Z_j²). If two particular solutions of L_{w_j²}Y_j=−(a/w_j+b/v_j)/16 and their first derivatives are algebraically dependent over C(x), then (w₂,v₂)=±(w₁,v₁), or a²=b² and (w₂,v₂)=±(v₁,w₁), with one common sign. Arbitrary homogeneous additions are allowed.",
+    "delta": "PR #99 computes the affine monodromy in the original conic parameter. Matching the second monodromy differences at the two poles over infinity now rules out nonunimodular modular correspondences between substitutions.",
+    "decision": "Only the common sign and possibly the exchange need be tracked when recovering wv/4 from a common transcendental row.",
+    "next": "For a proposed row mixing several inequivalent pullbacks, determine whether its differential field recovers the individual coordinates or only a symmetric function of them.",
+    "sources": [
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-uniformization/rigidity.md",
+        "locator": "Lemma 1, equations (6)–(8), and Lemma 2"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-uniformization/proof.md",
+        "locator": "The two signed solutions, equations (3)–(5)"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-uniformization/replay.py",
+        "locator": "monodromy checks primitive rows and a degree-three comparison"
+      }
+    ],
+    "depends_on": [
+      {
+        "id": "PR99.reflected-mixed-germ",
+        "revision": "fe3b5abcf1024f6a8de7fff023a392ad07505226",
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261128-reflected-legendre/construction.md",
+        "use": "Equation (3) fixes the rational normalization and equation (4) identifies the two squared logarithms. The main proof derives both before the correspondence argument."
+      }
+    ],
+    "supersedes": []
+  },
+  {
+    "id": "PER-20261211.reflected-coordinates",
+    "family": "Basic complex holonomy for algebraic pullbacks of the mixed Legendre germ",
+    "target": "M2",
+    "rung": "none",
+    "evidence": "obstructed",
+    "statement": "Fix nonzero rational a,b and rational q, and let Y=f_q(Z(x)) with f_q as in PR #99 (3) and Z a nonconstant algebraic Puiseux germ over C(x) of positive order r. For any T in Q[[x]] transcendental over C(x), algebraic over C(x,Y,Y′), satisfying a CDT v1 (2.1) row and meromorphic on a CDT complex template φ, Z lies in x Z[[x]], the row needs two widths at least 1/r and log|φ′(0)| is below 1.828810/r, or below 0.783189/r when a²≠b². Deleting any such rows from a Theorem 2.1 tuple cannot remove a rank contradiction.",
+    "delta": "PR #114 tested one fixed pair. PR #99 treated a broader solution field but fixed its coordinate. Here the derivative field recovers wv/4, finite places force an integral substitution and an even-multiplicity condition controls the exceptional exchange quotient.",
+    "decision": "Retire changes of algebraic parameter alone for rows algebraic over one reflected particular solution and its derivative in the basic CDT test, even with arbitrary other retained rows.",
+    "next": "Exhibit a row outside every single-pullback field, or a stronger criterion that reduces the effective denominator cost below the relevant conformal bound. No affine relation or degree exclusion follows here.",
+    "sources": [
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-uniformization/proof.md",
+        "locator": "Rate check and theorem (1)–(2), The complex disk (14)–(15)"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-uniformization/rigidity.md",
+        "locator": "Lemmas 1 and 2 recover the invariant and the particular solution"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-uniformization/finite.md",
+        "locator": "Equations (10)–(13), finite-place integrality and the reduced row cost"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-uniformization/replay.py",
+        "locator": "rates, coefficient_checks and deletion"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-uniformization/output.txt",
+        "locator": "Enclosures, residue checks and reduced prefix rates"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-uniformization/README.md",
+        "locator": "Statement and predecessor, challenge and limits"
+      }
+    ],
+    "depends_on": [
+      {
+        "id": "PR99.reflected-mixed-germ",
+        "revision": "fe3b5abcf1024f6a8de7fff023a392ad07505226",
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261128-reflected-legendre/construction.md",
+        "use": "Equation (3) fixes the rational normalization and equation (4) identifies the two squared logarithms. The main proof derives both before the correspondence argument."
+      },
+      {
+        "id": "PR81.real-connection",
+        "revision": "fe3b5abcf1024f6a8de7fff023a392ad07505226",
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261125-calegari-real/real.md",
+        "use": "Equations (3)–(4) identify the bounded real solution and its positive G/2 coefficient. The integral and sign are rederived in the main proof."
+      },
+      {
+        "id": "PR114.reflected-pair-holonomy",
+        "revision": "fe3b5abcf1024f6a8de7fff023a392ad07505226",
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261208-holonomy-audit/bridge.md",
+        "use": "The analytic ceiling for the fixed pair supplies the D0 comparison. The new proof obtains the same cap by Schwarz after resolving a potentially multivalued parameter."
+      }
+    ],
+    "supersedes": []
+  }
+]

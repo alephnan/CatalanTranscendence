@@ -1,0 +1,24 @@
+Rational intervals using Machin, Gauss sums and the atanh series
+D0 (2.188439615226, 2.188439615227), log D0 (0.783188785413, 0.783188785414)
+D1 (6.226467476411, 6.226467476412), log D1 (1.828809153751, 1.828809153752)
+order | cost floor | log cap 0, log cap 1 above | worst gap below
+1 | 2 | 0.783189, 1.828810 | 0.171190
+2 | 1 | 0.391595, 0.914405 | 0.085595
+4 | 1/2 | 0.195798, 0.457203 | 0.042797
+Primitive odd rows through 33 932, cusp powers 1..9 passed
+diag(3,1) scalings 1 and 3
+Continuation matrices modulo 4 8, negative-diagonal states 2
+Prime power controls 37, fixed offset residues 696
+Singular implicit branch at p=3, j=2 has denominator valuation 4
+Dyadic power valuations for d=1..8,12,16 and k=0..6 passed
+Reduced Y prefix log denominator / degree in P^{-1}(x^r), q=a=1,b=-1
+r=1, N=32, (1.821118, 1.821119)
+r=1, N=64, (1.818073, 1.818074)
+r=1, N=128, (1.907490, 1.907491)
+r=2, N=64, (0.910559, 0.910560)
+r=2, N=128, (0.909036, 0.909037)
+r=2, N=256, (0.953745, 0.953746)
+r=4, N=128, (0.455279, 0.455280)
+r=4, N=256, (0.454518, 0.454519)
+r=4, N=512, (0.476872, 0.476873)
+Weighted row deletions through six rows 18020
