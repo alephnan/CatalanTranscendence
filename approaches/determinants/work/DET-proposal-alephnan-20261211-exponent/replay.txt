@@ -1,0 +1,15 @@
+Source rate controls v7 269.786965860, G239 238.979062216
+Tangent upper bound in millionths 111248
+Tangent upper bound in millionths 112642
+New ratio 238.448683782, normalized gap 58.487231
+N k log-Gaussian-factor/N² log((dN)!)/N²
+4000 432 0.11303734 0.14848659
+16000 1728 0.11275716 0.04169201
+64000 6912 0.11267315 0.01156561
+Rouche checks in sheet order 1, 4, 2
+  residual, linear, tail (10^-9 units) 36542 591194 8889
+  residual, linear, tail (10^-9 units) 46224 775714 26588
+  residual, linear, tail (10^-9 units) 6073 247840 34663
+Primitive upper bound in millionths 269178
+Curvature lower bound in thousandths 53481
+Pair bounds in millionths [1054660, 291959, 392515, 213582]
