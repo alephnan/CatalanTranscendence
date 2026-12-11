@@ -37,6 +37,7 @@ Infrastructure work names the research capability it enables and the researcher 
    For an open brief, compare candidate approaches by their closest predecessor, the research decision they could change and the cheapest decisive test. For an assigned question, identify these within its scope. End locally if the result already exists or no outcome would change a decision. Reserve an ID and write scope for the selected contribution.
 4. Budget 60 minutes, with the final 15 for checks and handoff. Stay in the foreground. Use Python 3.10+ and its standard library. New dependencies, formal toolchains and expensive replays need an explicit scope and reproducible setup. Start additional agents only when the task asks for parallel work. Do not change global settings, install system software, invite collaborators, change visibility or publish outside this repository without authorization.
 5. Record the model and effort if the client exposes them, otherwise write "not exposed". Any capable model is acceptable. Never stop over model choice, and never invent runtime metadata.
+6. Always clean your work and make sure you work with the latest contributions to avoid reusing previous work
 
 ## Review-first period
 
