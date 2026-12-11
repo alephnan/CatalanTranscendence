@@ -1,0 +1,60 @@
+[
+  {
+    "id": "DET-20261211.pencil-corank",
+    "family": "Catalan mixed-moment pencils and large minors",
+    "target": "M1",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "For integers n >= 1, b,q,g,h >= 0, 2g < n, the rational pencil (3) for G = L(2,chi_-4) has rank at least n-2 at every complex x. After subtracting row g+j from row g-j for 1 <= j <= g, a nonzero minor can be chosen at each x by deleting k <= 2 rows indexed at least g and k columns. The empty minor is 1.",
+    "delta": "Litsey G239 Section 4 uses a prime dilation, three seed polynomials and a Frobenius class for full-determinant nonvanishing at variable rational inputs. A four-function Wronskian instead gives a family with no common zero at each size for every design in the stated range.",
+    "decision": "A researcher testing larger-stride designs can use these minors as the nonvanishing input without a new characteristic-polynomial calculation.",
+    "next": "Check the uniform smallness and common clearing factors of the minor family for the chosen design.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-pencil-corank/proof.md",
+        "locator": "Sections 1-5, rank theorem (1), pencil (3), Wronskian independence and order count"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-pencil-corank/check.py",
+        "locator": "check_pencils and check_wronskians test moment identities, ranks and singular inputs"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-pencil-corank/README.md",
+        "locator": "Rank bound, predecessor, scope and provenance"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "DET-20261211.pencil-minor-transfer",
+    "family": "Catalan mixed-moment pencils and large minors",
+    "target": "M1",
+    "rung": "none",
+    "evidence": "conditional",
+    "statement": "For a fixed rational design scaled along its integral progression as in transfer.md Section 1, assume the local column estimates and their summed exponent Lambda in Section 2 and the common-arc determinant, displacement and weighted kernel bounds of Section 3 at D,rho. If D > Lambda, then for every mu > (n_0-g_0) rho/(D-Lambda), |G-a/b'| > (b')^(-mu) for all integers a and all sufficiently large positive integers b'. The proof uses only minors with at most two deletions.",
+    "delta": "G239 Proposition 2.1 uses a full determinant and a separate nonvanishing window. Here deleted columns are arbitrary, the pole counts act on the full column pool, and the allowed row deletions admit Chebyshev coefficient extraction in the inverse kernel.",
+    "decision": "The stride-32 design in G239 Remark 1.2 can be tested against the analytic and arithmetic inputs without a new large finite-field nonvanishing computation.",
+    "next": "For stride 32 certify the local arithmetic profile, the common arc, the curve and the weighted kernel estimates with directed rates.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-pencil-corank/transfer.md",
+        "locator": "Sections 1-4, arithmetic of arbitrary column deletions, formula (9), and nonzero integer argument"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-pencil-corank/proof.md",
+        "locator": "Sections 1 and 5, rank bound and retained pure rows"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-pencil-corank/check.py",
+        "locator": "rates and check_extraction test the control and a discrete version of (9)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-pencil-corank/output.txt",
+        "locator": "Saved finite sample counts, threshold and coefficient-clearing costs"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  }
+]

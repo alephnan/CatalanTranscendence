@@ -1,0 +1,9 @@
+Control D - Lambda = 58600231/1000000, threshold = 14004228250/58600231 < 238.9791
+N       dyadic change    coefficient clearing
+ 4000   0.00901          0.14849
+16000   0.00225          0.04169
+64000   0.00056          0.01157
+Exact pencils checked = 360, including the singular one-row pencil
+Singular n=2, x=0, W coefficients = 0,0,0,0,0,0,312,1512,264,-5160,-6624,-2400
+Singular n=2, x=7/8, W coefficients = 0,0,0,0,0,-21,-27,315/8,243/4,-9,-135/4,-75/8
+Signed minor identities for three atoms = 469 (all k = 0 through 2)
