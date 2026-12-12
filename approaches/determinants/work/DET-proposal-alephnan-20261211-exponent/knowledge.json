@@ -1,0 +1,41 @@
+[
+  {
+    "id": "DET-20261211.g239-wider-disk",
+    "family": "G239 determinant and alternating Fredholm minors",
+    "target": "M1",
+    "rung": "none",
+    "evidence": "conditional",
+    "statement": "Assume the G239 arithmetic, contour, common-arc step and two-point kernel bounds and the specified curve and path enclosures at upstream e0600b0eb920c02237c14515057b77f2638423e8, as stated in proof.md §2 and certificate.md §1. As N tends to infinity through multiples of four, the limsup of N^(-2) log sup |Delta_N(G+w)| over complex |w| <= exp(-264.383 N) is at most -6519.75127 + 0.113. Hence for Catalan G=L(2,chi_-4), all sufficiently large positive integers b and every integer a, |G-a/b| > b^(-238.45).",
+    "delta": "Litsey's Theorem 1.1 uses 238.9791 for the stride-four design, and Remark 1.2 reports 238.5225 for a stride-32 design. Separate alternation in both sets of kernel arguments bounds the loss on a larger disk for the original stride-four design.",
+    "decision": "Rafael's M1 program can test a conditional bound below the stride-32 comparison using the existing stride-four normalization and nonvanishing window. The argument needs no zero-free disk of the enlarged radius.",
+    "next": "Independently check that the pinned chart construction supplies the simultaneous compact kernel bounds and steps on one arc, the normalization of the curve data, and the uniform minor cost before using this as a bound for G.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-exponent/proof.md",
+        "locator": "Sections 1–6, particularly the alternating bound (9), minor cost (12), and enlarged disk (13)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-exponent/certificate.md",
+        "locator": "Sections 1–4, local curve hypotheses and certified inequalities on both critical arcs"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-exponent/curve.py",
+        "locator": "sheets, lens, curvature and pairs, exact polynomial and disk enclosures"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-exponent/replay.py",
+        "locator": "controls, tangent, samples and optional check_inputs for the upstream packed data"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-exponent/replay.txt",
+        "locator": "Saved standard-library replay including the inequality bounds"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-exponent/README.md",
+        "locator": "Statement, scope, dependencies and replay instructions"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  }
+]
