@@ -1,0 +1,22 @@
+Integer threshold checks 15250
+Truncated rank checks 38
+Limits 8/18117 4/6039
+m rank reversal lower_ppm transverse_lower_ppm
+36 9139 1316016 840 1260
+120 302621 450300048 561 842
+360 7906261 103603644144 506 760
+1080 211120381 24716285244432 489 734
+D kind B0 B1 A
+7 aligned 0 420 0
+7 opposite 0 0 420
+7 grid 320 352 0
+7 mixed 420 420 0
+12 aligned 0 2730 0
+12 opposite 0 0 2730
+12 grid 2324 2408 0
+12 mixed 2730 2730 0
+18 aligned 0 11970 0
+18 opposite 0 0 11970
+18 grid 10740 10920 0
+18 mixed 11970 11970 0
+Flag comparison checks 616
