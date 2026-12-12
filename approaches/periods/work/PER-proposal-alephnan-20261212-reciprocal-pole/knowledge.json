@@ -1,0 +1,57 @@
+[
+  {
+    "id": "PER-20261212.reciprocal-pole",
+    "family": "Paired Legendre forms for the two kernels at the real pole -3",
+    "target": "M2",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "For all sufficiently large n the same positive integer q with 1-o(1) <= log(q)/n <= (1+log(7+4sqrt(3)))/2+o(1) permits the two forms (1) in G=L(2,chi_-4), pi squared, log 2, log 3, log 5 and 1 with integer slots as stated there. They use one integer combination of Legendre indices n-16 through n+2. The six normalized coordinates A,D,g,h attain any bounded targets with uniform absolute error O(exp(-.06n)) as in (2). Separate lower-degree Legendre corrections give the eight targets (10) with log coefficients below exp(.8n) and the same q. In each version any prescribed finite list of primitive integer mixing directions can simultaneously have log content o(n) after clearing 6. A nonzero signed target for a fixed mixed real value has log decay per n tending to log(5+2sqrt(6))-1.82.",
+    "delta": "The Jacobi test with pole 2 was blocked by a large forced divisor. Here a different pair of analytic kernels uses the same polynomial at -3, kills the quadratic logarithm by a rank-two lattice and uses the resulting divisibility to clear both rational slots before rounding.",
+    "decision": "Use (3) or its counterpart after (10) to test exact log cancellation with signed real separation. The common polynomial, residue and congruence conditions distinguish this question from unrestricted approximation of a real shift by logs.",
+    "next": "At unbounded indices for a fixed rational slope, enforce exact vanishing of the three mixed log coefficients while keeping a nonzero real value tending to zero. The relative target estimates alone do not establish that.",
+    "sources": [
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-reciprocal-pole/proof.md",
+        "locator": "Theorem (1)-(8), simultaneous target and primitive rate table"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-reciprocal-pole/periods.md",
+        "locator": "Catalan integral and the weighted Rogers reduction for the second period"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-reciprocal-pole/arithmetic.md",
+        "locator": "Legendre digit splitting and simultaneous residue classes (A1)-(A8)"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-reciprocal-pole/reduction.md",
+        "locator": "Lower-degree corrections (9)-(10) and second rate table"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-reciprocal-pole/primitive.md",
+        "locator": "Common gcd bound and finite-list selection for both versions"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-reciprocal-pole/checks.md",
+        "locator": "Finite normalization, interval proofs and reproduction"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-reciprocal-pole/scope.md",
+        "locator": "Comparison with ordinary approximation, predecessors and advisory scope"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-reciprocal-pole/replay.py",
+        "locator": "rogers_check, differences, prime_check, adjust, controls and check"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-reciprocal-pole/compress.py",
+        "locator": "adjust_logs and check"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-reciprocal-pole/intervals.py",
+        "locator": "constants, log_range, rounded and rank"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  }
+]
