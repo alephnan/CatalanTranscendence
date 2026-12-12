@@ -1,0 +1,4 @@
+N=128, p, d, residual variables, tests, lower bound, direct nullity
+128 1171 4 1357 1248 112 112
+128 1181 5 2439 2439 166 166
+128 1361 5 2799 2799 17 17
