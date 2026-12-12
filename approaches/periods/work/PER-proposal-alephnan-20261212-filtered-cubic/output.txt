@@ -1,0 +1,19 @@
+Rational bounds verified for (5), (6) and the threshold in (13)
+Lucas and unit-block checks at 12 primes
+Two-step dyadic coefficients checked at odd residues modulo 32
+filtered 80 growth 2.515723 decay 1.820254
+  n    r log_vol basis_max sign_wit primitive_q log_abs_form log_raw_max min_test v2(t)
+ 80    0 4.978043 1.676910 1.626556 4.095026 -0.206710 -0.197980 1.724931 2
+ 80    2 4.997059 1.669846 1.666246 4.052130 -0.221939 -0.149043 1.672187 3
+ 80  3/2 4.608527 1.538981 1.535673 3.959423 -0.293532 -0.284622 1.540521 2
+filtered 160 growth 2.520057 decay 1.807452
+  n    r log_vol basis_max sign_wit primitive_q log_abs_form log_raw_max min_test v2(t)
+160    0 5.027164 1.677157 1.674541 4.163236 -0.141366 -0.132830 1.678082 3
+160    2 5.038794 1.681566 1.677505 4.160070 -0.136053 -0.127465 1.683784 3
+160  3/2 4.676280 1.561784 1.555867 4.028913 -0.251918 -0.247686 1.564547 2
+filtered 240 growth 2.522285 decay 1.802585
+  n    r log_vol basis_max sign_wit primitive_q log_abs_form log_raw_max min_test v2(t)
+240    0 5.098325 1.703666 1.696371 4.174506 -0.133170 -0.105414 1.705583 3
+240    2 5.108871 1.703389 1.702974 4.180547 -0.121790 -0.097751 1.703374 3
+240  3/2 4.736250 1.581513 1.576478 4.056471 -0.247679 -0.225306 1.583294 3
+Verified 9 primitive slope controls
