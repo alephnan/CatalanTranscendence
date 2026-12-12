@@ -1,0 +1,9 @@
+Individual partial fraction evaluations 400
+Common inverse symmetry 8 15
+Common inverse symmetry 12 36
+Common inverse symmetry 16 66
+Cardinal sites, minors, doubled configurations, principal sets 3 20 7 8
+Cardinal sites, minors, doubled configurations, principal sets 4 70 19 16
+Cardinal sites, minors, doubled configurations, principal sets 5 252 51 32
+Cardinal sites, minors, doubled configurations, principal sets 6 924 141 64
+Cardinal sites, minors, doubled configurations, principal sets 7 3432 393 128
