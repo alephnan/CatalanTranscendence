@@ -1,0 +1,81 @@
+[
+  {
+    "id": "DET-20261212.signed-shifts",
+    "family": "Trace products of shifted nonnegative Catalan Löwner graphs",
+    "target": "M3",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "For each rational r at all large n, the theorem in proof.md gives two designs with linearly many trace equations and linearly many independent choices of each input, the second depending on the first. Under the stated size and graph constraints their products (5) are integers p,q. Design I gives |p-(G^2-rG)q| at most exp(-n). Design II gives exp(-.04n), dyadic residual valuation at least 5.25n at eta^2-r eta and |q|=O_r(exp(3.63n)) if 2G differs from r. Thus a quadratic minimal polynomial X^2-rX+sigma missing eta forces all products of II to vanish. Tests (3) on the full opposite graph are independent by the uniform difference-operator bound (R1) over number fields. With both real row bounds relaxed to exp(17.7n), design II admits a product array of rank two.",
+    "delta": "The unreviewed #152 constructs short integer pairs on a split graph at primes, #163 gives a joint quadratic test via a signed determinant, and #166 controls polynomial weights. Here ordinary shifts and polynomial weights operate together on the nonnegative graph. Two different deformations at two allow dyadic rational columns, integral rows and simultaneous residuals after primitive normalization.",
+    "decision": "A nonzero integer pairing alone would exclude a proposed quadratic missing eta at the design II rates. The auxiliary concatenation test can also detect failure of short trace relations on the product outputs. Its smaller dimension bound ten explicitly assumes the stated odd input divisor.",
+    "next": "Produce a nonzero pairing at unbounded sizes with the original real and dyadic bounds of II, or exhibit a violating short trace relation in (T3). Independence on the full graphs leaves this short restricted test open.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-signed-shifts/proof.md",
+        "locator": "Sections 1–5, rate checks (1)–(2), theorem, primitive volumes (7), product identities (8) and size ratios"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-signed-shifts/local.md",
+        "locator": "Rational and dyadic specializations (L1)–(L2), odd upper bound (L3), deformed dyadic minima (L4)–(L6)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-signed-shifts/real.md",
+        "locator": "Weighted real estimate (A1), compactified energy and comparison potential (A4)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-signed-shifts/basis.md",
+        "locator": "Eigenbasis bounds (B1)–(B2), ordinary shift (B4) and band reduction (B5)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-signed-shifts/rank.md",
+        "locator": "Difference operators (R1), translation bound (R2) and finite-precision rank (R3)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-signed-shifts/boundary.md",
+        "locator": "Sections 1–2, commutator costs and simultaneous independence of (C2)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-signed-shifts/relations.md",
+        "locator": "Auxiliary criteria (T1)–(T3), conditional size examples and relaxed nonvanishing in section 3"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-signed-shifts/checks.md",
+        "locator": "Sections 1–3, commands, rate controls and precision conventions"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-signed-shifts/scope.md",
+        "locator": "Assignment, family distinctions, revision pins and dependency status"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-signed-shifts/rates.py",
+        "locator": "Rational signs, design margins and finite rank losses"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-signed-shifts/replay.py",
+        "locator": "Primitive volume controls, minval, odd, dyadic and real"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-signed-shifts/matrix_check.py",
+        "locator": "local_check, shift_check, band_check and combinations_check"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-signed-shifts/rates_output.txt",
+        "locator": "Two designs and two auxiliary comparisons"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-signed-shifts/output.txt",
+        "locator": "Computed volumes on the four nonnegative grids"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-signed-shifts/matrix_output.txt",
+        "locator": "Basis identities and three modular product checks"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-signed-shifts/README.md",
+        "locator": "Scope, requested decision and limitations"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  }
+]

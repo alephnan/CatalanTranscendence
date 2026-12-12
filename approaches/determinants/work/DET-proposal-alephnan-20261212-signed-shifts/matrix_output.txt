@@ -1,0 +1,7 @@
+Basis estimates, monic shift identities and K reduction for n=1,...,12
+band 24 2 1 detected 21 21 21 bound 15
+band 48 4 2 detected 42 42 42 bound 30
+band 96 6 3 detected 87 87 87 bound 69
+48 dims after boundary, opposite with traces 36 33 test ranks 27 12, product rank 2
+56 dims after boundary, opposite with traces 44 41 test ranks 27 12, product rank 2
+64 dims after boundary, opposite with traces 52 49 test ranks 27 12, product rank 2
