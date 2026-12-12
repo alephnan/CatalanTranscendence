@@ -27,11 +27,11 @@
     "statement": "For fixed rank r, degree parameter h, ordinary evaluations of total size re and local holomorphic frames with nonnegative integral orders v_ai summing to rh at 0, 1, infinity as specified in energy.md Section 1, every admissible smooth system (E1)-(E2) bounds the limsup of log absolute determinant divided by N^2 by (E3). The estimate is uniform for the indicated ordinary points and exponentially small changes of frame as in Section 6.",
     "delta": "The analytic argument in #143 bounds a split determinant using a particular four-sheeted curve. This upper bound works with a trial system of weights, allowing five components, auxiliary evaluations and a local shear.",
     "decision": "Check a proposed trial energy without proving that a limiting curve is regular or that the trial minimizes the energy.",
-    "next": "Independently check the volume identity at infinity, Gaussian error in the metric blocks, integrated trace argument, cutoff removal and uniform perturbation.",
+    "next": "Independently read the revised disk comparison (E11a), integrated trace (E11b), block half-trace (E13a), core replacement (E13b) and perturbation (E16) through the determinant estimate (E3).",
     "sources": [
       {
         "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-double-pencil/energy.md",
-        "locator": "Sections 1-6, energy lemma (E3), equivalent form (E4) and a perturbation on one side of a curve"
+        "locator": "Sections 1-6, (E3)-(E4), multi-frame lemma (E11a), trace and core estimates (E11b), (E13a)-(E14), and collar estimate (E16)"
       }
     ],
     "depends_on": [],
@@ -86,7 +86,7 @@
       },
       {
         "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-double-pencil/arithmetic_checks.py",
-        "locator": "run, 34 full matrices and 68 deletions"
+        "locator": "run and exact_specializations, N=1,2,3 digit checks, and exact valuations at x=-2,3 for N=1"
       },
       {
         "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-double-pencil/chart_checks.py",
@@ -109,7 +109,7 @@
     "statement": "For G = L(2,chi_-4), either sign, every real mu > 3691050/5293, all sufficiently large positive integers q and every integer p, |G +/- pi^2/12 - p/q| > q^(-mu). Both numbers are irrational and have irrationality exponent below 698.",
     "delta": "DET-20261211.quarter-shift in #128 at 642e75800e66d5113d6feaed6f725a02ac68cafb covered eight other slopes. Here combining contact and moment columns preserves a favorable congruence in one prime class and an energy estimate bounds the determinant after the shifted substitution.",
     "decision": "Review these two additional individual conductor-four lines and the five-component analytic method. General rational slopes remain open.",
-    "next": "Independently check the simultaneous rank, clearing, chart and energy arguments for all scales and both signs. Identity (11a) can fail in both prime classes for a general rational shift.",
+    "next": "Seek the second referee pass on the revised energy proof for the two twelfths. Trial smoothing and the odd-prime congruences for arbitrary N remain separate review obligations.",
     "sources": [
       {
         "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-double-pencil/README.md",

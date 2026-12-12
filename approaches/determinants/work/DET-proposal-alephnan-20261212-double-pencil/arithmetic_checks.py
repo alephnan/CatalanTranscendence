@@ -90,30 +90,84 @@ def expected(N, p, sign):
     return first, second
 
 
+def deletions(N, e):
+    """Dispersed indices and the opposite pair of boundaries in (R1)."""
+    dispersed = {6 * N * i for i in range(e)}
+    yield dispersed, {40 * N - 1 - i for i in dispersed}
+    if e:
+        yield set(range(39 * N - e, 39 * N)), set(range(e))
+
+
+def valuation(value, p):
+    assert value
+    power = 0
+    while value % p == 0:
+        power += 1
+        value //= p
+    return power
+
+
+def exact_specializations(primes):
+    # finite.py uses arrays() above. Import its exact determinant routines
+    # here so both scripts can still be run directly.
+    from finite import matrix, scale
+
+    full = deleted = comparisons = 0
+    for sign in (-1, 1):
+        raw, _ = matrix(40, 6, 6, 3, 1, sign)
+        width = len(raw)
+        for e in (0, 1, 6):
+            for pattern, (omit_rows, omit_cols) in enumerate(deletions(1, e)):
+                keep = [j for j in range(width) if j not in omit_cols]
+                # The rational intercept and slope use the same column set.
+                paired = keep + [width + j for j in keep]
+                minor = [[row[j] for j in paired] for i, row in enumerate(raw)
+                         if i not in omit_rows]
+                denominator, evaluate = scale(minor)
+                points = (-2, 3) if e == 0 else ((-2, 3)[pattern],)
+                for x in points:
+                    value = Q(evaluate(x), denominator)
+                    assert value, (sign, e, pattern, x)
+                    for p in primes:
+                        first, second = expected(1, p, sign)
+                        order = valuation(value.numerator, p) - valuation(value.denominator, p)
+                        # Scaling the 40-e surviving moment columns adds two
+                        # powers of p per column. This uses the full valuation.
+                        assert order + 2 * (40 - e) >= max(0, first - e) + max(0, second - e), (
+                            sign, e, pattern, x, p, order)
+                        comparisons += 1
+                    full += e == 0
+                    deleted += e != 0
+    print("Exact tests at x=-2,3:", full, "full determinants and", deleted,
+          "deleted minors,", comparisons, "prime valuation checks")
+
+
 def run():
     if not __debug__:
         raise RuntimeError("Use Python with assertions enabled.")
-    total = full = 0
-    for N, primes in ((1, (17, 19, 23, 29, 31, 37, 41, 43, 47, 53)),
-                      (2, (23, 31, 43, 53, 67, 79, 97))):
+    first_primes = (17, 19, 23, 29, 31, 37, 41, 43, 47, 53)
+    cases = ((1, first_primes), (2, (23, 31, 43, 53, 67, 79, 97)),
+             (3, (29, 73, 79, 83, 137, 163)))
+    full = deleted = 0
+    for N, primes in cases:
         arrays_N = arrays(55 * N)
         for p in primes:
             for sign in (-1, 1):
                 rows = scaled(N, p, sign, *arrays_N)
                 first, second = expected(N, p, sign)
-                for e in (0, 1, 6):
-                    # Dispersed first-component rows and moment columns.
-                    omit = {6 * N * i for i in range(e)}
-                    cols = {40 * N - 1 - i for i in omit}
-                    minor = [[x for j, x in enumerate(r) if j not in cols]
-                             for i, r in enumerate(rows) if i not in omit]
-                    assert len(minor) == 80 * N - e
-                    a, b = defects(minor, p)
-                    assert a >= first - e
-                    assert a + b >= max(0, first - e) + max(0, second - e)
-                    total += 1
-                    full += e == 0
-    print("Arithmetic tests", full, "full matrices and", total - full, "deleted minors")
+                for e in range(7):
+                    for omit_rows, omit_cols in deletions(N, e):
+                        minor = [[entry for j, entry in enumerate(row) if j not in omit_cols]
+                                 for i, row in enumerate(rows) if i not in omit_rows]
+                        assert len(minor) == 80 * N - e
+                        a, b = defects(minor, p)
+                        assert a >= first - e, (N, p, sign, omit_rows, omit_cols)
+                        assert a + b >= max(0, first - e) + max(0, second - e), (
+                            N, p, sign, omit_rows, omit_cols)
+                        full += e == 0
+                        deleted += e != 0
+    print("Arithmetic tests at x=0:", full, "full matrices and", deleted, "deleted minors")
+    exact_specializations(first_primes)
 
 
 if __name__ == "__main__":

@@ -380,8 +380,9 @@ We have two improvements on (R4).
    $-2I_5+N(-1)$, with $I_5$ the identity matrix. By multilinearity this gives
    at least two more factors of $w$, giving order at least five.
 
-The three orders therefore sum to at least $\mathcal B_5+6$,
-a contradiction. We have proved the corank bound for every $x$.
+The lower bound $\mathcal B_5+6$ for the sum of the three orders exceeds
+the degree upper bound $\mathcal B_5+5$ by exactly one. This
+contradiction proves the corank bound for every $x$.
 
 ## 6. Elimination of the determined contact coefficients
 

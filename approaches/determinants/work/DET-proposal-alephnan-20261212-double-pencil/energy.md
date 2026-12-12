@@ -135,23 +135,92 @@ $$
 $$
 this gives (E11), for instance with $\delta=1/12$. More explicitly it gives a lower bound on the global squared norm of any section by the positive diagonal quadratic form on the value vector whose entries are the reciprocals of the right side of (E11). Taking the adjoint of evaluation gives the asserted matrix bound.
 
-Here are details for the charts with several frames. On a fixed smaller chart the following estimates follow from the partition construction:
+### Several component frames
+
+Write $u_i=U_i'$ in one sorted frame on a smaller chart away from the marks. For a chart of the partition let $\chi_\alpha$ be its cutoff, $B^\alpha$ its change of components and $R^\alpha=D_s B^\alpha D_s^{-1}$. Then
+$$
+ A_s=\sum_\alpha\chi_\alpha (R^\alpha)^*R^\alpha,\qquad
+ a I\le A_s\le b I
+$$
+for constants $0<a\le b$ independent of $s$. Indeed the entries of $R^\alpha$ and of its inverse are bounded by the corresponding unscaled bounds, by the flag condition in each direction. Use $\sum\chi_\alpha=1$ and compactness of the supports in the chart overlaps.
+
+Put $g=|u_i-u_j|$. In sorted order this is a sum of successive nonnegative gaps, and $\sum_\ell g_\ell^{1-\epsilon}\le r^\epsilon g^{1-\epsilon}$, so (E2) holds for $g$. The entry of $R^\alpha$ is $B^\alpha_{ij}e^{-sg}$ everywhere. Where $u_i<u_j$ the forbidden entry vanishes on an open set. At a tie $g=0$, $\nabla g=0$ by (E2), and the derivative of $B^\alpha_{ij}$ is bounded. With $G$ an upper bound for the gaps, differentiation gives
 $$
  \begin{aligned}
- \|\partial_s A_s\|&\le C/(1+s),&
- |\nabla A_s|&\le C_\epsilon (1+s)^\epsilon,\\
- |(A_s)_{ij}|&\le C\exp(-s|U_i'-U_j'|).
+ |\partial_s R^\alpha_{ij}|&\le Cg e^{-sg}
+             \le C(1+G)/(1+s),\\
+ |\nabla R^\alpha_{ij}|&\le C+C_\epsilon s g^{1-\epsilon}e^{-sg}
+     \le C+C_\epsilon s^\epsilon\sup_{t\ge0}t^{1-\epsilon}e^{-t}.
+ \end{aligned}
+$$
+For the first bound use $(1+s)g e^{-sg}\le G+\sup_{t\ge0}te^{-t}$. These formulas include $s=0$ and $g=0$. In a nonzero summand $\overline{R^\alpha_{ki}}R^\alpha_{kj}$ one has $u_k\ge\max(u_i,u_j)$, hence $2u_k-u_i-u_j\ge |u_i-u_j|$. The product rule for the Gram sum now gives all three bounds.
+$$
+ \begin{aligned}
+ \|\partial_s A_s\|&\le 2\sum_\alpha\chi_\alpha
+      \|R^\alpha\|\|\partial_sR^\alpha\|\le C_s/(1+s),\\
+ \|\nabla A_s\|&\le\sum_\alpha|\nabla\chi_\alpha|\|R^\alpha\|^2+
+      2\sum_\alpha\chi_\alpha\|R^\alpha\|\|\nabla R^\alpha\|
+          \le C_\epsilon(1+s)^\epsilon,\\
+ |(A_s)_{ij}|&\le \sum_{\alpha,k}\chi_\alpha
+        |B^\alpha_{ki}B^\alpha_{kj}|e^{-s|u_i-u_j|}
+          \le C_A e^{-s|u_i-u_j|}.
  \end{aligned}                                                     \tag{E12}
 $$
-For the first two, differentiate the rescaled transitions, using $g e^{-s g}=O(1/(1+s))$ for bounded nonnegative $g$ and (E2) for the spatial derivative. At a zero of a gap the derivative of the gap is zero. Where an unscaled transition entry vanishes on a strict forbidden gap it vanishes locally, so no growing factor occurs. For the last estimate, a product in the Gram matrix can mix two columns only through a row of weight at least both of their weights. All frames used here are on compact subsets of their domains.
+Here $C_s$ denotes a fixed bound for $(1+s)\|\partial_s A_s\|$.
 
-Freeze $A_s$ at the center of the new disk. This changes the metric by relative $O(N^{1/12}R)$ by (E12), in the rescaled components. Group consecutive indices at the center across gaps satisfying $s g\le 10\log N$. Discard entries of the frozen $A_s$ between different groups at relative cost $O(N^{-10})$. Within a group the first and second derivatives of $s U_i'$ at the center differ by $O(N^{1/12})$. In fact for each intervening gap use (E2) with $\epsilon=1/24$ and $sg\le10\log N$. Thus after absorbing separate constant factors, the Taylor polynomials of degree two can use common linear and quadratic terms in each block, with additional relative error $O(N^{1/12}(R+R^2))$ on the disk. The same Taylor remainder bound as above suffices. Apply the diagonal proof in constant orthonormal coordinates of each frozen block. All errors after multiplication by $K$ fit in (E11). The use of the exact metric at the center in place of the block approximation costs $O(K N^{-10})$ by uniform positivity. This proves (E11) in the asserted coordinates.
+**Lemma (multi-frame evaluation in (E11)).** Center the rotated coordinate $z$ at $p$ in a shrunk chart. For all large $N$ the disk $|z|\le R=K^{-1/2}\log N$ lies inside the original chart with the compact bounds above. At $p$ join consecutive indices when $s(u_{i+1}-u_i)\le10\log N$. Write $J$ for a resulting block, $j$ for its first index, $A_J=(A_s(p))_{JJ}$ and $A_\oplus=\bigoplus_J A_J$. Set $\lambda_J=s\mathcal L u_j(p)$. Let $\operatorname{Re} h_J$ be the linear and pure quadratic terms of $s u_j$ at $p$, with $h_J$ holomorphic and $h_J(0)=0$. For $i\in J$ put
+$$
+ \widehat D_{ii}(z)=\exp[-s u_i(p)-\operatorname{Re}h_J(z)
+                                   -\lambda_J |z|^2/2],\qquad
+ \widehat H(z)=\widehat D(z)A_\oplus\widehat D(z).
+$$
+In the original component frame the following quadratic-form inequality holds on the entire disk, for all large $N$.
+$$
+ (1-e_N)\widehat H(z)\ \le\ D_s(z) A_s(z) D_s(z)\
+       \le (1+e_N)\widehat H(z),\qquad
+ e_N=C\big[N^{-10}+N^{1/12}(R+R^2)+N R^3\big].                    \tag{E11a}
+$$
+In pointwise orthonormal coordinates $A_s(p)^{1/2}D_s(p)F(p)$, including the reference scalar length, the evaluation density therefore satisfies (E11) with $\delta=1/12$. The constant is uniform for $0\le s\le N$ and all centers of the smaller charts.
 
-For clarity we now explain why this one-sided local bound suffices. Outside the cores the trace of the main part of (E11) is
+*Proof.* At the center, $\|A_s(p)-A_\oplus\|\le rC_A N^{-10}$ by (E12). On the disk $\|A_s(z)-A_s(p)\|\le C(1+s)^{1/12}R$. For an intervening gap inside a block, (E2) with $\epsilon=1/24$ gives at $p$
 $$
-             rK+s\mathcal L\sum_i U_i'=rK-srh .
+ s(|\nabla g|+|\nabla^2g|)\le C s^{1/24}(s g)^{23/24}
+                 \le C N^{1/24}(10\log N)^{23/24}\le C' N^{1/12}.
 $$
-Use (E1) and (E6) off the marks. The cores have area $O(N^{-1})$ and the extra Laplacians there have size $O(N)$. Thus the integrated trace of the upper bound exceeds $\int\operatorname{tr}\mathcal B\,d\nu$ by $O(N^{1-\delta})$. On any measurable choice of the stated charts, the difference between the upper bound and $\mathcal B$ is positive semidefinite. Its integrated trace norm has this same bound. Multiplying by any endomorphism of norm $O(\log N)$ thus costs just $o(N)$ in the trace integral.
+The rotated coordinates have uniformly bounded chart derivatives. Sum over at most $r-1$ gaps. The mixed quadratic term of $s u_j$ is $\lambda_J |z|^2/2$ since $\mathcal L=\Delta/2$ at the rotated origin. Taylor's formula with bounded third derivatives of $u_i$ gives
+$$
+ \left|s u_i(z)-s u_i(p)-\operatorname{Re}h_J(z)
+                         -\lambda_J |z|^2/2\right|
+       \le C\big[N^{1/12}(R+R^2)+N R^3\big].
+$$
+Thus $E=D_s(z)\widehat D(z)^{-1}$ has $\|E-I\|$ bounded by twice this error for large $N$. Since $A_\oplus\ge aI$, the relative error after conjugation by $\widehat D^{-1}$ is bounded by
+$$
+ \|A_\oplus^{-1/2}(E A_s(z)E-A_\oplus)A_\oplus^{-1/2}\|
+ \le a^{-1}\big(\|A_s(z)-A_\oplus\|+b[2\|E-I\|+\|E-I\|^2]\big).
+$$
+This proves (E11a) without an estimate on the condition number of $D_s(p)$.
+
+Absorb the spherical reference unit in $F$ as in the diagonal case. Then $Y_J(z)=e^{-h_J(z)}A_J^{1/2}D_s(p)_{JJ}F_J(z)$ is holomorphic. Integrate its squared norm on circles, using (E11a) and the reference density estimate above. With $\sigma_N=C(R^2+KR^4)$ this gives
+$$
+ \|f\|^2\ge(1-e_N)(1-\sigma_N)
+ \sum_J \frac{1-e^{-(K+\lambda_J)R^2}}{K+\lambda_J}|Y_J(0)|^2 .
+$$
+Here $|\lambda_J|\le C N$, so the Gaussian tail is at most $e^{-(\log N)^2/2}$. If $\|f\|^2\ge\langle M^{-1}\mathrm{ev}\,f,\mathrm{ev}\,f\rangle$, then $\|M^{-1/2}\mathrm{ev}\|\le1$ and $\mathrm{ev}\,\mathrm{ev}^*\le M$. This gives the upper bound $\bigoplus_J(K+\lambda_J)I_J$ on the evaluation density in the $Y(0)$ coordinates up to additive error $O(K[e_N+\sigma_N+e^{-(\log N)^2/2}])I$. The exact coordinates differ by $T=A_s(p)^{1/2}A_\oplus^{-1/2}$ with $\|T-I\|\le\|A_s(p)-A_\oplus\|/(2a)$. For positive matrices bounded below by $aI$ the square-root difference bound follows by solving $X^{1/2}Z+ZY^{1/2}=X-Y$ for $Z=X^{1/2}-Y^{1/2}$ via integration of $e^{-tX^{1/2}}(X-Y)e^{-tY^{1/2}}$ over $t\ge0$. Conjugation by $T$ costs $O(K N^{-10})I$. Finally $|\lambda_J-s\mathcal L u_i(p)|\le C N^{1/12}$ on $J$. In particular
+$$
+ K(e_N+\sigma_N)=O(N^{3/4}\log N+N^{1/3}\log^3 N+\log^4 N)=O(N^{11/12}).
+$$
+The tail and the center-coordinate errors also fit in (E11). This proves the lemma.
+
+**Integrated error.** Make a measurable choice of the charts in (E11) and let $M$ denote its main diagonal, with the individual entries $K+\mathcal L W_i$. Outside the cores $\operatorname{tr}M=rK-srh$ by (E1). In the core at $a$, $\mathcal L c'_{ai}=\mathcal L U_i'$ off the mark, and the trace gains $\theta\sum_i v_{ai}\mathcal L\ell_N$. The outward derivative of $\ell_N$ on $|\xi|=N^{-1/2}$ is $1/|\xi|$, so
+$$
+ \int_{\mathrm{core}}\mathcal L\ell_N\,d\nu
+  =\frac1{2\pi}\int_{\partial\mathrm{core}}\partial_n\ell_N\,|d\xi|=1,
+ \qquad \int\operatorname{tr}M\,d\nu=rK-(s-\theta)rh=\dim V_m .
+$$
+Take $b_N=C_B N^{11/12}$ large enough for (E11) on the finite cover. The matrix $P=M+b_N I-\mathcal B$ is positive and $\int\operatorname{tr}P\,d\nu=r b_N$. With $\|\cdot\|_1$ the trace norm, this gives
+$$
+ \int\|\mathcal B-M\|_1\,d\nu\le 2r b_N .                          \tag{E11b}
+$$
 
 ## 4. Variation and new rows
 
@@ -162,17 +231,70 @@ $$
 $$
 where $H^{-1}\dot H$ is represented in the current pointwise orthonormal coordinates, equivalently as $H^{-1/2}\dot H H^{-1/2}$ in square-root coordinates, and the dot denotes $\partial_\theta$. This is the derivative of half the log Gram determinant computed in a basis orthonormal at the current parameter. The reference scalar factor is fixed in this differentiation.
 
-The operator in (E13) has norm $O(\log N)$ by (E10), (E12) and uniform positivity in the rescaled coordinates. In a multi-frame chart its half trace on each of the frozen blocks in §3 equals
-$-\sum_{i\ {\rm in\ block}} U_i'+O(1/(1+s))+O(N^{-9})$.
-Indeed differentiating the two factors $D_s$ contributes the two copies of the diagonal sum by cyclic invariance on a block. Differentiating $A_s$ gives the first error. Off-block entries of $A_s$ are $O(N^{-10})$ at the point, so ignoring them in changing orthonormal coordinates and in taking the inverse costs the second error. We may use the common Laplacian on a block from (E11), with an $o(N)$ integrated error. The single-frame statement is exact.
+Write $S$ for the log-length derivative $\tfrac12H^{-1}\dot H$ in these orthonormal coordinates. In a marked chart $S_{ii}=-c'_{ai}-v_{ai}\ell_N$. In a multi-frame chart put $A=A_s(p)$ and $U=\operatorname{diag}(u_i(p))$, with $\|U\|\le M_u$. At this fixed point differentiating $D_s A_s D_s$ gives
+$$
+ S=\tfrac12 A^{-1/2}V A^{-1/2},\qquad
+ V=\partial_s A_s-UA-AU,\qquad
+ \|V\|\le C_s+2bM_u=:M_V .
+$$
+Thus on the full sphere $\|S\|\le C_H(1+\log N)$. Replacing $\mathcal B$ by $M$ in (E13) costs at most $2r b_N C_H(1+\log N)$ by (E11b).
 
-Replace $\mathcal B$ in (E13) by its main diagonal estimate using the integrated trace bound. In the core, replacing $c'_{ai}+v_{ai}\ell_N$ by $U_i'$ costs $O(K/N)$ after integration, since $\int_{\rm core}|\ell_N-\log|\xi||\,d\nu=O(1/N)$. The cutoff Laplacian itself contributes $O(\log N)$ there. Everywhere else the Laplacian contribution is $s\mathcal L U_i'$ in each component. We obtain the following upper bound on the change in log norm over the unit step on $V_m$:
+Let $P_J$ project onto the coordinate block $J$, of size $r_J$. Fix these blocks at the value of $s$ under consideration. Only the true metric is differentiated. We have
 $$
- -K\int\sum_i U_i'\,d\nu
- -m\int\sum_i U_i'\mathcal L U_i'\,d\nu
-              +O(K/(1+m))+o(N).                                    \tag{E14}
+ \|A^{-1/2}-A_\oplus^{-1/2}\|
+       \le (2a^{3/2})^{-1}\|A-A_\oplus\|
+       \le (2a^{3/2})^{-1}r C_A N^{-10}.
 $$
-Here and below the $o(N)$ per step is uniform. Replacing $s$ by $m$ in the second coefficient costs $O(1)$. The densities with primed weights are taken off the marks, and the regular parts have bounded Laplacians in regular charts.
+The first inequality follows by multiplying the square-root difference on the left and right by the inverse square roots. Replacing the two inverse square roots in $S$ costs at most $M_V\|A-A_\oplus\|/(2a^2)$ in operator norm. Taking the partial trace gives
+$$
+ \begin{aligned}
+ \operatorname{tr}(P_J S)
+ &=\tfrac12\operatorname{tr}\!\left[
+ A_J^{-1}\big((\partial_s A_s)_{JJ}-U_J A_J-A_J U_J\big)\right]+d_J\\
+ &=-\sum_{i\in J}u_i+
+      \tfrac12\operatorname{tr}\!\left[A_J^{-1}(\partial_s A_s)_{JJ}\right]+d_J,\\
+ \left|\operatorname{tr}(P_JS)+\sum_{i\in J}u_i\right|
+ &\le r_J\left[\frac{C_s}{2a(1+s)}+
+                       \frac{M_V r C_A}{2a^2}N^{-10}\right].
+ \end{aligned}                                                       \tag{E13a}
+$$
+Here $|d_J|\le r_J M_Vr C_A N^{-10}/(2a^2)$. The trace uses $(\partial_s A_s)_{JJ}$ even where the choice of blocks changes with $s$. To compute $\operatorname{tr}(MS)$ multiply (E13a) by $K+\lambda_J$ and sum. Replacing the individual $s\mathcal L u_i$ by $\lambda_J$ in the two traces costs in total at most $r C_\lambda N^{1/12}(M_V/(2a)+M_u)$, where $C_\lambda N^{1/12}$ bounds their difference. The remaining error on the multi-frame region is bounded by
+$$
+ r(K+C_L N)\left[\frac{C_s}{2a(1+s)}+
+                     \frac{M_Vr C_A}{2a^2}N^{-10}\right],
+$$
+where $C_L N$ bounds $|\lambda_J|$. Integration preserves the bound since the region has $\nu$-mass at most one. In a single frame away from the cores the trace is exactly $-\sum_i(K+s\mathcal L U_i')U_i'$.
+
+On the core $D_{a,N}=\{|\xi|\le N^{-1/2}\}$ put $c=c'_{ai}$, $v=v_{ai}$ and $u=c+v\log|\xi|$. Choose bounds $q_a\ge d\nu/dx\,dy$, $C_a^0\ge|c|$, $L_a\ge|\mathcal L c|$ in the marked chart. On the unit disk $\mathbb D$ in the rescaled variable set
+$$
+ J_0=\int_{\mathbb D}|\ell(z)-\log|z||\,dx\,dy,\quad
+ J_2=\frac1{2\pi}\int_{\mathbb D}|\Delta\ell(z)|\,dx\,dy,\quad
+ L_0=\sup_{\mathbb D}|\ell|.
+$$
+Changing variables $z=\sqrt N\,\xi$ gives $\int_{D_{a,N}}|\ell_N-\log|\xi||\,d\nu\le q_a J_0/N$ and $\int_{D_{a,N}}|\mathcal L\ell_N|\,d\nu=J_2$. In particular the cost of the core replacement, for each $a,i$, is bounded by
+$$
+ \begin{aligned}
+ &\left|\int_{D_{a,N}}\!\left[(K+s\mathcal L c+\theta v\mathcal L\ell_N)
+      (c+v\ell_N)-(K+s\mathcal L c)u\right]d\nu\right|\\
+ &\hspace{1em}\le (K+s L_a)v q_a J_0/N
+     +\theta v J_2\big[C_a^0+v(\tfrac12\log N+L_0)\big].
+ \end{aligned}                                                       \tag{E13b}
+$$
+The ordinary Laplacian of $u$ away from the mark equals that of $c$. Thus (E13b) can be summed against the uncut integrand on the sphere. Replacing $s=m+\theta$ by $m$ in its Laplacian term costs at most $|\int\sum_i U_i'\mathcal L U_i'\,d\nu|$, finite because the logarithms are integrable.
+
+Write $\|\cdot\|_{m,\theta}$ for the comparison norm on the fixed space $V_m$. Integrating in $\theta$ gives
+$$
+ \log\frac{\|W_m\|_{m,1}}{\|W_m\|_{m,0}}
+ =-K\int\sum_i U_i'\,d\nu-m\int\sum_i U_i'\mathcal L U_i'\,d\nu+\mathcal E_m .
+                                                                         \tag{E14}
+$$
+For a constant $C$ of the fixed trial system the bounds just obtained give, uniformly for $0\le m<N$,
+$$
+ |\mathcal E_m|\le C\left[
+ \frac K{1+m}+K N^{-9}+N^{11/12}(1+\log N)
+                 +N^{1/12}+K/N+1+\log N\right].
+$$
+We used $K+C_LN=O(K)$ and weakened $N^{-10}$ in (E13a) to $N^{-9}$. Each term except $K/(1+m)$ is $o(N)$ per step. The latter sums to $O(K(1+\log N))=o(N^2)$.
 
 Next restrict to $V_{m+1}$ at the cutoff metric $\theta=1$ by adding the next layer of $v_{ai}$ conditions in each component. The new rows are coefficients of the regular components used in (E10). Their dual norms are at most
 $$
@@ -180,7 +302,7 @@ $$
 $$
 To see this use the reference expression in the corresponding chart and integrate the one component on a disk of radius $K^{-2}$. Across this disk the smooth parts of the weighted log lengths vary by $O(1)$ and the cutoff adds $O(\log N)$. The Taylor coefficient estimate from integrating squared moduli costs only a fixed power of $K$ since the added orders are bounded. By the volume rule in §2 this bounds the increase by the sum of the indicated logs with multiplicities $v_{ai}$.
 
-Finally remove the cutoff on $V_{m+1}$. In the uncut metric on this space the pointwise evaluation bound is $O(K)$ by (E11) with index $m+1$ and $\theta=0$. In regular components the log of the relative metric for passing from the uncut to the cut norm is supported on the cores and bounded in norm by $C|\ell_N-\log|\xi||$. Apply the compression inequality of §2, taking the uncut metric as reference. The uncut log norm can exceed the cut log norm by at most $O(K/N)=o(N)$. The same argument works at the final index, where the $\theta=0$ estimate uses just $V_N$.
+Finally remove the cutoff on $V_{m+1}$. In the uncut metric on this space the pointwise evaluation bound is $O(K)$ by (E11) with index $m+1$ and $\theta=0$. In regular components the log of the relative metric for passing from the uncut to the cut norm is supported on the cores and bounded in norm by $C|\ell_N-\log|\xi||$. Apply the compression inequality of §2, taking the uncut metric as reference. Using $\mathcal B_{\rm uncut}\le 2K I$ for large $N$ and the integral in (E13b), the excess of the uncut log norm over the cut log norm is at most $2K\sum_{a,i}v_{ai}q_a J_0/N=o(N)$. The same argument works at the final index, where the $\theta=0$ estimate uses just $V_N$.
 
 At $m=N$ the extra ordinary conditions have total dual log cost $O(K+N+\log K)$, uniformly by the pointwise estimate, the bounded weights there and compactness. Combining all steps, including $\sum_{m<N}K/(1+m)=o(N^2)$, gives
 $$
@@ -225,4 +347,40 @@ $$
 $$
 Make no change at the other marks or to the ordinary conditions. Then (E3) still holds, uniformly for these perturbations with fixed implied constant.
 
-Indeed use two overlapping regions, with the overlap contained in the smaller collar. In the interior region precompose **all** the trial frames with $L_N$. Keep the exterior frames unchanged. Use the same weights. Each transition within a single region is unchanged. On overlaps between the two regions the unscaled transition differs from the old one by $O(e^{-\rho N})$, including its first spatial derivatives, by the fixed compact chart bounds. In the matrices $D_s B D_s^{-1}$ this error and its first spatial and $s$ derivatives are exponentially small uniformly for $0\le s\le N$, since the weight spread on the overlap is less than $\rho$ by a fixed amount. Subtracting $h\psi$ from all weights leaves the spread unchanged. Thus the estimates (E7), (E11) and (E12) remain valid with exponentially small additional errors, including in the block argument. In the local polynomial steps the matrices at the marks are fixed throughout the $m$ steps for this $N$. Their determinants and inverses at the centers are uniformly bounded, so (E8), the layer estimates and all other errors retain the stated bounds. The estimate at ordinary points only uses the size of their fixed evaluation rows. This proves the consequence directly, without requiring exact gap preservation across the altered overlap.
+Take an interior and an exterior region whose overlap is contained in the closed collar. Choose $\gamma>0$ so that $\max u_i-\min u_i\le\rho-\gamma$ there. On the interior precompose every trial frame with $L_N$, and use the original frames on the exterior. The weights stay fixed. Within either region the transition matrices are unchanged, so the flags agree exactly at every strict gap. On a cross-region overlap, a transition $B^\alpha=C_\alpha C^{-1}$ becomes $C_\alpha L_N^{\pm1} C^{-1}$. A formerly forbidden entry can therefore be nonzero there, bounded together with its first spatial derivatives by $C e^{-\rho N}$. All frame matrices and inverses on these compact overlaps have fixed bounds, and $L_N^{-1}=I+O(e^{-\rho N})$ for large $N$.
+
+In the corresponding rescaled transitions the difference has entries
+$\delta R_{ij}=e^{-s(u_i-u_j)}\delta B_{ij}$. Subtracting $h\psi$ leaves the spread unchanged. For $0\le s\le N$ the collar slack gives
+$$
+ \begin{aligned}
+ |\delta R_{ij}|+|\partial_s\delta R_{ij}|
+   &\le C(1+\rho)e^{-\rho N+s(\rho-\gamma)}\le C'e^{-\gamma N},\\
+ |\nabla\delta R_{ij}|
+   &\le C(1+s)e^{-\rho N+s(\rho-\gamma)}
+       \le C(1+N)e^{-\gamma N}.
+ \end{aligned}
+$$
+Put $\epsilon_N=(1+N)e^{-\gamma N}$. In the respective interior or exterior component coordinates the Gram sum and product rule of (E12) give
+$\|A_s^{(N)}-A_s\|+\|\partial_s(A_s^{(N)}-A_s)\|+
+\|\nabla(A_s^{(N)}-A_s)\|\le C\epsilon_N$. A spatial derivative on an unperturbed factor costs at most $C(1+s)^\epsilon$, and multiplies an undifferentiated $O(e^{-\gamma N})$ error. In particular the lower bound becomes at least $a/2$ for all large $N$.
+
+In the perturbed charts the volume proof uses the following estimates, with constants uniform in $L_N$ for a fixed perturbation bound.
+$$
+ \begin{aligned}
+ \tfrac12\log\det H_s^{(N)}
+   &=-s\sum_i u_i+\log|\det C|+\tfrac12\log\det A_s+O(\epsilon_N),
+                                                        &&\text{(E7)}\\
+ \mathcal B^{(N)}
+   &\le \operatorname{diag}(K+\mathcal L W_i)
+               +(C_B N^{11/12}+C K\epsilon_N)I,        &&\text{(E11)}\\
+ \|\partial_s A_s^{(N)}\|
+   &\le C_s/(1+s)+C\epsilon_N,\\
+ \|\nabla A_s^{(N)}\|
+   &\le C_\epsilon(1+s)^\epsilon+C\epsilon_N,\\
+ |(A_s^{(N)})_{ij}|
+   &\le C_A e^{-s|u_i-u_j|}+C\epsilon_N.               &&\text{(E12)}
+ \end{aligned}                                                       \tag{E16}
+$$
+In the first line $C$ is the unperturbed reference frame from the polynomial components. In the interior its determinant picks up $\det L_N=1+O(e^{-\rho N})$. The log determinant of $A_s$ changes by at most $(2r/a)\|A_s^{(N)}-A_s\|$, by integrating the derivative along the segment between the two matrices. Near a mark use its one prescribed frame. The second line is in the **perturbed** orthonormal coordinates. To obtain it, repeat (E11a) on that chart with the same weight blocks. The off-block and disk comparisons now have additional relative error $C\epsilon_N$, and Gaussian integration costs at most $CK\epsilon_N$ in the evaluation bound. This argument estimates evaluation on the actual perturbed space $V_m^{(N)}$.
+
+The dimension and the mass computation in (E11b) are unchanged. The error there increases by at most $2rCK\epsilon_N$. In (E13a) the derivative and the off-block entries each gain $O(\epsilon_N)$, giving $O(K\epsilon_N)$ after multiplication by $K+\lambda_J$. Altogether the additional absolute cost per step in (E14) is at most $CK(1+\log N)\epsilon_N$. Its sum over $N$ steps is $o(N^2)$. In (E8) the determinant error costs $O(k\epsilon_N)$, and the bounded mark matrices, their inverses and the fixed ordinary rows give the same layer and endpoint bounds. This proves the uniform form of (E3). For the two slopes, $\rho=40\cdot4.474$ and the spread on the unsmoothed curve is at most $40\cdot4.473344$. By continuity and uniform approximation, a smaller collar and sufficiently close smoothings retain at least half the difference, $\gamma=0.01312$ per $N$. Fix each smoothing while taking the limsup in $N$, then pass to the limiting trial energy as in [§§5–7 of the construction](surface.md).
