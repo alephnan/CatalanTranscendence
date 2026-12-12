@@ -1,0 +1,15 @@
+Trial vertices, cells, flags 6009 5888 15
+Energy times 1e8, rounded up 1302362283
+Terminal terms times 1e8, rounded up -1522695097
+Total times 1e8, rounded up -220332814
+Flag pairs checked by realification 225
+Pole area, saving, dyadic coefficient 24733/4 395/24 14009/8
+Upper charge, decay, volume margin used 17713389655781539/2400000000000 18529753/2500 313/10
+N, pairs, budget, rank slack and log grid slack (rounded)
+32768 512 14.37083 78.743 107.519
+65536 1024 14.37083 181.486 241.973
+131072 2048 14.37083 386.972 512.960
+n, r, m, primitive scale, nonzero coordinates
+4 0 1 1/7838208000000 69
+5 -2 1 1/18435465216000000000 251
+6 4/3 2 1/242817199452979200000000000 923
