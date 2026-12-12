@@ -34,8 +34,8 @@
     "depends_on": [
       {
         "id": "DET-20261212.orbit-controls",
-        "revision": "ccb6d1135c29b7563854e1996a3b70d87b90a659",
-        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-differential-orbit/replay.py",
+        "revision": "23df269a1be56f195757e1e5dcf32072e143be83",
+        "path": "docs/knowledge/inputs/DET-proposal-alephnan-20261212-differential-orbit/replay.py",
         "use": "The three seed irreducibility checks in prime.md use the exact determinant reductions and Frobenius tests in the replay."
       }
     ],
@@ -84,8 +84,8 @@
     "depends_on": [
       {
         "id": "DET-20261212.orbit-controls",
-        "revision": "ccb6d1135c29b7563854e1996a3b70d87b90a659",
-        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-differential-orbit/surface.py",
+        "revision": "23df269a1be56f195757e1e5dcf32072e143be83",
+        "path": "docs/knowledge/inputs/DET-proposal-alephnan-20261212-differential-orbit/surface.py",
         "use": "The rational trial energy and label bounds certified by the surface checker supply the uniform constants in analytic.md."
       }
     ],
@@ -126,14 +126,14 @@
     "depends_on": [
       {
         "id": "DET-20261212.row-volume",
-        "revision": "89d51dd3a9981489aeabaec146bc27a35616926a",
-        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-differential-orbit/proof.md",
+        "revision": "23df269a1be56f195757e1e5dcf32072e143be83",
+        "path": "docs/knowledge/inputs/DET-proposal-alephnan-20261212-differential-orbit/proof.md",
         "use": "The uniform bound with o(N) row deletions and the primitive weighted volume in section 3 give the short pairs used in the orbit selection."
       },
       {
         "id": "DET-20261212.differential-rank",
-        "revision": "89d51dd3a9981489aeabaec146bc27a35616926a",
-        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-differential-orbit/rank.md",
+        "revision": "23df269a1be56f195757e1e5dcf32072e143be83",
+        "path": "docs/knowledge/inputs/DET-proposal-alephnan-20261212-differential-orbit/rank.md",
         "use": "The prime-index rank theorem and the three tests in (R7) supply independence on the full opposite spaces in sections 4–5 of proof.md."
       }
     ],
