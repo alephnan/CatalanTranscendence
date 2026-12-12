@@ -138,10 +138,10 @@ $$
 Both statements admit the prefix gain of (9).
 
 The first test is effective on a supplied pair. For $m\ge1$ let $\theta_m$ retain the terms with $k<m$ in the defining series for $\theta$. Their valuations $2k-1-s_2(k)$ are strictly increasing since successive differences equal $1+\nu(k+1)$. Hence
-$
+$$
  \nu(F(\theta)-F(\theta_m))
  \ge 2m-1-s_2(m)+\min(-1,\nu r)
-$
+$$
 by factorization. A smaller $\nu F(\theta_m)$ certifies $\nu F(\theta)$ exactly. If this valuation plus $\nu Q_J$ is below $2S_0-c-8K$, then $T_J\ne0$ when $S_J=0$. For example the additional real condition $\operatorname{den}(\sigma)\|J\|_2 e^{-2\delta N}<1$ would already contradict $F(G)=0$.
 
 For a further size restriction, assume $F$ irreducible over $\mathbb Q$ with $F(G)=F(\theta)=0$. Write $G'=r-G$ and $\alpha=r-\theta$. At each coordinate with $(u_j,v_j)\ne(0,0)$ the rational
@@ -159,19 +159,19 @@ This estimate leaves ample room at current real height bounds.
 ## 4. Distinction from a quadratic model
 
 The row bound in (3) rules out the following entire upper block of the [Pell comparison](scope.md), even with arbitrary choices of the remaining rows. Let $H_*$ be the $n$ by $n$ matrix with entries $N/(i-j)$ if $i-j$ is odd and zero otherwise. Let $a,b,c,d$ be integers satisfying, for a real $\alpha$ and a positive scale $U$,
-$
+$$
   ad-bc\ne0,\qquad
   |a|+|b|\le N^{O(1)}U,\qquad
   |c-\alpha a|+|d-\alpha b|\le N^{O(1)}/U .
-$
+$$
 Suppose the rational row space contains the row indexed by $i=53N-1$ of
-$
+$$
               [\,cH_*+dI_n\quad -(aH_*+bI_n)\,] .
-$
+$$
 Multiply that row by a common odd denominator to obtain an integral row. In the second half, slots $i$ and $i-1$ have valuations $\nu b$ and $\nu(aN)$. But
-$
+$$
           1\le |ad-bc|=|a(d-\alpha b)-b(c-\alpha a)|\le N^{O(1)},
-$
+$$
 so $\min(\nu a,\nu b)\le\nu(ad-bc)=O(\log(N+2))$. At least one of the two slot valuations is therefore $O(\log(N+2))$. This contradicts (3), which would require both to be at least $85N/4-O(\log(N+2))$. The distinction is invariant under any rational change of row basis in these column coordinates. It is independent of the target $\alpha$ and of the separate reciprocal sign test.
 
 ## 5. Finite checks

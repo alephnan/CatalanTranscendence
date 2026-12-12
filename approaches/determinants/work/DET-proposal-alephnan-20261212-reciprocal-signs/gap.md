@@ -69,9 +69,9 @@ We have $S_*-T_*=2I-76N$, $C-I=S_*-d_0$ and $I-A_0=T_*$.
 This proves (G2) and (G3), uniformly in the common prefix.
 
 **Explicit version.** At every $N\ge16$ one can take the two losses in (G2) to be $4K$ each, where
-$
+$$
        B_0=\lceil\log_2(2H+2)\rceil,\qquad K=2B_0+10 .                 \tag{G5}
-$
+$$
 Indeed the binary digit bound $s_2(j)\le\log_2(j+1)$ gives
 $\nu S(i,j)\ge i+1-2B_0$ for $i,j<H$. For a summand with index $a$ use $H+a+2\le(2H+2)2^{a/2}$, by induction on $a$, for both logarithmic losses. The factor $\omega$ is integral since the terms $m_{2k}/(2k+2)$ have valuation $2k-s_2(k)-\nu(k+1)\ge0$. Thus $\nu V_k\ge-1-2B_0$ by the harmonic formula. Both instances of (G1) admit $c=160$, so a primitive polynomial cannot have both minima at least $B_0+7$. For $N\ge16$ one has $B_0\le N$ and $K\le3N$. The two gap lengths exceed two, and the second terms in the two applications above have valuations at least $2i-6N-1-2B_0$ and $70N-1-2B_0$, respectively. These exceed $S_*+2K$ and $T_*+2K$ on the respective ranges. The two tails have valuations at least $S_*-K-3$ and $T_*-K-2-2B_0$. With these explicit bounds the contradiction in each case holds as soon as the minimum deficit is below $-4K$.
 
