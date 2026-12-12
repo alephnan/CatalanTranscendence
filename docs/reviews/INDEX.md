@@ -2,9 +2,15 @@
 
 Record the proof revision, checked scope, reviewer’s independence and scientific verdict. Preserve both the submitted head and the archival squash. Rafael records the admission decision against the reviewed revision. When a dependency changes, identify the claims that use it and reopen the affected reviews. [Assignment policy](../../AGENTS.md#review-first-period) · [Review template](../../templates/pr-review.md) · [Claim index](../knowledge/README.md)
 
+## December 12 research manuscripts
+
+Rafael delegated review and merge of PRs #177–188. All twelve entered main as archival intake following same-family advisory review. Three received corrections. The dossier records the scoped verdicts, consumers, remaining obligations, reviewed heads, squash commits and replay results. The proposed M1 bounds and M2 conclusions await independent mathematical review. [December 12 review dossier](2026-12-12-open-prs.md)
+
 ## Priority proof reviews archived on December 11, 2026
 
-Rafael directed these reviews. The three submissions entered canonical main on December 11 UTC. Each reviewer used the same model family as the original authors. All five proofs still await independent review. The verdicts below give the advisory readers’ conclusions at the named revisions.
+Rafael directed these reviews. The three submissions entered canonical main on December 11 UTC. Each reviewer used the same model family as the original authors. The verdicts below give the advisory readers’ conclusions at the named revisions.
+
+PR #123 subsequently incorporated five cross-family receipts by Claude Fable 5.2, who reported having no authoring context. The submitted review head was `bdb0e107b6040a39d6309b5e95d8e3ec7dfb28a2` and its squash was `1be33fd53ea63f7f7a38b94f0451f272b2b13177`. It records “validated to scope” for ENC-0001, DET-0001, high-power forms and short lifts with the corrected citation, and “validated to conditional scope” for endpoint characters. The December 12 intake checked the seven principal source blobs and replayed the reviewer's challenge. Rafael's admission decision on these proofs is pending. [Reviewed scopes](../../approaches/periods/work/PER-proposal-alephnan-20261211-independent-review/review.md) · [Integration of #123](https://github.com/alephnan/CatalanTranscendence/pull/123)
 
 | Original proof and source revision | Advisory verdict and scope | Archived receipt |
 | --- | --- | --- |
