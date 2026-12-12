@@ -1,0 +1,162 @@
+[
+  {
+    "id": "DET-20261212.differential-rank",
+    "family": "Polynomial differential operators on the prime-index Catalan graph",
+    "target": "M3",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "Use the split design (58,9,3,5,3)N and R=-(p^2 B)^(-1)A. There is a prime set of relative natural density at least 53^(-3) such that at N=p in the set, over every number field of degree at most 52 and for either orientation in (R1), every nonzero operator tuple through weight d>=1 and graph power 1<=h0<=52 has nullity at most 5 h0 m + 30m + 30d on any subspace of free coordinates on which R0 is injective. Here m=400d<p. For h0=2 the three tests (R7) per operator can be selected jointly independent as in Section 5 of rank.md.",
+    "delta": "#149 gives prime-index independence for shifts. Weighted differentiation now acts in both orientations after at most 5m extra equations per side. A common formal differential multiple handles all residual eigenvalues and two separately saturated projections cover positive valuations.",
+    "decision": "Apply simultaneous rank bounds to differential relations with coefficients of unrestricted height, including the two full opposite spaces in the short-vector construction.",
+    "next": "Decide how much rank survives when the tests are restricted to short vectors in the opposite lattice.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-differential-orbit/proof.md",
+        "locator": "Section 2, design (4)-(5)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-differential-orbit/operators.md",
+        "locator": "Boundary lemma (O2), adjoints (O3)-(O5), actions and truncation"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-differential-orbit/rank.md",
+        "locator": "Rank theorem (R1), the valuation cases (R5)-(R6), triple selection (R7)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-differential-orbit/prime.md",
+        "locator": "Simultaneous splitting and image saturation (S3)-(S5)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-differential-orbit/arithmetic.md",
+        "locator": "Rational arrays and digit reductions (P1)-(P6), Section 6 heights"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "DET-20261212.row-volume",
+    "family": "Weighted volumes on restricted split Catalan rows",
+    "target": "M3",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "For the design (58,9,3,5,3)N in (4)-(5) and any k=o(N), all (n-k)-minors of [B+GA A] with a slope columns have log modulus at most -2.203328 n^2+7.2 n a+o(n^2), uniformly in independent row and column labels. At full row rank, imposing any k independent integral equations of height exp(O(N)) on the split row parameters gives a saturated row lattice with weighted volume at most exp(-31.3 N^2) under Q_* of Section 3 for sufficiently large N.",
+    "delta": "#151 gives a bound for full row sets. Two types of evaluation in (M8) allow independent deleted rows, including collisions across types. The primitive cost covers the smaller size and integer restriction matrices at once.",
+    "decision": "Impose finitely many or sublinearly many low-height equations on the polynomial row parameters before selecting short pairs.",
+    "next": "Determine which larger restrictions or bilinear conditions can be imposed while retaining positive normalized volume gain.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-differential-orbit/proof.md",
+        "locator": "Sections 1-3, primitive cost and weighted lattice volume under row constraints"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-differential-orbit/analytic.md",
+        "locator": "Sections 1-7, mixed minors (M1) and transfer (M8)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-differential-orbit/arithmetic.md",
+        "locator": "Sections 1-6, primitive cost (P) including k=o(N)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-differential-orbit/energy.md",
+        "locator": "Sections 1-5, energy inequality (E3)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-differential-orbit/surface.md",
+        "locator": "Sections 1-7, trial and ordinary evaluation bounds (S5)-(S7)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-differential-orbit/surface.py",
+        "locator": "upper and check for the rational trial"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-differential-orbit/trial.txt",
+        "locator": "6009 weighted vertices in traversal order"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "DET-20261212.short-orbits",
+    "family": "Two short differential orbits for a rational Catalan trace",
+    "target": "M3",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "For G=L(2,chi_-4), every fixed rational r and every sufficiently large N in the prime set of the rank theorem, one integral kernel pair and one integral row pair generate orbits of sizes nu_(2d) and nu_d respectively with d=floor sqrt(N/50), nu_j=floor((j+2)^2/4). The pairs obey the size bounds and three jointly independent tests per operator on each full opposite space in (2). The trace constraint (3) holds through weight 2d and hence on the weight-d rectangle, yielding integer p,q with |p-(G^2-rG)q| <= exp(-N/8). The products may vanish.",
+    "delta": "The short sets of #151 were selected separately. One generator per side now suffices, with all orders bounded by d and independent triple tests on the full opposite space. The trace equations are imposed once through weight 2d.",
+    "decision": "Study the possible common zeros on short orbits of all the additional tests b' dot O v + sigma a dot O u for a proposed quadratic norm sigma.",
+    "next": "For every candidate trace and norm, force a nonzero additional test on a short pair satisfying the trace equations at unbounded indices.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-differential-orbit/proof.md",
+        "locator": "Theorem and rate check, Sections 3-6 on the two selections and products"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-differential-orbit/rank.md",
+        "locator": "Sections 4-5, triple rank and bounded integer grid"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-differential-orbit/operators.md",
+        "locator": "Boundary lemma and adjoints inside the two spaces"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-differential-orbit/scope.md",
+        "locator": "Predecessors, source versions, replay scope and review status"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-differential-orbit/README.md",
+        "locator": "Statement, limits and replay commands"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "DET-20261212.orbit-controls",
+    "family": "Finite checks for differential orbits and both kinds of border",
+    "target": "M3",
+    "rung": "none",
+    "evidence": "finite certificate",
+    "statement": "At N=1 and m=1,2,4 over F_1000003 both restricted spaces have dimensions 53,48,38 respectively and all 2,4,9 corresponding monomial actions satisfy (O2). The replay tests 15 modular bordered identities (M8), the three degree-53 seed witnesses, 223626 digit triples and the trial energy below -2.203328. The leading normalized rank and volume inequalities hold with eta=31.3 and rho=418.",
+    "delta": "The shift and dual replays are adapted to the derivative, transpose boundary terms, mixed evaluation types and their rate costs.",
+    "decision": "Check boundary conventions, local determinant factors, the finite spectral inputs and the trial bound for the rank and product theorems.",
+    "next": "These finite checks do not establish asymptotic rank or nonvanishing. Review the proofs separately.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-differential-orbit/operator_check.py",
+        "locator": "check at N=1 and cutoffs 1,2,4"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-differential-orbit/operator_output.txt",
+        "locator": "Dimensions and operator counts at all tested cutoffs"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-differential-orbit/matrix_check.py",
+        "locator": "check, including repeated points between types"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-differential-orbit/matrix_output.txt",
+        "locator": "All 15 squared determinant comparisons"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-differential-orbit/replay.py",
+        "locator": "checks, check_digits, seeds and irreducible"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-differential-orbit/output.txt",
+        "locator": "Rate controls at three sizes and ascending witness residues"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-differential-orbit/surface.py",
+        "locator": "check, rational trial objective"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-differential-orbit/scope.md",
+        "locator": "Finite control coverage"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  }
+]
