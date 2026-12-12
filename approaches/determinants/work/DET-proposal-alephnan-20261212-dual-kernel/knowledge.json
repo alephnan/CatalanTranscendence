@@ -90,7 +90,14 @@
         "locator": "Scope, replay commands and open nonvanishing test"
       }
     ],
-    "depends_on": [],
+    "depends_on": [
+      {
+        "id": "DET-20261212.mixed-borders",
+        "revision": "2445262d01afcbf48886632561276d0bb278506f",
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-dual-kernel/proof.md",
+        "use": "The mixed-minor bound and the paired primitive volumes (7) are used in section 3 to obtain the short vectors. The pairing on the selected subspaces may still vanish."
+      }
+    ],
     "supersedes": []
   }
 ]
