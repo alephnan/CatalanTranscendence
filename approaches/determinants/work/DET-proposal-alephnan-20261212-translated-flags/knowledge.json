@@ -1,0 +1,79 @@
+[
+  {
+    "id": "DET-20261212.shifted-polynomial-flags",
+    "family": "Two local continuations in symmetric powers of the Catalan mixed moments",
+    "target": "M5",
+    "rung": "none",
+    "depends_on": [],
+    "supersedes": [],
+    "evidence": "proved here",
+    "statement": "For every system of complete complex polynomial flags satisfying (2), the two-shift sum of squared displacements plus the first loss of opposition in (4), divided by 2 binom(m+4,5), has liminf at least 8/18117. For transverse choices the shift terms alone give 4/6039. Exact alignment at one shift with transversality gives full reversal at any other shift. The shifts may change with m and must be distinct.",
+    "delta": "Exact preservation of a shear by horizontal maps leaves approximate flag choices open. A truncated polynomial translation matrix with local exponents 1,3,...,2h-1 gives a uniform dimension deficit even for unrelated bases at the two ends.",
+    "decision": "Require a nonzero limiting error allowance or a different pair of inclusions for an approximate conjugate-shift construction.",
+    "next": "Estimate optimal displacement constants or handle different weight lists on the associated binary spaces.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-translated-flags/proof.md",
+        "locator": "Sections 2-6, assumptions (2), block bound (5), normalization (7)-(8) and exact alignment"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-translated-flags/matrix.md",
+        "locator": "Translation matrix (9), local exponents and full kernel"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-translated-flags/replay.py",
+        "locator": "Exact rank, counting and normalization checks"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-translated-flags/flags.py",
+        "locator": "Polynomial flag controls, relative permutations and the reversal test"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-translated-flags/output.txt",
+        "locator": "Control sizes and check counts"
+      }
+    ]
+  },
+  {
+    "id": "DET-20261212.translated-flags",
+    "family": "Two local continuations in symmetric powers of the Catalan mixed moments",
+    "target": "M5",
+    "rung": "none",
+    "depends_on": [
+      {
+        "id": "DET-20261212.shifted-polynomial-flags",
+        "revision": "012350bab21b13717b86481989ee5a0f6fe0f7df",
+        "path": "docs/knowledge/inputs/DET-proposal-alephnan-20261212-translated-flags/proof.md",
+        "use": "The displacement and opposition inequalities in (4) and the exact reversal statement apply to the normalized polynomial flags in section 2 of moments.md."
+      }
+    ],
+    "supersedes": [],
+    "evidence": "obstructed",
+    "statement": "For the four-component system for G=L(2,chi_-4), two flags on a growing symmetric power satisfying the continuation and projected weight hypotheses in moments.md section 2 cannot preserve the two additive endpoint distances and the first opposite polynomial position to o(binom(m+4,5)) in squared units under distinct shears. In the stated algebraic-flag model two such shears would occur at embeddings moving G if G were algebraic irrational.",
+    "delta": "The prior scalar grid estimate tests Taylor rows, and exact centralizer restrictions apply to certain horizontal identifications. This covers uncontrolled choices of the two bases subject to the two local actions and the specified graded weight types.",
+    "decision": "Stop trying to preserve all these distances to lower order merely by enlarging the translation grid inside the indicated symmetric powers.",
+    "next": "A different design needs quantitative estimates of the interpolated energy, primitive arithmetic and rank. This result does not exclude success with nonzero changes in endpoint distances.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-translated-flags/moments.md",
+        "locator": "Sections 1-3, local actions (10), scalar input (11), projected conditions (12), distance comparison (13) and embedding scope"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-translated-flags/proof.md",
+        "locator": "Section 1 and the block theorem in sections 2-6"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-translated-flags/matrix.md",
+        "locator": "Formal matrix proof including the sharper kernel bound"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-translated-flags/scope.md",
+        "locator": "Predecessors, assumptions and self-check status"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-translated-flags/README.md",
+        "locator": "Decision and limitations"
+      }
+    ]
+  }
+]
