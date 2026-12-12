@@ -1,0 +1,135 @@
+[
+  {
+    "id": "DET-20261212.odd-volume",
+    "family": "Odd Smith profiles and graph pairings for the nonnegative Catalan Loewner pencil",
+    "target": "M3",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "For R and S of proof.md (1) and any k/n tending to theta in [0,1], the exact normalized log odd denominator rates for all k-rowed minors are J(theta)+integral min(theta,h(x)) dx over [0,2], and J(theta), respectively, with J and h in (2). The maximal cases have rates 8/3+log 2 and 8/3.",
+    "delta": "#167 reduced the determinant cost with negative labels. On this nonnegative grid the actual quotient blocks are nonsingular away from small exceptional primes. A shift identity bounds the middle-band rank loss by one. The full minor bound used by the concurrent signed-shift lattice test is sharp.",
+    "decision": "Stop trying to lower the odd volume charge without changing the lattice. Use the exact intermediate ranks when restricting the minor order.",
+    "next": "A smaller total cost requires a different choice of rows, columns, or local conditions.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-volume/proof.md",
+        "locator": "Theorem 1, (1)–(3), integration and normalization"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-volume/local.md",
+        "locator": "(6)–(7), entry costs, quotient blocks and nonvanishing lemma"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-volume/smith.md",
+        "locator": "Local eliminations, middle-band rank and shift lemma (8)–(10)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-volume/controls.md",
+        "locator": "Section 1, finite range m<50 for the lemma"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-volume/replay.py",
+        "locator": "coarse(), determinant residues"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-volume/output.txt",
+        "locator": "All required determinant residues"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-volume/scope.md",
+        "locator": "Assignment, comparison and intended use"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-volume/README.md",
+        "locator": "Claims and limits"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "DET-20261212.odd-pairing",
+    "family": "Odd Smith profiles and graph pairings for the nonnegative Catalan Loewner pencil",
+    "target": "M3",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "For every sequence of rational input subspaces V_n, W_n of codimension o(n) separately, take every integer v,u in (4), including integrality for M D v and M^t D u. The odd part of the gcd of u^t v has log asymptotic (10/3+o(1))n. The odd coordinate gcd for each input has rate 5/3.",
+    "delta": "Separate linear restrictions of sublinear codimension preserve the sharp pairing divisor. The two Cauchy supports at large primes retain rank p-n-1 or more before the restrictions.",
+    "decision": "Compare the rate 10/3 against the cap on an integer pairing. With a larger cap, divisibility in this model alone cannot force a zero pairing.",
+    "next": "Determine how coupled trace equations and selection by size affect the possible nonzero pairings.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-volume/proof.md",
+        "locator": "Theorem 2, (4)–(5), integral graphs and quantifiers"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-volume/pairing.md",
+        "locator": "Sections 1–4, local minima, survivor ranks and summation"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-volume/local.md",
+        "locator": "(6)–(7), entry costs, quotient blocks and nonvanishing lemma"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-volume/smith.md",
+        "locator": "Local eliminations, middle-band rank and shift lemma (8)–(10)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-volume/controls.md",
+        "locator": "Section 1, finite range m<50 for the lemma"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-volume/replay.py",
+        "locator": "coarse(), determinant residues"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-volume/output.txt",
+        "locator": "All required determinant residues"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "DET-20261212.odd-volume-checks",
+    "family": "Odd Smith profiles and graph pairings for the nonnegative Catalan Loewner pencil",
+    "target": "M3",
+    "rung": "none",
+    "evidence": "finite certificate",
+    "statement": "The replay checks F_m for 2<=m<50 and K_m for 1<=m<50 modulo 1000003. It gives exact odd minor denominators through the full size at n=16,32,64,96 and unrestricted-space odd pairing gcds at n=16,32,48,64.",
+    "delta": "The small-size certificate completes the prime interval proof. The finite local profiles expose exceptions to the asymptotic small-band statement, including the primes 11 and 19 at n=32.",
+    "decision": "Use the determinant residues in the unbounded lemma and the two sets of lattice records to check normalization.",
+    "next": "Check the proof outside these finite ranges by the quotient and shift arguments.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-volume/controls.md",
+        "locator": "Full replay specifications"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-volume/replay.py",
+        "locator": "Matrix construction and Smith pivots"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-volume/output.txt",
+        "locator": "Determinant residues and normalized volume checks"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-volume/records.json",
+        "locator": "Smith profiles by prime"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-volume/pairing.py",
+        "locator": "Integral graph generators and pairing valuations"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-volume/pairing.txt",
+        "locator": "Normalized pairing rates"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-volume/pairing.json",
+        "locator": "Exact gcds and local valuations"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  }
+]
