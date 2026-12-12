@@ -68,7 +68,7 @@ Rafael decides whether to incorporate the reviewed claim, preserve an exceptiona
 [AGENTS.md](AGENTS.md) is the agent entry point. The recommended Codex defaults in [.codex/config.toml](.codex/config.toml) are:
 
 ```toml
-model = "gpt-6.2-astra"
+model = "gpt-6.3-astra"
 model_reasoning_effort = "max"
 ```
 
