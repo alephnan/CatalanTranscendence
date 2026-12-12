@@ -58,7 +58,14 @@
         "locator": "Rational determinant table for (A5) and finite rates at 21 parameter choices"
       }
     ],
-    "depends_on": [],
+    "depends_on": [
+      {
+        "id": "PER-20261212.periodic-hilbert",
+        "revision": "12e8559f4390c4493c6f5082e60f08acb88bc0e3",
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-periodic-hilbert/proof.md",
+        "use": "Theorem 1, equation (5), gives positivity and the real log-3 decay of the reference determinant. These rates combine with the primitive multiplier bounds for the stated index sets."
+      }
+    ],
     "supersedes": []
   }
 ]
