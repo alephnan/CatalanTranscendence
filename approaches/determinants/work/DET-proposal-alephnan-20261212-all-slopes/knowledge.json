@@ -1,0 +1,269 @@
+[
+  {
+    "id": "DET-20261212.polar-rank",
+    "family": "Rank of the moment and contact pencil with a pole at minus one",
+    "target": "M2",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "For the integer ranges of rank.md Section 1 and all complex x and nonzero complex kappa, (R1) has corank at most six. A nonzero minor can be chosen by deleting e <= 6 first-component rows and e moment columns, with degree at most min(n-r,n-g-k-e) in x.",
+    "delta": "DET-20261212.double-corank in #144 uses polynomial rows. The new rows have an allowed pole of order ell, and the degree bound also removes the first r moment slopes using retained contacts.",
+    "decision": "Use the same nonvanishing and degree guarantees in the analytic and p-adic estimates with no generic slope hypothesis.",
+    "next": "Review the rational change of coordinates at the pole, the projected case c+lambda=0, and the final excess of one in the five-row determinant.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-all-slopes/rank.md",
+        "locator": "Sections 1–6, nonvanishing with at most six deletions and degree bound"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "DET-20261212.slope-controls",
+    "family": "Arithmetic and analytic certificates for the five-component trial",
+    "target": "M2",
+    "rung": "none",
+    "evidence": "finite certificate",
+    "statement": "For the design (63,9,2,7,2,7,-4,8) before dilation, the 23552-cell upper bounds after the trace and basis terms are below -2.17360120 and -2.17577333 without and with (S3a). All tested ranks hold at every real nonzero parameter. The 30- and 32-piece clearing expressions are below 2.17323776 and 2.16742762. Three primitive records at kappa=11/13 and 38 nonzero modular determinant comparisons have the stated transcripts. On the same three sizes, all 30 affine line comparisons for the normalized minors, including kappa=0, have degree n-r and agree up to sign modulo the test primes.",
+    "delta": "The five-component trial of #144 certifies specific slopes. This replay uses degree-ten minor identities in the parameter and a fourth nonzero set of jet orders.",
+    "decision": "Recheck each strict inequality without reproducing the search and test the new basis changes, signs, pole arithmetic and three primitive polynomials.",
+    "next": "Verify the interpretation of the trial weights and the limit argument for the arithmetic expressions beyond finite comparisons.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-all-slopes/surface.md",
+        "locator": "Sections 1–7, S3, S3a and terminal flags valid at every nonzero real parameter"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-all-slopes/surface.py",
+        "locator": "rank, relative, upper and the exact Gaussian-integer minor test"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-all-slopes/trial.txt",
+        "locator": "All vertex codes and integer differences in order of first use"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-all-slopes/raw.py",
+        "locator": "integral, finite and check, independent raw ceiling counts"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-all-slopes/arithmetic.py",
+        "locator": "envelope, finite_profile and check, 32 affine pieces"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-all-slopes/replay.py",
+        "locator": "check, rate certificate in both normalizations"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-all-slopes/output.txt",
+        "locator": "All exact rate bounds"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-all-slopes/finite.md",
+        "locator": "Primitive reconstruction, intervals and the first two prime powers"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-all-slopes/finite.py",
+        "locator": "record and diagnostic, primitive records and direct checks"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-all-slopes/finite.txt",
+        "locator": "All digests, sizes and Smith counts"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-all-slopes/controls.md",
+        "locator": "Checking the Taylor determinant and its four marked frames"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-all-slopes/matrix_check.py",
+        "locator": "check, 38 direct comparisons"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-all-slopes/matrix.txt",
+        "locator": "All deformed and bordered comparisons"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-all-slopes/digits.md",
+        "locator": "Section 5, prime controls"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-all-slopes/digits_check.py",
+        "locator": "Dyadic and odd-prime reductions including polar cells"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-all-slopes/digits.txt",
+        "locator": "All finite cell counts"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-all-slopes/uniform.md",
+        "locator": "Section 7, affine restrictions through zero"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-all-slopes/uniform_check.py",
+        "locator": "check, normalized arrays and comparison over two finite fields"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-all-slopes/uniform.txt",
+        "locator": "Thirty pairs of endpoint coefficients, with signs"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "DET-20261212.slope-measure",
+    "family": "Irrationality exponents at fixed nonzero rational slopes",
+    "target": "M2",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "Let G=L(2,chi_-4). For every fixed nonzero rational c and every real mu>1221392000/2503713, for all sufficiently large positive integers b and all integers a, |G-c*pi^2-a/b| > b^(-mu). The threshold can depend on c,mu.",
+    "delta": "DET-20261212.twelfths in #144 handles c=+/-1/12. Pole order 8N, new vanishing at the other endpoint and a common line of local solutions suffice for all fixed nonzero rational c.",
+    "decision": "Use one bound below 487.833 throughout the nonzero rational slopes, independently of the zero-slope theorem for G.",
+    "next": "Challenge the arithmetic cost including the extra line and the uniform determinant bound including the local shear.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-all-slopes/proof.md",
+        "locator": "Sections 1–4, design, criterion and rational contradiction"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-all-slopes/rank.md",
+        "locator": "Sections 1–6, nonvanishing with at most six deletions and degree bound"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-all-slopes/digits.md",
+        "locator": "Sections 1–4, identities (3), (5), (10)–(12), and polar terms"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-all-slopes/matrix.md",
+        "locator": "Sections 1–6, (M1)–(M8) including finite-part elimination"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-all-slopes/energy.md",
+        "locator": "Sections 1–6, (E1)–(E16), scalar trace and perturbation"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-all-slopes/surface.md",
+        "locator": "Sections 1–7, S3, S3a and terminal flags valid at every nonzero real parameter"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-all-slopes/raw.md",
+        "locator": "Sections 1–3, (U1)–(U3), unfiltered count and prime integral"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-all-slopes/arithmetic.md",
+        "locator": "Sections 1–4, (A1)–(A5), filters, common line and multiplier"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-all-slopes/scope.md",
+        "locator": "Attribution, checked inputs and review limits"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "DET-20261212.all-slopes",
+    "family": "Linear independence of one, pi squared and Catalan’s constant",
+    "target": "M2",
+    "rung": "M2",
+    "evidence": "proved here",
+    "statement": "For G=L(2,chi_-4), the real numbers 1, pi^2 and G are linearly independent over Q. The new argument proves G-c*pi^2 irrational for every nonzero rational c. The zero-slope case uses the released OpenAI theorem for G cited in proof.md.",
+    "delta": "DET-20261212.twelfths in #144 and the four slopes of Litsey moving poles Theorem 1.3(i) each cover finitely many slopes. The unfiltered count and uncorrected trial here already give a universal positive gap at every fixed nonzero rational slope.",
+    "decision": "Review M2 separately from the quantitative refinement. No inference on exclusion of degree two or on transcendence is made.",
+    "next": "Independently audit (U1)–(U3), nonvanishing at the pole and the four-mark volume estimate at the center. The shear, (S3a) and (A4)–(A5) can all be omitted for this claim.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-all-slopes/proof.md",
+        "locator": "Sections 1–4, design, criterion and rational contradiction"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-all-slopes/rank.md",
+        "locator": "Sections 1–6, nonvanishing with at most six deletions and degree bound"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-all-slopes/digits.md",
+        "locator": "Sections 1–4, identities (3), (5), (10)–(12), and polar terms"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-all-slopes/matrix.md",
+        "locator": "Sections 1–4 and 6 at epsilon=0, including ordinary evaluations"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-all-slopes/energy.md",
+        "locator": "Sections 1–5 only, unperturbed volume bound"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-all-slopes/surface.md",
+        "locator": "Sections 1–6 with S3 alone, no edge correction or collar required"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-all-slopes/raw.md",
+        "locator": "Sections 1–3, (U1)–(U3), unfiltered count and prime integral"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-all-slopes/arithmetic.md",
+        "locator": "Sections 1–2 only, normalization (A2) and the pair and central estimates"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-all-slopes/scope.md",
+        "locator": "Attribution, checked inputs and review limits"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "DET-20261212.uniform-triples",
+    "family": "A uniform linear independence measure for one, pi squared and Catalan’s constant",
+    "target": "M2",
+    "rung": "M2",
+    "evidence": "proved here",
+    "statement": "For G=L(2,chi_-4), every real w>1218888287/2503713 and all integer triples (a,b,c) of sufficiently large H=max(|a|,|b|,|c|) depending only on w, |a+b*pi^2+c*G|>H^(-w). This proof includes slope zero internally.",
+    "delta": "DET-20261212.slope-measure at b418d655ce9fbe4192e90c18fdc71fe8d26331ef allows the threshold to depend on the fixed nonzero slope. Normalizing the low contacts and interpolating the two-variable minors give a uniform height estimate, with a separate proof of the rank bound at zero.",
+    "decision": "Use a single bound even when the slope varies with the candidate relation. It gives no exclusion of degree two.",
+    "next": "Independently check the zero-slope change to the rank theorem, the simultaneous prime-power losses, real-parameter Taylor estimate and (V3), in addition to the quantitative fixed-slope proof.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-all-slopes/uniform.md",
+        "locator": "Sections 1–6, (V1)–(V3), rank at zero, height and the auxiliary integral"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-all-slopes/proof.md",
+        "locator": "Sections 1–4, design, criterion and rational contradiction"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-all-slopes/rank.md",
+        "locator": "Sections 1–6, nonvanishing with at most six deletions and degree bound"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-all-slopes/digits.md",
+        "locator": "Sections 1–4, identities (3), (5), (10)–(12), and polar terms"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-all-slopes/matrix.md",
+        "locator": "Sections 1–6, (M1)–(M8) including finite-part elimination"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-all-slopes/energy.md",
+        "locator": "Sections 1–6, (E1)–(E16), scalar trace and perturbation"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-all-slopes/surface.md",
+        "locator": "Sections 1–7, S3, S3a and terminal flags valid at every nonzero real parameter"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-all-slopes/raw.md",
+        "locator": "Sections 1–3, (U1)–(U3), unfiltered count and prime integral"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-all-slopes/arithmetic.md",
+        "locator": "Sections 1–4, (A1)–(A5), filters, common line and multiplier"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-all-slopes/scope.md",
+        "locator": "Attribution, checked inputs and review limits"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  }
+]

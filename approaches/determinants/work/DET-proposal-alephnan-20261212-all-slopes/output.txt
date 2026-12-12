@@ -1,0 +1,11 @@
+Raw count, affine pieces and saved area 30 1197612833/360360
+Raw clearing below 2.17323776 per n^2
+Affine pieces 32 saved area 153133067/45760
+Odd charge 325425013/45760 dyadic charge 2151 log(2) per N^2
+Total clearing below 2.16742762 per n^2
+Without the cell correction, decay above 2.17360120, gap above 0.00036344
+Vertices, cells, flags 23793 23552 25
+Energy, ends, total (including scalar), times 1e8, rounded up 1430182036 -1648374102 -217577333
+Seam spread per n 4580213/1000000
+Gap, degree per n and radius rate 834571/100000000 8/9 229011/50000
+Irrationality exponent bound for each fixed nonzero rational slope 1221392000/2503713

@@ -1,0 +1,48 @@
+shape 12 2 0 2 2 1 1 2 prime 1000003 eps 0 slope 1 1
+e, jets, bordered, factor 0 987682 746922 4
+e, jets, bordered, factor 1 279079 710980 914019
+e, jets, bordered, factor 3 41555 790155 318932
+e, jets, bordered, factor 6 181216 233553 436531
+shape 23 5 2 2 3 2 2 3 prime 1000003 eps 0 slope 1 1
+e, jets, bordered, factor 0 144676 734739 32768
+e, jets, bordered, factor 1 744457 17378 289462
+e, jets, bordered, factor 3 376378 893363 443790
+e, jets, bordered, factor 6 754743 43476 284382
+shape 16 1 1 3 1 3 -2 4 prime 1000003 eps 0 slope 1 1
+e, jets, bordered, factor 0 301403 490000 48573
+e, jets, bordered, factor 1 380070 289149 534109
+e, jets, bordered, factor 3 845092 560255 623739
+e, jets, bordered, factor 6 629192 777970 173589
+shape 12 2 0 2 2 1 1 2 prime 1000003 eps 3 slope 11 13
+e, jets, bordered, factor 0 764024 250248 437874
+e, jets, bordered, factor 1 500800 940135 488735
+e, jets, bordered, factor 3 712455 307371 902906
+e, jets, bordered, factor 6 865950 19612 750417
+shape 23 5 2 2 3 2 2 3 prime 1000003 eps 3 slope 11 13
+e, jets, bordered, factor 0 617100 7261 851040
+e, jets, bordered, factor 1 487090 787792 527559
+e, jets, bordered, factor 3 410557 831782 574767
+e, jets, bordered, factor 6 982738 672246 606561
+shape 16 1 1 3 1 3 -2 4 prime 1000003 eps 3 slope 11 13
+e, jets, bordered, factor 0 887233 372752 697501
+e, jets, bordered, factor 1 710351 329843 435664
+e, jets, bordered, factor 3 215606 746260 67883
+e, jets, bordered, factor 6 929936 453439 970442
+shape 12 2 0 2 2 1 1 2 prime 1000003 eps -41 slope -4 3
+e, jets, bordered, factor 0 19326 96468 222230
+e, jets, bordered, factor 1 819798 703664 958254
+e, jets, bordered, factor 3 160072 548750 11433
+e, jets, bordered, factor 6 308357 148585 998278
+shape 23 5 2 2 3 2 2 3 prime 1000003 eps -41 slope -4 3
+e, jets, bordered, factor 0 761157 590667 186160
+e, jets, bordered, factor 1 368139 516947 133731
+e, jets, bordered, factor 3 984284 630144 967523
+e, jets, bordered, factor 6 983905 992548 272840
+shape 16 1 1 3 1 3 -2 4 prime 1000003 eps -41 slope -4 3
+e, jets, bordered, factor 0 587181 389829 86352
+e, jets, bordered, factor 1 120549 260878 171747
+e, jets, bordered, factor 3 776184 702121 775535
+e, jets, bordered, factor 6 49218 564903 641937
+shape 63 9 2 7 2 7 -4 8 prime 1000003 eps 3 slope 11 13
+e, jets, bordered, factor 0 649625 931055 556735
+e, jets, bordered, factor 6 44981 165103 485002
