@@ -1,0 +1,15 @@
+endpoint (1, 0) lower slack 0.403
+endpoint (0, 1) lower slack 0.915
+saddle modulus in (1.052, 1.053)
+full residue comparisons 965 through n = 96
+simultaneous cancellations [[4, 5], [12, 13], [16, 17], [28, 29], [36, 37], [40, 41], [52, 53], [60, 61], [72, 73], [88, 89], [96, 97]]
+both poles simple at n = 404, p = 617, gap = 213
+n  kappa  log(clear)/n  -log(raw)/n  log(height)/n  log(value)/n
+48 0 2.453319 0.056270 3.507481 2.397049
+48 1/24 2.394801 0.033345 3.471851 2.361456
+96 0 2.758043 0.020850 3.804984 2.737194
+96 1/24 2.750165 0.009255 3.808550 2.740910
+192 0 2.881074 0.011037 3.924405 2.870037
+192 1/24 2.896223 0.003902 3.945276 2.892322
+6 primitive linear records checked
+neighboring-index tests of (6) and (7) 711
