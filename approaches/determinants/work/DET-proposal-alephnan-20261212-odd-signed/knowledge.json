@@ -1,0 +1,126 @@
+[
+  {
+    "id": "DET-20261212.odd-signed",
+    "family": "Odd-prime rank of the signed Catalan Loewner determinant",
+    "target": "M3",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "For the determinant Delta_n in proof.md (3) at every positive multiple of four, let P_n=f_n Delta_n be primitive over Z with positive leading coefficient. The limsup of n^(-2) sum_{p>2} v_p(f_n) log p is at most 53/24-(15/8)log 2+(9/32)log 3+(25/32)log 5.",
+    "delta": "#163 (8) at 367daea6635e5a5f8a515489177fc821bbc53aeb gave 197/96+(5/8)log 2. Matching the two quotient kernels forces a rank deficit for two periodic sets of prime bands and saves 0.010259876... in the normalized upper bound.",
+    "decision": "Use the improved cost twice in the simultaneous quadratic test. It also suffices for the earlier odd hypothesis of #165 (22).",
+    "next": "Determine whether the rank savings are sharp in the total sum, including possible numerator content at other primes.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-signed/proof.md",
+        "locator": "Theorem 1, (1)–(5), upper band and prime integral"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-signed/local.md",
+        "locator": "(6)–(10), generic specialization, scalar invariance and matching"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-signed/rank.md",
+        "locator": "(11)–(15), two eliminations and rank losses"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-signed/count.md",
+        "locator": "(16)–(17) and the periodic saving"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-signed/dyadic.md",
+        "locator": "(18) giving nonzero Delta_n at eta"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-signed/scope.md",
+        "locator": "Scope and prior claims"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-signed/README.md",
+        "locator": "Evidence and limits"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "DET-20261212.odd-signed-joint",
+    "family": "Odd-prime rank of the signed Catalan Loewner determinant",
+    "target": "M3",
+    "rung": "none",
+    "evidence": "conditional",
+    "statement": "Assume the two real estimates (20) from #165 at d0dd6f497d508739e12088699e8448bc1471e63d. Every nonzero F in Z[X] of degree at most two and sufficiently large maximum coefficient height H satisfies |F(G)|>H^(-71) or |F(eta)|_2>H^(-125), with G=L(2,chi_{-4}) and eta as in dyadic.md.",
+    "delta": "The test at (107,188.2) in #165 assumed the older odd bound. Theorem 1 supplies a smaller odd cost independently. Only the two real estimates are hypotheses here.",
+    "decision": "Use this pair of simultaneous exponents subject to verification of (20). Both places are required.",
+    "next": "Independently review #165 Theorems 1 and 2 for the precise real estimates in (20).",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-signed/application.md",
+        "locator": "Corollary 2 and (20)–(23), simultaneous threshold and product formula"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-signed/proof.md",
+        "locator": "Theorem 1 and constants"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-signed/dyadic.md",
+        "locator": "(18)–(19), valuation and both Taylor bounds"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-signed/replay.py",
+        "locator": "Rational comparisons in constants()"
+      }
+    ],
+    "depends_on": [
+      {
+        "id": "DET-20261212.odd-signed",
+        "revision": "5c123db21e23e28a283211249b6fc686e6ddb0a3",
+        "path": "docs/knowledge/inputs/DET-proposal-alephnan-20261212-odd-signed/proof.md",
+        "use": "Theorem 1, (1) for the primitive multiplier of (3) through positive multiples of four. After dyadic cancellation, limsup L_n <= Lambda enters (22) twice via (23) and the rational-root estimate in §3 once."
+      },
+      {
+        "id": "DET-20261212.real-edge",
+        "revision": "ba42fecc2f0059bd3af89257fc59da2fee8b9359",
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-real-edge/proof.md",
+        "use": "DET-20261212.real-edge, #165 Theorem 1, (1), (3), (4) and (7). Conditional in (20) for 4 | n. Since gamma < 4.321, the required estimate is eventual nonvanishing with log|Delta_n(G+h)| = (-D+o(1))n^2 uniformly for complex |h| <= exp(-4.321n)."
+      },
+      {
+        "id": "DET-20261212.real-edge-length",
+        "revision": "ba42fecc2f0059bd3af89257fc59da2fee8b9359",
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-real-edge/proof.md",
+        "use": "DET-20261212.real-edge-length, #165 Theorem 2 for (3). Conditional in (20) for 4 | n. Only the upper bound log ||Delta_n||_1 <= (-(log 2)/4+o(1))n^2 on the raw coefficient length is assumed."
+      }
+    ],
+    "supersedes": []
+  },
+  {
+    "id": "DET-20261212.odd-signed-checks",
+    "family": "Odd-prime rank of the signed Catalan Loewner determinant",
+    "target": "M3",
+    "rung": "none",
+    "evidence": "finite certificate",
+    "statement": "For n=16,24,28,32,40, records.json certifies the primitive polynomials in the signed grid, their evaluations at G and the exact pole counts compared with (4) and (11) for all primes sqrt(2n+1)<p<=3n/2.",
+    "delta": "The exact small-band rank comparison at n=40 accounts for 1,2,1,1 saved powers at p=13,17,19,23. At n=24 and p=11 there are five additional powers.",
+    "decision": "Use the numerical checks to challenge the sign and normalization of the local formulas.",
+    "next": "Only the unbounded argument can justify the limiting rate.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-signed/controls.md",
+        "locator": "Finite records and interval conventions"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-signed/replay.py",
+        "locator": "Primitive interpolation, residue checks and interval arithmetic"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-signed/records.json",
+        "locator": "Five complete ascending primitive coefficient lists, real intervals and local valuations"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-signed/output.txt",
+        "locator": "Normalized certificate results"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  }
+]
