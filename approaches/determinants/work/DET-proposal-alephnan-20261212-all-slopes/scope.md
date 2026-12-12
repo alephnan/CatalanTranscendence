@@ -29,3 +29,7 @@ Request scoped incorporation after independent review. The most consequential ch
 [deform]: https://github.com/alephnan/CatalanTranscendence/blob/51ea4920733476746eb6a6169dfea8c5080ccb3f/approaches/determinants/work/DET-proposal-alephnan-20261212-deformed-energy/analytic.md
 [m0]: https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/NumberTheory/Catalan/Results/Conclusions.lean
 [lit]: https://hexagonmath.org/pdf/2612.00901v1#page=2
+
+## Quantitative extension in the same design
+
+This round also tests whether the constants can be made uniform as the rational slope and the approximation denominator vary together. The comparison is with this branch at `b418d655ce9fbe4192e90c18fdc71fe8d26331ef`, proof §4. That proof is for each fixed slope and has no uniform threshold. The first test is whether the slope parameter and the rational argument incur a single degree cost after normalizing the low contacts. The [extension](uniform.md) keeps the entire design and the same three primitive controls, and gives a uniform measure for integer linear forms. Its treatment of slope zero is independent of the released M0 theorem. Its last section derives an auxiliary bound for $\pi^2$ from [Beukers’s integral](https://doi.org/10.1112/blms/11.3.268), without assuming a numerical measure from that paper. Review the uniform extension separately, in particular the specialization at zero and the coefficient estimate (V3). The original fixed-slope proof needs neither.

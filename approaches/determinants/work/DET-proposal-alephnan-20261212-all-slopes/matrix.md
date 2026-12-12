@@ -10,7 +10,7 @@ $$
  H'=H+q,\qquad J_*=H'+\ell,\qquad X_\kappa=G-\kappa\pi^2/16 .
  \end{gathered}
 $$
-Fix $\kappa\in\mathbb Q\setminus\{0\}$. We develop the [five-component argument of #144][prior] using the fourth marked point, prescribed principal parts, nonzero $q$ and a trial for all these slopes. The perturbation and filtering also use the [four-component method of #182][previous].
+Fix $\kappa\in\mathbb R\setminus\{0\}$. The Taylor calculation uses no rationality of the parameter. Identity (3) of [the local formulas](digits.md) holds for these values as well, by linearity. We develop the [five-component argument of #144][prior] using the fourth marked point, prescribed principal parts, nonzero $q$ and a trial for all these slopes. The perturbation and filtering also use the [four-component method of #182][previous].
 
 **Uniform estimate.** For every allowed deletion of $e\le6$ first-component rows and $e$ moment columns in (R1), the determinant at $x=X_\kappa+\epsilon$ satisfies
 $$

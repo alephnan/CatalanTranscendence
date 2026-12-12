@@ -17,6 +17,8 @@ $$
 $$
 This result would exclude a rational affine expression for $G$ in $\pi^2$. It leaves open whether $G$ is quadratic and whether it is transcendental. The manuscript awaits independent review.
 
+**Uniform refinement.** [A second proof](uniform.md) treats triples of integers of growing height with a common threshold. It derives the zero-slope case by normalizing the first $r$ contact columns. The proof below stands separately and uses the released M0 theorem only in the last step of §4.
+
 **Criterion.** Use $N\to\infty$ through positive integers and
 $$
  (n,b,q,g,h,r,k,\ell)=(63,9,2,7,2,7,-4,8)N.
