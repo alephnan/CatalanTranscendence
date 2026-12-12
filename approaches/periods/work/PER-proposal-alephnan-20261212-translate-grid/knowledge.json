@@ -1,0 +1,84 @@
+[
+  {
+    "id": "PER-20261212.reciprocal-poles",
+    "family": "Algebraic translations of the two Catalan trace germs",
+    "target": "M5",
+    "rung": "none",
+    "depends_on": [],
+    "supersedes": [],
+    "evidence": "proved here",
+    "statement": "For (P1), the fixed arithmetic norm of every long enough block of consecutive Taylor coefficients at 0 and 1 after any fixed rational substitution fixing the two points is bounded below by (P3). With a nonzero inverse-antisymmetric Galois-stable rational measure on totally positive units, the log costs per order satisfy (A3) with D0 >= log b - 1_{2|a}(log 2)/4 and D1 >= max((log 18)/2,log(a+b)+(log 2)/2) for H=a/b >= 0 reduced.",
+    "delta": "The previous trace construction gives small source denominators but no denominator bound uniform in the delay at the endpoint. A rational differential expression exposes actual poles after ramification. Products over finite places give a reverse inequality at the endpoint.",
+    "decision": "Include the other center before using delayed trace powers or rational reparametrizations in a determinant.",
+    "next": "Bound common content across groups of jets rather than clearing each primitive row separately.",
+    "sources": [
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-translate-grid/poles.md",
+        "locator": "Sections 1-3, logarithmic terms and coefficient blocks (P3)-(P4)"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-translate-grid/pullback.md",
+        "locator": "Sections 1-2 and 4, reciprocal separations (A1)-(A3) including (A2a) and delay-three orbit"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-translate-grid/scope.md",
+        "locator": "Scope, predecessors and inputs"
+      }
+    ]
+  },
+  {
+    "id": "PER-20261212.translate-grid",
+    "family": "Algebraic translations of the two Catalan trace germs",
+    "target": "M5",
+    "rung": "none",
+    "depends_on": [],
+    "supersedes": [],
+    "evidence": "obstructed",
+    "statement": "For G=L(2,chi_-4), any fixed number field, finite lists of translates, rectangular degrees i<N, j<=m with m>=1 fixed, and total (m+1)N Taylor rows, twice the separate primitive row cost minus twice the two-point gain (2) satisfies (1). For all the nonzero corrections of (P1) and all fixed rational substitutions over that field fixing both marks the coefficient delta is 1/8. With zero correction it is 1/100 for the same substitutions. All H > -1 rational and all allocations and admissible pairings are covered. For the original coordinate, zero correction and H >= 0 it is 2/25.",
+    "delta": "A finite lattice box built from algebraic conjugates can align almost all translated branches at every embedding if G is algebraic. Even this alternative to paying for unmatched conjugates misses the cost threshold. The argument uses two different local pole estimates for corrected and uncorrected functions.",
+    "decision": "Stop seeking a contradiction from branch matching and separate Taylor-row norms within this test, including arbitrary fixed delays of the earlier trace family.",
+    "next": "Test a saving in joint exterior content larger than the deficit in (1) or obtain additional distinct centers on a single chart.",
+    "sources": [
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-translate-grid/proof.md",
+        "locator": "Sections 1-4, comparison (1), translation boxes and row norm determinant test"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-translate-grid/pullback.md",
+        "locator": "Section 3, substitutions on the universal cover (A4)"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-translate-grid/covering.md",
+        "locator": "Radii, fourth-order separation and the two-center matrix (C1)-(C3)"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-translate-grid/bare.md",
+        "locator": "Uncorrected radius and separation estimates (B1)-(B4), three parameter ranges"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-translate-grid/bare.py",
+        "locator": "Rational complex intervals for 21 small parameters, logarithms and Landen identities"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-translate-grid/direct.md",
+        "locator": "Sections 1-4, direct prime poles and all cutoff inequalities (D1)-(D6)"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-translate-grid/replay.py",
+        "locator": "Exact checks of the cubic example, prime coefficients and piecewise quadratic comparisons"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-translate-grid/covering.py",
+        "locator": "Rational bounds for the gamma value, logarithms and separation"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-translate-grid/output.txt",
+        "locator": "Controls and replay output including exact rational slacks"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-translate-grid/README.md",
+        "locator": "Decision, evidence and limits"
+      }
+    ]
+  }
+]

@@ -1,0 +1,29 @@
+Universal determinant lower bound after subtracting 1/8 I exceeds 121/8000
+H  R0_upper  R1_upper  exp(C0)_lower  exp(C1)_lower
+0 3/34 9/4 17/3 424/225
+1 3/68 3 34/3 106/75
+3 3/136 18/5 68/3 53/45
+10000000 3/340000034 30000003/6666668 170000017/3 6666668/3
+Bare covering intervals 21 reduced positive parameters
+Upper bounds on R0 exp(-D0), R1 exp(-D1), lower bound on squared separation
+1505332 1525956 94088 per million
+Delay 3 weight sum and pole norm 101 2289064
+Direct regime 7/10 17/100 61/50 minimum slack 72/2425
+Direct regime 0 9/25 1 minimum slack 3951/4975
+Direct regime 7/10 -1/20 33/25 minimum slack 52/1665
+Direct regime 24/25 353/500 441/500 minimum slack 4274/161125
+Direct regime 9/20 43/100 6/5 minimum slack 89/625
+Direct regime -17/50 -7/40 97/50 minimum slack 1742/34375
+Unit intervals 84
+Prime and parameter pairs at both centers 113
+Ramified first-pole checks at both centers 63
+N m k0 k1 twice primitive row cost / N^2, relaxed gain / N^2
+24 1 24 24 2.5774249 3.6500000
+24 2 23 49 8.9176163 7.5428646
+48 1 48 48 3.0788821 3.6500000
+48 2 46 98 10.4701806 7.5428646
+96 1 96 96 3.4030679 3.6500000
+96 2 92 196 11.4514236 7.5428646
+384 1 384 384 3.7013963 3.6500000
+768 1 768 768 3.7695059 3.6500000
+1536 1 1536 1536 3.8018744 3.6500000
