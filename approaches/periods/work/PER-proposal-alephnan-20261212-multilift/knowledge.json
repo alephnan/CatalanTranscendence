@@ -35,7 +35,14 @@
     "family": "Jacobi shifts of an arctangent integral",
     "target": "M2",
     "rung": "none",
-    "depends_on": [],
+    "depends_on": [
+      {
+        "id": "PER-20261212.arctangent-rank",
+        "revision": "d3e5f1eaaaa8a9c99ea9f28488ae21149ec916c1",
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-multilift/rank.md",
+        "use": "The rank calculation and the two target coordinates give the evaluation at i used to eliminate all four nonconstant slots and to compare two solutions at fixed slope."
+      }
+    ],
     "supersedes": [],
     "evidence": "proved here",
     "statement": "For the six shifts in (1), every nonzero integer vector killing all four nonconstant columns has log maximum norm >.353d for all sufficiently large d=12N. Uniformly in rational kappa, nonzero integer vectors of norm <=exp(.117d) satisfying the three eliminations (4) retain a nonzero G coefficient and span at most one rational line per index. A seventh shift permits polynomial-size exact kernel vectors.",
@@ -62,7 +69,20 @@
     "family": "Jacobi shifts of an arctangent integral",
     "target": "M2",
     "rung": "none",
-    "depends_on": [],
+    "depends_on": [
+      {
+        "id": "PER-20261212.arctangent-rank",
+        "revision": "d3e5f1eaaaa8a9c99ea9f28488ae21149ec916c1",
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-multilift/proof.md",
+        "use": "Theorem 1 gives rank five on the first six shifts and the estimates adjusted in section 2 of shifts.md."
+      },
+      {
+        "id": "PER-20261212.arctangent-projection",
+        "revision": "d3e5f1eaaaa8a9c99ea9f28488ae21149ec916c1",
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-multilift/rank.md",
+        "use": "Theorem 2 and the Wronskian bound (21) give the projection argument extended in sections 3–4 of shifts.md after the cost in (26)."
+      }
+    ],
     "supersedes": [],
     "evidence": "proved here",
     "statement": "For d=12N and 5<=J<=d/100 the J+1 shifted forms have formal rank five, integer normalized height <exp(2.927d), and absolute values <exp(-.102d) for all sufficiently large N. Remove the explicit J-5 dimensional space (23). Modulo it, all integer solutions to the three fixed slope constraints of norm <=exp(.102d) span at most one rational line, uniformly in the rational slope. A nonzero image retains a nonzero G coefficient.",
