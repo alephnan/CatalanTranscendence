@@ -1,0 +1,6 @@
+N 1 weight 1 operators 2 cut ranks 5 5
+N 1 weight 2 operators 4 cut ranks 10 9
+N 1 weight 4 operators 9 cut ranks 20 13
+N 1 transfer and slope slots 290
+N 2 weight 3 operators 6 cut ranks 15 15
+N 2 transfer and slope slots 1160

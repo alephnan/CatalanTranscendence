@@ -1,0 +1,57 @@
+[
+  {
+    "id": "DET-20261212.pell-model",
+    "family": "Quadratic targets satisfying mixed determinant and short-pair estimates with the pure Catalan rows",
+    "target": "M3",
+    "rung": "none",
+    "evidence": "obstructed",
+    "statement": "For every real quadratic irrational alpha there are rational n=58N pencils for all large N satisfying (1) with D>7483, Lambda<7360, slope charge 206 log(2) N per column, the actual last 5N pure rows, complex scalar corank at most two, and the short systems in proof §§3–4. On a prime-index set of relative density at least 1/53 the degree-53 spectral and graph-power rank bounds in rank §3 also hold. Yet for the actual trace and norm every short pairing obeying S_r=0 has T_sigma=0 eventually. These properties alone cannot force quadratic exclusion.",
+    "delta": "The #147, #149, #151 and #152 comparisons leave product nonvanishing open. A periodic skew matrix with a rational approximating transform realizes the listed estimates at genuine degree two, even with the pure moment and differential boundary conditions.",
+    "decision": "Stop inferring a nonzero short product solely from these determinant, graph and rank conditions. The upper slope equations give a checkable distinction that survives changes of row basis.",
+    "next": "Determine whether the reciprocal sign changes in (20), together with the pure moment constraints, rule out the simultaneous short families for the actual Catalan matrix.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-pell-model/proof.md",
+        "locator": "Theorem in §1, short-system constructions in §§2–4 and the distinguishing property (20) in §5"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-pell-model/model.md",
+        "locator": "Equations (1)–(7), pure moments, residual spectrum and weighted volume estimates"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-pell-model/rank.md",
+        "locator": "Equations (8)–(13), differential boundary equations, prime-index rank and shifts"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-pell-model/corank.md",
+        "locator": "Equations (14)–(15) and the all-complex corank proof"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-pell-model/replay.py",
+        "locator": "coarse, charpoly, irreducible, pell, pure_cost, pure_decay and controls"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-pell-model/output.txt",
+        "locator": "Degree-53 witness and three rate checks"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-pell-model/check.py",
+        "locator": "Modular transfer, slope coefficient and boundary checks"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-pell-model/check_output.txt",
+        "locator": "Finite ranges and ranks of the defining conditions"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-pell-model/scope.md",
+        "locator": "Assignment, comparison revisions and self-check limits"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-pell-model/README.md",
+        "locator": "Claim review, decision and replay commands"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  }
+]
