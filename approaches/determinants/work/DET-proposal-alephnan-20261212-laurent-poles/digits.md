@@ -253,7 +253,7 @@ we have $\sigma=0$, and the first term is simply the sum of
 $M^0(u-1,J)[y^u]Q_\ell$ over $u\ge0$. In particular on a polar
 term alone this gives
 $$
- p^2 M^0(W_r,pJ+\ell)\equiv [t^\ell](tEW_r)\, k^+_{J+1},
+ p^2 M^0(W_r,pJ+\ell)\equiv [t^\ell]\big(tEW_r\big)\, k^+_{J+1},
  \qquad 1\le r\le w,\quad p>2w,                              \tag{P5}
 $$
 since $tEW_r$ then has degree $p-r<p$.
