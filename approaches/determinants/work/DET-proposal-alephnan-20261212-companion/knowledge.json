@@ -1,0 +1,118 @@
+[
+  {
+    "id": "DET-20261212.companion-minors",
+    "family": "Joint maximal minors of the two rational Catalan coefficient matrices",
+    "target": "M3",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "For the split mixed moments B+XA at (n,b,q,g,h)=(58,9,3,5,3)N for every positive integer N, [B A] has row rank n. Let d_N be the positive rational gcd of all its maximal minors. Then -log d_N <= (24733/4+(14009/8)log 2+o(1))N^2. The absolute determinant of (u,v) -> v-Gu on any integral basis of ker_Z[B A] equals |det(B+GA)|/d_N.",
+    "delta": "Litsey v7 Proposition 3.4 and the unequal endpoint calculation in #143 address scalar determinants. The bound covers arbitrary choices of n columns from both blocks, including two of the same index.",
+    "decision": "Use the physical determinant alone to compute the volume of the error image of the integer kernel, retaining a separate cost for bounding the coefficient lengths.",
+    "next": "Control the successive minima in the subspace cut out by the extra equations, especially under the quadratic hypothesis.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-companion/proof.md",
+        "locator": "Sections 1 to 3, Theorem A, Lemmas 1 to 3"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-companion/arithmetic.md",
+        "locator": "Joint theorem (A1) and the reductions (A2) to (A11)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-companion/README.md",
+        "locator": "Statement, evidence, comparison and handoff"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "DET-20261212.companion-prime",
+    "family": "Second output map on the rational mixed-moment kernel",
+    "target": "M3",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "For the split mixed moments of Theorem A with N=p a sufficiently large prime, p^2 B belongs to GL_n(Z_p), A is p-integral and det(B+GA) is nonzero. For each fixed r,s in Q and all sufficiently large primes, (u,v) -> Bv+A(rv-su) is an isomorphism from ker_Q[B A] to Q^n. The rows of (C2) cut the kernel to dimension n-floor(N/16).",
+    "delta": "Litsey v7 Proposition 3.6 uses a prime-index reduction for a scalar pencil. A direct proof via three evaluations of the residual line gives the rank of every set of independent second equations and divisibility of u.",
+    "decision": "Count the quadratic constraints on the original kernel exactly at large primes without assuming any Wronskian condition.",
+    "next": "Relate this rational dimension to the span of short integral pairs for the weighted norm.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-companion/prime.md",
+        "locator": "Prime theorem (P1), residual line (P2) and (P3), divisibility and output rank"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-companion/proof.md",
+        "locator": "Section 3, nonsingularity for G at large prime indices"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-companion/replay.py",
+        "locator": "prime_line and determinant_mod for the three evaluations"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "DET-20261212.companion-vectors",
+    "family": "Simultaneous approximants with selected quadratic companion equations",
+    "target": "M3",
+    "rung": "none",
+    "evidence": "conditional",
+    "statement": "For the same design and any fixed 0<delta<32.627/58, assume the center estimate (5) from Litsey v7 Theorem 5.1. For all sufficiently large N there is a nonzero pair in ker_Z[B A] with ||v-Gu||_2 <= exp(-delta N). Under the stronger uniform prescribed-column estimates of cap.md section 2 there are at least ((32.627-58 delta)/(295.062-delta)-o(1))N independent pairs with this bound and ||u||_2 <= exp((295.062-delta)N). If also G is quadratic with trace r and norm s, then at delta=1/16 at least N/10 independent pairs meet both bounds and (C2) on the floor(N/16) indicated rows.",
+    "delta": "The proof uses a weighted Cauchy-Binet estimate with separately chosen omitted and inserted column labels. Direct conjugate estimates for the entire scalar pencil do not enter the volume bound.",
+    "decision": "An M3 test can now seek an upper bound on the rank of the short pairs under the exact second equations on the indicated rows.",
+    "next": "For each fixed putative trace and norm, bound that rank below N/10 along unbounded prime indices. Independently verify the analytic hypotheses before unconditional use.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-companion/proof.md",
+        "locator": "Theorems B and C in section 1, center estimate (5) and short-pair proof in section 4"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-companion/cap.md",
+        "locator": "Sections 1 to 4, Theorem C, analytic hypotheses and (C1) to (C7)"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "DET-20261212.companion-controls",
+    "family": "Exact joint content, kernel witnesses and weighted volume controls",
+    "target": "M3",
+    "rung": "none",
+    "evidence": "finite certificate",
+    "statement": "For n=58,116,174 the physical determinant and the joint gcd give positive volume decay. The normalized decay -log(|det(B+GA)|/d_N)/n^2 exceeds .05 at all three sizes. At n=8,12,16,58 in the specified rounded shapes an explicit nonzero integer kernel pair has Euclidean error below 1/8. At n=58 its u norm is less than 2^370. For the four latter shapes the weighted volume rates for the specified dyadic weights are enclosed by the intervals in cap.md section 1.",
+    "delta": "Three exact design sizes check the changed arithmetic normalization. The weighted controls independently compute the Gram determinant from the transformed saturated kernel and from the two input matrices.",
+    "decision": "Reproduce the finite rates without numerical cancellation in the kernel or physical determinant, and test further length restrictions on actual witnesses.",
+    "next": "Extend any sharper bound on the constrained short span to unbounded indices. The finite pairs alone have no asymptotic implication.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-companion/proof.md",
+        "locator": "Sections 1 and 5, three sizes and exact records"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-companion/replay.py",
+        "locator": "joint, g_interval, physical, witness, record and full mode"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-companion/vectors.json",
+        "locator": "Four integer pairs at n=8,12,16,58"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-companion/output.txt",
+        "locator": "Full replay with SHA-256 digests of the exact records"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-companion/cap.md",
+        "locator": "Sections 1 and 5, weighted rate intervals and error analysis"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-companion/capcheck.py",
+        "locator": "Gram determinant and logarithm interval checks in full mode"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  }
+]
