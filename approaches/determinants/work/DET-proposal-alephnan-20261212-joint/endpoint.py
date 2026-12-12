@@ -31,6 +31,8 @@ def endpoint(v):
     assert right < F(".2128") < F(".4752") < left
     a = a2 / 2
     assert a - (1000 + a3) * RADIUS > F(".06")
+    # (J7a) on both detours of radius R/4. Here log(4) > 1.
+    assert 2 * RADIUS * (1000 + a3 / (1 - RADIUS)) < a - F(".06")
     # Replace w by u^2 and y by a/u^2+V/u.
     coeff = {}
     for j, row in enumerate(A):

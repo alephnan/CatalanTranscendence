@@ -282,6 +282,62 @@
     "supersedes": []
   },
   {
+    "id": "DET-20261212.slit-reduction",
+    "family": "Transfer from the normalized mixed-moment matrix to split endpoint orders on a common arc",
+    "target": "M1",
+    "rung": "none",
+    "evidence": "conditional",
+    "statement": "Fix sigma > 0 and the stride-128 design of proof.md. Suppose for all sufficiently large integral N/128 the nominal row problem (9) has a matrix solution with the uniform bounds of compact.md Section 2, conclusion 2 on fixed compact sets off the marks, on one closed arc of positive length in |alpha|=1 and |beta| <= exp(-sigma N). Then (J6a) holds on both faces through the endpoint, (J8) has common coefficients and a uniform remainder through order kappa-1, and (J9) satisfies all four bounds of jets.md Section 5 on that same arc and disk, with kappa = 74N/128.",
+    "delta": "The vertical expansion at 22a9588550111941743e022baf51c14908573174 is extended to tangential approach on both faces, with fixed deformed contours, a bound through the last order and explicit triangular matrices for every block.",
+    "decision": "Review the endpoint deduction separately from the determinant telescope. DET-20261212.split-measure-conditional still assumes both (2) and the four block bounds.",
+    "next": "Independently check (J6b)–(J9) and the stronger normalized matrix hypothesis from the proposed proof of DET-20261211.mixed-measure at 8772562ce4976bd368f418873991554e4ed9d910 on the same arc as (2). The shared hypothesis remains unvalidated.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/jets.md",
+        "locator": "Sections 2–5, triangular matrices, (J6a)–(J8a) on both slit faces and the four transformed blocks (J9)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/compact.md",
+        "locator": "Sections 1–2, phases and the explicit matrix hypothesis in conclusion 2"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/rh.md",
+        "locator": "Sections 2–3, row problem (9), jumps, fixed-size endpoint bounds and identity (10)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/proof.md",
+        "locator": "Section 3, rates and the polynomial argument for (3)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/endpoint.py",
+        "locator": "endpoint, exact sector margin for (J7a)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/slit.py",
+        "locator": "Inverse jumps and derivative factors through the last order in four finite cases"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/kernel.py",
+        "locator": "sample, exact discrete comparisons for each block of (J9)"
+      }
+    ],
+    "depends_on": [
+      {
+        "id": "DET-20261212.split-certificate",
+        "revision": "12c3e16c2623b57cf11ca60a087c0c84a11896b9",
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/curve.md",
+        "use": "Use the sheet labels and phase conditions in Sections 2–4, together with the fixed-circle and ordinary-root tests in jets.md Section 3 and endpoint.py at this revision."
+      },
+      {
+        "id": "DET-20261212.endpoint-factors",
+        "revision": "12c3e16c2623b57cf11ca60a087c0c84a11896b9",
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/jets.md",
+        "use": "Use the scalar product of all row and column weights in Section 5 to bound the determinant cost after (J9)."
+      }
+    ],
+    "supersedes": []
+  },
+  {
     "id": "DET-20261212.split-measure-conditional",
     "family": "Irrationality exponent for Catalan’s constant by splitting the two endpoint orders in a mixed-moment determinant",
     "target": "M1",
@@ -290,7 +346,7 @@
     "statement": "Assume that at every fixed sigma > 0 and every sufficiently large scale N/128, Result K (2) in proof.md and all four bounds in the table in jets.md Section 5 hold on the same auxiliary arc and disk, uniformly as stated there. For real G = L(2,chi_-4), every real mu > 22101261341/98363888, every integer a and all sufficiently large positive integers d then satisfy |G-a/d| > d^(-mu). The proposed bound is ineffective.",
     "delta": "The split-order rational-input argument and exact threshold are retained. The uniform common-arc and endpoint estimates have become explicit hypotheses after the review of bf47867.",
     "decision": "Use the rate 61.47743 and threshold below 224.69 to assess repairs of the analytic estimates. The unconditional M1 bound is pending.",
-    "next": "Obtain independent review of the shared estimates at 8772562ce4976bd368f418873991554e4ed9d910 and the matrix bounds on fixed compact sets in jets.md section 4. Check the inverse jump removal (J6a)–(J6d), the single constant through (J8) and all four entries in section 5 on that same parameter set.",
+    "next": "Obtain independent review of the common arc and all prefix estimates at 8772562ce4976bd368f418873991554e4ed9d910. Check DET-20261212.slit-reduction on that same arc, including the two deformed contours and all four blocks in (J9).",
     "sources": [
       {
         "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/proof.md",
@@ -322,7 +378,7 @@
       },
       {
         "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/compact.md",
-        "locator": "Sections 1 and 4, construction of the negative-phase lens and two-sided marked-disk estimate"
+        "locator": "Sections 1–5, normalized matrix hypothesis in conclusion 2, fixed annuli and the proposed common arc"
       },
       {
         "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/local.md",
@@ -354,7 +410,7 @@
       },
       {
         "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/jets.md",
-        "locator": "Sections 4–5, required common-arc and slit bounds (J6)–(J8), four block bounds and the scalar cost"
+        "locator": "Sections 4–5, required common-arc and slit bounds (J6)–(J8), the four blocks (J9) and the scalar cost"
       },
       {
         "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/endpoint.py",

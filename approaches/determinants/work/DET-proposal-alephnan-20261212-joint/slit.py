@@ -65,6 +65,9 @@ def check_extraction(k):
     n, m = 7424*k, 74*k
     gamma = Q(3, 50)*n
     assert gamma-m == Q(9286, 25)*k > 0
+    # Deformed contours in (J8), worst derivative order j=m.
+    assert gamma > 2*m and 2**(m+1) <= 4**m
+    assert Q(2*m, 2*m-1)**(m+1) <= 4
     # Rank-two polynomial model B=(-p,q), U=(q,p)^t, hence BU=0.
     # Repeatedly multiply the Laurent terms by w^{-1} as in (J4).
     p = [pow(t+3, 13, P) for t in range(2*m)]
@@ -88,6 +91,8 @@ def check_extraction(k):
 
 
 if __name__ == "__main__":
+    if not __debug__:
+        raise RuntimeError("Use Python with assertions enabled.")
     for k in (1, 2, 4, 8):
         for v in (2, 3, 7, 19, 101):
             for alpha, beta in ((1, 0), (3, 8), (5, 1), (19, 2)):

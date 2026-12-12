@@ -95,6 +95,7 @@ python3 -B replay.py
 python3 -B checks.py
 python3 -B border.py
 python3 -B kernel.py
+python3 -B slit.py
 ~~~
 
 The [main replay](replay.py) produces [the saved output](output.txt).
@@ -127,13 +128,16 @@ The additional tests below are finite regression checks.
   $(n,b,q,g,h,\kappa)=(8,1,1,2,3,2)$. Integer column scalings clear
   the denominators. Every deletion of size at most two is tested, with
   a nonzero minor for each deletion size.
-* [kernel.py](kernel.py) checks the identity (J4) as a rational
-  function for six appended rows at three sizes. It uses the
-  discrete version of (9) on rational interior and exterior nodes.
-  After computing the inverse row from (J3), it compares every
-  coefficient of (J4) with the result of solving the discrete
-  moment equations directly. These tests check signs and principal
-  parts. They give no bounds on the continuous transforms.
+* [kernel.py](kernel.py) checks (J4) and (J9) on four discrete
+  rational versions of (9). It recovers ordinary kernel rows
+  from the fourth inverse row and appended rows from $B$, then
+  compares both with independent solves against the moment matrix.
+  The original $E$ is built from unshifted Chebyshev polynomials.
+  For each row type the checks cover 109 polynomial coefficients
+  and 30 endpoint entries. The fourth case has $(n,g,h,\kappa)=(12,5,7,4)$
+  with $h-\kappa\ge 2$ and $\kappa<g$.
+  These checks test the two triangular transformations and their
+  signs. They give no bound on the continuous transforms.
 
 Independent review should challenge the inverse-row estimates
 on the positive slit, the unit triangular changes for all deletions,
@@ -172,3 +176,44 @@ four squares together. The smallest remaining exponent
 $.06n-\kappa$ is $9286/25$. These tests check signs, indices
 and polynomial cancellation. The continuous matrix and the
 analytic estimate are outside their scope.
+
+## Check of both faces and the four blocks
+
+Rafael assigned this follow-up on 12 December 2026. OpenAI Codex
+(GPT-6, effort not exposed) checked the
+[previous revision](https://github.com/alephnan/CatalanTranscendence/commit/22a9588550111941743e022baf51c14908573174)
+against the [second review](https://github.com/alephnan/CatalanTranscendence/pull/143#issuecomment-7645419386).
+The budget was one hour from 08:07 UTC with the final quarter
+reserved for verification. The test was whether either face or
+the last Taylor order loses an exponential factor. The active
+measure claim stays conditional, with attained rung none.
+
+The vertical approach in the previous (J8) suffices to extract
+(J3). For a point approaching along a lip the pole can lie on the
+original integration path. The [revised argument](jets.md#estimates-up-to-and-along-either-face)
+moves the path to the opposite side and uses the same jump bound
+on both detours. The exact slack in (J7a), before using $\log4>1$,
+is $41427658687/193332774600000$. The new (J9) identifies the
+four blocks after the two triangular changes. All estimates
+use the same parameter set. The finite checks in [slit.py](slit.py)
+also cover the worst derivative order on each detour at the
+four listed sizes.
+
+The analytic input for this reduction is the nominal normalized
+matrix bound in [compact.md, §2](compact.md#2-bounds-to-prove),
+conclusion 2, with the hypotheses of [jets.md, §4](jets.md).
+The three shared blobs match the #138 revision pinned above.
+[The advisory reading of #138](https://github.com/alephnan/CatalanTranscendence/pull/138#issuecomment-7645418532)
+leaves the passage from the local charts to a common arc and
+the determinant estimates for every fixed prefix offset open.
+Independent review of that passage and of (J6)–(J9) on the
+same arc remains necessary before claiming an M1 improvement.
+
+Canonical main was refreshed to
+`481d5e651b35012f9e2b57b7f858df8122108ae9`, including the
+[historical pin repair](https://github.com/alephnan/CatalanTranscendence/commit/3f2ad157dbbb976cff252c42d26a19fc9df00531).
+The [failed check](https://github.com/alephnan/CatalanTranscendence/actions/runs/48937758579)
+reported an unavailable revision for DET-20261212.shifts-controls.
+The same historical check reproduced that failure before the
+repair and passed on the repaired integration tree. No change
+to those dependencies is part of the split proof.

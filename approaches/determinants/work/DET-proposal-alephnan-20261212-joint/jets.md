@@ -147,23 +147,38 @@ amplitudes have these same pole bounds, with growth $O(X^{2g})$
 at infinity and no poles over $z=0$. The principal parts at one
 cancel in the two coordinates, so the singularity there is removable.
 
-Consequently, after a unit triangular row change up to signs,
-$-G_0 A^{-1}t_*(z)$ has entries
+Write $A$ for the base moment matrix of (9) and
+$t_*(z)=(T_{|j-g|}(z))_{0\le j<n}$ for its Chebyshev column.
+To specify the two triangular changes, put
 $$
- H_i^*(z)=\sum_{\ell=0}^{i-1}
+ \begin{aligned}
+ (T_D)_{ir}&=(-1)^{h-i}\binom{g-1+i}{i-r}
+       &&(1\le r\le i\le\kappa),\\
+ (T_E)_{jr}&=(-1)^{h+r}\binom{C-1-r}{j-r}
+       &&(0\le r\le j<\kappa).
+ \end{aligned}
+$$
+Set the other entries to zero. The first matrix lists the
+coefficients of $(z-1)^{-r}$ in the appended odd coordinates.
+Thus subtracting row $i$ of $T_D$ times the orthogonal amplitudes
+from appended row $i$ gives a polynomial with moment row
+$(G_0)_{i,:}$. Its even coordinate is the negative of that
+combination of the even coordinates in (J3). Consequently
+$$
+ \big(-T_D^{-1}G_0 A^{-1}t_*(z)\big)_i
+    =H_i^*(z)=\sum_{\ell=0}^{i-1}
            \frac{B_\ell U(z)}{(z-1)^{i-\ell}},
  \qquad 1\le i\le\kappa .
  \tag{J4}
 $$
-Here $A$ is the base matrix and $t_*$ is the Chebyshev column of
-the proof. In fact the polynomial difference just found has
-moment row equal to the negative of the appended combination,
-and the latter has zero even coordinate. Likewise $E$ can be replaced
-in determinants by the first $\kappa$ Taylor coefficients of
-$t_*(z)$ at $z=1$. This is another triangular change with diagonal
-of modulus one, by substituting $z=1/t$ and multiplying by
-$t^{C-1}(1-t)^h$. Both changes are made on whole rows and columns
-before taking any estimates.
+In particular $H_i^*$ is a polynomial. For the column change
+write $T_{:,r}=[u^r]t_*(1+u)$ for $0\le r<\kappa$.
+Substituting $t=1+x$ into $P_i(t)$ sends the power $u^r$
+to $(-1)^{h+r}x^{h+r}(1+x)^{C-1-r}$ including the prefactor.
+This gives $E=T T_E^t$. Both triangular matrices have diagonal
+entries of modulus one. We apply their inverses to whole rows
+and columns before estimating any entry. Thus no norm of these
+growing changes of basis enters the determinant bound.
 
 ## 3. A fixed circle about one
 
@@ -194,12 +209,11 @@ $$
  c v^2-b_*+\sum_{i>0,j\ge0} a_{ij}u^i v^j .
 $$
 Indeed the apparent negative powers vanish by the double root
-at $a$ in the scaled polynomial at one. Indeed the expression
+at $a$ in the scaled polynomial at one. The expression
 $u^2\mathcal P(1+u^2,\xi/u^2)$ is polynomial in $u^2,\xi$ with
 constant term in $u$ equal to $2\xi(\xi-a)^2(\xi+q/n)$.
 Substituting $\xi=a+u v$ thus gives exact divisibility by $u^2$.
-The
-terms indexed by $j,i$ above contribute powers $2(i-j)+m$
+The terms indexed by $j,i$ above contribute powers $2(i-j)+m$
 of $u$ and $m$ of $v$ for $0\le m\le j$, with coefficients
 $A_{ji}\binom jm a^{j-m}$. The least possible power before
 cancellation is $-2$. Even powers of $u$ have only even powers
@@ -222,11 +236,17 @@ since $2\cdot2.704+r_0(180+a_3/(1-R))<5.72$.
 ## 4. From a fixed circle to both faces of the slit
 
 **Uniformity and input.** Fix $\sigma>0$. Suppose the matrix solution
-of [the row problem (9)](rh.md) exists on one closed arc
-$\mathcal A_\sigma$ for $\alpha$ and on $|\beta|\le e^{-\sigma N}$
-for all sufficiently large $N/128$. Use conclusion 2 of
-[the compactness argument](compact.md#2-bounds-to-prove) as a
-hypothesis on that same parameter set. More explicitly, put
+of [the row problem (9)](rh.md) exists on a closed arc
+$\mathcal A_\sigma\subset\{|\alpha|=1\}$ of positive length
+and on $|\beta|\le e^{-\sigma N}$ for all sufficiently large
+$N/128$. The shared input is conclusion 2 of
+[the compactness argument](compact.md#2-bounds-to-prove)
+at the nominal size on that same parameter set. This is an
+**explicit hypothesis** from the proposed proof of
+[DET-20261211.mixed-measure, #138 at 8772562](https://github.com/alephnan/CatalanTranscendence/blob/8772562ce4976bd368f418873991554e4ed9d910/approaches/determinants/work/DET-proposal-alephnan-20261211-unconditional/compact.md#2-bounds-to-prove).
+Its [advisory review](https://github.com/alephnan/CatalanTranscendence/pull/138#issuecomment-7645418532)
+deferred the common arc. The equal-order irrationality bound
+plays no role. More explicitly, put
 $$
  D_l=\operatorname{diag}(e^{nl_1},\ldots,e^{nl_4}),\qquad
  \mathcal S=D_lY(I+a(z) Z^{2g} E_{21})
@@ -249,9 +269,9 @@ $$
                          \qquad (0<x\le R) .                     \tag{J6a}
 $$
 The two rows agree there and have a common finite limit at
-$x=0$ with the same bound. We use the exact inverse jumps and compact bounds on a fixed
-annulus. Its inner radius will be chosen once, independently of
-all indices. We will need no estimates on shrinking annuli.
+$x=0$ with the same bound. We use the exact inverse jumps
+and compact bounds on a fixed annulus. Its inner radius is
+independent of all indices.
 
 First the estimate on the fixed circle gives
 $$
@@ -353,7 +373,7 @@ compactness constants.
 The row $B$ has no jump on $1-R<z<1$. The exchange of the first
 two coordinates is canceled by changing $d$ to $-d$ and $Z$ to
 $1/Z$. The last-column shear has no effect there. On $z=1+x$
-with $0<x\le R$, the inverse of the right jump in (J6b) gives
+with $0<x\le R$, inverting the right jump preceding (J6b) gives
 $$
              (B_+-B_-)D_l^{-1}
         =-2\pi i\,d(z)\lambda(z)(w_o-w_i)R_{3,-}(z).
@@ -374,35 +394,101 @@ $$
 $$
 In particular there is no negative power of $x$ in this bound.
 
-For each fixed size $B$ is bounded at $1$, since the factor $d$
-cancels $\det Y$. Apply Cauchy's formula in the slit disk to $B$
-at $\xi=1+i_{\mathbb C}y$, $0<y<R/2$. The inner circle
-contributes zero in the limit as its radius goes to zero.
-On the outer circle expand the kernel geometrically. On the
-slit use
+### Estimates up to and along either face
+
+Put $\widehat B(w)=B(1+w)D_l^{-1}$, $M=e^{n(-c_0+\tau)}$
+and $\nu=.06n$. We need a finite Taylor expansion at the tip.
+In particular a vertical approach in (J3) must give the same
+coefficients as either boundary value. We prove this with a
+remainder uniform in $\kappa$.
+
+The proof of (J6a) bounded $e^{nG_3}R_3$ on the entire punctured
+disk off the left slit. By (J6b), $R_3$ continues across the open
+right slit. Hence the jump $\widehat B_+(x)-\widehat B_-(x)$
+continues into $0<|u|\le R/4$, $|\arg u|\le\pi/4$ as
 $$
- \frac{1}{x-i_{\mathbb C}y}
-   =\sum_{j=0}^{\kappa-1}\frac{(i_{\mathbb C}y)^j}{x^{j+1}}
-     +\frac{(i_{\mathbb C}y)^\kappa}{x^\kappa(x-i_{\mathbb C}y)} .
+ \Delta(u)=-2\pi i\,(w_o-w_i)u^h(1+u)^{-H}R_3(1+u).
 $$
-For the coefficient of degree $j$ the integral against (J7)
-uses
+For $t=|u|$ put $j(u)=-\Re G_3(1+u)+a\log t-a_3\log|1+u|$.
+Since $|G'_3|\le1000$ on the disk, integration along the
+segment from $R$ to $u$ gives
 $$
-                \int_0^R x^{-j-1}(x/R)^{.06n}\,dx
-                     =\frac{R^{-j}}{.06n-j}.
+ j(u)-j(R)\le a\log(t/R)+2R\left(1000+\frac{a_3}{1-R}\right)
+                 \le .06\log(t/R).
+ \tag{J7a}
 $$
-The same estimate with $j=\kappa$ bounds the remainder after
-division by $y^\kappa$, since $|x-i_{\mathbb C}y|\ge x$.
-The denominator is at least
-$(.06\cdot7424-74)N/128$ throughout. Thus the finite expansion
-required in §2 holds, and (J6) on the outer circle and (J7) on
-the slit give
+Indeed the constant term is less than $a-.06$ by
+[the rational check](endpoint.py), and $\log(R/t)\ge\log4>1$.
+Thus $\|\Delta(u)\|\le C M(t/R)^\nu$ throughout the sector.
+On $R/4\le u\le R$ the same bound follows from (J7).
+
+For each fixed size $B$ is bounded near $1$ since $d$ cancels
+$\det Y$. The inner circle in the slit-disk Cauchy formula
+therefore disappears for fixed $w\ne0$ off the slit. The upper
+lip runs from $0$ to $R$, so the formula is
 $$
-              \|B_jD_l^{-1}\|\le C R^{-j} e^{n(-c_0+\tau)}
-                       \qquad(0\le j<\kappa).                  \tag{J8}
+ 2\pi i\,\widehat B(w)
+   =\int_{|u|=R}\frac{\widehat B(u)}{u-w}\,du
+     +\int_0^R\frac{\Delta(u)}{u-w}\,du .
 $$
-One constant suffices for all these coefficients and both faces,
-including when the number of coefficients grows.
+Take $0<|w|\le R/8$. For $\Im w>0$ deform the first quarter
+of the slit to the ray of angle $-\pi/4$ followed by the circular
+arc back to $R/4$. For $\Im w<0$ use $+\pi/4$. The pole stays
+outside the swept sector. By (J7a) the inner arc contributes
+zero in the limit.
+The deformed integrals give the respective boundary values by
+continuity, even for $w$ on the positive ray. On the new ray
+the angular separation is at least $\pi/4$, and on the other
+pieces $|u|\ge R/4$. Hence $|u-w|\ge |u|/2$ everywhere.
+
+Expand the Cauchy kernel through degree $\kappa-1$ with remainder
+$w^\kappa/(u^\kappa(u-w))$. For the coefficient of degree $j$
+the two deformations can both be returned to the original slit,
+since $\nu-j>0$ and the kernel is then $u^{-j-1}$. The circle
+uses (J6) and the straight slit costs at most $C M$ times
+$$
+ \int_0^R t^{-j-1}(t/R)^\nu\,dt=\frac{R^{-j}}{\nu-j}.
+$$
+For the remainder divided by $w^\kappa$, the ray and straight
+part cost at most twice this bound with $j=\kappa$. The connector
+costs at most $C M R^{-\kappa}4^{\kappa-\nu}$ by its length.
+The outer circle costs at most $C M R^{-\kappa}$. Since
+$\nu-\kappa=(9286/25)N/128$, we have on **both** closed sides
+$$
+ \begin{aligned}
+ \|B_j D_l^{-1}\|&\le C M R^{-j} &&(0\le j<\kappa),\\
+ \left\|\widehat B(w)-\sum_{j<\kappa}B_j D_l^{-1}w^j\right\|
+        &\le C M (|w|/R)^\kappa &&(0<|w|\le R/8).
+ \end{aligned}                                                     \tag{J8}
+$$
+In particular the two limits agree at zero. Summing the geometric
+majorant gives $\|\widehat B_\pm(x)\|\le C M$ for $0\le x\le R/8$.
+For $R/8\le x\le R$ use the shear calculation of (J6) on this
+fixed annulus and the radial proof of (J5), which works at every
+smaller radius with the same $\tau$.
+
+One can also recover the coefficients as limits of the derivatives
+on either face. Differentiate the deformed integrals $j$ times
+and divide by $j!$. For $|w|\le R/(8\kappa)$ and $0\le j\le\kappa$,
+on $|u|\ge R/4$ the kernel is bounded by
+$|u|^{-j-1}(1-1/(2\kappa))^{-j-1}\le4|u|^{-j-1}$ by Bernoulli's
+inequality. On the ray the cost relative to $C M R^{-j}$ is
+at most $2^{j+1}4^{j-\nu}/(\nu-j)$, bounded since $\nu>2\kappa$.
+Dominated convergence for each fixed size gives the same derivatives
+at zero from both sides. More precisely, put
+$D_{j,\pm}(x)=\widehat B_\pm^{(j)}(x)/j!$. For either face and
+$0\le x\le R/(8\kappa)$ we have
+$$
+ \begin{aligned}
+ \max_{0\le j\le\kappa}R^j\|D_{j,\pm}(x)\|&\le C M,\\
+ \max_{0\le j<\kappa}R^j\|D_{j,\pm}(x)-B_jD_l^{-1}\|
+                  &\le C M\kappa x/R .
+ \end{aligned}                                                     \tag{J8a}
+$$
+The second line follows by integrating
+$D_{j,\pm}'=(j+1)D_{j+1,\pm}$. Only the evaluation range
+shrinks here. The contours and all compact sets used to obtain
+the constant were fixed before choosing $j$ or $N$.
 
 ## 5. Costs in a bordered determinant
 
@@ -413,13 +499,27 @@ $$
  G_0 A^{-1}t_*(\zeta)& G_0 A^{-1}E
  \end{pmatrix},
 $$
-with any number of ordinary row and column variables in the upper
-left. Make the unit triangular operations from §2 on the last
-$\kappa$ rows and columns, including their signs. On any fixed
-compact set of $\xi$ and any fixed compact set of $\zeta$ avoiding
-the marked points and satisfying $|\zeta-1|>R$, the entries now
-have bounds given by the product of the following row and column
-factors, up to uniform factors $e^{o(N)}$.
+with any number of ordinary rows and columns. Apply $-T_D^{-1}$
+to the bottom rows and $(T_E^t)^{-1}$ to the right columns. By (J4)
+and $E=T T_E^t$ the transformed array is exactly
+$$
+ \begin{pmatrix}
+ K_N(\xi,\zeta)&[u^j]K_N(\xi,1+u)\\
+ H_i^*(\zeta)&[u^j]H_i^*(1+u)
+ \end{pmatrix}.
+ \tag{J9}
+$$
+The same two changes work for every choice of ordinary variables,
+including repeated points and every allowed deletion. In §4 of
+[the main proof](proof.md) the deleted coordinates are extracted
+only in ordinary variables, so these changes commute with extraction.
+The determinant of a square array changes at most by a sign.
+
+Take a fixed compact $K_\xi\subset\mathbb C$, possibly meeting
+the marks. Let $K_\zeta$ be compact, avoiding the marks, with
+$|\zeta-1|>R$. We will also use the fixed circle $|\zeta-1|=R$.
+Each entry in (J9) is bounded by the product of its row and column
+factors below, up to uniform $e^{o(N)}$.
 $$
 \begin{array}{c|c}
  \text{row or column}&\text{factor}\\\hline
@@ -433,13 +533,15 @@ $$
 $$
 ### The four entries on one parameter set
 
-Keep the same $\sigma$, $\mathcal A_\sigma$ and $\beta$-disk as
-in §4. Let $K_\xi,K_\zeta$ be any two fixed compact sets of
-ordinary variables in the stated ranges. Here $v(\xi)$ is
-the power vector, and $i,j$ below denote the **row** and
-**column** numbers in the two endpoint lists. All bounds
-are after the triangular changes of §2. They hold at once,
-including for repeated variables.
+Keep the $\sigma$, arc and $\beta$-disk of §4. To apply this
+to the determinant, require the determinant estimate of (2)
+on **this very arc**. Two separate existence assertions for
+arcs would allow disjoint arcs. For any fixed tolerance
+$\epsilon>0$ use the union of $K_\xi,K_\zeta$, the endpoint
+circle, the fixed annuli of §4 and the auxiliary boundaries in
+the proof of (3). Only the compact pieces off the marks use
+the matrix bound. Take the largest of their finitely many
+starting indices before letting $N$ grow.
 
 1. **Ordinary row and column.** Substitute the normalized matrix
    and its inverse in [the numerator identity (10)](rh.md).
@@ -453,13 +555,13 @@ including for repeated variables.
    gives $e^{Nr(\xi)+Nc(\zeta)+o(N)}$ for $K_N$ itself.
 
 2. **Ordinary row and endpoint column.** The entry is the
-   coefficient of $(\zeta-1)^j$ in $K_N(\xi,\zeta)$ up to sign.
+   coefficient of $(\zeta-1)^j$ in $K_N(\xi,\zeta)$.
    Apply part 1 with the circle $|\zeta-1|=R$ included in the
    second compact set. By (J5), $Nc(\zeta)\le n(c_0+\tau)$
-   there. The Cauchy integral costs exactly $R^{-j}$ times
+   there. The Cauchy bound is $R^{-j}$ times
    the supremum, giving $R^{-j}e^{Nr(\xi)+n(c_0+\tau)+o(N)}$.
 
-3. **Appended row and ordinary column.** The entry up to sign
+3. **Appended row and ordinary column.** The entry
    is $H_i^*(\zeta)$ of (J4). As $|\zeta-1|\ge R$, (J8) and
    the direct-column estimate give the bound
    $$
@@ -474,7 +576,7 @@ including for repeated variables.
    The same inequality holds on the circle $|\zeta-1|=R$
    by (J6), with $Nc(\zeta)$ replaced by $n(c_0+\tau)$.
 
-4. **Appended row and endpoint column.** The entry up to sign
+4. **Appended row and endpoint column.** The entry
    is the coefficient of $(\zeta-1)^j$ in the **polynomial**
    $H_i^*(\zeta)$. By part 3 on the circle this is at most
    $$
@@ -485,12 +587,19 @@ including for repeated variables.
    extraction applies to the resulting polynomial, so it
    requires no larger radius of convergence of the inverse row.
 
-These estimates use a finite union of fixed compacts for any
-given tolerance in (3). No restriction on $\alpha$ or $\beta$
-is added. The factor $C\kappa/R$ has log $O(\log N)$ and hence
-is $e^{o(N)}$ per entry. The determinant has $O(N)$ rows in
-the application, and each term in its expansion uses every
-endpoint factor exactly once. The sum over permutations costs
+In particular, after dividing each entry of (J9) by its row and
+column factors, the maximum over **all four blocks** is at most
+$$
+ C_\epsilon (1+\kappa/R)e^{\epsilon N}
+$$
+for all sufficiently large $N/128$, uniformly on the original arc
+and disk. For a fixed $\epsilon>0$, take (3) with loss $\epsilon$
+for the first two blocks. The last two use (J8) with a single
+constant for all $i,j$.
+Take the limsup of the log divided by $N$, then let
+$\epsilon\downarrow0$. This gives the claimed $e^{o(N)}$
+per entry. The determinant has $O(N)$ rows in the application.
+Each term in its expansion uses every endpoint factor exactly once. The sum over permutations costs
 at most $e^{O(N\log N)}$. The uniform entry losses together
 cost $e^{o(N^2)}$.
 
