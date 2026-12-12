@@ -1,0 +1,126 @@
+[
+  {
+    "id": "DET-20261212.six-charts",
+    "family": "Simultaneous linear estimates for the real and dyadic Ramanujan series for Catalan",
+    "target": "M3",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "Let G=L(2,chi_-4) and eta be (1/2) sum_{k>=0} 4^k/(binom(2k,k)(2k+1)^2) in Q_2. For all a,d in Z of sufficiently large height H=max(|a|,|d|), either |aG-d|>H^0.075 or |a eta-d|_2>H^(-2.055).",
+    "delta": "The unreviewed #183 Theorem 1 gave thresholds H^(-1.442) and H^(-3.387) for the same inputs. A direct five-parameter hypergeometric form and six separate local bounds improve both thresholds.",
+    "decision": "For all large a, apply the dyadic bound to d nearest to aG. With other input heights use the general threshold (1) in proof.md.",
+    "next": "Test whether other forms with the same dyadic evaluation can reach the unrestricted exponent 2 for ordinary errors at most one. The present rates still have lambda > b/2.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-six-charts/proof.md",
+        "locator": "Theorem 1, (1)–(5) and the product estimate"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-six-charts/forms.md",
+        "locator": "Sections 1–3, the recurrence and Euler transformation"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-six-charts/primes.md",
+        "locator": "Sections 1–4, the simultaneous pole bounds"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-six-charts/real.md",
+        "locator": "Growth rates for the two sums"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-six-charts/charts.py",
+        "locator": "real_bounds and check"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-six-charts/scope.md",
+        "locator": "Provenance, comparisons and external statements"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-six-charts/README.md",
+        "locator": "Handoff and decision"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "DET-20261212.six-charts-divisor",
+    "family": "An lcm divisor in a two-place Catalan approximation",
+    "target": "M3",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "With G, eta, H as in proof.md and D(k)=lcm(1,...,k), for all sufficiently large H simultaneous |aG-d|<=H^0.10 and |a eta-d|_2<=H^(-2) imply gcd(|a|,D(27r)D(29r))<H^0.027 at r=floor(0.01361 log H). If D(floor(0.212 log H))D(floor(0.228 log H)) divides a, either |aG-d|>H^0.46 or |a eta-d|_2>H^(-1.155).",
+    "delta": "The elementary product estimate in #183 used only the real and dyadic places. Here the common odd divisor of consecutive leading coefficients at the scale (5) has log size at least 56r-o(r).",
+    "decision": "Check odd support of a before using the unrestricted estimate. At dyadic exponent two only a small intersection with the specified lcm product is allowed.",
+    "next": "Control the valuations of coefficients in short quadratic pairing constructions well enough to exploit an analogous divisor after trace elimination.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-six-charts/proof.md",
+        "locator": "Theorem 2 and the argument in Section 4"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-six-charts/primes.md",
+        "locator": "Equations (15)–(19) and the unremoved odd factors"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-six-charts/charts.py",
+        "locator": "profile, partition and mass"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "DET-20261212.six-charts-pairs",
+    "family": "Dyadic precision of Catalan hypergeometric pairs and Euler transformations",
+    "target": "M3",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "For the integral parameters in forms.md the rational pair (10) represents the series (6) summed with weights 1/c_k at both completions. The valuation of eta-y/x equals w(a)+w(b)+w(d-m)+w(e-m)-1 where w(k)=k+nu_2(k!). Transformation (14) within those parameters preserves both rational coefficients up to its displayed factor.",
+    "delta": "The real Catalan permutation group is classical. In this selection Euler transformations are checked on the formal leading coefficient as well as the real series, allowing a common dyadic interpretation without a linear independence hypothesis.",
+    "decision": "Compute the error valuation before prime clearing and move a coefficient calculation between the six parameter tuples as needed.",
+    "next": "Investigate additional transformations or integral combinations that preserve low odd denominator cost and further reduce the real error.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-six-charts/forms.md",
+        "locator": "Full construction and (6)–(14)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-six-charts/scope.md",
+        "locator": "Comparison with Zudilin and Eskandari"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "DET-20261212.six-charts-controls",
+    "family": "Primitive real and dyadic controls for five Catalan hypergeometric pairs",
+    "target": "M3",
+    "rung": "none",
+    "evidence": "finite certificate",
+    "statement": "At r=2,3,4,8,16 the six rational expressions agree after rescaling. The primitive degree-one forms have the real enclosures and dyadic valuations in certificates.json. All tested odd primes satisfy the two predicted pole bounds.",
+    "delta": "The finite controls in #183 used individual supported graph coordinates. These checks use direct hypergeometric partial fractions and compare the entire pair across six representations.",
+    "decision": "Inspect the primitive signs, both local valuations, the effect of the Euler transformations and the finite sharpness of the predicted costs.",
+    "next": "An asymptotic lower bound on the actual content after the guaranteed divisors would need separate evidence.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-six-charts/checks.md",
+        "locator": "Methods and ranges"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-six-charts/replay.py",
+        "locator": "control, spot, real_interval and dyadic"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-six-charts/certificates.json",
+        "locator": "Five primitive records in ascending powers"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-six-charts/output.txt",
+        "locator": "Recorded checks and rounded logs"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  }
+]
