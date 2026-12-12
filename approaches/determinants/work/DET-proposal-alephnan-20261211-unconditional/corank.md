@@ -6,11 +6,11 @@ The expressions implement Sean Litsey’s [G239, §3][paper] family, with the fi
 
 ## 1. Residue variables
 
-Work over $\mathbb F_p$ with $m_p=(p-1)/2$ and $E=(1-t^2)^{m_p}$. Write $P,D$ for a combination of the polynomial rows $P_i,D_i$ of [§2 of the proof](proof.md) with the same coefficients. Put $Q=tPE$. The pairs $Q,D$ obtained are **exactly** those satisfying
+Work over $\mathbb F_p$ with $s_p=(p-1)/2$ and $E=(1-t^2)^{s_p}$. Write $P,D$ for a combination of the polynomial rows $P_i,D_i$ of [§2 of the proof](proof.md) with the same coefficients. Put $Q=tPE$. The pairs $Q,D$ obtained are **exactly** those satisfying
 $$
  \begin{array}{lll}
  \operatorname{supp} Q\subset[A_0+1,H+p-1],&
-        (1-t)^{h+m_p}(1+t)^{m_p}\mid Q,\\
+        (1-t)^{h+s_p}(1+t)^{s_p}\mid Q,\\
  \operatorname{supp} D\subset[A_0+1,H-1],&
         (1-t)^h\mid D,\\
  Q\equiv\sqrt{1-t^{2p}}\,D\pmod{t^L}.
@@ -21,7 +21,7 @@ The square root denotes the formal series with constant term one, well-defined s
 For an integer $a$ write $r_a=a\bmod p$ in $[0,p)$. Use the following quotients, in the indicated order.
 $$
  (\alpha,\beta,\lambda,\eta,\tau,\chi,\omega)=
- \left\lfloor\frac1p(A_0+1,b,L,H,q,h,h+m_p)\right\rfloor .
+ \left\lfloor\frac1p(A_0+1,b,L,H,q,h,h+s_p)\right\rfloor .
 $$
 We have $\alpha\le\lambda$ by $A_0+1\le L$, and $\lambda-\tau-\beta\ge1$ by $p\le n$. Also $\eta-\chi\ge\lambda$ and $\chi\le\omega\le\chi+1$.
 
@@ -80,7 +80,7 @@ $$
 $$
 Set
 $$
- (e_0,e_1,e_2,e_3)=(r_q,p-r_{h+m_p},p-r_h,p-m_p).
+ (e_0,e_1,e_2,e_3)=(r_q,p-r_{h+s_p},p-r_h,p-s_p).
 $$
 Require $\sum_{\ell=0}^{p-1}\varphi_j(v_\ell)t^\ell$ to vanish to order at least $p-e_j$ at $1$ for $j=0,1,2$ and at $-1$ for $j=3$.
 

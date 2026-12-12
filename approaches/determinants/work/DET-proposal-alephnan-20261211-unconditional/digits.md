@@ -118,10 +118,10 @@ The last three terms are nonnegative since $C\ge n$. This argument allows arbitr
 
 Fix $2\sqrt H<p\le H$, $p$ an odd prime, and set
 $$
- m_p=(p-1)/2,\quad \varepsilon=(-1)^{m_p},\quad
- E(t)=(1-t^2)^{m_p}=\sum_{r=0}^{p-1} E_rt^r \quad\text{over }\mathbb F_p.
+ s_p=(p-1)/2,\quad \varepsilon=(-1)^{s_p},\quad
+ E(t)=(1-t^2)^{s_p}=\sum_{r=0}^{p-1} E_rt^r \quad\text{over }\mathbb F_p.
 $$
-On this index range $E_r\equiv c_{r/2}$ since $m_p\equiv-1/2\bmod p$, and $E_{p-1-r}=\varepsilon E_r$ by reversal. All congruences in this section include integrality of the displayed sides at $p$.
+On this index range $E_r\equiv c_{r/2}$ since $s_p\equiv-1/2\bmod p$, and $E_{p-1-r}=\varepsilon E_r$ by reversal. All congruences in this section include integrality of the displayed sides at $p$.
 
 For $0\le z<H$ write $z=Pp+r$ with $0\le r<p$. The next table follows from base-$p$ digits.
 $$
@@ -155,7 +155,7 @@ $$
  \frac p{(mp-\lambda)H^*_{mp-\lambda}}\equiv\frac{c_{\lambda/2}}{m H_m^*}.
 $$
 The sum of the squared numerators over one block is
-$\sum_{j=0}^{m_p}c_j^2\equiv\binom{2m_p}{m_p}\equiv\varepsilon$ by the binomial convolution. Multiplying by $H_u^*\equiv E_r H_P^*$ proves the remaining case of (8).
+$\sum_{j=0}^{s_p}c_j^2\equiv\binom{2s_p}{s_p}\equiv\varepsilon$ by the binomial convolution. Multiplying by $H_u^*\equiv E_r H_P^*$ proves the remaining case of (8).
 
 For $0\le i,j<H$ put
 $$

@@ -67,7 +67,7 @@
     "sources": [
       {
         "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-unconditional/proof.md",
-        "locator": "Theorem and Sections 1-6, from the rate check to the integer contradiction"
+        "locator": "Theorem and Sections 1-7, rate check, integer contradiction and coefficient height"
       },
       {
         "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-unconditional/rank.md",
