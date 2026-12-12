@@ -1,0 +1,158 @@
+[
+  {
+    "id": "DET-20261212.double-corank",
+    "family": "Five-component Wronskian for a mixed-moment pencil with contact columns",
+    "target": "M2",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "For the integer ranges of rank.md Section 1, all complex x and all nonzero complex kappa, matrix (R1) has corank at most six. If 0 <= r <= g and 0 <= g+k < n, a nonzero minor at x can be chosen with e <= 6 deletions only among the first-component rows and moment columns. Each such minor has degree at most n-g-k-e in x.",
+    "delta": "The four-component corank argument in DET-20261211.pencil-corank in #134 does not have the second contact or the polynomial part of aP at infinity. A projected argument treats the case of proportional components.",
+    "decision": "Use ordinary evaluation borders to cover the necessary deletions without estimating arbitrary contacts or assuming nonvanishing of the full determinant.",
+    "next": "Test the projected counts at c+lambda=0 and the order at minus one, then check the pivot span, tail rows and residual contact columns.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-double-pencil/rank.md",
+        "locator": "Sections 1-6, (R1)-(R5) and choice of deletions"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "DET-20261212.jet-energy",
+    "family": "A Dirichlet energy upper bound for determinants of vector Taylor conditions on the sphere",
+    "target": "M2",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "For fixed rank r, degree parameter h, ordinary evaluations of total size re and local holomorphic frames with nonnegative integral orders v_ai summing to rh at 0, 1, infinity as specified in energy.md Section 1, every admissible smooth system (E1)-(E2) bounds the limsup of log absolute determinant divided by N^2 by (E3). The estimate is uniform for the indicated ordinary points and exponentially small changes of frame as in Section 6.",
+    "delta": "The analytic argument in #143 bounds a split determinant using a particular four-sheeted curve. This upper bound works with a trial system of weights, allowing five components, auxiliary evaluations and a local shear.",
+    "decision": "Check a proposed trial energy without proving that a limiting curve is regular or that the trial minimizes the energy.",
+    "next": "Independently check the volume identity at infinity, Gaussian error in the metric blocks, integrated trace argument, cutoff removal and uniform perturbation.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-double-pencil/energy.md",
+        "locator": "Sections 1-6, energy lemma (E3), equivalent form (E4) and a perturbation on one side of a curve"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "DET-20261212.double-controls",
+    "family": "Rational trial, prime integrals and finite controls for the two twelfths",
+    "target": "M2",
+    "rung": "none",
+    "evidence": "finite certificate",
+    "statement": "For kappa = plus or minus 4/3 and parameters (40,6,0,6,3,6,1) before dilation, the 23,552-cell trial gives (S5) below -2.193771 and spread at most 4.473344 on the stated path before smoothing. The 544-piece lower sums give (A) below 2.188478. Six primitive determinants at n=10,20,40 have the records specified in scope.md.",
+    "delta": "The previous single-block mixed-moment proposals lack the second group, one-class saving and five-component boundary data. Two smaller finite shapes round the proportions.",
+    "decision": "Replay the two numerical inequalities with rational arithmetic and compare the full, reduced, bordered and regular-chart normalizations.",
+    "next": "Check agreement of the mesh with the strip pairings, relative permutations, terminal flags and prime cut set independently. The finite controls alone give no limiting result.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-double-pencil/surface.md",
+        "locator": "Sections 1-7, (S3a), (S5) and the separating path"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-double-pencil/surface.py",
+        "locator": "relative, mixed, mesh, upper, check"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-double-pencil/trial.txt",
+        "locator": "All 23793 vertices, basis names and integer differences"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-double-pencil/arithmetic.md",
+        "locator": "Section 4, rational lower sums for the two prime classes"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-double-pencil/arithmetic.py",
+        "locator": "Piecewise integral, elementary prime counts and rational upper bound"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-double-pencil/replay.py",
+        "locator": "main, joint rate and exponent"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-double-pencil/output.txt",
+        "locator": "Rational energy and clearing results"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-double-pencil/finite.py",
+        "locator": "record, compact integer coefficients, directed enclosure and digest"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-double-pencil/finite.txt",
+        "locator": "Six summaries with exact-record digests"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-double-pencil/arithmetic_checks.py",
+        "locator": "run, 34 full matrices and 68 deletions"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-double-pencil/chart_checks.py",
+        "locator": "check and run, 36 bordered comparisons"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-double-pencil/scope.md",
+        "locator": "Reproduction and boundaries, finite-record format"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "DET-20261212.twelfths",
+    "family": "Irrationality exponents of Catalan’s constant shifted by plus or minus pi squared over twelve",
+    "target": "M2",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "For G = L(2,chi_-4), either sign, every real mu > 3691050/5293, all sufficiently large positive integers q and every integer p, |G +/- pi^2/12 - p/q| > q^(-mu). Both numbers are irrational and have irrationality exponent below 698.",
+    "delta": "DET-20261211.quarter-shift in #128 at 642e75800e66d5113d6feaed6f725a02ac68cafb covered eight other slopes. Here combining contact and moment columns preserves a favorable congruence in one prime class and an energy estimate bounds the determinant after the shifted substitution.",
+    "decision": "Review these two additional individual conductor-four lines and the five-component analytic method. General rational slopes remain open.",
+    "next": "Independently check the simultaneous rank, clearing, chart and energy arguments for all scales and both signs. Identity (11a) can fail in both prime classes for a general rational shift.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-double-pencil/README.md",
+        "locator": "Claim and review priorities"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-double-pencil/proof.md",
+        "locator": "Theorem and Sections 1-4, rate threshold, integer contradiction and limits"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-double-pencil/rank.md",
+        "locator": "Sections 1-6, permitted minors and degree"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-double-pencil/arithmetic.md",
+        "locator": "Sections 1-4, (A) through (A2)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-double-pencil/digits.md",
+        "locator": "Sections 1-4, formulas (1)-(12) including (11a)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-double-pencil/matrix.md",
+        "locator": "Sections 1-6, (M1)-(M7) and border factors"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-double-pencil/energy.md",
+        "locator": "Energy lemma (E3), (E4), proof and uniform perturbation"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-double-pencil/surface.md",
+        "locator": "Sections 1-7, interpolation, smoothing and spread"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-double-pencil/replay.py",
+        "locator": "main and rational rate comparisons"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-double-pencil/scope.md",
+        "locator": "Provenance and methods"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  }
+]
