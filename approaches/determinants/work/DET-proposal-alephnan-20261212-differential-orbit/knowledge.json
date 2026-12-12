@@ -31,7 +31,14 @@
         "locator": "Rational arrays and digit reductions (P1)-(P6), Section 6 heights"
       }
     ],
-    "depends_on": [],
+    "depends_on": [
+      {
+        "id": "DET-20261212.orbit-controls",
+        "revision": "ccb6d1135c29b7563854e1996a3b70d87b90a659",
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-differential-orbit/replay.py",
+        "use": "The three seed irreducibility checks in prime.md use the exact determinant reductions and Frobenius tests in the replay."
+      }
+    ],
     "supersedes": []
   },
   {
@@ -74,7 +81,14 @@
         "locator": "6009 weighted vertices in traversal order"
       }
     ],
-    "depends_on": [],
+    "depends_on": [
+      {
+        "id": "DET-20261212.orbit-controls",
+        "revision": "ccb6d1135c29b7563854e1996a3b70d87b90a659",
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-differential-orbit/surface.py",
+        "use": "The rational trial energy and label bounds certified by the surface checker supply the uniform constants in analytic.md."
+      }
+    ],
     "supersedes": []
   },
   {
