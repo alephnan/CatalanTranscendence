@@ -148,8 +148,10 @@ The argument uses the following three inputs.
   the step offsets, and both kernel arguments at fixed auxiliary decay.
   The proposed proof uses the [certified curve](curve.md), [base matrix](rh.md),
   [compactness argument](compact.md) and [local bounds](local.md).
-  The [endpoint transfer](jets.md) requires additional uniform bounds
-  on that same arc for §§4–5.
+  The [endpoint transfer](jets.md) derives the four block bounds from
+  the compact estimates on the normalized matrix and its inverse,
+  on that same arc. This uses stronger input than (2) by itself.
+  The bound in §1 remains conditional pending independent review.
 
 
 ## 3. Analytic estimates needed on one arc

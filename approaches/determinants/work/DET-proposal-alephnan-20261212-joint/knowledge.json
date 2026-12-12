@@ -290,7 +290,7 @@
     "statement": "Assume that at every fixed sigma > 0 and every sufficiently large scale N/128, Result K (2) in proof.md and all four bounds in the table in jets.md Section 5 hold on the same auxiliary arc and disk, uniformly as stated there. For real G = L(2,chi_-4), every real mu > 22101261341/98363888, every integer a and all sufficiently large positive integers d then satisfy |G-a/d| > d^(-mu). The proposed bound is ineffective.",
     "delta": "The split-order rational-input argument and exact threshold are retained. The uniform common-arc and endpoint estimates have become explicit hypotheses after the review of bf47867.",
     "decision": "Use the rate 61.47743 and threshold below 224.69 to assess repairs of the analytic estimates. The unconditional M1 bound is pending.",
-    "next": "Have a second referee check the five shared expansions copied from #138 at 8772562ce4976bd368f418873991554e4ed9d910, then the direct and inverse estimates near one in (J6)–(J8), including the positive slit and the growing Taylor block.",
+    "next": "Obtain independent review of the shared estimates at 8772562ce4976bd368f418873991554e4ed9d910 and the matrix bounds on fixed compact sets in jets.md section 4. Check the inverse jump removal (J6a)–(J6d), the single constant through (J8) and all four entries in section 5 on that same parameter set.",
     "sources": [
       {
         "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/proof.md",
@@ -363,6 +363,10 @@
       {
         "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/border.py",
         "locator": "Exact bordered minors at integer input one and fixed seeded functionals"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/slit.py",
+        "locator": "check_jumps and check_extraction, finite checks of the two inverse jumps, the endpoint exponents and the divided-difference model"
       }
     ],
     "depends_on": [

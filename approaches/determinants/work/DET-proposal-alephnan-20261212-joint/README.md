@@ -8,7 +8,7 @@ The [equal-order proposal, §§1–2](https://github.com/alephnan/CatalanTransce
 
 **Guide to review.**
 
-1. Start with the [theorem and rate](proof.md). Check the sign in (J1), the basis determinant (J2) and the uniform slit estimate (J7) in [the endpoint proof](jets.md).
+1. Start with the [theorem and rate](proof.md). Check the sign in (J1) and the basis determinant (J2) in [the endpoint proof](jets.md). The [response to the slit question](jets.md#two-inverse-rows) removes the inverse jump with a logarithm. Check the extension through the endpoint in (J6a)–(J6d), all orders in (J8), and the four entries in §5 on the same parameter set.
 2. Check that the [rank argument](rank.md) selects minors covered by both the [arithmetic proof](arithmetic.md) and the [disk estimate](proof.md). The new endpoint orders change the [dyadic valuation](digits.md) and the [filtered corank count](corank.md).
 3. The [base analytic estimate](rh.md) uses the [certified curve](curve.md), [compactness argument](compact.md) and [local charts](local.md). The five shared expansions come from [the pinned #138 repair](https://github.com/alephnan/CatalanTranscendence/tree/8772562ce4976bd368f418873991554e4ed9d910/approaches/determinants/work/DET-proposal-alephnan-20261211-unconditional). Result K awaits a second referee pass on those estimates. The endpoint cost also needs review at growing $\kappa$.
 
@@ -19,6 +19,7 @@ python3 -B replay.py
 python3 -B checks.py
 python3 -B border.py
 python3 -B kernel.py
+python3 -B slit.py
 ~~~
 
 [Output](output.txt) · [Provenance and checks](scope.md) · [Claims](knowledge.json)

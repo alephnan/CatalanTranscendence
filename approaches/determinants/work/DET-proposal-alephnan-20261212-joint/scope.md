@@ -68,12 +68,13 @@ The pinned repair supplies the endpoint contour deformation up to either cut
 face, a simple negative-phase lens arc from $c_b$, the two-sided marked-disk
 lemma on fixed annuli, large-index Airy bounds and the normalized lens shear
 at $c_b$. A second referee pass is pending on these expansions and on
-their use in (J6)–(J8). In particular, a fixed annulus allows its comparison
-constant to depend on the inner radius. On the positive slit §4 of
-[jets.md](jets.md) needs one constant in the cofactor bound
-$\|e_3^tY_-^{-1}D_l^{-1}\|\le C x^{-1/2}e^{-n\Re g_3(1+x)}$ for
-$0<x\le R$, uniformly in large $n$. This is used to extract every
-coefficient up to $\kappa-1$.
+their application to the growing endpoint block. At the re-reviewed
+revision a fixed-annulus estimate still left a question about
+uniformity all the way to $x=0$. The current [§4 of the endpoint
+proof](jets.md#two-inverse-rows) uses the exact inverse jumps
+and the maximum principle to get (J6a) on both faces, including a
+limit at zero. The new estimate saves the former $x^{-1/2}$ loss.
+No constant for a sequence of shrinking annuli is used.
 For $\kappa$ in the hundreds the computation evaluates the closed formula for
 the product of endpoint factors. A numerical evaluation of the corresponding
 continuous moment block at those orders is still outstanding.
@@ -139,3 +140,35 @@ on the positive slit, the unit triangular changes for all deletions,
 the dyadic expansion of the split basis and the shared analytic
 estimates. The self-checks do not certify the mathematical argument
 independently. Rafael owns admission.
+
+## Response on the positive slit
+
+Rafael's assignment, OpenAI Codex GPT-6, effort not exposed.
+In the 05:30–06:30 UTC correction round the coordinator started
+at the [re-reviewed revision](https://github.com/alephnan/CatalanTranscendence/pull/143#issuecomment-7645419386)
+43b95a6661cea069831105837e81483a3768e093 in this package.
+Canonical main was refreshed to
+8cfd3b7c89c3985e4c3b6e8a6527504b47b5121b.
+The task is to obtain the inverse-row estimate on both faces,
+including the limit at one, and to account for the four blocks
+on the same parameter set. Preserve the active conditional claim.
+The decisive test is whether the inverse jump can be removed
+without shrinking the arc or taking a limit of fixed-annulus
+constants. The common-arc theorem and this endpoint reduction
+still require independent review.
+
+For a separate algebra check run `python3 -B slit.py` here. Over
+$\mathbb F_{1000003}$ the script inverts the jumps on a basis of
+four rows, with the formal jump scalar specialized at nonzero
+values and the logarithm values separated by one. It checks the
+jump of $B$, (J6b) and (J6c) at 80 sets of parameters. At
+$\kappa=74,148,296,592$ it also checks the polynomial cancellation
+in (J4) in the model $B=(-p,q)$ and $U=(q,p)^t$. The recurrence
+produces the coefficient matrix of
+$(q(x)p(y)-p(x)q(y))/(y-x)$. The test checks its symmetry on the
+endpoint square and compares evaluations of the full polynomial
+against the divided difference. There are 465460 entries in the
+four squares together. The smallest remaining exponent
+$.06n-\kappa$ is $9286/25$. These tests check signs, indices
+and polynomial cancellation. The continuous matrix and the
+analytic estimate are outside their scope.

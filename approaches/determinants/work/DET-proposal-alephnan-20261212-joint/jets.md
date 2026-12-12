@@ -2,7 +2,15 @@
 
 ## 1. The enlarged row space
 
-Equations (J1)–(J2) give the algebraic change of basis used in [§4 of the proof](proof.md). The analytic transfer in §§2–5 requires the common arc and disk of [the base matrix estimate](rh.md) and uniform bounds on the normalized direct and inverse matrices there, including the inverse row up to the positive slit in §4. These bounds remain open for this design. The main conditional claim takes the four block bounds of §5 as an explicit hypothesis on that same arc for each fixed $\sigma>0$. Write
+Equations (J1)–(J2) give the algebraic change of basis used in
+[§4 of the proof](proof.md). Sections 2–5 derive all four
+block estimates from the matrix estimates on fixed compact sets stated at
+the beginning of §4. The inverse-row argument there uses a
+holomorphic correction at the endpoint. It gives a bound on
+the closed inner disk, with a constant uniform in the size and
+the auxiliary parameters. The common-arc input and this
+derivation await independent review. The main conditional
+claim continues to assume the four block estimates. Write
 $$
  h_P=h+\kappa,\qquad h_D=h-\kappa,\qquad
  \kappa=74N/128,\qquad f(t)=(1-t)^h t^{C-1}.
@@ -211,95 +219,190 @@ of the two phases with respect to $u$ are
 $2v+2a_3 u/(1+u^2)$. Integrating radially proves (J5)
 since $2\cdot2.704+r_0(180+a_3/(1-R))<5.72$.
 
-## 4. Coefficients of the inverse row
+## 4. From a fixed circle to both faces of the slit
 
-Write $D_l=\operatorname{diag}(e^{nl_1},\ldots,e^{nl_4})$.
-With the rephased uniform bounds in
-[§2 of the compactness proof](compact.md), on the circle in §3
-we have
+**Uniformity and input.** Fix $\sigma>0$. Suppose the matrix solution
+of [the row problem (9)](rh.md) exists on one closed arc
+$\mathcal A_\sigma$ for $\alpha$ and on $|\beta|\le e^{-\sigma N}$
+for all sufficiently large $N/128$. Use conclusion 2 of
+[the compactness argument](compact.md#2-bounds-to-prove) as a
+hypothesis on that same parameter set. More explicitly, put
+$$
+ D_l=\operatorname{diag}(e^{nl_1},\ldots,e^{nl_4}),\qquad
+ \mathcal S=D_lY(I+a(z) Z^{2g} E_{21})
+                    \operatorname{diag}(e^{-n g_j(z)}).
+$$
+Here $a(z)$ is the lens coefficient in (12), distinct from the
+number $a=h/n$ in §3. On each fixed compact set avoiding the
+marked points, up to both faces of the cuts, assume
+$\|\mathcal S\|+\|\mathcal S^{-1}\|\le C_{\rm set}$ for all
+sufficiently large scales. The inverse bound there also follows
+from the direct bound and $\det\mathcal S=d$. Constants and
+starting indices may depend on $\sigma$ and the fixed sets.
+They are independent of $\alpha,\beta$ in these ranges. This
+matrix input is stronger than a scalar determinant bound.
+
+**Endpoint reduction.** Under this input the inverse row on
+$z=1+x$ satisfies
+$$
+ \|e_3^tY_\pm(1+x)^{-1}D_l^{-1}\|\le C e^{-n\Re g_3(1+x)}
+                         \qquad (0<x\le R) .                     \tag{J6a}
+$$
+The two rows agree there and have a common finite limit at
+$x=0$ with the same bound. We use the exact inverse jumps and compact bounds on a fixed
+annulus. Its inner radius will be chosen once, independently of
+all indices. We will need no estimates on shrinking annuli.
+
+First the estimate on the fixed circle gives
 $$
  \|B(z)D_l^{-1}\|\le C e^{n(-c_0+\tau)},\qquad
- \|D_l U(z)\|\le C e^{n(c_0+\tau)} .
- \tag{J6}
+ \|D_l U(z)\|\le C e^{n(c_0+\tau)}
+                             \qquad (|z-1|=R).                   \tag{J6}
 $$
-Here and below $C$ in inequalities denotes a constant independent
-of $N$, allowed to depend on $\sigma$. Indeed undoing the shear
-in (12) of that proof introduces factors bounded by $1+|a(z)|$
-in the two combinations, since its off-diagonal coefficient
-is $a(z)Z^{2g}$. In the inverse row the coefficients before the
-diagonal exponentials are $d((1-a(z))Z^g,-Z^{-g},0,0)$.
-For the direct column they are $(Z^{-g},(1-a(z))Z^g,0,0)^t/2$.
-The same calculation gives
-$\|D_l U(z)\|\le C e^{Nc(z)}$
-on fixed compact sets off the marked points using $c(z)$ of
-[§3 of the proof](proof.md). Equation (J6) only needs estimates
-on the fixed circle, regardless of the sizes of the local
-charts involved in compactness.
+Indeed in the inverse row before the diagonal phases one obtains
+$d((1-a(z))Z^g,-Z^{-g},0,0)$. In the direct column the
+coefficients are $(Z^{-g},(1-a(z))Z^g,0,0)^t/2$.
+Use $|1-a(z)|\le2$ and (J5). The same computation gives
+$\|D_l U(z)\|\le C e^{Nc(z)}$ on any fixed compact set off the
+marks with $c$ of [§3 of the main proof](proof.md). The radius
+$R=.0017^2$ is smaller than the distances from 1 to the nearest
+other marks, by the brackets for $s_2,m_1$ in
+[the curve certificate](curve.md#2-all-branch-points).
 
-The inverse row $B$ has no jump on $1-R<z<1$. The exchange
-of the first two coordinates is canceled by the changes in $d,Z$,
-and the column shear involving the last two entries leaves the
-first two inverse rows unchanged. On $z=1+x$ with $0<x\le R$
-the jump is
-$$
- B_+-B_-=-2\pi i\,d(z)\lambda(z)(w_o-w_i)\,e_3^t Y_-^{-1}(z)
-$$
-by (9) of the matrix estimate. There we have
-$$
- \|e_3^tY_-^{-1}D_l^{-1}\|\le
-           C x^{-1/2}e^{-n\Re g_3(1+x)}.
-$$
-For any fixed subinterval away from zero this is the ordinary
-inverse estimate. Near zero in the $x$ coordinate the bounded
-holomorphic chart at one in [the local proof](local.md) gives
-the same estimate by cofactors. In detail, the first two normalized
-columns are bounded by undoing their sum and divided difference.
-The remaining normalized columns are bounded on that ray by
-undoing the small corrections of the chart. Their coefficients
-are exponentially small uniformly up to the center, by bounding
-the factors $x^{h-1/2}$ and $x^q$ times powers of $\log x$ as in
-the chart proof, shrinking this last neighborhood for fixed
-$\sigma$ if needed. The determinant of the normalized matrix
-is $d(z)$. This proves the bound including the indicated
-$x^{-1/2}$ loss. These two arguments overlap on a fixed closed
-subinterval for each $\sigma$.
+### Two inverse rows
 
-The exponential rate in the jump estimate after division by $n$
-is therefore
+Set $w=z-1$, $W(z)=z^b(1-z)^q$ and
+$R_j=e_j^tY^{-1}D_l^{-1}$ for $j=3,4$. The shear in $\mathcal S$
+does not affect these rows in $Y^{-1}D_l^{-1}$, so on the
+circle we have $\|R_j\|\le C e^{-n\Re g_j}$ on both faces.
+On the right slit the jump from $Y_-$ to $Y_+$ is right
+multiplication by
 $$
- j(x)=-\Re g_3(1+x)+a\log x-a_3\log(1+x).
+ I+2\pi i\,\lambda(z)
+      (w_o Z^{-g} E_{13}+w_i Z^g E_{23}) .
 $$
-At $x=R$ negativity of the row phase on $I_6$ gives
+The increment squares to zero, with zero last two rows. On the
+left slit it is right multiplication by $P_{12}(I+W E_{34})$,
+where $P_{12}$ interchanges coordinates one and two. Inverting
+these two matrices gives
+$$
+ \begin{array}{c|cc}
+       & R_{3,+}-R_{3,-} & R_{4,+}-R_{4,-}\\ \hline
+ 0<w<R  &0&0\\
+ -R<w<0 &-W R_{4,-}&0 .
+ \end{array}                                                     \tag{J6b}
+$$
+With $L(w)=\log w/(2\pi i)$ for $-\pi<\arg w<\pi$, both
+$$
+               R_4,\qquad J_3=R_3+L(w)W(z)R_4                     \tag{J6c}
+$$
+are therefore holomorphic on the punctured disk. The continuation
+across the open rays follows from the analytic jumps, or by gluing
+continuous boundary values on compact subintervals. For fixed
+$n,\alpha,\beta$, [the endpoint contour in §2](rh.md) gives
+bounded entries of $Y$ near 1 up to both faces. Since $\det Y=d$,
+cofactors give $R_j=O_{n,\alpha,\beta}(|w|^{-1/2})$.
+As $q\ge1$, (J6c) has the same order. Both single-valued
+singularities are removable. This step needs no uniform
+cofactor constant.
+
+Here a fixed-circle estimate can even use the original radius
+$R$ for $R_4$. Put
+$$
+              M_4=\max_{|z-1|=R}(-\Re g_4(z)),
+$$
+including either boundary value. By the maximum modulus principle
+applied to the scalar entries,
+$\|R_4\|\le C e^{n M_4}$ throughout the closed disk. Sheet 3 has a
+single holomorphic phase $G_3$ there after adding imaginary
+constants on the two sides. Indeed its derivative is $y_3$,
+the unique root inside $|y|<1000$ from §3, hence analytic and
+real on the real diameter. Integrate from $1$ with value
+$\Re g_3(1)$ and use reflection to get
+$\Re G_3=\Re g_3$ on each face. Put
+$M_3=\max_{|z-1|\le R}\Re G_3(z)$.
+
+Choose **one fixed** radius $0<r_*<R$ so small that
+$$
+       M_3+M_4+(b/n)\log(1+R)+(q/(2n))\log r_*<-1 .              \tag{J6d}
+$$
+All terms except $\log r_*$ are determined by the fixed design,
+with $q/n=405/7424>0$. For $0<|w|\le r_*$, $q\ge2$, on both sides,
+$$
+ \begin{aligned}
+ \|e^{n G_3} L(w) W R_4\|
+ &\le C |L(w)|\, |w|^{q/2}
+         \exp(n(M_3+M_4))(1+R)^b r_*^{q/2}\\
+ &\le C' e^{-n},
+ \end{aligned}
+$$
+since $t(1+|\log t|)$ is bounded for $0<t\le1$.
+On the circle $|w|=r_*$ the compact input bounds
+$e^{nG_3}R_3$ on both faces by a constant independent of
+$n,\alpha,\beta$. The product $e^{nG_3}J_3$ is holomorphic
+through the center, so its bound on this circle holds in the
+whole smaller disk. Undo (J6c) with the exponentially small
+term just estimated. For each fixed $n$ that term tends to zero
+at the center. The fixed closed annulus $r_*\le|w|\le R$ is
+covered by the original compact input. This proves (J6a)
+without changing the parameter set or taking any limit of the
+compactness constants.
+
+### Jump and all Taylor coefficients
+
+The row $B$ has no jump on $1-R<z<1$. The exchange of the first
+two coordinates is canceled by changing $d$ to $-d$ and $Z$ to
+$1/Z$. The last-column shear has no effect there. On $z=1+x$
+with $0<x\le R$, the inverse of the right jump in (J6b) gives
+$$
+             (B_+-B_-)D_l^{-1}
+        =-2\pi i\,d(z)\lambda(z)(w_o-w_i)R_{3,-}(z).
+$$
+Here $|d\lambda|=x^h(1+x)^{-H}$ and the weights are bounded.
+By (J6a) the jump is at most $C e^{n j(x)}$, where
+$$
+     j(x)=-\Re g_3(1+x)+a\log x-a_3\log(1+x).
+$$
+The row phase is negative on $I_6$ by the
+[phase comparison](compact.md#1-curve-and-normalization).
+At $x=R$ this yields
 $j(R)\le-\Re g_1(1+R)+\gamma\log|Z(1+R)|\le-c_0+\tau$.
-Also $xj'(x)\ge a-(1000+a_3)R>.06$ by §3. We obtain
+Also $xj'(x)\ge a-(1000+a_3)R>.06$ by §3. Integration gives
 $$
  \|(B_+-B_-)D_l^{-1}\|
- \le C x^{-1/2} e^{n(-c_0+\tau)}(x/R)^{.06n}.
- \tag{J7}
+       \le C e^{n(-c_0+\tau)}(x/R)^{.06n}.                      \tag{J7}
 $$
+In particular there is no negative power of $x$ in this bound.
 
-For fixed $n$ the row $B$ is bounded at $1$ since the entries
-of $Y$ are bounded there and the factor $d$ cancels its determinant.
-Apply Cauchy's formula in the slit disk about one. The outer circle
-and the jump on the positive slit yield the expansion at one to
-degree $\kappa-1$ along the imaginary direction used in §2.
-In fact expand $1/(x-(\xi-1))$ in the jump term as in §2. The
-remainder is $O_n(|\xi-1|^\kappa)$ by (J7), using
-$\kappa+1/2<.06n$. For each $0\le i<\kappa$ the coefficient
-from the circle is bounded after normalization by (J6)
-times $R^{-i}$. The slit term uses
+For each fixed size $B$ is bounded at $1$, since the factor $d$
+cancels $\det Y$. Apply Cauchy's formula in the slit disk to $B$
+at $\xi=1+i_{\mathbb C}y$, $0<y<R/2$. The inner circle
+contributes zero in the limit as its radius goes to zero.
+On the outer circle expand the kernel geometrically. On the
+slit use
 $$
- \int_0^R x^{-i-3/2}(x/R)^{.06n}\,dx
- =\frac{R^{-i-1/2}}{.06n-i-1/2}.
+ \frac{1}{x-i_{\mathbb C}y}
+   =\sum_{j=0}^{\kappa-1}\frac{(i_{\mathbb C}y)^j}{x^{j+1}}
+     +\frac{(i_{\mathbb C}y)^\kappa}{x^\kappa(x-i_{\mathbb C}y)} .
 $$
-In particular
+For the coefficient of degree $j$ the integral against (J7)
+uses
 $$
-      \|B_i D_l^{-1}\|\le C R^{-i} e^{n(-c_0+\tau)}
-      \quad(0\le i<\kappa)
- \tag{J8}
+                \int_0^R x^{-j-1}(x/R)^{.06n}\,dx
+                     =\frac{R^{-j}}{.06n-j}.
 $$
-uniformly. This argument avoids assuming holomorphy of the
-unmodified inverse matrix across a whole endpoint disk.
+The same estimate with $j=\kappa$ bounds the remainder after
+division by $y^\kappa$, since $|x-i_{\mathbb C}y|\ge x$.
+The denominator is at least
+$(.06\cdot7424-74)N/128$ throughout. Thus the finite expansion
+required in §2 holds, and (J6) on the outer circle and (J7) on
+the slit give
+$$
+              \|B_jD_l^{-1}\|\le C R^{-j} e^{n(-c_0+\tau)}
+                       \qquad(0\le j<\kappa).                  \tag{J8}
+$$
+One constant suffices for all these coefficients and both faces,
+including when the number of coefficients grows.
 
 ## 5. Costs in a bordered determinant
 
@@ -328,15 +431,68 @@ $$
     & R^{-j}e^{n(c_0+\tau)}
 \end{array}
 $$
-The first block follows from (3) of the main proof and the second
-by the same bound with Cauchy extraction on $|z-1|=R$ using (J5).
-For the third use (J4), (J8) and the direct bound in §4. The
-$\kappa$ terms each cost at most the claimed bound times a
-constant depending on $R$. For the fourth apply the same estimate
-on $|z-1|=R$ and take the Taylor coefficients of the polynomial
-(J4), using (J6) and Cauchy's inequality. The inequality on this
-circle is valid termwise even with the same radius as in (J8),
-since the sum is finite and its length contributes $e^{o(N)}$.
+### The four entries on one parameter set
+
+Keep the same $\sigma$, $\mathcal A_\sigma$ and $\beta$-disk as
+in §4. Let $K_\xi,K_\zeta$ be any two fixed compact sets of
+ordinary variables in the stated ranges. Here $v(\xi)$ is
+the power vector, and $i,j$ below denote the **row** and
+**column** numbers in the two endpoint lists. All bounds
+are after the triangular changes of §2. They hold at once,
+including for repeated variables.
+
+1. **Ordinary row and column.** Substitute the normalized matrix
+   and its inverse in [the numerator identity (10)](rh.md).
+   The fourth inverse row contributes $e^{Nr(\xi)}$, the direct
+   column $e^{Nc(\zeta)}$, by the shear calculation in §4.
+   This proves the numerator estimate of (2) on this parameter
+   set. Use the maximum-modulus argument of
+   [the main proof, (3)](proof.md) to fill marked points and
+   divide by $\zeta-\xi$ including the diagonal, with loss
+   $e^{o(N)}$ on each fixed product of compact sets. This
+   gives $e^{Nr(\xi)+Nc(\zeta)+o(N)}$ for $K_N$ itself.
+
+2. **Ordinary row and endpoint column.** The entry is the
+   coefficient of $(\zeta-1)^j$ in $K_N(\xi,\zeta)$ up to sign.
+   Apply part 1 with the circle $|\zeta-1|=R$ included in the
+   second compact set. By (J5), $Nc(\zeta)\le n(c_0+\tau)$
+   there. The Cauchy integral costs exactly $R^{-j}$ times
+   the supremum, giving $R^{-j}e^{Nr(\xi)+n(c_0+\tau)+o(N)}$.
+
+3. **Appended row and ordinary column.** The entry up to sign
+   is $H_i^*(\zeta)$ of (J4). As $|\zeta-1|\ge R$, (J8) and
+   the direct-column estimate give the bound
+   $$
+   \begin{aligned}
+       |H_i^*(\zeta)|
+       &\le C e^{n(-c_0+\tau)+Nc(\zeta)}
+           \sum_{\ell=0}^{i-1} R^{-\ell}|\zeta-1|^{-(i-\ell)}\\
+       &\le (C\kappa/R) R^{-(i-1)}
+                       e^{n(-c_0+\tau)+Nc(\zeta)} .
+   \end{aligned}
+   $$
+   The same inequality holds on the circle $|\zeta-1|=R$
+   by (J6), with $Nc(\zeta)$ replaced by $n(c_0+\tau)$.
+
+4. **Appended row and endpoint column.** The entry up to sign
+   is the coefficient of $(\zeta-1)^j$ in the **polynomial**
+   $H_i^*(\zeta)$. By part 3 on the circle this is at most
+   $$
+                 (C\kappa/R)R^{-(i-1)-j}e^{2n\tau}.
+   $$
+   Only finitely many Laurent terms were estimated on that
+   circle. Their negative powers cancel by (J3)–(J4). Cauchy
+   extraction applies to the resulting polynomial, so it
+   requires no larger radius of convergence of the inverse row.
+
+These estimates use a finite union of fixed compacts for any
+given tolerance in (3). No restriction on $\alpha$ or $\beta$
+is added. The factor $C\kappa/R$ has log $O(\log N)$ and hence
+is $e^{o(N)}$ per entry. The determinant has $O(N)$ rows in
+the application, and each term in its expansion uses every
+endpoint factor exactly once. The sum over permutations costs
+at most $e^{O(N\log N)}$. The uniform entry losses together
+cost $e^{o(N^2)}$.
 
 The product of all endpoint factors is
 $$
