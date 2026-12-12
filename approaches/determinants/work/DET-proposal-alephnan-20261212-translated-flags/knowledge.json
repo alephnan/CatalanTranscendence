@@ -39,7 +39,14 @@
     "family": "Two local continuations in symmetric powers of the Catalan mixed moments",
     "target": "M5",
     "rung": "none",
-    "depends_on": [],
+    "depends_on": [
+      {
+        "id": "DET-20261212.shifted-polynomial-flags",
+        "revision": "85219c29ae516aa8c28e6ab707c91d84a20def82",
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-translated-flags/proof.md",
+        "use": "The displacement and opposition inequalities in (4) and the exact reversal statement apply to the normalized polynomial flags in section 2 of moments.md."
+      }
+    ],
     "supersedes": [],
     "evidence": "obstructed",
     "statement": "For the four-component system for G=L(2,chi_-4), two flags on a growing symmetric power satisfying the continuation and projected weight hypotheses in moments.md section 2 cannot preserve the two additive endpoint distances and the first opposite polynomial position to o(binom(m+4,5)) in squared units under distinct shears. In the stated algebraic-flag model two such shears would occur at embeddings moving G if G were algebraic irrational.",
