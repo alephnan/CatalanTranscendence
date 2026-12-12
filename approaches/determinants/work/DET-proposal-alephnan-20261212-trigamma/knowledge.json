@@ -1,0 +1,64 @@
+[
+  {
+    "id": "DET-20261212.trigamma-minors",
+    "family": "Primitive asymptotics for two rational trigamma poles",
+    "target": "M2",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "Fix rational 0<a<b≤1. In (1) use independent nonnegative integer shifts s,t with s+t=o(n), and arbitrary row and column sets I,J of equal size n−o(n). For ξ=ψ′(a)−ψ′(b) the determinant P_n is nonzero at ξ and has degree |I∩J|. Let λ_n make P_n primitive integral with positive leading sign. Then −log|P_n(ξ)|/n² tends to (9/2)log 2, while log|λ_n|/n² and the log height and log coefficient length of λ_n P_n divided by n² tend to Λ in (2), the mean of 1/θ+θ/(1+θ) for the smaller positive representative θ of ra,rb modulo one over units r modulo the common denominator. The primitive gap is strictly positive precisely for reduced denominator pairs {1,h} with 2≤h≤5 or {2,3}, and strictly negative otherwise.",
+    "delta": "Litsey, hexagon:2610.00401v3 §12.1, gives numerical gaps in bordered examples. His hexagon:2612.00901v1 Theorem 1.3(i) gives measures for the known translates G±5π²/48. The quarter-shift proposal #128 at 642e75800e66d5113d6feaed6f725a02ac68cafb §§1–3 varies signed shifts and adds borders. This result computes both limiting exponents after exact content removal throughout the sublinear two-pole class, including nonprincipal minors.",
+    "decision": "For G and G±π²/16 stop searching within (1) by changing only sublinear nonnegative shifts or deleting a sublinear number of rows and columns. In particular the favorable finite signs at (1/4,1/2) do not persist.",
+    "next": "Test a genuinely different class, for example a third pole with a nontrivial weight. Prove both the physical nonvanishing and the primitive gap for that changed class before drawing an M2 conclusion.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-trigamma/README.md",
+        "locator": "Statement and predecessor, decision changed and verification scope"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-trigamma/proof.md",
+        "locator": "Sections 1–6, theorem (2), sign comparison (3)–(5) and classification"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-trigamma/energy.md",
+        "locator": "Sections 1–3, integral limit (E1) and variational identities (E6)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-trigamma/arithmetic.md",
+        "locator": "Sections 1–4, block lemma and primitive estimates (A1)–(A8)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-trigamma/replay.py",
+        "locator": "classification, prime_checks, finite and main"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-trigamma/finite.txt",
+        "locator": "Fifteen finite primitive records and prime-test counts"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "DET-20261212.trigamma-interpolation",
+    "family": "Trigamma interpolation for Löwner matrices",
+    "target": "M2",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "For any m≥1, on real polynomials of degree below m, let U_A interpolate ψ′(z)P(z) on A,A+1,…,A+m−1 for A>0. In the common basis of §3 the matrix U_A−L_A is independent of A, where L_A has diagonal ψ′(A+i) and off-diagonal divided differences of H_i^{(1)}(A). For any real weights summing to zero, the same weighted sums of U_A and L_A agree. For two disjoint grids this gives the determinant ratio (6).",
+    "delta": "The Löwner construction in Litsey, hexagon:2610.00401v3 §§2–4, defines the rational pencils. The common basis here identifies their physical full matrices with differences of ordinary interpolation operators and yields a positive three-list integral for the absolute determinant at two poles.",
+    "decision": "Use (6) to pass from the full two-pole physical determinant to the real energy integral. The common basis also permits several zero-sum weights without a separate basis change for each pole.",
+    "next": "For more than two poles, find an analogue of the positive integral or otherwise control cancellation. The two-pole determinant ratio alone supplies no such estimate.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-trigamma/proof.md",
+        "locator": "Section 3, (6)–(8), and §4 for the two-pole application"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-trigamma/replay.py",
+        "locator": "interpolation_check, 81 exact evaluations"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  }
+]
