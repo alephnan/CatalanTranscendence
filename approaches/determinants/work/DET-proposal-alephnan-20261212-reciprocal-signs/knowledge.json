@@ -1,0 +1,53 @@
+[
+  {
+    "id": "DET-20261212.dyadic-profiles",
+    "family": "Dyadic profiles and joint primitive cost of the split Catalan moment matrix",
+    "target": "M3",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "For every sufficiently large integer N in the split (58,9,3,5,3)N design, write theta for the dyadic Ramanujan sum in proof §1. For all integral Bu+Av=0 and all integral (b',a') in the rational row space of [B A], uniformly in zero-based slot j, v2(v_j-theta*u_j)>=127N/4-j-O(log N) and v2(a'_j)>=j-127N/4-O(log N). The gcd of all size n-k minors has valuation -(14009/8)N^2+O(N log N+kN) for 0<=k<n. The companion alternatives (C2)-(C3), trace tests (7)-(10) and separation in proof §4 hold under their stated equations and support conditions.",
+    "delta": "The joint minor cost of #149 and #152 gave a one-sided dyadic estimate. The integral gap and three harmonic row scales give the matching cost and complementary slot bounds in the actual pencil. The row bound rules out the upper block in #159 independently of the sign test.",
+    "decision": "For this joint normalization seek leading arithmetic improvements away from two. Use (7)-(10) to test nonvanishing for directed or prefix-supported trace-cancelled products and (C2)-(C3) on the shifted companion system.",
+    "next": "For each candidate quadratic missing theta, construct a short unbounded family violating (10) or otherwise rule out the required short pairs. Exclude a common quadratic or address the matched case separately.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-reciprocal-signs/proof.md",
+        "locator": "Theorem in §1, tests (6)-(10), separation in §4 and finite checks in §5"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-reciprocal-signs/moments.md",
+        "locator": "Split normalization and the identities (M1)-(M5) over the reals and dyadics"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-reciprocal-signs/gap.md",
+        "locator": "Primitive gap (G1), column inequalities (G2)-(G4) and explicit losses (G5)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-reciprocal-signs/dual.md",
+        "locator": "Three harmonic scales, integral row bounds and the gcd calculation (D1)-(D9)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-reciprocal-signs/companion.md",
+        "locator": "Shift conditions (C1), the alternatives (C2)-(C3) and the Jacobi block inverse"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-reciprocal-signs/replay.py",
+        "locator": "saturated_basis, small, jacobi, harmonic and controls"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-reciprocal-signs/output.txt",
+        "locator": "Three exact matrix profiles, harmonic pivots and four rounded rates"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-reciprocal-signs/scope.md",
+        "locator": "Assignment, baseline references and self-check limits"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-reciprocal-signs/README.md",
+        "locator": "Claim review and decision"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  }
+]
