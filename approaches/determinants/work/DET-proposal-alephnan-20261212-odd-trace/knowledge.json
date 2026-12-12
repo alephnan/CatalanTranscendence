@@ -7,9 +7,9 @@
     "depends_on": [
       {
         "id": "DET-20261212.odd-trace-controls",
-        "revision": "8a2b74e1336228a5c0c53a67f8fc015269a4eae4",
-        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-trace/output.txt",
-        "use": "Only lines 1–2. By controls.md §1 and matrix.py coarse(), the 97 residues certify nonvanishing of det F_m for 2 <= m < 50 and det K_m for 1 <= m < 50 modulo 1000003. This is the finite part of local.md §2 used for the small-prime band. No sampled pairing, height or rank is used."
+        "revision": "012350bab21b13717b86481989ee5a0f6fe0f7df",
+        "path": "docs/knowledge/inputs/DET-proposal-alephnan-20261212-odd-volume/output.txt",
+        "use": "Only lines 1–2. By controls.md §1 and matrix.py coarse(), the 97 residues certify nonvanishing of det F_m for 2 <= m < 50 and det K_m for 1 <= m < 50 modulo 1000003. This is the finite part of local.md §2 used for the small-prime band. No sampled pairing, height or rank is used. These two lines were already archived for DET-20261212.odd-volume-checks and are reproduced here. No unbounded claim from that package is assumed."
       }
     ],
     "supersedes": [],
@@ -69,15 +69,9 @@
     "depends_on": [
       {
         "id": "DET-20261212.odd-trace-controls",
-        "revision": "8a2b74e1336228a5c0c53a67f8fc015269a4eae4",
-        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-trace/output.txt",
-        "use": "Only lines 1–2. By controls.md §1 and matrix.py coarse(), the 97 residues certify nonvanishing of det F_m for 2 <= m < 50 and det K_m for 1 <= m < 50 modulo 1000003. This is the finite part of local.md §2 used for the small-prime band. No sampled pairing, height or rank is used."
-      },
-      {
-        "id": "DET-20261212.odd-trace",
-        "revision": "8a2b74e1336228a5c0c53a67f8fc015269a4eae4",
-        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-trace/proof.md",
-        "use": "Equations (1)–(4), §3 and §4 supply the three bands, base rate and common coordinate divisor. The extension uses the simultaneous constructions in coupled.md and the exceptional determinant of (15)–(16)."
+        "revision": "012350bab21b13717b86481989ee5a0f6fe0f7df",
+        "path": "docs/knowledge/inputs/DET-proposal-alephnan-20261212-odd-volume/output.txt",
+        "use": "Only lines 1–2. By controls.md §1 and matrix.py coarse(), the 97 residues certify nonvanishing of det F_m for 2 <= m < 50 and det K_m for 1 <= m < 50 modulo 1000003. This is the finite part of local.md §2 used for the small-prime band. No sampled pairing, height or rank is used. These two lines were already archived for DET-20261212.odd-volume-checks and are reproduced here. No unbounded claim from that package is assumed."
       }
     ],
     "supersedes": [],
@@ -126,6 +120,14 @@
       {
         "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-trace/heights.md",
         "locator": "The bounded-height theorem, block scaling and dimension argument (18)–(19)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-trace/proof.md",
+        "locator": "Shared proof with DET-20261212.odd-trace. Equations (1)–(4), §3 and §4 supply the three bands, base rate and common coordinate divisor. The extension uses the simultaneous constructions in coupled.md and the exceptional determinant of (15)–(16)."
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-trace/scope.md",
+        "locator": "Shared proof sections, original revision, and exact source identities"
       }
     ]
   },
@@ -137,21 +139,9 @@
     "depends_on": [
       {
         "id": "DET-20261212.odd-trace-controls",
-        "revision": "8a2b74e1336228a5c0c53a67f8fc015269a4eae4",
-        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-trace/output.txt",
-        "use": "Only lines 1–2. By controls.md §1 and matrix.py coarse(), the 97 residues certify nonvanishing of det F_m for 2 <= m < 50 and det K_m for 1 <= m < 50 modulo 1000003. This is the finite part of local.md §2 used for the small-prime band. No sampled pairing, height or rank is used."
-      },
-      {
-        "id": "DET-20261212.odd-trace",
-        "revision": "8a2b74e1336228a5c0c53a67f8fc015269a4eae4",
-        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-trace/proof.md",
-        "use": "Equations (1)–(4) and §4 give the graph, trace conditions and coordinate lower bound. Equations (21)–(22) use the local product spaces and determinant from the proof of §3."
-      },
-      {
-        "id": "DET-20261212.odd-trace-heights",
-        "revision": "8a2b74e1336228a5c0c53a67f8fc015269a4eae4",
-        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-trace/span.md",
-        "use": "Section 1 gives the characteristic-zero triangular and interpolation rank bounds used for (21). The clearing factor A_n in heights.md §1 bounds the integer minor in (22). No bounded-height existence claim is a premise."
+        "revision": "012350bab21b13717b86481989ee5a0f6fe0f7df",
+        "path": "docs/knowledge/inputs/DET-proposal-alephnan-20261212-odd-volume/output.txt",
+        "use": "Only lines 1–2. By controls.md §1 and matrix.py coarse(), the 97 residues certify nonvanishing of det F_m for 2 <= m < 50 and det K_m for 1 <= m < 50 modulo 1000003. This is the finite part of local.md §2 used for the small-prime band. No sampled pairing, height or rank is used. These two lines were already archived for DET-20261212.odd-volume-checks and are reproduced here. No unbounded claim from that package is assumed."
       }
     ],
     "supersedes": [],
@@ -204,6 +194,18 @@
       {
         "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-trace/output.txt",
         "locator": "All small determinant residues"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-trace/proof.md",
+        "locator": "Shared proof with DET-20261212.odd-trace. Equations (1)–(4) and §4 give the graph, trace conditions and coordinate lower bound. Equations (21)–(22) use the local product spaces and determinant from the proof of §3."
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-trace/span.md",
+        "locator": "Shared proof with DET-20261212.odd-trace-heights. Section 1 gives the characteristic-zero triangular and interpolation rank bounds used for (21). The clearing factor A_n in heights.md §1 bounds the integer minor in (22). No bounded-height existence claim is a premise."
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-trace/scope.md",
+        "locator": "Shared proof sections, original revision, and exact source identities"
       }
     ]
   },
@@ -247,6 +249,11 @@
       {
         "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-trace/single.txt",
         "locator": "Attained odd values, dyadic powers and normalized rates"
+      },
+      {
+        "path": "docs/knowledge/inputs/DET-proposal-alephnan-20261212-odd-volume/output.txt",
+        "revision": "012350bab21b13717b86481989ee5a0f6fe0f7df",
+        "locator": "Lines 1–2 only. The 97 residue values in the archived odd-volume certificate also occur verbatim in the first two lines of this package’s output.txt. The other lines concern different tests."
       }
     ]
   }

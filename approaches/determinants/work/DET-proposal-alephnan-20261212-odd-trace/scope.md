@@ -59,12 +59,34 @@ attainable positive odd scalar in design II. Its witnesses
 meet the trace and graph conditions with unrestricted heights.
 They need not be among the witnesses with bounds (18).
 
-The proof and replay inputs within this package are pinned
-at `8a2b74e1336228a5c0c53a67f8fc015269a4eae4`. The finite
-input used by the theorems is exactly the 97 determinant
-residues on lines 1–2 of [the replay output](output.txt),
-supported by [the determinant computation](matrix.py).
-These are part of the submitted proof and await review
-with it. If the package is later squashed, the steward
-can compare the pinned files with the archive and repin to
-canonical history as in the knowledge-index instructions.
+## Shared proof sections
+
+The original proof edition was
+`8a2b74e1336228a5c0c53a67f8fc015269a4eae4` by the Codex author
+team. The citation pass at `248e184546c90bd3e74931ab2b95e3f09cbb82ab`
+identified six uses within this manuscript. A squash omits both
+commits from the ancestry of main. The coordinator checked the
+following sources against the original edition on December 12.
+
+* All three proofs use only the first two lines of
+  [`DET-20261212.odd-trace-controls`](output.txt). These are
+  the 97 residues of [the finite lemma](controls.md#1-finite-determinant-lemma).
+  The [two lines archived for `DET-20261212.odd-volume-checks`](https://github.com/alephnan/CatalanTranscendence/blob/012350bab21b13717b86481989ee5a0f6fe0f7df/docs/knowledge/inputs/DET-proposal-alephnan-20261212-odd-volume/output.txt#L1-L2)
+  at `012350bab21b13717b86481989ee5a0f6fe0f7df` match byte for byte.
+  Other lines differ. [Our computation](matrix.py) proves this finite
+  input again. Both certificates await independent review.
+* `DET-20261212.odd-trace-heights` and `DET-20261212.odd-single`
+  share [(1)–(4), §§3–4](proof.md) with `DET-20261212.odd-trace`.
+  These sections give the three prime bands and the common
+  coordinate divisor. The original and current Git blob is
+  `cdb5c8144be37b6d29d6ac434b3d3cad291fa5e3`.
+* For (21)–(22), `DET-20261212.odd-single` also shares the
+  [rank argument in §1](span.md) with `DET-20261212.odd-trace-heights`
+  (blob `60335f0cc64cf1e2cac4aa5252b2da97b7132dba`) and uses
+  [the clearing factor in §1](heights.md). It does not assume
+  the existence of simultaneous bounded inputs in (18).
+
+Each shared section is a direct source for every claim that uses
+it. When revising one, recheck all claims listed here. A lookup
+by dependency ID alone misses the shared sections. All mathematical
+statements, evidence labels and rungs are unchanged.
