@@ -1,0 +1,129 @@
+[
+  {
+    "id": "DET-20261212.shifts-matching",
+    "family": "Shifts in the split mixed-moment kernel at prime indices",
+    "target": "M3",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "There is a set of primes of natural density at least 53^(-3) among primes such that, for N=p in this set and (n,b,q,g,h)=(58,9,3,5,3)N, the following holds over any number field of degree at most 52. If u,v have degree < n-l, u is nonzero and 0<=l<n with B(z^i u)+A(z^i v)=0 for 0<=i<=l, then for every positive m the polynomials z^i u^j v^(m-j) are independent over the field for 0<=i<=floor(l/159), 0<=j<=m.",
+    "delta": "The prime-index root factorization in #34 concerned scalar spectral roots. This proof obtains a degree-160 annihilating polynomial for the reduced operator by simultaneous splitting and handles a possible zero component by saturation.",
+    "decision": "Exclude matching the two coordinates of a shifted kernel pair by multipliers of degree at most floor(l/159), even with unrestricted coefficient heights. Use the bound to select several pairs with jointly independent shifts.",
+    "next": "Control the higher-degree multipliers or show that the short families of Theorem 2 cannot have the forced expanded rank.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-column-shifts/proof.md",
+        "locator": "Sections 1 and 2, split design and statement of Theorem 1"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-column-shifts/algebra.md",
+        "locator": "Theorem 1, all-power corollary, (S1) to (S5) and the two valuation cases"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-column-shifts/digits.md",
+        "locator": "Section 1, common reduction (D1) to (D3)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-column-shifts/README.md",
+        "locator": "Scope, decisions and handoff"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "DET-20261212.shifts-joint-cost",
+    "family": "Two prime windows for arbitrary joint maximal minors",
+    "target": "M3",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "At (n,b,q,g,h)=(58,9,3,5,3)N as N tends to infinity, let d_N be the positive rational gcd of all maximal minors of [B A] in the split basis. Then -log d_N <= (24733/4+(14009/8)log 2-395/24+o(1))N^2.",
+    "delta": "The unreviewed #147 joint bound charged the two chosen prime windows at two powers per column. A single monomial construction covers two ranges with a gain of 395/24 per N^2. Litsey v7 section 4 has larger aggregate corank savings for a scalar calculation with more windows.",
+    "decision": "Pay for coefficient shifts and more independent second equations inside the volume budget for the full coefficient kernel.",
+    "next": "Bound the remaining rank of the short span after the shifts or prove stronger savings without double-counting the two ranges.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-column-shifts/proof.md",
+        "locator": "Section 3, inequality (5) and joint gcd improvement"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-column-shifts/digits.md",
+        "locator": "Section 2, monomial pairs (D4), count (D5) and area"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-column-shifts/outside.md",
+        "locator": "Prime two and remaining odd-prime bounds for (5)"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "DET-20261212.shifts-simultaneous",
+    "family": "Shifted simultaneous approximants under a quadratic hypothesis",
+    "target": "M3",
+    "rung": "none",
+    "evidence": "conditional",
+    "statement": "Assume the uniform prescribed-column bound (6) and G quadratic of rational trace r and norm s. For all sufficiently large N the shifted conditions (1) and (2) give at least 0.11N independent integer starting pairs for l=floor(N/128), I=floor(N/16). With l=0 the bounds are 0.21N for I=floor(N/16) and 0.13N for I=floor(N/8). In the shifted case at sufficiently large primes of Theorem 1, 560 starting pairs can be selected with 1120(floor(N/20352)+1) jointly independent separate shifts as in (3).",
+    "delta": "The earlier joint-kernel proposal #147 obtained 0.1N independent pairs for l=0 and I=floor(N/16) under stronger uniform analytic inputs. The proof adds two prime intervals, a two-row exception count for the shift and a rational incidence argument for simultaneous selection.",
+    "decision": "An M3 contradiction can now seek an upper bound on the shifted short span or exclude the expanded families (3) along unbounded indices.",
+    "next": "For every fixed trace and norm, prove a conflicting rank bound at unbounded primes in the selected set. The analytic hypothesis would also need an independent proof for an unconditional application.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-column-shifts/proof.md",
+        "locator": "Theorem 2, prescribed-column hypothesis (6), weighted volume (7), shift identity (8), counting (9) and section 6"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "DET-20261212.shifts-controls",
+    "family": "Residual polynomials and monomial digit checks",
+    "target": "M3",
+    "rung": "none",
+    "evidence": "finite certificate",
+    "statement": "The three 59-square augmented seed determinants at evaluations 0,1,-1 have irreducible degree-53 reductions at primes 673,577,421 respectively. For the eleven (N,p) cases in the replay, 223626 monomial triples satisfy the digit identities. The exact log inequalities for Theorem 2 hold with eta=49.08 and asymptotic shifted slack above 16.75. Discrete prime sums are displayed at N=32768,65536,131072 before lower-order terms.",
+    "delta": "The Chebyshev seed witnesses of #34 are reconstructed from the split coefficient basis including the evaluation column. The discrete balances check the new shift costs and corank counts.",
+    "decision": "Reproduce the finite inputs to the simultaneous Frobenius proof and check the shift selection margins with rational arithmetic.",
+    "next": "Verify the prescribed-column estimate uniformly. No finite control implies it.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-column-shifts/algebra.md",
+        "locator": "Section 3, augmented seed determinant tests"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-column-shifts/proof.md",
+        "locator": "Sections 1 and 7, three rates and finite control scope"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-column-shifts/replay.py",
+        "locator": "seeds, seed, irreducible, check_digits, analytic_checks and controls"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-column-shifts/output.txt",
+        "locator": "Full output with ascending finite-field residues"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "DET-20261212.shifts-pure",
+    "family": "Orthogonality of separate coefficient shifts in the mixed-moment kernel",
+    "target": "M3",
+    "rung": "none",
+    "evidence": "conditional",
+    "statement": "Assume only (6), without a degree hypothesis for G. For all large N, l=floor(N/128), I=floor(N/16), at least N/18 independent starting integer pairs fit and are short under all shifts 0 through l, satisfy the original kernel conditions and have both coordinates annihilated on the common I pure second rows. On the prime set of Theorem 1, one can select 560 pairs with the projected independence (3), every nontrivial real combination of those projected shifts having at least I sign changes on (0,1).",
+    "delta": "The selection proof for mixed second equations uses a quadratic hypothesis to obtain small rational outputs. On the pure second rows the slope vanishes, giving exact rational outputs directly and positive Cauchy evaluation minors.",
+    "decision": "Test additional arguments on an expanded family with exact orthogonality of both shifted coordinates, without restricting the hypothetical degree of G.",
+    "next": "Find a further constraint specific to a finite algebraic degree that is incompatible with this many independent orthogonal approximants. The analytic hypothesis remains to be verified independently.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-column-shifts/proof.md",
+        "locator": "Corollary in section 1, counting and selection in sections 4 to 6, pure rows and sign changes in section 7"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  }
+]
