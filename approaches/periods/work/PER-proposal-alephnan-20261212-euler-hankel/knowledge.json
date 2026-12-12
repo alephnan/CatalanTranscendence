@@ -1,0 +1,137 @@
+[
+  {
+    "id": "PER-20261212.euler-hankel",
+    "family": "Gapped Hankel determinants of Euler derivatives of one Catalan trace series",
+    "target": "M3",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "Fix odd K >= 3. For the rational trace series U(x) = Z_K(-x), take E_N as in (1), with derivative indices 0 and 2 through N. For every fixed nonempty subset of positive sizes the log of the least common denominator of Taylor prefixes at zero through M is (4/K + o(1)) M as M tends to infinity. For a constant C_K, |E_N| <= C_K^N 2^(-N^2/2) on |x-1| <= 1. The continuation has E_N(1) = alpha_N G + beta_N with rational coefficients bounded by C_K^N 2^(-N^2) and alpha_N nonzero for every N >= 1.",
+    "delta": "PER-20261211.trace-series reports 4 H_N/K for ordinary powers and PER-20261211.joint-traces uses different delays. Vandermonde divisibility here saves the harmonic sum for determinants at one delay, while the missing degree 1 removes an extra constant at x=1.",
+    "decision": "Use a single trace and the explicit common prime-power bound (3) when many Euler minors are needed. Direct Cauchy bounds at zero stop before the first nonzero term.",
+    "next": "Any use of the source estimates for integer combinations of different sizes would need to control specialization and cancellation across the corresponding normalized values.",
+    "sources": [
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-euler-hankel/proof.md",
+        "locator": "Rate check and Theorems 1 and 2, equations (1)-(12)"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-euler-hankel/inputs.md",
+        "locator": "Integral construction, coefficient bounds and representation (1)-(2)"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-euler-hankel/target.md",
+        "locator": "Section 1, rationality of the specialized pair"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-euler-hankel/real.md",
+        "locator": "Theorem 4, nonvanishing and sharp size"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-euler-hankel/scope.md",
+        "locator": "Assignment, base and predecessors"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-euler-hankel/README.md",
+        "locator": "Summary and claim review for all four scoped claims"
+      }
+    ],
+    "depends_on": [
+      {
+        "id": "PER-20261212.euler-ratio",
+        "revision": "32da058d43fb774a76be39162f6d3bd76fb6485f",
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-euler-hankel/real.md",
+        "use": "Theorem 4 supplies the sign, hence nonvanishing, of the coefficient of G at every positive size. The argument for the sign starts from the expansion in target.md independently of the growth bound."
+      }
+    ],
+    "supersedes": []
+  },
+  {
+    "id": "PER-20261212.euler-specialization",
+    "family": "Reduction of the G coefficient of a gapped Euler determinant at the prime 23509",
+    "target": "M3",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "For K = 3 in the Euler determinant (1), put p = 23509. Every size N = (p-1)p^(a-1)-1 with integer a >= 1 satisfies v_p(alpha_N) = 1 - N^2 - 2 v_p(N!), where E_N(1) = alpha_N G + beta_N is given by the gapped determinant. The least common denominator q_N of the rational pair has v_p(q_N) = N^2 - 1 + 2 v_p(N!) + O(log N) on the same subsequence. Moreover p^(N^2-1)(N!)^2 alpha_N is congruent to 5232 modulo p. For every fixed odd K >= 3 and N >= 1, q_N divides (N!)^2 lcm(1,...,N-1)^2 R_K^(N^2-1) with R_K the integer of section 3.",
+    "delta": "The reduced Taylor denominator at zero does not control the loss at x = 1. At the latter point a binomial basis preserves the missing degree 1 of the Euler determinant, and ordering by lower residues proves nonsingularity of a scaled reduction at unbounded sizes.",
+    "decision": "Allow at least (log 23509 + o(1)) N^2 in the log of the specialized pair denominator along this subsequence, before removing common numerator content.",
+    "next": "For combined forms from different sizes, account for common numerator content and test cancellation between the leading terms of their specializations.",
+    "sources": [
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-euler-hankel/target.md",
+        "locator": "Theorem 3, pole counts, binomial basis (4)-(6), Schur complement (7)-(8) and the all-prime bound (9)"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-euler-hankel/replay.py",
+        "locator": "check_target and check_subsequence, pole list and digit products"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-euler-hankel/output.txt",
+        "locator": "Modular pole counts for p=23509 and first three subsequence exponents and units"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "PER-20261212.euler-finite",
+    "family": "Reduction of the G coefficient of a gapped Euler determinant at the prime 23509",
+    "target": "M3",
+    "rung": "none",
+    "evidence": "finite certificate",
+    "statement": "For K = 3 in Euler determinant (1) and every odd N from 3 to 513 inclusive, v_23509(alpha_N) = 1 - N^2.",
+    "delta": "Checks the reduced matrix at 256 consecutive odd sizes outside the subsequence of Theorem 3, with full-rank leading blocks.",
+    "decision": "Use these exact small sizes to test further formulas for content in specialized Euler determinants.",
+    "next": "Determine whether the reduced matrices outside the antidiagonal subsequence remain nonsingular at all odd sizes below the prime.",
+    "sources": [
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-euler-hankel/target.md",
+        "locator": "Section 2, finite checks outside the subsequence and equations (4)-(6)"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-euler-hankel/replay.py",
+        "locator": "check_target, reduction and elimination"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-euler-hankel/output.txt",
+        "locator": "Modular determinants and final pivot checks at p=23509"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "PER-20261212.euler-ratio",
+    "family": "Sign and relative growth of Euler determinants at the Catalan value",
+    "target": "M3",
+    "rung": "none",
+    "evidence": "obstructed",
+    "statement": "For every fixed odd K >= 3, in (1) of proof.md, write E_N(1) = alpha_N G + beta_N as in target.md. For N >= 1 the sign of alpha_N is (-1)^(N(N-1)/2). As N tends to infinity, log |alpha_N| = -(log 2)N^2 - 2N log N + O_K(N) and beta_N / alpha_N = (pi/8) log N + O_K(1). Every nonzero scaling to integer coefficients gives absolute value at least (pi/8) log N - O_K(1) for large N. For odd K = K(N) >= 3 with K = o(log log N), the ratio is (pi/8 + o(1)) log N, still preventing small values after integer scaling.",
+    "delta": "Absolute decay of Euler determinants and prime losses before content removal do not decide the primitive test. The inversion pairs leave a positive Hermitian part in a Fourier moment matrix. The odd polynomial projection grows logarithmically and a resolvent bound keeps the even correction bounded.",
+    "decision": "Stop direct specialization of the individual Euler determinants at each fixed K, even with optimal common numerator cancellation. No degree is excluded.",
+    "next": "Test combinations cancelling the growing relative term with controlled primitive height, or analyze faster variation of K outside the proved range.",
+    "sources": [
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-euler-hankel/real.md",
+        "locator": "Theorem 4 and proof, equations (1)-(11), and section 4 for varying delays"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-euler-hankel/proof.md",
+        "locator": "Rate check after removing content, equation (2)"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-euler-hankel/target.md",
+        "locator": "Derivative formula (1) and linear form (2)"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-euler-hankel/replay.py",
+        "locator": "check_real, odd projection controls"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-euler-hankel/inputs.md",
+        "locator": "Bound for the total variation from the infinite product"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  }
+]

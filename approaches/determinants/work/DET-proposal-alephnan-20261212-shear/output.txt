@@ -1,0 +1,11 @@
+Rank 4 jump word, centralizer, flag checks passed
+Rank 4 peripheral and conjugation checks passed
+Rank 5 jump word, centralizer, flag checks passed
+Rank 5 peripheral and conjugation checks passed
+Tensor square and semisimple extraction passed
+Chart coefficients checked 12120
+Column differences checked 2717
+n degree D Lambda eta sigma eta-sigma
+6 5 1.343266 1.123005 0.220262 1.279974 -1.059713
+12 10 1.677686 1.445749 0.231937 1.447261 -1.215324
+18 15 1.792230 1.622460 0.169770 1.570694 -1.400924

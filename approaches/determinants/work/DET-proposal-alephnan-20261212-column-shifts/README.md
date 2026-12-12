@@ -1,0 +1,13 @@
+# DET-proposal-alephnan-20261212-column-shifts · Matching and amplifying column shifts
+
+**Proved here**, a nonvanishing theorem for shifted mixed moments of Catalan's constant $G=L(2,\chi_{-4})$ and a joint minor bound target M3 with attained rung **none**.
+
+**Statement.** At $(n,b,q,g,h)=(58,9,3,5,3)N$ let $K$ be the solution space of $Bu+Av=0$ in the [split design](proof.md). Suppose $u\ne0$ and all shifts $z^j(u,v)$, $0\le j\le l$, fit and lie in $K$. On a set of prime $N$ of density at least $53^{-3}$ among primes, the separate shifts of $u,v$ through $\lfloor l/159\rfloor$ are jointly independent over any coefficient field of degree at most $52$. This extends to [every homogeneous power](algebra.md). A [two-interval construction](digits.md) saves $395/24$ per $N^2$ against the [baseline joint cost](outside.md).
+
+**Conditional.** Assume the uniform mixed-column bound (6) and suppose $G$ quadratic. [Theorem 2](proof.md) gives at least $0.11N$ independent short starting pairs with $\lfloor N/128\rfloor$ shifts and $\lfloor N/16\rfloor$ common second equations. At the stated primes, 560 starting pairs can be chosen with $1120(\lfloor N/20352\rfloor+1)$ independent coordinate shifts. Without shifts the rank bound is $0.21N$. Using pure second rows instead, (6) alone gives the 560 families and at least $\lfloor N/16\rfloor$ sign changes for every nontrivial real combination of their indicated coordinate shifts.
+
+**Decision.** [The predecessor](https://github.com/alephnan/CatalanTranscendence/blob/2f58bf74326546b7a1613616328ebd399a87bd6f/approaches/determinants/work/DET-proposal-alephnan-20261212-companion/proof.md) gave $0.1N$ without shifts. [The prime factorization study](../DET-proposal-alephnan-20261124-pencil-roots/proof.md) controlled roots of the scalar determinant. The operator argument here rules out matching by small-degree multipliers and gives a larger simultaneous target for a rank contradiction. **Open**, exclude the short families (3) at unbounded indices in that prime set for each fixed rational trace and norm. No degree is excluded.
+
+**Evidence.** No earlier repository result is assumed. Their unreviewed contributions and the stronger analytic hypothesis relative to [Litsey v7 §5](https://hexagonmath.org/pdf/2610.00187v7#page=27) are identified in the proofs. On Python 3.14.7, `python3 -B replay.py` verifies the [seed, digit and rate controls](output.txt). No formal build.
+
+**Handoff.** Rafael Guevara's transcendence assignment, base `71afe5f6e59bfc298159a2cc0facf61cd9622521`. Codex GPT-6, effort not exposed, authored the package. A coordinating agent checked the argument as a same-family advisory reader. Request scoped incorporation of the [claims](knowledge.json).
