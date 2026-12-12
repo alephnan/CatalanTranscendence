@@ -8,7 +8,7 @@
     "statement": "Let G=L(2,chi_-4) and eta be (1/2) sum_{k>=0} 4^k/(binom(2k,k)(2k+1)^2) in Q_2. For all a,d in Z of sufficiently large height H=max(|a|,|d|), either |aG-d|>H^0.075 or |a eta-d|_2>H^(-2.055).",
     "delta": "The unreviewed #183 Theorem 1 gave thresholds H^(-1.442) and H^(-3.387) for the same inputs. A direct five-parameter hypergeometric form and six separate local bounds improve both thresholds.",
     "decision": "For all large a, apply the dyadic bound to d nearest to aG. With other input heights use the general threshold (1) in proof.md.",
-    "next": "Test whether other forms with the same dyadic evaluation can reach the unrestricted exponent 2 for ordinary errors at most one. The present rates still have lambda > b/2.",
+    "next": "Compare #188, Theorem 1 at 615cc4e9d7c56473e89144b7c5ce6edde64dc6f8, which proposes 1.995 for ordinary errors at most one. Reaching unrestricted dyadic exponent 2 across the full ordinary range |aG-d|<=H^0.075 remains open. The present rates have lambda > b/2.",
     "sources": [
       {
         "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-six-charts/proof.md",

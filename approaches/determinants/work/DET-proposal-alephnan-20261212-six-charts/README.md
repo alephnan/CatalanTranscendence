@@ -36,6 +36,7 @@ python -B replay.py | diff -u output.txt -
 
 [Scope and sources](scope.md) record the assignment and prior art.
 See [claim records](knowledge.json) for the requested incorporation
-after independent review. The first open arithmetic question is
-whether the unrestricted dyadic exponent can reach $2$ for ordinary
-error at most one. No quadratic or transcendence conclusion follows.
+after independent review. [Hankel charts, Theorem 1](https://github.com/alephnan/CatalanTranscendence/blob/615cc4e9d7c56473e89144b7c5ce6edde64dc6f8/approaches/determinants/work/DET-proposal-alephnan-20261212-hankel-charts/proof.md)
+proposes exponent $1.995$ for ordinary error at most one. Reaching
+exponent $2$ throughout the larger range $|aG-d|\le H^{.075}$
+remains open. A quadratic exclusion requires a further arithmetic input.
