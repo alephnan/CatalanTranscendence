@@ -1,0 +1,14 @@
+Symbolic identities over Q(sqrt(3),i)(u) verified
+Dyadic precision for n=0 through 256 verified
+Full prime-block pair checks, primes 5 through 43 16488
+Undivided block checks mod p^2 7612
+Within-block residues mod p^2 7540 with unit gaps 72
+Detected projected double poles for the five slopes 37182
+n 40 real error rates 3.851829 4.069481 3.869162
+n 40 rates 1.921892 4.152038 6.380566 6.505530 6.485819 6.162361 6.040270
+n 80 real error rates 3.895551 4.015827 3.904216
+n 80 rates 2.211886 4.482113 6.946305 6.871318 6.902599 6.384132 6.495527
+n 120 real error rates 3.911734 3.996400 3.917511
+n 120 rates 2.189892 4.475105 6.983210 6.960206 6.983507 6.538202 6.473616
+Distinct positive slope ratios through n=256
+Verified 3 primitive slope-zero controls
