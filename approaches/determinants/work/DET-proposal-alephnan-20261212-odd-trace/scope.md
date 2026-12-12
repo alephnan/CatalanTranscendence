@@ -58,3 +58,13 @@ possibility that the gcd rate could underestimate the smallest
 attainable positive odd scalar in design II. Its witnesses
 meet the trace and graph conditions with unrestricted heights.
 They need not be among the witnesses with bounds (18).
+
+The proof and replay inputs within this package are pinned
+at `8a2b74e1336228a5c0c53a67f8fc015269a4eae4`. The finite
+input used by the theorems is exactly the 97 determinant
+residues on lines 1–2 of [the replay output](output.txt),
+supported by [the determinant computation](matrix.py).
+These are part of the submitted proof and await review
+with it. If the package is later squashed, the steward
+can compare the pinned files with the archive and repin to
+canonical history as in the knowledge-index instructions.

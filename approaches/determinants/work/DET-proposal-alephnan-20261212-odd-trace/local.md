@@ -66,7 +66,7 @@ are at most two, and at most one between distinct low residues.
 
 Here $K_m$ is nonsingular over $\mathbb Q$ for $m\ge1$ and
 $F_m$ for $m\ge2$. For $m<50$ the [finite proof](controls.md#1-finite-determinant-lemma)
-uses exactly the first two lines of [the output](output.txt).
+uses exactly lines 1–2 of [`DET-20261212.odd-trace-controls`](https://github.com/alephnan/CatalanTranscendence/blob/8a2b74e1336228a5c0c53a67f8fc015269a4eae4/approaches/determinants/work/DET-proposal-alephnan-20261212-odd-trace/output.txt#L1-L2).
 Every one of the $97$ determinant residues modulo $1000003$
 is nonzero. No sampled rate is a premise here.
 For $m\ge50$ take $(m+1)/2<q<3(m+1)/5<2m/3$ prime by
