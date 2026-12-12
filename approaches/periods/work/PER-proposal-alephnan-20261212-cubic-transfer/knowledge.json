@@ -1,0 +1,65 @@
+[
+  {
+    "id": "PER-20261212.fricke-lattice",
+    "family": "Fricke moments, odd-prime square congruences and approximate direction in a rank-four Catalan slope lattice",
+    "target": "M2",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "For the recurrence (1) over Q(sqrt(2)), both real errors at G/2+s pi^2/32, s=±sqrt(2), are positive moments supported on [0,3-2sqrt(2)]. The common multiplier (6) modulo p^2 holds for every odd prime p and 0<=l,j<p. For the adjacent pair the exact-direction rank-three log covolume divided by n tends to log(3+2sqrt(2))+4log(2)+lambda_r as in (L8). For every fixed rational r and all sufficiently large multiples n of 132, the filtered rank-four lattice has an input with t nonzero, primitive height at most exp(3.58042n) and primitive absolute value at G+r pi^2/16 at most exp(-0.13834n), with the two raw signed errors bounded as in (7). The unfiltered rank-four bound holds with its adjacent constants. G=L(2,chi_-4). Strict nonvanishing of the projected value is open.",
+    "delta": "Compared with PER-20261212.filtered-cubic-lattice at fd059ce44a659a3534cee72f44313c5d7bedd99c, equations (3)–(6), this uses the Fricke involution, Vandermonde sums and an extra weighted coordinate for the direction error. The adjacent exact-match volume fails at every rational slope in this design, whereas approximate matching has positive margin before and after filtering. The leading coefficient argument uses two distinct gap inequalities.",
+    "decision": "Test nonvanishing at arbitrary rational slopes on the Fricke rank-four lattice, retaining both real error bounds. The height-to-decay quotient below 25.881 is a comparison of upper estimates only.",
+    "next": "For fixed r, obtain strict nonvanishing at unbounded indices, for instance by the sign test, the dyadic bound or the first-minimum test at the end of lattice.md.",
+    "sources": [
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-cubic-transfer/proof.md",
+        "locator": "Rate check, theorem (1)–(7), unfiltered and filtered comparisons"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-cubic-transfer/moments.md",
+        "locator": "Identities (M1)–(M10), the two positive densities and the filtered determinant"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-cubic-transfer/primes.md",
+        "locator": "Finite identities (P1)–(P5), transfer to all offsets in (6)"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-cubic-transfer/lattice.md",
+        "locator": "Equations (L1)–(L8), leading coefficient, exact covolume and nonvanishing tests"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-cubic-transfer/scope.md",
+        "locator": "Scope, sources and finite control method"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-cubic-transfer/README.md",
+        "locator": "Claim review, decision and limits"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-cubic-transfer/output.txt",
+        "locator": "Three sizes for each pair, congruence and rate controls"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-cubic-transfer/replay.py",
+        "locator": "run, witness and describe"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-cubic-transfer/witnesses.json",
+        "locator": "Seventeen exact primitive linear forms and rational intervals"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-cubic-transfer/arithmetic.py",
+        "locator": "check_sequences and check_blocks for (1), (M4) and (6)"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-cubic-transfer/rates.py",
+        "locator": "fricke_bounds and cubic_comparison for (4)"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-cubic-transfer/short.py",
+        "locator": "lattice and sign_witness for (7)"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  }
+]
