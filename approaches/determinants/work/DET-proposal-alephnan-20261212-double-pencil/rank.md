@@ -73,7 +73,7 @@ $$
 to the following two sequences in $l\ge0$ respectively,
 $$
  \mathcal M(P,l)+\mathcal Z(B_*,l),\qquad
- [z^l](yP-D)+\kappa W_l(P).
+ [z^l]\bigl(yP-D\bigr)+\kappa W_l(P).
  \tag{R1}
 $$
 We call these the moment and contact columns.

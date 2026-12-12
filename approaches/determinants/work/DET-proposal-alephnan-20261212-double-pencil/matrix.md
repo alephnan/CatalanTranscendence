@@ -16,7 +16,7 @@ $$
  M_j(P,D)&=\int_{-1}^1\int_0^1
      \left(\frac{|x|P(x)}{\sqrt{1-x^2}}-\tfrac32{\bf1}_{x>0}D(x)\right)
                       \frac{s^j}{1-xs}\,ds\,dx ,\\
- C_j(P,D)&=[t^j](yP-D)+\kappa W_j(P),\qquad
+ C_j(P,D)&=[t^j]\bigl(yP-D\bigr)+\kappa W_j(P),\qquad
  y=t/\sqrt{1-t^2},\qquad W_j(P)=[t^j]P(t)(1-t^{-2})^{-1/2}.
  \end{aligned}
 $$

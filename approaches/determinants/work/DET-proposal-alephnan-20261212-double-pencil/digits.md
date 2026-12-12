@@ -95,7 +95,7 @@ moment and contact entries on a row are
 $$
  \begin{aligned}
  F_j(x)&=M^0(P,j)+4x W_j(P)-\tfrac32 Z^0(D,j),\\
- C_j&=[t^j](yP-D)+\kappa W_j(P).
+ C_j&=[t^j]\bigl(yP-D\bigr)+\kappa W_j(P).
  \end{aligned}\tag{3}
 $$
 At $X=G-\kappa\pi^2/16$ the equations above yield
