@@ -1,0 +1,10 @@
+characteristic polynomial modulo 1181 in ascending order
+[908, 380, 1132, 534, 516, 194, 1034, 176, 264, 821, 297, 655, 998, 1092, 426, 543, 278, 177, 1142, 760, 235, 986, 794, 678, 364, 1082, 78, 189, 861, 275, 188, 310, 93, 878, 370, 1005, 666, 630, 292, 492, 544, 862, 203, 351, 563, 345, 661, 753, 783, 495, 612, 1032, 1149, 1]
+N 1181 degree 53, Pell and multiplier checks passed
+decay cost margin 7483.289908 7359.805129 123.484780
+N 1187 degree 53, Pell and multiplier checks passed
+decay cost margin 7483.909257 7359.797074 124.112183
+N 1531 degree 53, Pell and multiplier checks passed
+decay cost margin 7487.132004 7359.739057 127.392947
+leading decay cost margin 7483.324707 7359.360903 123.963804
+mixed column coefficient 142.788319
