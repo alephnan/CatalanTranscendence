@@ -63,7 +63,7 @@
     "statement": "For the real G = L(2,chi_-4) and every real mu > 11173157891/46952040, all integers a and all sufficiently large positive integers d satisfy |G-a/d| > d^(-mu). In particular the irrationality exponent is below 237.97. The statement is ineffective.",
     "delta": "Litsey G239 Theorem 1.1 and Remark 1.2 give the stride-four theorem and a stride-32 calculation. Proposal #135 gave a conditional stride-128 exponent. Here R, A and K are proved for this design, including the restricted deletions, all required prime costs and one auxiliary arc for all scales, and a larger conformal chart improves the kernel estimate.",
     "decision": "Review the exponent directly, with no nonvanishing seeds or conditional input from #129, #134 or #135. The same minors are treated uniformly in the arithmetic and analytic arguments.",
-    "next": "Independently audit the Wronskian count, the two digit reductions, the filtered corank integral, the normal-family proof on one arc, and the extraction of the minor coefficients before accepting the bound. No claim is made about higher algebraic degrees.",
+    "next": "An independent referee should check that the marked-disk bounds give one arc for all 27,918 prefixes and the uniform determinant and kernel bounds in rh.md Sections 4–5. Also audit the Wronskian count, the digit reductions, the filtered corank integral and minor extraction. No claim about higher algebraic degrees.",
     "sources": [
       {
         "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-unconditional/proof.md",
@@ -91,11 +91,15 @@
       },
       {
         "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-unconditional/rh.md",
-        "locator": "Analytic theorem and equations (9)-(11), ratios and kernel"
+        "locator": "Analytic theorem and Sections 2–5, signed ratios, common-arc telescope and kernel normalization"
       },
       {
         "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-unconditional/compact.md",
-        "locator": "Sections 1-5 and bounds (12)-(13) on a common arc"
+        "locator": "Sections 1–5, band weights, exceptional sets for each offset and parity, and bounds (12)–(13)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-unconditional/ratios.py",
+        "locator": "word, band and check, finite tests of prefixes, phase signs, signed ratios and the two-point identity"
       },
       {
         "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-unconditional/local.md",

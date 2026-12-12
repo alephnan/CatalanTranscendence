@@ -11,8 +11,9 @@ all scales.
 ## 1. Curve and normalization
 
 Retain the nominal size $n=7424k$, actual size $m$, offsets and
-$Z,d$ of [the row space](rh.md). Use the functions of
-[the curve certificate](curve.md). In the lower half-plane use complex
+$Z,d$ of [the row space](rh.md). Fix one zero-period curve from
+[the certificate](curve.md) before varying $k$ or taking
+subsequences. In the lower half-plane use complex
 conjugation by reflection. We record the precise properties needed
 from the certificate. Write
 $$
@@ -157,8 +158,13 @@ Use
 $$
             h_\infty=\max_i |v_{\infty,i}|e^{-nl_i}.
 $$
-On a common closed arc of positive length in $|\alpha|=1$, for all
-large scales and all allowed $\beta$, the following assertions hold.
+Fix $\sigma>0$ and a nonempty finite offset set $\mathcal O$
+containing every prefix of [the word in §5](rh.md). We seek one
+closed arc of positive length in $|\alpha|=1$ for all offsets in
+$\mathcal O$, all sufficiently large $k$ and all
+$|\beta|\le e^{-128\sigma k}$. The arc must also be independent
+of the compact set in assertion 2. The constants and first index
+there may depend on that set.
 
 1. If $h_\infty=0$ the row is zero. Consequently the matrix solution
    of [§2](rh.md) exists.
@@ -197,7 +203,7 @@ offset and parity of integer powers, $\alpha$ converges to a unit
 $\alpha_0$ and the finite set of constant phases below also converges.
 Each local operation uses holomorphic rows on a full neighborhood.
 Thus boundedness gives convergent subsequences on smaller compact
-sets by Montel's theorem. We spell out the limiting jumps. A
+sets by Montel's theorem. Split $I_3$ at the mark $0$ throughout. A
 permutation with weights means
 $$
      f_{j,+}=w_{I,j} f_{\pi_I(j),-}.
@@ -271,15 +277,38 @@ $$
        -a_0^{-1} e^{n(E_{j,-}-E_{i,+})},\qquad
         a_0       e^{n(E_{i,-}-E_{j,+})}.
 $$
-Both exponential factors are the same constant of modulus one
-on the band, since the sum of the imaginary parts is constant
-and the real parts agree. For a row band this sum on the upper
-side is $\pi$ on the left and zero on the right, by continuing
-from the adjacent exterior gap at infinity. Here the logarithms
-in $D$ were chosen real on the band. This proves the asserted
-dependence on the limiting phases. The common product assertion
-also follows immediately from the determinants of the jump
-matrices, the determinant-one shears and $\sum g_i=0$.
+**Which phases can vary?** Both exponentials equal
+$\exp(-\mathrm i n\Im(E_{i,+}+E_{j,+}))$ by reflection and equality of
+real parts. The minus sign comes from taking the upper value
+relative to the lower one. The sum has real derivative on the
+band. For the row bands $D$ is real there, and
+$\Im(g_{1,+}+g_{3,+})$ is $\pi$ on $I_1$ and zero on $I_7$.
+Indeed the sum continues from $I_0$ and $I_8$ respectively, where
+its imaginary part is fixed by $g_1-\log z\to l_1$ and $g_3\to l_3$.
+The left exponential is $(-1)^n=1$ with nominal $n=7424k$,
+even when $m$ is odd.
+
+For $\Delta h=H_0-h$, $\Delta C=C_0-C$, $\Delta g=G_0-g$ put
+$$
+ T_\pm(z)=\frac{(1-1/z)^{\Delta h}(\pm z)^{-\Delta C}
+                          (\pm Z)^{-\Delta g}}{d(z)}.
+$$
+Remove the nominal powers of $1-1/z,\ \pm z,\ \pm Z$ using the
+positive arguments on the respective band. The coefficient
+$2\pi i\,\lambda w_o Z^{-G_0}$ then gives these amplitudes and weights.
+
+| Band | $a_0$ | $(w_{I,1},w_{I,3})$ |
+|---|---|---|
+| $I_1$ | $-\pi i(-1)^{C_0+G_0}T_-$ | $(-1)^n(-a_0^{-1},a_0)$ |
+| $I_7$ | $-\pi i\alpha T_+/2$ | $(-a_0^{-1},a_0)$ |
+
+Here $d$ retains its sign on the left. For fixed offset the left
+pair depends on $k$ only through $k\bmod 2$. On the column band
+the amplitude is $z^{B-b}(1-z)^{Q-q}$. Thus all other weights
+are fixed analytic factors times constant unit phases, including
+the two powers on $I_2$. The product of the weights is a constant
+of modulus one by the determinants of the jumps, the determinant-one
+shears and $\sum g_i=0$.
 
 In each case a weighted interchange or diagonal jump on a small
 interval can be removed by multiplying on one side by its analytic
@@ -317,9 +346,22 @@ point and $O(|z|^s)$ at infinity.
 | $0,1$ | $(0,0,0,0)$ |
 | $\infty$ | $(\nu-1,0,-1,-\nu-1)$ |
 
-Suppose that, along a sequence with the same offset and parity data,
-either nonzero rows with zero value at infinity exist or conclusion 2
-fails for rows. Normalize a row in either case by its supremum in
+**Exceptional parameters.** For each offset $o$ and parity $p$ of
+$k$, let $B_{o,p}$ consist of the unit $a$ admitting a nonzero row
+$f$ holomorphic on the two half-planes with the table's orders
+and the analytic transmissions of §3. Use $\alpha=a$ in the right
+band and the exact left pair for $o,p$. Allow all choices of
+the other constant unit phases consistent with §3. This definition
+uses neither a compact set nor a choice of subsequence.
+
+We show that any failure of the row assertions on a closed arc
+yields a member of some $B_{o,p}$ on that arc. For a failure of
+assertion 1 take nonzero rows with $h_\infty=0$ along $k\to\infty$.
+Otherwise a failure of assertion 2 for rows gives a fixed compact
+set $K$ and rows at $k\ge j$ with $\sup_K|F|_\infty>j h_\infty$
+as $j\to\infty$. In both cases pass to a common offset and parity,
+a limit $\alpha\to a$ on the arc and convergent constant phases
+as in §3. Normalize each row by its supremum in
 (12) on the sphere outside smaller disjoint open disks at the marked
 points. Take the smaller disks strictly inside the chart disks and,
 in the second case, small enough that the offending compact set is
@@ -333,23 +375,37 @@ the lemma gives $|H_e|_\infty\le C_A$. The maximum modulus principle
 bounds each component by the same constant throughout the enclosed
 disk. On any fixed annulus farther in, the other inequality of the
 lemma bounds $F$. Together with the normalization these bounds cover
-every compact set away from the marks. Extract
-subsequences on a countable compact exhaustion in the ordinary
-charts of §3. Their limits give a row $f$ with the jumps of §3
-and the growth in the table. This row is nonzero. Otherwise near
-any possible accumulation point of points with $|F|\ge1/2$ the
-corresponding holomorphic chart limit would vanish, first on its
-off-real part and hence identically. Uniform convergence there
-and bounded inverse changes on that neighborhood contradict the
-choice of points. These points stay away from the marks by the
-initial normalization.
+every compact set away from the marks. Extract a diagonal
+subsequence converging locally uniformly in each member of a
+countable cover by the ordinary charts of §3. In the open half-disks
+the changes from $F$ tend locally uniformly to the identity apart
+from the analytic jump multiplier used to glue the two sides.
+This multiplier and its inverse converge locally uniformly because
+only their constant phases vary. Undo it on that side. Thus on
+overlaps we obtain the same off-real limit $f$ of $F$, also across the
+lens by (12). The holomorphic chart limits give the transmissions
+of §3. We need no convergence of the band corrections **on** the
+real line. At each punctured point take the limit first, then use
+the entrywise estimates of the marked-disk lemma with the uniform
+interior bounds on $H_e$. This gives the table, including the extra
+power at infinity from $h_\infty\to0$.
+
+Choose points with $|F|_\infty\ge1/2$ in the normalization region
+and pass to an accumulation point there. If $f=0$, the chart
+limit near that point vanishes on an open off-real set, hence
+identically. Local uniform convergence of the chart and the
+uniform bound on the inverse coordinate change up to both faces
+would give $|F|_\infty\to0$ at the chosen points. This is
+impossible even for points tending to a band. Thus $a\in B_{o,p}$.
 
 ## 5. Only finitely many bad arc parameters
 
-No component of a nonzero limit vanishes identically on either
-half-plane. Otherwise the identity jumps and the other permutations
-in §1 propagate that identity to every component, since they
-generate a transitive group. Put $P=\prod_i f_i$. Its absolute
+Take any row witnessing $a\in B_{o,p}$. No component vanishes
+identically on either half-plane. Otherwise the diagonal jumps
+on $I_0$ allow us to cross back to the original half-plane after
+any of the permutations in §1. This propagates vanishing to every
+component because $(1\,3),(1\,2),(1\,2)(3\,4)$ generate a transitive
+group. Put $P=\prod_i f_i$. Its absolute
 value agrees across all ordinary intervals, with analytic
 continuations differing by constant unit factors. The function
 $$
@@ -361,29 +417,38 @@ by the table. It extends subharmonically there. At infinity the
 four exponents sum to $-3$, so it is bounded above there too.
 Liouville's theorem for subharmonic functions makes it constant.
 It is finite somewhere since $P$ is not identically zero.
-Consequently $P$ never vanishes at ordinary points and each component
-has a matching lower bound near every mark. Indeed the upper powers
-multiply to the exact order of $|P|$ there.
+Consequently $|P|=c\prod_{e\in E}|z-e|^{-1/2}$ with $c>0$.
+This excludes ordinary zeros. At every mark, including infinity,
+divide this identity by the upper bounds for the other three
+components to obtain the matching lower bound for the fourth.
 
-For two such nonzero limits with the same offset and parity data,
-take ratios component by component. They are bounded at each mark
-and transform by permutations and constant factors of modulus one.
+For witnesses $f,f'$ at $a,a'\in B_{o,p}$ set $r_j=f_j/f'_j$.
+These ratios are bounded at each mark and transform by permutations
+and constant factors of modulus one.
 The maximum of their four moduli is subharmonic across ordinary
 intervals, since on a disk it is the maximum of the moduli of
 four holomorphic continuations. As above it is constant. At an
 interior point a ratio attains this constant, hence is constant by
 the maximum modulus principle. Transitivity then makes all four
-ratios constant on each half-plane. The left row band equates the
-upper first ratio to the lower third ratio. The right band gives
-the same equality multiplied by the quotient of the two limiting
-$\alpha$ values or its inverse. The ratios are nonzero, so the two
-values of $\alpha$ agree.
+ratios constant on each half-plane. The same two nonzero constants
+satisfy, by the first weight in each row of the band table,
+$$
+ r_{1,+}=r_{3,-}\quad(I_1),\qquad
+ r_{1,+}=(a'/a)r_{3,-}\quad(I_7).
+$$
+Hence $a=a'$ even if the remaining phases came from different
+subsequences.
 
-For each of finitely many offsets and parities there is thus at
-most one limiting unit $\alpha$ admitting a nonzero limiting row,
-even if the other phases vary. Take a closed arc of positive length
-omitting all of them. The contradiction in §4 proves conclusions
-1 and 2 uniformly on this arc. Apply the same marked charts to
+There are at most $2|\mathcal O|$ points in the union of all
+$B_{o,p}$. Choose a closed arc in its complement, for example
+of angular length $\pi/(2|\mathcal O|)$ in a largest gap (any
+such arc if the union is empty). The contradiction in §4 proves
+assertions 1 and 2 on this one arc. In particular for the $27918$
+prefixes alone one may take angular length $\pi/55836$. This does
+not locate the arc or give an effective first index.
+The inverse bound follows by
+the adjugate formula since $|d|$ has a positive minimum on each
+such compact set. Apply the same marked charts to
 the rows of the matrix solution scaled by $e^{nl_i}$, which have
 $h_\infty=1$. The ordinary bounds, annular comparison and maximum
 principle give bounded holomorphic rows there. The coefficient

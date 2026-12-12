@@ -41,6 +41,7 @@ python3 -B scripts/knowledge.py check --base origin/main --pins
 cd approaches/determinants/work/DET-proposal-alephnan-20261211-unconditional
 python3 -B replay.py
 python3 -B checks.py
+python3 -B ratios.py
 ~~~
 
 Python 3.14.7, standard library. Compare [the saved output](output.txt)
@@ -75,3 +76,37 @@ self-contained apart from standard mathematical results, including
 the prime number theorem and the classical Airy identities and
 asymptotics linked in [local.md](local.md). No source proof or
 formalization has been independently certified by this work.
+
+### Result K follow-up on December 12, 2026 UTC
+
+Rafael assigned the [common-arc question on #138](https://github.com/alephnan/CatalanTranscendence/pull/138#issuecomment-7645418532)
+at `8772562ce4976bd368f418873991554e4ed9d910`. Canonical main was
+`481d5e651b35012f9e2b57b7f858df8122108ae9`. The 60-minute budget
+reserves 15 minutes for checks. The first test was whether two
+different right-band parameters could survive with the same
+offset and parity when all other phases vary. A failure there
+would leave K conditional. The [band weights and exceptional
+sets](compact.md) now give at most one such parameter. The
+[signed ratios and scale sum](rh.md) use the same arc at every
+prefix. The second size step uses the coefficient of $X^{-1}$.
+
+With Python 3.12.16 and assertions enabled, [ratios.py](ratios.py)
+checks the empty prefix and all 27,917 increments, including
+the limiting size restriction and the left sign for both parities.
+It tests the band transformation on 24 basis inputs using powers
+of two and fourth roots of unity. For sizes 3 through 6 it replaces
+each integral of (9) by an eight-point sum with rational arguments
+and weights, with two choices of the auxiliary parameters.
+Scaling the last column by $2\pi i$ and the last row by its
+reciprocal keeps the algebra rational. Direct elimination checks
+the six signed ratios in each case, including the divided difference
+at one, and the kernel identity at a pair of distinct points.
+
+These tests do not establish the uniform analytic bounds. A
+qualifying independent referee still needs to check [the local
+lemma](local.md) through §§4–5 of [the compactness proof](compact.md)
+and §§4–5 of [the determinant argument](rh.md). This follow-up is
+a same-family author check by OpenAI Codex (GPT-6, effort not exposed).
+The split-order proposal #143 refers to the earlier shared files
+at the pinned #138 revision. Its additional endpoint estimates
+are outside this check.

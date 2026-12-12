@@ -19,7 +19,10 @@ These details let reviewers audit the exponent directly. No unreviewed proposal 
 ~~~sh
 python3 -B replay.py
 python3 -B checks.py
+python3 -B ratios.py
 ~~~
+
+The [ratio checks](ratios.py) enumerate all 27,918 prefixes and test the signed identities on finite sums. Independent review of the passage from the marked disks to one arc and the uniform determinant bound remains open.
 
 [Saved output](output.txt) · [Scope and checks](scope.md) · [Claims](knowledge.json)
 

@@ -23,20 +23,21 @@ $$
 where $d(z)\sim z$ at infinity off $[-1,1]$.
 Thus $J(Z)=J(Z^{-1})=z$.
 
-**Analytic theorem.** For every fixed $\sigma>0$ there is a closed
-arc of positive length of $|\alpha|=1$ such that the following hold
-for all sufficiently large $k$, uniformly for $\alpha$ on this arc
-and $|\beta|\le e^{-\sigma N}$.
+**Analytic theorem.** Fix $\sigma>0$ and a finite set $\mathcal O$
+of offsets containing the prefixes specified below. There is one
+closed arc of positive length in $|\alpha|=1$ on which the following
+hold for all sufficiently large $k$, uniformly in $\alpha$ on this
+arc, $|\beta|\le e^{-\sigma N}$ and every offset in $\mathcal O$.
 
 * Each offset matrix defined below is nonsingular. At the nominal
   size $|\det A|\le\exp((-D+o(1))N^2)$, with $D=6548.63082$.
 * At the nominal size the kernel numerator of (2) has modulus at
   most $C_* \exp(N(r(\xi)+c(\zeta)))$ for nonreal arguments in
   each fixed compact set away from the marked points. The constant
-  can depend on the compact set.
+  and first index can depend on the compact set.
 
-Include among the offsets all prefixes of the word in §5 below.
-There are finitely many even though the word is long.
+The empty prefix is the nominal tuple. The full prefix is the
+next nominal tuple, still viewed as an offset at the old scale.
 The [compactness proof](compact.md) and [local charts](local.md)
 supply the one analytic bound used in the finite identities below.
 
@@ -203,52 +204,65 @@ real line, using $Q>0$ for the last Cauchy integral in the moments.
 
 ## 4. Ratios
 
-In this table unlisted indices are unchanged. The middle column
-is the absolute determinant ratio after one step, with the entry
-in the last column taken in absolute value.
+Write $\tau=2\pi i$. In the following table unlisted indices are
+unchanged. The **signed** ratio $\det A_{\rm new}/\det A$ is the
+multiplier times the entry, both computed at the old tuple with
+$\alpha,\beta$ unchanged. In particular the powers of two here use
+the actual size $m$.
 
 | Step | Multiplier | Entry |
 |---|---:|---|
-| $m\gets m+1$ | $2\pi\,2^m$ | $\lim_{z\to\infty}z^{m+1}Y_{14}(z)$ |
-| $(m,G_0)\gets(m+1,G_0+1)$ | $4\pi$ | $\lim_{z\to\infty}z^{m+1}Y_{24}(z)$ |
+| $m\gets m+1$ | $-\tau\,2^m$ | $\lim_{z\to\infty}z^{m+1}Y_{14}(z)$ |
+| $(m,G_0)\gets(m+1,G_0+1)$ | $(-1)^m(-2\tau)$ | $\lim_{z\to\infty}z^{m+1}Y_{24}(z)$ |
 | $(B,C_0)\gets(B+1,C_0+1)$ | $1$ | $Y_{33}(0)$ |
-| $B\gets B-1$ | $1$ | $Y_{44}(0)$ |
+| $B\gets B-1$ | $(-1)^m$ | $Y_{44}(0)$ |
 | $Q\gets Q+1$ | $1$ | $(Y^{-1})_{44}(1)$ |
-| $(Q,C_0,H_0)\gets(Q-1,C_0-1,H_0+1)$ | $1$ | $(Y^{-1})_{33}(1)$ |
+| $(Q,C_0,H_0)\gets(Q-1,C_0-1,H_0+1)$ | $(-1)^m$ | $(Y^{-1})_{33}(1)$ |
 
-For the first two rows the extra monomial is $X^m$ or $X^{-1}$,
-respectively, in the old weight. Replace it by the first or second
-row polynomial having the required leading coefficient $2^{-m}$ or
-$1/2$. Its first $m$ moments vanish. The last moment is $-2\pi i$
-times the displayed limit, giving the factors in the table.
+For the first two steps the old monomials acquire one extra row
+and the column $M_m$. When $G_0$ increases, the new monomials in
+the old weight are $X^{-1},1,\ldots,X^{m-1}$, so moving the extra
+row to the end costs $(-1)^m$. Otherwise $X^m$ is already last.
+Let $p_1,p_2$ be the first two row polynomials of $Y$.
+Modulo the old rows $X^m=2^m p_1$ and $X^{-1}=2p_2$ because
+$[X^m]p_1=2^{-m}$ and $[X^{-1}]p_2=1/2$, with the opposite
+extreme coefficients zero. Their first $m$ moments vanish. The
+last moment $M_m(p_j)$ is $-\tau\lim_{z\to\infty}z^{m+1}Y_{j4}$,
+giving the first two multipliers.
 
 For the third row the kernel acquires $s/t$, so the matrix changes
 by subtracting the outer product of the column of $u_{X^a}(0)$ and
 the row of $\int_0^1s^j W(s)\,ds$. The row-three polynomial has moment
 row equal to the negative of this last row because $c_0=1$.
 The rank-one determinant identity gives the indicated value.
-Decreasing $B$ replaces the last column, up to permutation, with
-$M_{-1}$. The fourth row polynomial kills columns $0$ to $m-2$,
-pairs with the last column to $-2\pi i$ and with $M_{-1}$ to
-$2\pi i Y_{44}(0)$.
+Decreasing $B$ gives columns $M_{-1},M_0,\ldots,M_{m-2}$.
+Moving the first to the end costs $(-1)^{m-1}$. The fourth row
+polynomial kills columns $0$ to $m-2$, pairs with $M_{m-1}$ to
+$-\tau$ and with $M_{-1}$ to $\tau Y_{44}(0)$. The replacement
+therefore contributes the additional minus sign.
 
 Increasing $Q$ changes the columns to $M_j-M_{j+1}$.
 Relative to $A$ the forward shift on columns has last column
 $A^{-1}M_m$. Its characteristic polynomial is the formula for
 $(Y^{-1})_{44}$ in §3 by companion-matrix expansion. Evaluate at one.
 In the last step the Cauchy kernel acquires $(t-1)/(1-s)$ and
-becomes $1/(1-s)-1/(t-s)$. Up to overall sign this subtracts
-a rank-one matrix. Its first factor consists of the row masses
+becomes $1/(1-s)-1/(t-s)$. Factoring $-1$ from each row leaves
+$A$ minus a rank-one matrix. Its first factor consists of the row masses
 $\int\mathcal R_t(X^a)\,dt$ and its second of
 $\int_0^1 s^j W(s)/(1-s)\,ds$. The formula for $(Y^{-1})_{33}(1)$
 in §3 gives the result.
 
 ## 5. Using the compactness bound
 
-The [uniform estimate](compact.md) gives bounded normalized rows
-at every offset, including the local coefficient bounds at infinity,
-zero and one. In the order of the table this bounds the log ratios
-above by $n$ times the corresponding entries in the list
+Use [the common arc](compact.md) for the whole finite set at once.
+At each offset the $j$-th matrix row scaled by $e^{nl_j}$ has
+$h_\infty=1$. Use the ordinary bound on one fixed circle around
+each of $\infty,0,1$, then the marked-disk comparison and maximum
+principle inside. These three circles require only finitely many
+constants and first indices. Thus [the coefficient estimates](local.md)
+give (13) on this arc for all offsets. Taking absolute values in
+§4, the log ratios are bounded above by nominal $n$ times the
+corresponding entries in the list
 $$
  \begin{aligned}
  l_4-l_1+\log2,\qquad &l_4-l_2,\qquad
@@ -256,27 +270,65 @@ $$
  \Re g_4(0)-l_4,\qquad &l_4-\Re g_4(1),\qquad l_3-\Re g_3(1)
  \end{aligned}                                                       \tag{11}
 $$
-plus $O(\log(n+2))$. Here $l_i$ are the curve constants, and
-$m=n+O(1)$. Use the respective multiplicities
+plus $O(\log(n+2))$, since $m-n$ is a bounded offset. Call the list
+$L_i$, $1\le i\le6$. The word uses the six steps in the order of
+the table with multiplicities
 $$
- n_*-g_*,\quad g_*,\quad H_*,\quad H_*-b_*,\quad q_*+h_*,\quad h_* ,
+ (t_1,\ldots,t_6)=(n_*-g_*,g_*,H_*,H_*-b_*,q_*+h_*,h_*)
+                =(6748,676,10113,8995,895,490),
 $$
-where stars denote the nominal integers at $k=1$ and
-$H_*=n_*+b_*+q_*+g_*+h_*$. This takes the tuple to its next scale.
-All intervening offsets belong to a fixed finite list. For fixed
-$\sigma$, the weights allowed at the last scale are allowed at all
-earlier scales, with a common arc. Start at a fixed sufficiently
-large scale, whose determinant is bounded on the compact weight set.
-Summing (11) over the word and then over scales uses
-$\sum_{j<k}j=k^2/2+O(k)$. The negative of the resulting coefficient
-of $N^2$ is exactly the rate in [the curve note, §4](curve.md).
-The log error is $O_\sigma(N\log(N+2))$. This proves the determinant
-estimate.
+where stars denote nominal integers at $k=1$ and
+$H_*=n_*+b_*+q_*+g_*+h_*$. The net increment in the order
+$(m,B,Q,G_0,H_0,C_0)$ is
+$$
+ (t_1+t_2,t_3-t_4,t_5-t_6,t_2,t_6,t_3-t_6)
+   =(7424,1118,405,676,490,9623).
+$$
+There are $27918$ prefixes including both ends. The
+[finite checks](ratios.py) enumerate their increments.
+Along the word
+$B,Q,H_0$ never drop below their starting values,
+$m-2G_0\ge6072k$, and $C_0-m-G_0\ge1523k-8100$ with the
+minimum just after the second block. Hence $k\ge6$ suffices for
+the elementary size restrictions. The first index for the analytic
+bounds may be much larger. At the last prefix we change nominal
+scale only after finishing the word. No comparison of differently
+normalized rows at this junction is needed.
 
-Finally, [the same uniform estimate](compact.md) bounds the two
-factors in (10). The fourth inverse row contributes $e^{-n\Re g_4}$
-and the combined columns contribute
-$\exp(n\max(\Re g_1-\gamma\log|Z|,\Re g_2+\gamma\log|Z|))$, after
-cancelling the constant diagonal factors. This is (2), since $n=58N$.
+Let $\Delta_j$ denote the unnormalized determinant at scale $j$.
+Choose one fixed $j_0\ge6$ beyond all first indices used for these
+ratios. At final scale $k>j_0$, hold $\alpha$ and $\beta$ fixed
+throughout. For $j_0\le j\le k$ we have
+$|\beta|\le e^{-128\sigma k}\le e^{-128\sigma j}$. Every denominator
+is therefore nonzero, and $|\Delta_{j_0}|$ is bounded above on
+the fixed compact parameter set at $j_0$. With $T=\sum_i t_i L_i$,
+$$
+ \log|\Delta_k|\le O_\sigma(1)+
+ \sum_{j=j_0}^{k-1}\big(n_*j\,T+O_\sigma(\log(j+2))\big)
+ =\frac{n_*T}{2\cdot128^2}N^2+O_\sigma(N\log(N+2)).
+$$
+All constants may also depend on $\mathcal O$. For $i=3,4$
+and $x=0,1$, $\Re g_i(x)-l_i=B_i(x)$ by the finite parts in
+[the curve note](curve.md). Thus $L_3,L_4$ contribute the values
+at zero and $L_5,L_6$ the **negatives** at one in reversed order.
+Consequently $-n_*T/(2\cdot128^2)$ is the rate of §4 there,
+strictly greater than $D$.
+
+For (10) use the same arc at the empty prefix. With
+$D_l=\operatorname{diag}(l_i)$ and $\mathcal S$ from
+[the matrix normalization](compact.md),
+$$
+\begin{aligned}
+ e_4^tY(\xi)^{-1}e^{-nD_l}
+   &= e^{-ng_4(\xi)}e_4^t\mathcal S(\xi)^{-1},\\
+ e^{nD_l}Y(\zeta)(Z^{-g},Z^g,0,0)^t
+   &=\mathcal S(\zeta)
+     (e^{ng_1}Z^{-g},(1-a)e^{ng_2}Z^g,0,0)^t ,
+\end{aligned}
+$$
+where $Z,g_i,a$ on the second line are evaluated at $\zeta$.
+The inverse shear fixes row four, and $|1-a|\le2$. Cancelling
+the constant diagonals and using $n=58N$ gives the numerator
+bound of (2) uniformly on each prescribed compact set.
 
 [lit]: https://github.com/slitsey/catalan-irrationality-measure/blob/e0600b0eb920c02237c14515057b77f2638423e8/paper-g239/catalan-measure-239-hexagon.tex
