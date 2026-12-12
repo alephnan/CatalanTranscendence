@@ -70,52 +70,98 @@
     "evidence": "proved here",
     "statement": "At (n,b,q,g,h,kappa)=(7424,1118,405,676,490,74)N/128 with 128 dividing N, replacing the common order h by h+kappa on P and h-kappa on D has basis factor (J2). In the bordered determinant of proof.md Section 4 the product of all Taylor row and column factors is at most exp(4.91496 N^2), up to exp(o(N^2)), uniformly on the arc and auxiliary disk for each fixed sigma > 0. The bounds apply with up to two first-range rows and as many arbitrary columns deleted.",
     "delta": "The equal-order estimate in #138 used ordinary kernel values and bounded deletions. The shift now grows linearly with N. Unit triangular changes and the inverse matrix jump on the slit permit a growing block of Taylor rows and columns to be bounded together.",
-    "decision": "The arithmetic and degree gains of the split basis can now be tested against the same base determinant decay and the same Gaussian disk cost.",
+    "decision": "Historical submission at bf47867. The independent obligations are the common-arc estimates and their use on the slit at one. Use DET-20261212.endpoint-factors for the algebraic factor and its scalar cost.",
     "next": "Challenge the amplitude signs and the orthogonality identity (J3), the jump and coefficient estimates (J7)-(J8) and the preservation of both alternations under the changes of rows and columns.",
     "sources": [
       {
         "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/jets.md",
-        "locator": "Sections 1-5 and (J1)-(J8)"
+        "locator": "Sections 1-5 and (J1)-(J8)",
+        "revision": "bf47867f7d1c5a27619ccf979d7375ac71213bed"
       },
       {
         "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/proof.md",
-        "locator": "Section 4, extraction and alternation for the bordered minors"
+        "locator": "Section 4, extraction and alternation for the bordered minors",
+        "revision": "bf47867f7d1c5a27619ccf979d7375ac71213bed"
       },
       {
         "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/border.py",
-        "locator": "sample, direct signs and exact bounded-deletion determinant tests"
+        "locator": "sample, direct signs and exact bounded-deletion determinant tests",
+        "revision": "bf47867f7d1c5a27619ccf979d7375ac71213bed"
       },
       {
         "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/rh.md",
-        "locator": "Sections 2-3, Cauchy transforms and inverse identities"
+        "locator": "Sections 2-3, Cauchy transforms and inverse identities",
+        "revision": "bf47867f7d1c5a27619ccf979d7375ac71213bed"
       },
       {
         "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/compact.md",
-        "locator": "Sections 2-5, bounds on the common arc"
+        "locator": "Sections 2-5, bounds on the common arc",
+        "revision": "bf47867f7d1c5a27619ccf979d7375ac71213bed"
       },
       {
         "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/local.md",
-        "locator": "Section 3, normalized coordinates near one"
+        "locator": "Section 3, normalized coordinates near one",
+        "revision": "bf47867f7d1c5a27619ccf979d7375ac71213bed"
       },
       {
         "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/curve.md",
-        "locator": "Sections 1-6, quartic and conformal chart"
+        "locator": "Sections 1-6, quartic and conformal chart",
+        "revision": "bf47867f7d1c5a27619ccf979d7375ac71213bed"
       },
       {
         "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/endpoint.py",
-        "locator": "endpoint, quantitative phase tests"
+        "locator": "endpoint, quantitative phase tests",
+        "revision": "bf47867f7d1c5a27619ccf979d7375ac71213bed"
       },
       {
         "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/replay.py",
-        "locator": "control, product of endpoint costs"
+        "locator": "control, product of endpoint costs",
+        "revision": "bf47867f7d1c5a27619ccf979d7375ac71213bed"
       },
       {
         "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/kernel.py",
-        "locator": "sample, six discrete Cauchy identities checking (J3) and (J4)"
+        "locator": "sample, six discrete Cauchy identities checking (J3) and (J4)",
+        "revision": "bf47867f7d1c5a27619ccf979d7375ac71213bed"
+      }
+    ],
+    "depends_on": [
+      {
+        "id": "DET-20261212.split-certificate",
+        "revision": "bf47867f7d1c5a27619ccf979d7375ac71213bed",
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/curve.md",
+        "use": "Sections 4–7 give the stride-128 curve rate, height, path and Gaussian distance bounds. The endpoint circle test in endpoint.py at the same revision certifies (J5)."
+      }
+    ],
+    "supersedes": []
+  },
+  {
+    "id": "DET-20261212.endpoint-factors",
+    "family": "Algebraic basis factor and scalar endpoint cost for the split mixed-moment pencil",
+    "target": "M1",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "For every positive multiple N of 128 in the split design, the absolute determinant of the change of basis is 2^(((n-g-1)(n-g-2)+g(g+1))/2). For R=0.0017^2, tau=5.72 times 0.0017, n=58N and kappa=74N/128, the product R^(-kappa(kappa-1)) exp(2 n kappa tau) is at most exp(4.91496 N^2).",
+    "delta": "Retains (J2) and the explicit product inequality from the submitted transfer claim. Whether these factors bound every entry of the growing endpoint block requires common-arc and slit estimates.",
+    "decision": "Use the basis correction and scalar product in the conditional rate check. A proof that the four block estimates hold uniformly would justify charging this endpoint cost to the determinants.",
+    "next": "Check the shared analytic repair on the common arc and the direct and inverse estimates at one in (J6)–(J8) before applying the row and column factors at unbounded scales.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/jets.md",
+        "locator": "Sections 1 and 5, determinant (J2) and scalar product of the endpoint factors"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/border.py",
+        "locator": "sample and moment_functionals, checked bordered minors at integer input one"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/replay.py",
+        "locator": "control, rational upper bounds for the logarithm of the factor product"
       }
     ],
     "depends_on": [],
-    "supersedes": []
+    "supersedes": [
+      "DET-20261212.endpoint-transfer"
+    ]
   },
   {
     "id": "DET-20261212.split-measure",
@@ -201,7 +247,20 @@
         "locator": "sample, sign and basis checks"
       }
     ],
-    "depends_on": [],
+    "depends_on": [
+      {
+        "id": "DET-20261212.split-certificate",
+        "revision": "bf47867f7d1c5a27619ccf979d7375ac71213bed",
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/curve.md",
+        "use": "Sections 4–7 give the stride-128 curve rate, height, path and Gaussian distance bounds. The endpoint circle test in endpoint.py at the same revision certifies (J5)."
+      },
+      {
+        "id": "DET-20261212.endpoint-transfer",
+        "revision": "bf47867f7d1c5a27619ccf979d7375ac71213bed",
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/jets.md",
+        "use": "The submitted proof uses (J2) for the split basis and Sections 4–5 for the growing Taylor block. The analytic use was challenged at this revision."
+      }
+    ],
     "supersedes": []
   }
 ]

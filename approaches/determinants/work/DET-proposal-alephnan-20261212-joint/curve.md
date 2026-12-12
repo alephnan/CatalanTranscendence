@@ -6,7 +6,7 @@
 $$
  (n_*,b_*,q_*,g_*,h_*)=(7424,1118,405,676,490),
 $$
-the explicit quartic below gives a curve satisfying (C1)–(C6) of [Sean Litsey, G239, Definition 7.1][paper]. Its rate divided by $S^2$ exceeds $6548.63082$. Its height divided by $S$ reaches $266.07372$ in the sense of Definition 7.2. We verify the stronger path and pair estimates in [§§4–5 of the proof](proof.md). The [analytic argument](rh.md) uses this curve to prove the uniform estimate K.
+the quartic below satisfies the six curve conditions restated in §4. Its rate per $S^2$ exceeds $6548.63082$, and the cubic in §5 stays strictly below height $266.07372$ per $S$, including at its endpoints. The path and pair bounds supply finite inputs to the proposed common-arc estimate and the disk estimate. [G239, Definitions 7.1–7.2][paper]
 
 We write $n,b,q,g,h$ for the starred integers times $N/S$, $L=n+b+q$, $C=L+g$, $H=C+h$, $A_0=b+q+2g$. Use
 $$
@@ -132,11 +132,33 @@ is strictly negative at the left endpoint and strictly positive at the right one
 
 ## 4. Verification of (C1)–(C6) and of the rate
 
-Let $I_0,\dots,I_8$ denote the consecutive intervals cut out by
+Let $I_0,\ldots,I_8$ be the consecutive open intervals from $-\infty$ to $+\infty$ cut by
 $$
- u_L,-1,c_b,s_1,s_2,1,m_1,m_2
+ u_L<-1<c_b<s_1<s_2<1<m_1<m_2 .
 $$
-as in (C1). The roots have the behavior of §2 at every exceptional point. We now identify the pairs. The only real discriminant zero within the intervals away from $0$ is the double node $c_a$.
+Here $0$ lies inside $I_3=(c_b,s_1)$ and does not split it. Put $s(z)=\sqrt{z-1}\sqrt{z+1}$ with the principal roots in the upper half-plane, and $z_2=z+s(z)$. With the parameters of §1 the six conditions read as follows.
+
+1. **(C1) Sheets.** The $y_j$ are holomorphic above the real axis and continue analytically across every real point except possibly the eight marked points and $0$. On each interval, wherever finite, complex conjugation interchanges $1,3$ on $I_1,I_7$, interchanges $1,2$ on $I_3,I_5$, and interchanges both $1,2$ and $3,4$ on $I_4$. It fixes every sheet outside these pairs.
+2. **(C2) Signs and order.** $\Im y_3>0$ on $I_1\cup I_7$, and $\Im y_4>0$ on $I_4$. In real parts the strict inequalities are $y_2<y_1$ on $I_2$, $y_3<y_1$ on $I_0\cup I_6$, $y_1<y_3$ on $I_8$, $y_4<y_3$ on $(0,s_1)$ and $y_3<y_4$ on $I_5$.
+3. **(C3) Branch points.** The colliding pair is $(1,3)$ at $u_L,m_1,m_2$, $(1,2)$ at $c_b$, and $(3,4)$ at $s_1,s_2$. At each such $e$ the pair has the form $a(z)\pm b(z)(z-e)^{1/2}$ with $a,b$ analytic and $b(e)\ne0$. At $-1$ the pair $(1,3)$ has the same form with exponent $-1/2$. The two remaining sheets are analytic at each point.
+4. **(C4) Poles.** At zero the sheets have at most simple poles with residues $(-a_3,-a_3,0,-b/n)$ in sheet order. At one $y_3$ is analytic, $y_4$ has a simple pole of residue $-q/n$, and $y_1,y_2$ have common pole part $(h/n)/(z-1)$ with an inverse-square-root splitting as in (C3).
+5. **(C5) Primitives.** The $g_j$ extend continuously to the closed upper half-plane and sum to zero. There are real $l_j$ such that at infinity $(g_1-\log z,g_2,g_3,g_4+\log z)\to(l_1,l_2,l_3,l_4)$. In the open upper half-plane their derivatives are
+   $$
+   g'_{1,2}=y_{1,2}\ \pm\gamma/s(z)-\frac{h/n}{z-1}+\frac{a_3}{z},
+   \qquad g'_3=y_3,\qquad g'_4=y_4+\frac{b/n}{z}+\frac{q/n}{z-1}.
+   $$
+6. **(C6) Period and phase constants.** Write
+   $$
+   \begin{aligned}
+   \Phi_{\rm row}(x)&=\Re(g_1-g_3)(x)-\gamma\log|z_2(x)|
+       +(h/n)\log|1-1/x|-(C/n)\log|x|,\\
+   \Phi_{\rm col}(x)&=\Re(g_3-g_4)(x)+(b/n)\log x+(q/n)\log(1-x),\\
+   \Phi_{\rm lens}(z)&=\Re(g_2-g_1)(z)+2\gamma\log|z_2(z)|.
+   \end{aligned}
+   $$
+   The row phase vanishes at $u_L$ and $m_2$, the column phase at $s_1$, and $\Re(g_1-g_2)(c_b)=0$. The last equality gives $\Phi_{\rm lens}(c_b)=0$ since $|z_2(c_b)|=1$.
+
+The roots have the behavior of §2 at every exceptional point. To identify the pairs, the only real discriminant zero inside the intervals away from $0$ is the double node $c_a$.
 
 * All sheets are real near both ends of the line by the expansions at infinity and the $\mu$ tests. There $y_3<y_1$ on the left and $y_1<y_3$ on the right. These orders extend across $I_0,I_8$. On $I_1,I_7$ the unique nonreal pair is $1,3$, by the simple branch from the outer interval and the signs at $-2,2$. Thus $\Im y_3>0$ there, and $1,3$ meet at $u_L,m_2$.
 * $P(-.95,y)$ has alternating signs $+,-,+,-,+$ for $y=-4,0,1,2,4$ by `cuts`, giving four real roots on $I_2$. At $-1$ the divergent pair must therefore be $1,3$. Since $\Im y_1<0$ just to the left, the coefficient of $(z+1)^{-1/2}$ in $y_1$ is positive on the right by continuation through the upper half-plane. Thus $y_2<y_1$ on $I_2$.
@@ -169,7 +191,13 @@ $$
  (n-g)(l_4-l_1+\log2)+g(l_4-l_2)
  +(H-b)B_4(0)-(h+q)B_4(1)+H B_3(0)-h B_3(1)\right].
 $$
-[`rate`](curve.py) bounds it below by $6548.63082$. The log of two uses the first 48 odd terms of $2\operatorname{atanh}(1/3)$ with tail less than $10^{-46}$ by geometric summation. For the two heights $H_i$ of [§3 of the proof](proof.md) the same substitutions give
+[`rate`](curve.py) bounds it below by $6548.63082$. The log of two uses the first 48 odd terms of $2\operatorname{atanh}(1/3)$ with tail less than $10^{-46}$ by geometric summation. For the starred design define the height by
+$$
+ \mathcal H_*(z)=n_*\!\left[-\Re g_4+
+ \max\bigl(\Re g_1-\gamma\log|z_2|,\ \Re g_2+\gamma\log|z_2|\bigr)\right]
+ +(h_*+q_*)\log|1-z|-(n_*+q_*+g_*+h_*)\log|z|.
+$$
+Reaching $\rho_*$ means that some continuous path from $(0,1)$ to $(-1,0)$ lies in the open upper half-plane except at its endpoints and has $\mathcal H_*(z)<\rho_*$ everywhere, endpoints included. In the units of [§3 of the proof](proof.md), $\mathcal H_*/S=\max(H_1,H_2)$. The cubic in §5 gives this strict bound for $\rho_*=266.07372S$. Substitution gives
 $$
  H_1(1/2)=H_2(1/2)=58(B_1(1/2)-B_3(1/2)-R_1),
  \qquad d H_i=58\Re((y_i-y_4)\,dz).

@@ -2,10 +2,7 @@
 
 ## 1. The enlarged row space
 
-We prove the endpoint estimate used in [§4 of the proof](proof.md).
-Work on the common arc and small disk of [the matrix estimate](rh.md)
-at the nominal size. All estimates below are uniform there for
-each fixed $\sigma>0$. Write
+Equations (J1)–(J2) give the algebraic change of basis used in [§4 of the proof](proof.md). The analytic transfer in §§2–5 requires the common arc and disk of [the base matrix estimate](rh.md) and uniform bounds on the normalized direct and inverse matrices there, including the inverse row up to the positive slit in §4. These bounds remain open for this design. The main conditional claim takes the four block bounds of §5 as an explicit hypothesis on that same arc for each fixed $\sigma>0$. Write
 $$
  h_P=h+\kappa,\qquad h_D=h-\kappa,\qquad
  \kappa=74N/128,\qquad f(t)=(1-t)^h t^{C-1}.
@@ -347,7 +344,7 @@ $$
  \le e^{F_1 N^2},\qquad F_1=4.91496 .
 $$
 The [replay](replay.py) verifies the inequality by bounding the
-logarithm, even with $\kappa^2$ in place of $\kappa(\kappa-1)$.
+logarithm, even with $\kappa^2$ in place of $\kappa(\kappa-1)$. At large $\kappa$ this is a calculation of the displayed product. Direct numerical values of the endpoint block at those sizes are unavailable.
 The new entries are polynomials in the ordinary variables, of
 degree at most $n-1$ in each $\xi$ just as before. Alternation of
 those variables in ordinary rows, and separately of the $\zeta$

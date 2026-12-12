@@ -2,8 +2,10 @@
 
 from fractions import Fraction as F
 from itertools import combinations
-from math import comb
+from math import comb, lcm
 from random import Random
+
+from checks import moment_arrays
 
 
 def det(mat):
@@ -24,7 +26,24 @@ def det(mat):
     return abs(mat[-1][-1])
 
 
-def sample(n, b, q, g, h, k):
+def moment_functionals(n, b, q, H, x):
+    """Integer-scaled columns for the actual split pencil at x (digits.md, (3))."""
+    M, Z = moment_arrays(H, x)
+    weights = [(-1)**v * comb(q, v) for v in range(q + 1)]
+    functionals = []
+    for j in range(b, b + n):
+        def apply_column(row):
+            return sum(w * row[j + v] for v, w in enumerate(weights))
+
+        P = [apply_column(row) for row in M]
+        D = [-F(3, 2) * apply_column(row) for row in Z]
+        col = P + D
+        denom = lcm(*(v.denominator for v in col))
+        functionals.append([int(denom * v) for v in col])
+    return functionals
+
+
+def sample(n, b, q, g, h, k, x=None):
     L, A = n + b + q, b + q + 2 * g
     C, H = L + g, L + g + h
     assert 0 < k <= min(h, g) and 2 * g < n
@@ -71,9 +90,11 @@ def sample(n, b, q, g, h, k):
     split += [(zero, [scale * v for v in basis(i, h - k)]) for i in range(L, C + k)]
     assert len(split) == n
 
-    # Test the change of basis on fixed integer linear functionals.
-    rng = Random(1000 * n + k)
-    functionals = [[rng.randrange(-100, 101) for _ in range(2 * H)] for _ in range(n)]
+    if x is None:
+        rng = Random(1000 * n + k)
+        functionals = [[rng.randrange(-100, 101) for _ in range(2 * H)] for _ in range(n)]
+    else:
+        functionals = moment_functionals(n, b, q, H, x)
 
     def value(P, D):
         return [sum(v * u for v, u in zip(P + D, row)) for row in functionals]
@@ -84,6 +105,7 @@ def sample(n, b, q, g, h, k):
     power = ((n - g - 1) * (n - g - 2) + g * (g + 1)) // 2
     count = 0
     for e in range(3):
+        nonzero = 0
         for I in combinations(range(n - g - k), e):
             for J in combinations(range(n), e):
                 trial = [row[:] for row in enlarged]
@@ -94,8 +116,13 @@ def sample(n, b, q, g, h, k):
                         )
                 minor = [[x for j, x in enumerate(row) if j not in J]
                          for i, row in enumerate(target) if i not in I]
-                assert det(trial) == (det(minor) << (power + e * H)) > 0
+                rhs = det(minor) << (power + e * H)
+                assert det(trial) == rhs
+                if x is None:
+                    assert rhs > 0
+                nonzero += rhs > 0
                 count += 1
+        assert nonzero  # Each deletion size tests a nonzero determinant.
     return count
 
 
@@ -104,3 +131,4 @@ if __name__ == "__main__":
         raise RuntimeError("Use Python with assertions enabled.")
     cases = [(5, 0, 0, 2, 1, 1), (8, 1, 1, 2, 3, 2), (10, 2, 1, 3, 4, 3)]
     print("Border identities", sum(sample(*args) for args in cases))
+    print("Actual moment border identities at x=1", sample(8, 1, 1, 2, 3, 2, x=1))

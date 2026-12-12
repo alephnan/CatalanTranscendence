@@ -6,12 +6,13 @@ from math import comb
 from arithmetic import atoms
 
 
-def reductions(p, H):
-    # Build rational arrays independently of the digit formulas.
-    assert p <= H and 4 * H < p * p
+def moment_arrays(H, x):
+    """The rational part at input x, in the monomial columns of digits.md (3)."""
+    assert H >= 2
     m = [F(0) if i % 2 else F(2 << i, (i + 1) * comb(i, i // 2)) for i in range(H)]
-    a = [F(0), F(2)]
-    b = [F(0), F(0)]
+    # The constant moment is 4x. Its homogeneous recurrence supplies the slope.
+    a = [F(4 * x), F(2)]
+    b = [F(4 * x), F(0)]
     for j in range(2, H):
         a.append(((j - 1) * a[j - 2] + m[j - 2] + m[j - 1]) / j)
         b.append(((j - 2) * b[j - 2] + F(2, j - 1)) / (j - 1))
@@ -21,30 +22,43 @@ def reductions(p, H):
         M.append([a[i]] + [M[i - 1][j - 1] - m[i - 1] / j for j in range(1, H)])
         Z.append([Z[0][i]] + [Z[i - 1][j - 1] - F(1, i * j) for j in range(1, H)])
 
-    def mod(x):
-        return x.numerator * pow(x.denominator, -1, p) % p
+    return M, Z
+
+
+def residue(x, p):
+    return x.numerator * pow(x.denominator, -1, p) % p
+
+
+def scaled_residues(arr, p):
+    return [[residue(p * p * x, p) for x in row] for row in arr]
+
+
+def reductions(p, H):
+    # Build rational arrays independently of the digit formulas.
+    assert p <= H and 4 * H < p * p
+    M, Z = moment_arrays(H, 0)
 
     E = [0] * p
     for r in range((p + 1) // 2):
         E[2 * r] = (-1) ** r * comb((p - 1) // 2, r)
-    U, V = ([[mod(p * p * x) for x in row] for row in arr] for arr in (M, Z))
+    U, V = scaled_residues(M, p), scaled_residues(Z, p)
     central = 0
     for j in range(H):
         J, ell = divmod(j, p)
         for i in range(H):
             I = (i - ell) // p
             d = (ell - i - 1) % p
-            reduced = M[I][J] if I >= 0 else b[J + 1]
-            assert U[i][j] == E[d] * mod(reduced) % p
-            assert V[i][j] == (mod(Z[i // p][J]) if i % p == ell else 0)
+            reduced = M[I][J] if I >= 0 else M[0][J + 1]
+            assert U[i][j] == E[d] * residue(reduced, p) % p
+            assert V[i][j] == (residue(Z[i // p][J], p) if i % p == ell else 0)
             # For all smaller caps H' with H'-p <= j < p, terms l >= H'-p
             # vanish when i < H'. It suffices to test i < min(H, p+j).
             if j < p and i < p + j:
                 principal = sum(
                     E[2 * p + l - 1 - i] * pow(j - l, -1, p) for l in range(i - p + 1)
                 )
-                assert mod(p * M[i][j]) == -2 * principal % p
-                assert mod(p * Z[i][j]) == (pow(i - p - j, -1, p) if i >= p else 0)
+                assert residue(p * M[i][j], p) == -2 * principal % p
+                assert residue(p * Z[i][j], p) == (pow(i - p - j, -1, p) if i >= p else 0)
                 central += 1
     return U, V, central
 
@@ -65,7 +79,7 @@ def corank(rows, p):
 
 
 def filtered(p, U, V, n, b, q, g, h, kappa):
-    # Construct 2 p^2 times the filtered split matrix at zero from the contact.
+    # U and V contain p^2-scaled moments at the chosen integer input.
     L, A = n + b + q, b + q + 2 * g
     C, H = L + g, L + g + h
     assert 2 * g < n and p <= n and H <= len(U)
@@ -115,8 +129,10 @@ def filtered(p, U, V, n, b, q, g, h, kappa):
     d = 5 + 2 * (H // p) - (A + 1) // p - 2 * (L // p)
     d += b // p + q // p - hd // p - (hp + m) // p
     values = [sum(w * x for w, x in zip(a, gaps + bounds)) for a in atoms(d, order, plus)]
-    assert max(values) <= corank(rows, p)
-    return d
+    lower = max([0] + values)
+    actual = corank(rows, p)
+    assert lower <= actual
+    return d, lower, actual
 
 
 # p, n, b, q, g, h. Includes empty contact ranges, coincident cuts and full
@@ -146,11 +162,30 @@ def run():
         for prime, *args in CASES:
             if prime == p:
                 for kappa in range(min(args[-2:]) + 1):
-                    dims.append(filtered(p, U, V, *args, kappa))
+                    dimension, _, _ = filtered(p, U, V, *args, kappa)
+                    dims.append(dimension)
                     positive += kappa > 0
     assert len(dims) == len(CASES) + positive and set(range(2, 9)) <= set(dims)
+    # The affine slope disappears modulo p after multiplication by p^2.
+    # Evaluate it over Q first, at x = 1, before reducing and filtering.
+    p, n, b, q, g, h, kappa = 11, 11, 1, 4, 5, 3, 1
+    H = n + b + q + g + h
+    M, Z = moment_arrays(H, 1)
+    M0, _ = moment_arrays(H, 0)
+    # In the first split row and first column, D is independent of x.
+    # The slope 4[t^0]P(1/t)B_0(t)/sqrt(1-t^2) is nonzero before reduction.
+    A = b + q + 2 * g
+    hp = h + kappa
+    slope = sum((-1)**(u + v) * comb(hp, u) * comb(q, v)
+                * (M[A + u][b + v] - M0[A + u][b + v])
+                for u in range(hp + 1) for v in range(q + 1))
+    assert slope == F(1763555, 16384)
+    _, lower, actual = filtered(p, scaled_residues(M, p), scaled_residues(Z, p),
+                                n, b, q, g, h, kappa)
+    assert lower == actual == 1
     print("Digit and central reductions", cells, central)
     print("Filtered corank tests", len(dims), "positive split", positive, "dimensions", sorted(set(dims)))
+    print("Filtered corank at x=1 modulo", p, "bound", lower, "actual", actual)
 
 
 if __name__ == "__main__":
