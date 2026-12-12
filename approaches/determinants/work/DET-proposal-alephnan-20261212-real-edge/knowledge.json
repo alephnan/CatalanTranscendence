@@ -1,0 +1,181 @@
+[
+  {
+    "id": "DET-20261212.real-edge",
+    "family": "Real zeros and reflected coefficient growth for the signed Catalan Loewner determinant",
+    "target": "M3",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "For n through positive multiples of four, the rational signed determinant Delta_n in proof.md (3) has Delta_n(G)=(-1)^(n/4) exp((-D+o(1))n^2) for G=L(2,chi_{-4}). Every fixed k closest zeros are eventually simple real numbers below G at distance exp((-gamma+o(1))n), with D and gamma in (1). Its normalized Taylor coefficients have rates k gamma, and relative stability holds uniformly on disks of radius exp(-(gamma+epsilon)n) for each epsilon>0.",
+    "delta": "The real upper estimates in #163 left open eventual nonvanishing. A strict potential gap past the sign changes gives signed asymptotics of all bounded deletions. An exact similarity makes the dominant common block symmetric.",
+    "decision": "Use gamma=4.320601428... as the sharp relative stability threshold in this test. Stop attempts to increase D for the unchanged family.",
+    "next": "Determine the first subexponential distance factors, for instance by estimating the first two common-minor ratios near the maximizing label.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-real-edge/proof.md",
+        "locator": "Sections 1–3, signed determinant (3), Theorem 1 and Cauchy kernels"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-real-edge/energy.md",
+        "locator": "(E1)–(E6), maximizing density, strict gap and potential maximum"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-real-edge/minors.md",
+        "locator": "Lemma 2, (10)–(16), signs and uniform ratios for bounded deletions"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-real-edge/roots.md",
+        "locator": "(17)–(20) and sections 2–3, symmetric common block, perturbation and Taylor coefficients"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-real-edge/scope.md",
+        "locator": "Assignment, comparisons, input status and review limit"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-real-edge/README.md",
+        "locator": "Claim scope, limits and review handoff"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "DET-20261212.real-edge-length",
+    "family": "Real zeros and reflected coefficient growth for the signed Catalan Loewner determinant",
+    "target": "M3",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "For the same signed determinant at every positive multiple of four n, all n zeros are real. For every fixed nonreal X, n^(-2) log|Delta_n(X)| and n^(-2) log ||Delta_n||_1 both tend to -log(2)/4.",
+    "delta": "The coefficient upper bound in #163 now has a matching lower bound via reflected real partial fractions, a finite symmetric matrix comparison and cardinal interpolation preserving both density optima.",
+    "decision": "The raw coefficient rate cannot be improved for this determinant by a sharper norm estimate. Revisit the multiplier or the design instead.",
+    "next": "Check whether an individual real specialization other than G gives an additional exponential saving relevant to a conjugate-value argument.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-real-edge/proof.md",
+        "locator": "Theorem 2 and (8)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-real-edge/reflection.md",
+        "locator": "(R1)–(R8), real moment representation and reduction to cardinal polynomials"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-real-edge/coefficient.md",
+        "locator": "(C1)–(C8), Cauchy minor bounds and common configurations for two density constraints"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "DET-20261212.real-edge-fraction",
+    "family": "Real zeros and reflected coefficient growth for the signed Catalan Loewner determinant",
+    "target": "M3",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "For every fixed s in some left neighborhood of gamma, the fraction of the n zeros of the same Delta_n with 0<G-z<=exp(-sn) has a strictly positive limit given by (28), with multiplicity. For these s there are eventually no zeros in [G,G+exp(-sn)].",
+    "delta": "The one-particle sign estimate extends to a neighborhood of the critical rate after allowing weighted sites at the common labels. This gives a distribution statement beyond fixed-order roots.",
+    "decision": "A positive limiting fraction of zeros is available in comparisons near the real threshold.",
+    "next": "Determine how far the new variational regime extends before the strict gap controlling the signs is lost.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-real-edge/distribution.md",
+        "locator": "Theorem 4, (28)–(30) and sections 1–3"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-real-edge/proof.md",
+        "locator": "Sections 1–3, signed determinant (3), Theorem 1 and Cauchy kernels"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-real-edge/energy.md",
+        "locator": "(E1)–(E6), maximizing density, strict gap and potential maximum"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-real-edge/minors.md",
+        "locator": "Lemma 2, (10)–(16), signs and uniform ratios for bounded deletions"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-real-edge/roots.md",
+        "locator": "(17)–(20) and sections 2–3, symmetric common block, perturbation and Taylor coefficients"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-real-edge/reflection.md",
+        "locator": "(R1)–(R8), real moment representation and reduction to cardinal polynomials"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "DET-20261212.real-edge-separation",
+    "family": "Real zeros and reflected coefficient growth for the signed Catalan Loewner determinant",
+    "target": "M3",
+    "rung": "none",
+    "evidence": "conditional",
+    "statement": "Assume just the odd-prime bound in (22), the unreviewed #163 (8) at 367daea6635e5a5f8a515489177fc821bbc53aeb. For every nonzero F in Z[X] of degree at most two and sufficiently large maximum coefficient height H, |F(G)|>H^(-107) or |F(eta)|_2>H^(-188.2), where eta is the dyadic Ramanujan sum in application.md.",
+    "delta": "The predecessor used exponent 190 in both places. The exact real disk supplies nonvanishing, and the valuation estimate for the two dyadic roots together avoids a separate discriminant loss.",
+    "decision": "Use the two different exponents for simultaneous approximation subject to the stated odd-prime hypothesis. This gives no exclusion of quadratic G alone.",
+    "next": "Independently validate the unindexed odd-prime input #163, (8)–(14), or replace it by an unconditional bound within the margin (27).",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-real-edge/application.md",
+        "locator": "Corollary 3, (22)–(27), the sole odd-prime assumption and product formula"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-real-edge/proof.md",
+        "locator": "Sections 1–3, signed determinant (3), Theorem 1 and Cauchy kernels"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-real-edge/proof.md",
+        "locator": "Theorem 2 and (8)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-real-edge/constants.py",
+        "locator": "Exact comparisons for (27)"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "DET-20261212.real-edge-checks",
+    "family": "Real zeros and reflected coefficient growth for the signed Catalan Loewner determinant",
+    "target": "M3",
+    "rung": "none",
+    "evidence": "finite certificate",
+    "statement": "For n=8,12,16,20,24,32 the primitive polynomials in records.json have the recorded signed evaluations at G and two simple nearest roots strictly below G, located by certified intervals.",
+    "delta": "The additional circles and rational interval signs distinguish the nearest two complex roots at each of six sizes.",
+    "decision": "Use these finite checks to challenge the real sign, scaling and root formulas independently of the limiting arguments.",
+    "next": "Check the unbounded sign and cardinal estimates directly before extrapolating any finite rate.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-real-edge/controls.md",
+        "locator": "All control definitions and replay instructions"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-real-edge/replay.py",
+        "locator": "Determinant interpolation, enclosures, Taylor circles and bisection"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-real-edge/constants.py",
+        "locator": "Rational logarithm bounds"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-real-edge/records.json",
+        "locator": "All six primitive records and rational intervals"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-real-edge/output.txt",
+        "locator": "Normalized scores"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-real-edge/identities.py",
+        "locator": "Partial fractions, symmetry, doubled configurations and principal minor checks"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-real-edge/identities.txt",
+        "locator": "Exact control counts"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  }
+]
