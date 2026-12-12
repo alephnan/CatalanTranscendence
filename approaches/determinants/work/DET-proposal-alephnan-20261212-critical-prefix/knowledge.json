@@ -1,0 +1,108 @@
+[
+  {
+    "id": "DET-20261212.critical-prefix",
+    "family": "Two-place linear estimates from the supported nonnegative Catalan Loewner graph",
+    "target": "M3",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "For every a,d in Z of sufficiently large height H=max(|a|,|d|), one has |aG-d|>H^(-1.442) or |a eta-d|_2>H^(-3.387), where eta is the dyadic Ramanujan value in proof.md. The two adjacent interior coordinates at r=3t admit the odd content bound of (20) and the guaranteed rates (8).",
+    "delta": "The unreviewed #163 considered simultaneous small values through degree two on signed grids. The nonnegative graph of #169 gives explicit paired linear forms on a prefix. A residue polynomial and Vandermonde summation force extra odd cancellation on two families of prime intervals, including two powers in the overlap with the binomial carry.",
+    "decision": "Use the simultaneous linear estimate at every sufficiently large input height. The odd saving is coordinate-specific and does not change the full graph volume.",
+    "next": "Produce nonzero products after trace cancellation at unbounded sizes while retaining sufficiently small real and dyadic errors. A bound for the real evaluation alone needs a separate argument.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-critical-prefix/proof.md",
+        "locator": "Theorem 1, rate test (1), primitive convention, (7)–(8) and determinant argument"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-critical-prefix/graph.md",
+        "locator": "Sections 1–4, construction, (13) and exact dyadic evaluations"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-critical-prefix/real.md",
+        "locator": "Sections 1–3, positive errors and asymptotic sizes"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-critical-prefix/primes.md",
+        "locator": "Sections 1–5, denominator bound, overlapping prime tests (20) and prime count (21)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-critical-prefix/bounds.py",
+        "locator": "check, directed rational enclosures of (1) and (8)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-critical-prefix/checks.md",
+        "locator": "Exact controls and directed error checks"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-critical-prefix/replay.py",
+        "locator": "Finite prefix, prime and coordinate controls"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-critical-prefix/output.txt",
+        "locator": "Rate intervals, overlaps and three scales"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-critical-prefix/examples.json",
+        "locator": "Primitive coefficients and signed rational intervals"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-critical-prefix/scope.md",
+        "locator": "Assignment, comparisons and review status"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-critical-prefix/README.md",
+        "locator": "The two conclusions and their scope"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "DET-20261212.critical-ray",
+    "family": "Prefix basis, dyadic valuations and the Zudilin Catalan recurrence",
+    "target": "M3",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "For n>=1 and 1<=m<=n the rational graph u=Mv with both parts supported on the first m labels has dimension max(2m-n,0) and basis (12). For n=2r+1, m=r+1, (3) gives a generator with alternating signs of v_i, strictly positive Gv_i-u_i, and exact dyadic valuations (4). The quotient at i=r is Zudilin's recurrence quotient and its error at eta has valuation 4(r+nu_2(r!))-1. For r>=1 the common integer forms satisfy (6) uniformly.",
+    "delta": "The Apéry-square work examined real asymptotics and odd denominators for Zudilin's recurrence. The graph construction realizes it as the last active coordinate and supplies signs and dyadic precision for all other coordinates of the same vector.",
+    "decision": "Use exact coefficients for the one-dimensional prefix without requiring a lattice search. For larger prefixes, use (12) to study the entire kernel and (14) for its dyadic errors.",
+    "next": "Control nonzero pairings of these vectors after applying additional rational trace conditions.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-critical-prefix/proof.md",
+        "locator": "Theorem 2, formulas (3)–(6)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-critical-prefix/graph.md",
+        "locator": "Equations (9)–(14), beta moments and support-sensitive dyadic elimination"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-critical-prefix/real.md",
+        "locator": "Rodrigues difference and positive errors, (15)–(17)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-critical-prefix/primes.md",
+        "locator": "Section 1, joint integrality"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-critical-prefix/endpoint.md",
+        "locator": "Zudilin identification, (22)–(23)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-critical-prefix/telescope.py",
+        "locator": "Rational bivariate interpolation certificates for (23)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-critical-prefix/checks.md",
+        "locator": "Certificate and sample methods"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-critical-prefix/output.txt",
+        "locator": "Zero residuals and graph checks"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  }
+]
