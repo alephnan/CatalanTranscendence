@@ -34,6 +34,15 @@ unreviewed for this purpose. The present manuscript proves all
 needed estimates directly. Its rate calculation does not use the
 irrationality or any irrationality measure of $G$.
 
+The [local metric estimates](energy.md) in §§3–4 now include the
+several-frame comparison (E11a), the integrated trace (E11b) and
+the block and core errors (E13a)–(E13b) from the expanded #144
+at `e4036d1edd2b5cf176649fa981e08198efa2901e`. The local proof
+here uses no ordinary evaluation until the Taylor layers are
+complete. Thus $rK-mrh$ remains the dimension used in the mass
+calculation. The ordinary evaluations retain the separate cost
+in (E3). The new source is unreviewed for this application.
+
 The five priority reviews have a different-family submission
 awaiting a decision. No new independent review by these authors
 is claimed. One Codex worker wrote and checked the determinant
