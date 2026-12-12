@@ -104,8 +104,8 @@
     "depends_on": [
       {
         "id": "DET-20261212.real-edge-length",
-        "revision": "d0dd6f497d508739e12088699e8448bc1471e63d",
-        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-real-edge/proof.md",
+        "revision": "5c123db21e23e28a283211249b6fc686e6ddb0a3",
+        "path": "docs/knowledge/inputs/DET-proposal-alephnan-20261212-real-edge/proof.md",
         "use": "Theorem 2 gives degree n and real-rootedness for every positive multiple of four. In distribution.md §3, after (30), this makes the log modulus convex in s and identifies its negative derivative as a smoothed count of all n zeros with multiplicity."
       }
     ],
@@ -131,11 +131,6 @@
         "locator": "Inputs to (22), matching the signed determinant and primitive multiplier to #163"
       },
       {
-        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-shared-quadratic/odd.md",
-        "revision": "367daea6635e5a5f8a515489177fc821bbc53aeb",
-        "locator": "DET-20261212.shared-quadratic, #163 (8)–(14). The only external hypothesis in (22) is the unreviewed odd-prime bound (8) for n = 4a and the primitive positive-leading multiple of the signed determinant. With |f_n| = d_n, the limsup of n^(-2) sum_{p>2} v_p(f_n) log p is at most 197/96 + (5/8) log 2. This cost enters §3 twice and §4 once."
-      },
-      {
         "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-real-edge/proof.md",
         "locator": "Sections 1–3, signed determinant (3), Theorem 1 and Cauchy kernels"
       },
@@ -151,15 +146,21 @@
     "depends_on": [
       {
         "id": "DET-20261212.real-edge",
-        "revision": "d0dd6f497d508739e12088699e8448bc1471e63d",
-        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-real-edge/proof.md",
+        "revision": "5c123db21e23e28a283211249b6fc686e6ddb0a3",
+        "path": "docs/knowledge/inputs/DET-proposal-alephnan-20261212-real-edge/proof.md",
         "use": "Theorem 1, (4) and (7), gives nonvanishing and the rate -D at the nearer complex root in application.md §3. The strict inequality q gamma < 107 in (27) puts that root in the uniform stability disk."
       },
       {
         "id": "DET-20261212.real-edge-length",
-        "revision": "d0dd6f497d508739e12088699e8448bc1471e63d",
-        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-real-edge/proof.md",
+        "revision": "5c123db21e23e28a283211249b6fc686e6ddb0a3",
+        "path": "docs/knowledge/inputs/DET-proposal-alephnan-20261212-real-edge/proof.md",
         "use": "Theorem 2 supplies the upper bound U_0 = -log(2)/4 for the raw coefficient length in the first line of (22). Sections 3 and 4 apply it at the other conjugate and at a rational root, respectively."
+      },
+      {
+        "id": "DET-20261212.shared-quadratic",
+        "revision": "03607fbfb8a5b957cc13ba371d2db736ec7ec8c6",
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-shared-quadratic/odd.md",
+        "use": "DET-20261212.shared-quadratic, #163 (8)–(14). The only external hypothesis in (22) is the unreviewed odd-prime bound (8) for n = 4a and the primitive positive-leading multiple of the signed determinant. With |f_n| = d_n, the limsup of n^(-2) sum_{p>2} v_p(f_n) log p is at most 197/96 + (5/8) log 2. This cost enters §3 twice and §4 once."
       }
     ],
     "supersedes": []
