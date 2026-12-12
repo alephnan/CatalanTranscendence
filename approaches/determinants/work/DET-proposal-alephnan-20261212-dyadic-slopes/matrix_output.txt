@@ -1,0 +1,7 @@
+Local checks 49 grids and 30 exceptional last columns
+Column labels begin at -8
+n 16 d=1 operators 4 orientations 4 samples 160 minimum rank 15 joint images 12
+n 16 d=1 operators 6 orientations 2 samples 728 minimum rank 15 joint images 6
+Column labels begin at -4
+n 16 d=1 operators 4 orientations 4 samples 160 minimum rank 15 joint images 12
+n 16 d=1 operators 6 orientations 2 samples 728 minimum rank 15 joint images 6

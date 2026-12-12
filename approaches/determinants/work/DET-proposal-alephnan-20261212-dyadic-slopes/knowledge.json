@@ -1,0 +1,88 @@
+[
+  {
+    "id": "DET-20261212.dyadic-slopes",
+    "family": "Dyadic roots and polynomial weights on signed Catalan Löwner determinants",
+    "target": "M3",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "For every even B>=0 and C>=0 with n=B/2+C>=1 and any split of [-B,-1] into equal parts with common [0,C-1], (5)-(6) give all coefficient valuations at eta and n simple Q_2 roots of the determinant (2). On the signed grid n=4a, B=2a and C=3a with adjacent halves, every fixed nonzero polynomial over a number field is coprime to the determinant eventually along n=12*2^j. The primitive positive-leading discriminant has dyadic valuation (37/12+o(1))n^3. At every signed size each nontrivial combination of D^i M^j for 0<=i<=d and 0<=j<=h over any number field has nullity at most (h+1)d+h, also in the reversed order and for transposes as in (25). Each nontrivial combination of the opposite-space tests (30) has nullity at most 6d+2.",
+    "delta": "The unreviewed #163 dyadic calculation controls the determinant at eta and bounds joint content. Integer evaluation masses and a mixed polynomial basis now give all root valuations, an expanding gap and reductions of node-weighted operators. The unreviewed #152 rank theorem works on a different graph with restricted field degrees.",
+    "decision": "Use fixed-factor avoidance and choose independent node-weighted images from prescribed subspaces. For a fixed integer polynomial missing eta the dyadic resultant gains only O(n) along the avoidance sequence. The discriminant supplies a lower bound for the coefficient-length cost.",
+    "next": "Control sizes and pairings on restricted short subspaces or improve the estimate at a hypothetical other real conjugate. The absolute-score comparison (18) requires the stated real lower bound (17).",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-dyadic-slopes/proof.md",
+        "locator": "Sections 1–4, raw pencil (1)–(4), all Taylor valuations (5)–(6) and fixed-factor theorem (11)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-dyadic-slopes/applications.md",
+        "locator": "Sections 1–4, scalar rank, exact resultant (13), discriminant (15), lower bounds (16) and conditional comparison (17)–(18)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-dyadic-slopes/operators.md",
+        "locator": "Sections 1–7, uniform nullity (25)–(26), eigenbasis (28), joint orbits and opposite-space tests (30)–(31)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-dyadic-slopes/checks.md",
+        "locator": "Sections 1–3, finite controls and enclosures"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-dyadic-slopes/scope.md",
+        "locator": "Assignment and comparison with predecessors"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-dyadic-slopes/replay.py",
+        "locator": "verify, discvaluation, record and checks"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-dyadic-slopes/matrix_check.py",
+        "locator": "local_check, rank_checks and graph_check"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-dyadic-slopes/witnesses.json",
+        "locator": "Five signed primitive examples in ascending powers"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-dyadic-slopes/output.txt",
+        "locator": "Full scalar replay output"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-dyadic-slopes/matrix_output.txt",
+        "locator": "Full matrix replay output"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-dyadic-slopes/README.md",
+        "locator": "Claim summary and limitations of the quadratic test"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "DET-20261212.signed-leading",
+    "family": "Leading coefficient of signed Catalan Löwner determinants",
+    "target": "M3",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "For every split of [-2a,-1] into two sets of a labels with common [0,C-1], n=C+a>=1, the raw leading coefficient of (2) is given by the positive rational product (19). Dividing by the two full Vandermondes removes the partition dependence. For adjacent halves and C=3a its natural log divided by n^2 tends to (60 log 2 - 9 log 3 - 25 log 5)/32.",
+    "delta": "The unreviewed #163 pencil had a bound for the entire coefficient length. A Schur complement and beta moment determinant give the single leading coefficient exactly for any partition.",
+    "decision": "Compute the monic normalization at any prime or at infinity without evaluating the full pencil. Separate the partition factor from the common determinant scale.",
+    "next": "Determine the minimum odd-prime valuation across all coefficients relative to this leading coefficient.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-dyadic-slopes/proof.md",
+        "locator": "Section 2, definition of the signed grids, affine recurrence and slope (1)–(3)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-dyadic-slopes/leading.md",
+        "locator": "Product (19), Schur complement (20), evaluation (21)–(23) and asymptotic (24)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-dyadic-slopes/replay.py",
+        "locator": "leading and verify, coefficient extraction compared with the rational product"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  }
+]
