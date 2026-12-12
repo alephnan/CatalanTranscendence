@@ -93,9 +93,12 @@ bound on a single scalar value already has elementary methods.
 The first three take maxima over the two signs, and over both
 filtered rows where applicable. The last five use $r=2$ and the
 input found by the [sign test](lattice.md#nonvanishing-tests).
-The primitive linear polynomial in $X$ comes from $tX-2k$
-with positive leading sign and both coefficients divided by
-their gcd. Its value is taken at $X=G+r\pi^2/16$.
+Write $D=\gcd(t,2k)>0$. The primitive positive-leading polynomial
+is $\operatorname{sgn}(t)(tX-2k)/D$, with coefficients listed in
+ascending powers in the witnesses.
+At $X=G+r\pi^2/16=2\theta_r$ its absolute value is exactly
+$2|t\theta_r-k|/D$. The factor two leaves the upper exponents
+unchanged.
 The last column takes the larger of the two absolute signed errors
 before any primitive reduction.
 

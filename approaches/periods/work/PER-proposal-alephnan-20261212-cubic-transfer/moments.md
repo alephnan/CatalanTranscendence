@@ -134,7 +134,7 @@ $$
 
 The involution fixes $c=\sqrt2-1$. On $(0,c)$, the function
 $C(t)/K(t)$ decreases strictly from infinity to $\sqrt2$ by
-the integral formula and (M3). Also $V$ increases strictly
+the integral formula and the Landen identity. Also $V$ increases strictly
 from 0 to $\beta$. Pairing the halves in (M4) expresses the
 error as a moment of $V$ on $(0,c)$ with density
 $$
