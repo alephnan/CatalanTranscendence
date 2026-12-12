@@ -1,0 +1,80 @@
+[
+  {
+    "id": "PER-20261211.legendre-filtration",
+    "family": "Joint denominator of the twisted Legendre Taylor determinant in z=t/16",
+    "target": "M3",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "For Y_X(0)=X solving (1), all columns z^j Y_X^(r−b)(Y_X′)^b with 0≤b≤r≤k and j<N, fixed k≥1, m=(k+1)(k+2)/2, and any mN coefficient rows of maximum index mN+O(1), the least q≥1 clearing the determinant in ℤ[X] has log q ≤ (B_k−T_k+o(1))N², with B_k and T_k in Theorem 1. In particular T_1=107/100 and T_2=10/3. Greedy rank selection at any complex X gives nonzero determinants with the required index bound.",
+    "delta": "The first-block calculation in PR #105 and separate row accounting in PR #131 do not exploit the common Frobenius factor in the two columns. Powers of a polynomial relation modulo p, a Wronskian lift and residue counts save a term of order N².",
+    "decision": "Use joint denominator costs 231/50 and 271/18 in the three- and six-monomial rank tests in this fixed coordinate. The bound applies before specializing the initial value.",
+    "next": "Account for further powers of p in the determinant beyond the leading residue ranks, or change the arithmetic construction enough to beat the local bounds of (16).",
+    "sources": [
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-frobenius-filtration/proof.md",
+        "locator": "Theorem 1, ordinary cost and all homogeneous degrees (7)–(8)"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-frobenius-filtration/residue.md",
+        "locator": "Lift (10), two cutoffs, residue counts (11) and area comparison"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-frobenius-filtration/rank.md",
+        "locator": "Order of contact and the affine monodromy argument"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-frobenius-filtration/replay.py",
+        "locator": "lift, finite_bound, extra_integral and witness"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-frobenius-filtration/output.txt",
+        "locator": "Area, lift and finite valuation checks"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-frobenius-filtration/witnesses.json",
+        "locator": "Seven primitive determinant polynomials, including the prefix of the delayed control"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-frobenius-filtration/scope.md",
+        "locator": "Replaying the witnesses, polynomial normalization and intervals"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "PER-20261211.legendre-boundary",
+    "family": "Local polynomial determinants for the algebraic Catalan rank test at z=t/16",
+    "target": "M3",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "For algebraic X₀ of degree D≥2 and the analytic templates of Theorem 2 applied to Y_X₀ over ℚ(X₀), including any hypothetical g=G/2 of such degree, mL−I≤4(m−1)log 2+V_m<2(B_k−T_k)/m for every m=(k+1)(k+2)/2 with integer k≥1. At even m=2a, V_m=m log(a/4)+log 4. Odd indices use neighboring averages. The first summand can be reduced to 8(m−1)log 2/D and omitted without a dyadic match. The result tests the stated upper denominator estimates only.",
+    "delta": "PR #131 bounds the numerator by global algebraic towers. At the original coordinate each infinite place separately admits polynomial blocks in a root of (1+v)/2, whose determinants have exact leading coefficients for every even block count.",
+    "decision": "Keep the common determinant saving but require a further gain exceeding the gaps in (16) for these fixed cutoffs. The revised denominator bound alone is insufficient even with a match.",
+    "next": "Find an arithmetic estimate below the indicated thresholds on actual nonzero determinants and construct admissible templates achieving a strict margin.",
+    "sources": [
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-frobenius-filtration/rank.md",
+        "locator": "Theorem 2 (14), analytic comparison (15)"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-frobenius-filtration/boundary.md",
+        "locator": "Proposition (16), infinite and finite places, comparison at every cutoff"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-frobenius-filtration/proof.md",
+        "locator": "Three-size rate check and constants B_k, T_k"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-frobenius-filtration/replay.py",
+        "locator": "constants, rational log bounds"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-frobenius-filtration/README.md",
+        "locator": "Rate table and rank decision"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  }
+]
