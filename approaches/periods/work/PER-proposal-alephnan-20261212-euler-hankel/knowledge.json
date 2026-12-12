@@ -38,7 +38,7 @@
     "depends_on": [
       {
         "id": "PER-20261212.euler-ratio",
-        "revision": "1db223ae721a2d497c56c13611f25b75f8eda68e",
+        "revision": "32da058d43fb774a76be39162f6d3bd76fb6485f",
         "path": "approaches/periods/work/PER-proposal-alephnan-20261212-euler-hankel/real.md",
         "use": "Theorem 4 supplies the sign, hence nonvanishing, of the coefficient of G at every positive size. The argument for the sign starts from the expansion in target.md independently of the growth bound."
       }

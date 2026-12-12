@@ -30,7 +30,7 @@
     "depends_on": [
       {
         "id": "DET-20261212.shifts-controls",
-        "revision": "13ae1b61a474d070f05f02c0ae4c8377368e9f2a",
+        "revision": "5741323ad203607c7d726febb290491ad4c2b8f5",
         "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-column-shifts/algebra.md",
         "use": "The three seed determinants and certificates modulo 673, 577 and 421 prove degree-53 irreducibility in the construction of the prime set in Theorem 1."
       }
@@ -83,13 +83,13 @@
     "depends_on": [
       {
         "id": "DET-20261212.shifts-joint-cost",
-        "revision": "13ae1b61a474d070f05f02c0ae4c8377368e9f2a",
+        "revision": "5741323ad203607c7d726febb290491ad4c2b8f5",
         "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-column-shifts/proof.md",
         "use": "Theorem 2 uses the joint cost in the volume inequality after the saving of 395/24."
       },
       {
         "id": "DET-20261212.shifts-matching",
-        "revision": "13ae1b61a474d070f05f02c0ae4c8377368e9f2a",
+        "revision": "5741323ad203607c7d726febb290491ad4c2b8f5",
         "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-column-shifts/proof.md",
         "use": "Theorem 1 supplies independence of the separate shifts used to select 560 starting pairs on its prime set."
       }
@@ -146,13 +146,13 @@
     "depends_on": [
       {
         "id": "DET-20261212.shifts-joint-cost",
-        "revision": "13ae1b61a474d070f05f02c0ae4c8377368e9f2a",
+        "revision": "5741323ad203607c7d726febb290491ad4c2b8f5",
         "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-column-shifts/proof.md",
         "use": "The bound on the joint gcd supplies the same weighted volume estimate for the common pure rows."
       },
       {
         "id": "DET-20261212.shifts-matching",
-        "revision": "13ae1b61a474d070f05f02c0ae4c8377368e9f2a",
+        "revision": "5741323ad203607c7d726febb290491ad4c2b8f5",
         "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-column-shifts/proof.md",
         "use": "Theorem 1 supplies the projected independence (3) when selecting the 560 pairs on its prime set."
       }
