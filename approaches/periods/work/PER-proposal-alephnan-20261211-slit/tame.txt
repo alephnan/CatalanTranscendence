@@ -1,0 +1,23 @@
+All 12 squared distances verified in Q(sqrt(2),sqrt(3)).
+Minor indices start at zero. Rows are in pivot order.
+D=False K=1 shape=25x15 rank=14 det mod 97=64
+  rows 0 5 9 8 15 10 14 12 18 1 6 11 16 23
+  cols 0 1 2 3 4 6 7 8 9 10 11 12 13 14
+  Verified 1 integer kernel vector(s) from Theorem 3.
+D=False K=2 shape=30x15 rank=15 det mod 97=84
+  rows 0 5 9 8 15 25 10 14 12 18 1 6 17 16 23
+  cols 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14
+D=False K=3 shape=35x15 rank=15 det mod 97=84
+  rows 0 5 9 8 15 25 10 14 12 18 1 6 17 16 23
+  cols 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14
+D=True K=1 shape=35x28 rank=25 det mod 97=45
+  rows 0 5 9 8 15 7 20 10 14 12 18 13 25 1 6 17 16 23 11 26 27 28 29 33 30
+  cols 0 1 2 3 4 5 6 8 9 10 11 12 13 14 15 16 17 18 19 20 22 23 24 25 26
+  Verified 3 integer kernel vector(s) from Theorem 3.
+D=True K=2 shape=42x28 rank=27 det mod 97=11
+  rows 0 5 9 8 15 7 20 35 10 14 12 18 13 25 1 6 17 16 23 19 26 27 28 29 33 30 38
+  cols 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 22 23 24 25 26 27
+  Verified 1 integer kernel vector(s) from Theorem 3.
+D=True K=3 shape=49x28 rank=28 det mod 97=25
+  rows 0 5 9 8 15 7 20 35 10 14 12 18 13 25 1 6 17 16 23 19 26 42 27 28 29 33 30 38
+  cols 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27
