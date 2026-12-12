@@ -1,0 +1,89 @@
+[
+  {
+    "id": "DET-20261212.two-plane",
+    "family": "Prefix-supported simultaneous Catalan Löwner graph columns",
+    "target": "M3",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "At all sufficiently large n, row P of proof.md supplies at least exp(.0013 n²) pairs (v,u=Mv) over Z[1/2] with MD₀v=D₀u, v_i=u_i=0 for i≥floor(4n/7), Euclidean norms of v and u−Gv at most exp(2.075n) and exp(−.035n), respectively, and dyadic valuations of v and u−ηv at least ceil(sqrt n)−floor(34n/7) and ceil(sqrt n), respectively. Their span has linear dimension, and v,u are independent for each nonzero pair. Rows Q–S give alternative rates. For row B, all admissible pairs have zero tails beyond .945n on recurring proportional intervals of sizes, and short three-term relations on concatenated outputs recover the exact common plane.",
+    "delta": "The nonnegative graph odd profile in unreviewed #169 is used for comparison. We derive the needed reduction and keep the actual input positions. Deleting both slots on the final interval also constrains the projected outputs. Different row and column charges control rectangular real minors. Full graph caps improve the numerical design II test compared with the concurrent signed-shifts proposal.",
+    "decision": "A short pairing search may impose exact vanishing of both vectors on a linear suffix while retaining linearly many independent choices at the stated rates. The separate full-support bound detects when short output relations also annihilate the inputs.",
+    "next": "Find a nonzero integer product on the restricted graph and an opposite graph with the trace equation and simultaneous size conditions needed for a quadratic exclusion. Independence of the two vectors does not supply that product.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-two-plane/proof.md",
+        "locator": "Sections 1–6. Table of rates, counting, dimension feedback, independent columns, exact relation plane and benchmark."
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-two-plane/support.md",
+        "locator": "Rectangular volume calculation (S1)–(S5), projection index and asymmetric node measures."
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-two-plane/profile.md",
+        "locator": "Coordinate divisor and singleton elimination (P1)–(P5)."
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-two-plane/local.md",
+        "locator": "Rational graph, local values, prime charges (L1)–(L6) and dyadic irrationality."
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-two-plane/real.md",
+        "locator": "Chordal compactification, real caps (A1)–(A5) and certificate bounds."
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-two-plane/caps.py",
+        "locator": "Full-support interval certificate and common kernel evaluations."
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-two-plane/support.py",
+        "locator": "Rectangular interval certificate and the two trial densities."
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-two-plane/profile.py",
+        "locator": "Nonvanishing of the 511 leading quotient determinants modulo 1000003."
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-two-plane/rates.py",
+        "locator": "Rational threshold and dimension comparisons."
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-two-plane/replay.py",
+        "locator": "Finite primitive volumes including odd column index and dyadic valuations."
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-two-plane/checks.md",
+        "locator": "Commands and precision conventions for the proofs and controls."
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-two-plane/caps_output.txt",
+        "locator": "Three meshes at each full-support cap."
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-two-plane/support_output.txt",
+        "locator": "Three meshes at each of four support fractions."
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-two-plane/profile_output.txt",
+        "locator": "Residue counts and extrema for (P3)."
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-two-plane/rates_output.txt",
+        "locator": "Volume, count, height and benchmark inequalities."
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-two-plane/output.txt",
+        "locator": "Finite volume controls on four grid sizes spaced four apart."
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-two-plane/scope.md",
+        "locator": "Assignment, overlap and predecessor citations."
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-two-plane/README.md",
+        "locator": "Scope, decision and limitations."
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  }
+]
