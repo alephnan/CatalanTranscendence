@@ -31,7 +31,14 @@
     "family": "Algebraic translations of the two Catalan trace germs",
     "target": "M5",
     "rung": "none",
-    "depends_on": [],
+    "depends_on": [
+      {
+        "id": "PER-20261212.reciprocal-poles",
+        "revision": "1f7702b584bbb725de8c31105eb1d82eb1f4d341",
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-translate-grid/pullback.md",
+        "use": "Section 4 of proof.md applies the lower bounds (P3)–(P4) in poles.md and the transformed norm bound (A3) here to the two-center comparison for nontrivial unit corrections."
+      }
+    ],
     "supersedes": [],
     "evidence": "obstructed",
     "statement": "For G=L(2,chi_-4), any fixed number field, finite lists of translates, rectangular degrees i<N, j<=m with m>=1 fixed, and total (m+1)N Taylor rows, twice the separate primitive row cost minus twice the two-point gain (2) satisfies (1). For all the nonzero corrections of (P1) and all fixed rational substitutions over that field fixing both marks the coefficient delta is 1/8. With zero correction it is 1/100 for the same substitutions. All H > -1 rational and all allocations and admissible pairings are covered. For the original coordinate, zero correction and H >= 0 it is 2/25.",
