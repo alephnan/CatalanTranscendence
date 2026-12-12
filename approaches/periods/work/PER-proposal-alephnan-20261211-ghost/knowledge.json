@@ -1,0 +1,125 @@
+[
+  {
+    "id": "PER-20261211-ghost.radius",
+    "family": "Non-torsion logarithms in the Catalan square-root coordinate",
+    "target": "M2",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "For all integers a nonzero and b and either U_0=A or E from (1), F=aU_0+bB reaches aG+b pi^2 at alpha=3-2 sqrt(2). The germ Y_X=(X-F)/sqrt(1-6x+x^2) has exact radius alpha at every other complex initial value. At the regular value the exact radii are (9+3q+q^2)^(-1/2) for A, with q the positive cube root of 32, and 1/5 for E.",
+    "delta": "PR #137 at 8f23ef55a6d508ce2f428339bb9d20ef6ca273ce, Theorems 1–3 and Corollary 4, has a logarithm at -alpha in a specified torsion class. Here new non-torsion factors replace it by more distant logarithmic singularities.",
+    "decision": "Use this larger continuation disk in a possible M2 determinant test at arbitrary rational slope.",
+    "next": "Direct radial decay fails even with the increased radius. A determinant estimate with positive net margin and proved nonvanishing is still needed.",
+    "sources": [
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-ghost/proof.md",
+        "locator": "Theorem 1, part 1 and sections 1–5"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-ghost/scope.md",
+        "locator": "Scope and provenance"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-ghost/angles.md",
+        "locator": "The two extra angles"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-ghost/README.md",
+        "locator": "Comparison of regular radii and rates"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "PER-20261211-ghost.denominators",
+    "family": "Prime-power thresholds via a basepoint congruence for logarithms",
+    "target": "M2",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "For F=aU_0+bB in (1), with U_0=A or E and integers a nonzero and b, D(N/2)D(N/3) clears every prefix of F and of Y_X coefficientwise in X. Equation (2) gives the exact first occurrence of every prime power in the reduced denominators of F and Y_0 for p not dividing a, with simultaneous odd and even thresholds at three for E. For U=F or Y_X at fixed rational X, every rational polynomial H(x,U) of U-degree m>=1 has exact reduced prefix log-rate sum_{j=1}^m (1/(3j-1)+1/(3j)).",
+    "delta": "PR #137 at 8f23ef55a6d508ce2f428339bb9d20ef6ca273ce, Theorem 1, treats a different torsion logarithm. Here a finite polynomial congruence at 1 permits non-torsion divisors. The odd threshold shift for p>=5 depends on the Fermat quotient of two.",
+    "decision": "Budget the exact prefix rate at every fixed polynomial degree for the larger-disk series, including the changing odd prime threshold.",
+    "next": "Obtain a positive simultaneous determinant estimate or change the arithmetic rate while preserving the larger continuation disk.",
+    "sources": [
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-ghost/proof.md",
+        "locator": "Theorem 1, parts 2–3 and equation (5)"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-ghost/arithmetic.md",
+        "locator": "Sections 1–7, especially equations (8)–(10)"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "PER-20261211-ghost.matching",
+    "family": "Matching on one prime residue class at every rational Catalan slope",
+    "target": "M2",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "For every fixed M>d, Theorem 2 constructs a rational companion for every integer slope aG+b pi^2 with a nonzero. The regular radius is strictly greater than alpha and the limsup of the primitive prefix log-rate is at most 1/2+1/(2d)+1/(2M). For E,d=3,M=7 the rate is exactly 31/42 at radius 1/5. For J=(A+9E)/10,d=4,M=10 the bound is 27/40 at radius between 0.1869 and 0.1870. Equation (11) gives the prime-power residue classes determining the even thresholds away from fixed exceptional primes. The arithmetic rates extend to Y_X at any fixed rational X.",
+    "delta": "Theorem 1 uses the same companion for all slopes. Here matching finitely many Taylor coefficients makes the second prime denominator charge start later on one residue class modulo four.",
+    "decision": "Use the smaller arithmetic rate in comparisons requiring the larger regular disk.",
+    "next": "The bound for J includes an explicit term depending on primes p with p^2 dividing 2^(p-1)-1. The construction gives no determinant nonvanishing bound.",
+    "sources": [
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-ghost/matching.md",
+        "locator": "Theorem 2 and (11)"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-ghost/arithmetic.md",
+        "locator": "Section 8"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-ghost/replay.py",
+        "locator": "companion_terms, matched_prefix and main"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-ghost/output.txt",
+        "locator": "Matching orders 7 and 10"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "PER-20261211-ghost.substitution",
+    "family": "Integer polynomial substitution preserving one simple preimage",
+    "target": "M2",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "For each fixed integer K>=6, Theorem 3 constructs one integral polynomial of order K and degree and log-height O(K log K), valid for all slopes in Theorem 2 with E and M=7. The regular radius exceeds alpha exp(1/(8K)), the other initial values have radius alpha, and the primitive and every fixed rational initial value have exact prefix log-rate 31/(42K).",
+    "delta": "Theorem 2 improves one fixed germ. Constraining the value and the full preimage of alpha while rounding gives arbitrarily low rates and an explicit positive log-radius gain for the same endpoint problem.",
+    "decision": "Test a chosen denominator budget against the guaranteed excess radius using one fixed K.",
+    "next": "The guaranteed disk remains below unit radius. A different analytic estimate must use its excess over alpha.",
+    "sources": [
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-ghost/pullback.md",
+        "locator": "Theorem 3 and (12)–(13)"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "PER-20261211-ghost.dilates",
+    "family": "Signed angular dilations for Catalan’s constant",
+    "target": "M2",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "For each integer K>=2, Proposition 4 gives a primitive of order K+1 with endpoint G and exact prefix log-rate 1/K+1/(K+1). For every sufficiently large prime p the first costs of p^(2h-1),p^(2h) are K p^h+p^(h-1),(K+1)p^h for every h>=1. The regular disk shrinks as a stated constant divided by 2K+1.",
+    "delta": "Ordinary substitutions preserve the product of order and prefix log-rate. Direct angular dilation changes this product from 5/2 for the Theorem 1 seeds to 2+1/K.",
+    "decision": "Use these prime thresholds for comparisons of direct delayed logarithms in the original variable.",
+    "next": "The logarithms move toward the source. This family needs a continuation estimate beyond its Taylor disk.",
+    "sources": [
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-ghost/dilates.md",
+        "locator": "Proposition 4 and geometric cost"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  }
+]

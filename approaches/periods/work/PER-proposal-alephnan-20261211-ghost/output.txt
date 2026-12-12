@@ -1,0 +1,32 @@
+Angle and dilogarithm expansions agree through degree 84.
+Certified 0.1715 < alpha < 0.1716 and 0.1869 < r < 0.1870.
+A      G rate    19G+13pi^2 rate   multiplier rate
+ 900  0.82615913   0.82288753          0.83508144
+1800  0.82417446   0.82417446          0.82841036
+3600  0.82967105   0.82967105          0.83198154
+All prefix bounds through degree 3600 passed.
+1030 prime-power thresholds and 472 residues checked.
+Primes with epsilon=1 for 5 <= p <= 1800: [5, 1093].
+Cube multiplier through 540 and 72 shifted prime thresholds passed.
+Cube rates at 180, 360, 540: 1.18974516, 1.32773033, 1.36426976
+E      G rate    19G+13pi^2 rate   multiplier rate
+ 900  0.82737981   0.82410821          0.83508144
+1800  0.82356412   0.82356412          0.82841036
+3600  0.82967105   0.82967105          0.83198154
+All prefix bounds through degree 3600 passed.
+1030 prime-power thresholds and 472 residues checked.
+Primes with epsilon=1 for 5 <= p <= 1800: [5, 1093].
+Cube multiplier through 540 and 72 shifted prime thresholds passed.
+Cube rates at 180, 360, 540: 1.17753835, 1.32773033, 1.36020083
+Matching order 7, C_M = 109/864, 806 thresholds, both signs.
+Rates at (900, 1800, 3600): 0.73212213, 0.73187330, 0.73256225
+K=38, certified coprime leading coefficient 16035595106462209646145757757.
+Pullback rates at (34200, 68400, 136800): 0.01926637, 0.01925982, 0.01927795
+Matching order 10, C_M = 1294213/3041280, 738 thresholds, both signs.
+Rates at (900, 1800, 3600): 0.66883202, 0.66166572, 0.67303964
+Signed angles K=2, 194 prime-power thresholds passed.
+Rates at 300, 600, 1200: 0.76330446, 0.81862387, 0.81571347
+Signed angles K=3, 137 prime-power thresholds passed.
+Rates at 300, 600, 1200: 0.52592695, 0.56733123, 0.56910692
+Signed angles K=4, 103 prime-power thresholds passed.
+Rates at 300, 600, 1200: 0.40653044, 0.41472708, 0.43777414
