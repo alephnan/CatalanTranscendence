@@ -1,0 +1,33 @@
+K=3 weights=1,-11,111,312,-312
+  log L_N(Z^2)/N at N=50,100,200: 1.66351661 1.72435266 1.86629550  limit=2.00000000
+  Z primes reaching final threshold, powers 1,2,3: [37, 16, 10]
+  A primes reaching final threshold, powers 1,2,3: [18, 8, 4]
+  B primes reaching final threshold, powers 1,2,3: [15, 5, 4]
+  shifted square first derivative order=2, hits=[36, 16]
+  checked 217623 prime-prefix valuations
+  exceptional p=37 in B: exponents at 111,112 are 0,1
+K=5 weights=1,-11,109,-1245,15222,71436,-71436
+  log L_N(Z^2)/N at N=50,100,200: 0.88982569 0.98483769 1.08054443  limit=1.20000000
+  Z primes reaching final threshold, powers 1,2,3: [21, 8, 3]
+  A primes reaching final threshold, powers 1,2,3: [10, 3, 1]
+  B primes reaching final threshold, powers 1,2,3: [9, 3, 1]
+  shifted square first derivative order=3, hits=[20, 8]
+  checked 218526 prime-prefix valuations
+K=7 weights=1,-11,109,-1245,15220,-194042,2559195,16821539,-16821539
+  log L_N(Z^2)/N at N=50,100,200: 0.61477510 0.60687962 0.72326551  limit=0.85714286
+  Z primes reaching final threshold, powers 1,2,3: [14, 5, 0]
+  A primes reaching final threshold, powers 1,2,3: [6, 1, 0]
+  B primes reaching final threshold, powers 1,2,3: [6, 1, 0]
+  shifted square first derivative order=4, hits=[14, 5]
+  checked 219730 prime-prefix valuations
+K=9 weights=1,-11,109,-1245,15220,-194042,2559193,-34665570,479450955,4054555560,-4054555560
+  log L_N(Z^2)/N at N=50,100,200: 0.29448042 0.49287075 0.56716657  limit=0.66666667
+  Z primes reaching final threshold, powers 1,2,3: [9, 2, 0]
+  A primes reaching final threshold, powers 1,2,3: [4, 0, 0]
+  B primes reaching final threshold, powers 1,2,3: [4, 0, 0]
+  shifted square first derivative order=5, hits=[8, 2]
+  checked 217623 prime-prefix valuations
+joint A at exceptional p=17, N=255: 5
+joint A cutoffs 3,5,7 at p=19: [0, 2, 2, 4, 4, 6]
+joint B at exceptional p=17, N=255: 5
+joint B cutoffs 3,5,7 at p=19: [0, 2, 2, 4, 4, 6]
