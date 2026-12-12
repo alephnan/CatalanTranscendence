@@ -1,0 +1,73 @@
+[
+  {
+    "id": "DET-20261212.prefix-trace",
+    "family": "Exact odd-prime projection and divisibility of trace products on the split Catalan pencil",
+    "target": "M3",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "For every integer N>=1 at (58,9,3,5,3)N and every prime 81N+3<2p<140N, the u-projection mod p of the integral kernel Bu+Av=0 is exactly (L2), with individually attainable zero-based labels max(0,69N-p)<=j<p-12N and pole counts (L4)–(L5). For each fixed rational r,sigma with sigma nonzero, pairs with ||v-Gu||_infty<=exp(-N/16) and prefixes 0..m, m=o(N), satisfy the implications of proof §§1–2. In particular if F(G)=G^2-rG+sigma=0 then S_J=0 and D_m^2 dividing V_J force T_J=0 at |J|_1<=exp(79.1N) eventually and also (6) if F(theta) is nonzero. S_J=V_J=0 forces Q_J=0 through exp(101.1N). Under the height cap exp(418N), the common prefix and all-label dimensions are at most 9 and 202, the symmetric product annihilator dimensions are at most 11 and 13, and (T2) holds under F(G)=0. For subexponential concatenated length the simultaneous expressions (H1)–(H2) hold in the stated settings.",
+    "delta": "The leading pole layer of the joint minor approach left paired coefficients, and the dyadic prefix test of #162 used a fixed denominator. The second digit, differential zero estimate and residual lift give a prime product for individual slots. It enlarges the product budgets and controls simultaneous expressions of entire arrays.",
+    "decision": "Test nonvanishing at the larger sizes on the actual column graph. Use the weighted relations, tensor projections and a single denominator for both coordinates when checking proposed short families.",
+    "next": "Produce a trace-zero family at unbounded indices with V_J=0 and nonzero Q_J in the exact budget for each candidate quadratic, or violate (6) in the congruence budget when F(theta) is nonzero and supply a separate argument for the matched case.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-prefix-trace/proof.md",
+        "locator": "Theorem, rate controls, exact implications (1)–(6), common prefix relations and finite checks"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-prefix-trace/moments.md",
+        "locator": "Split matrix and rational and dyadic reductions (M1)–(M5)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-prefix-trace/odd.md",
+        "locator": "Individual support from the leading digit, secondary digit and differential zero estimate (O1)–(O11)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-prefix-trace/digits.md",
+        "locator": "Boundary, central and paired digit formulas and differential identities (A1)–(A4)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-prefix-trace/lift.md",
+        "locator": "Exact kernel projection, individual attainability, pole counts, lifting and Cauchy reduction (L1)–(L8)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-prefix-trace/gap.md",
+        "locator": "Primitive bound (G1), simultaneous column estimates (G2)–(G3) and explicit losses (G5)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-prefix-trace/eta.md",
+        "locator": "Irrationality of the fixed dyadic evaluation by the elliptic recurrence"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-prefix-trace/weighted.md",
+        "locator": "Simultaneous labels, prefix and suffix entropy (W1)–(W4), and mixed product test"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-prefix-trace/tensors.md",
+        "locator": "Annihilators of the two sets of integer tests and the conditional projection (T1)–(T2)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-prefix-trace/heights.md",
+        "locator": "Common denominator, primitive minors and projected lattice estimates (H1)–(H3)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-prefix-trace/replay.py",
+        "locator": "Raw tables, digit checks, filtered reduction, lifting, dyadic recurrence and rate controls"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-prefix-trace/output.txt",
+        "locator": "Three exact matrix controls, initial elliptic recurrence and three rate controls"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-prefix-trace/scope.md",
+        "locator": "Assignment and predecessor comparisons"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-prefix-trace/README.md",
+        "locator": "Claim review and handoff"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  }
+]

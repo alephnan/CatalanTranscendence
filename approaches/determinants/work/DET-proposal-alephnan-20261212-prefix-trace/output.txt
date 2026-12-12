@@ -1,0 +1,7 @@
+N=1: raw primes=7, A3/A2/L8=[2912, 10976, 352], lift primes=6, summed ranks=[136, 44, 168]
+N=2: raw primes=13, A3/A2/L8=[20496, 89824, 2094], lift primes=12, summed ranks=[509, 201, 682]
+N=3: raw primes=16, A3/A2/L8=[51072, 256032, 5304], lift primes=16, summed ranks=[1100, 352, 1332]
+Ramanujan cutoff=288, elliptic recurrence indices=1..64
+N=4096, m=64, primes=9478, D=28.478234, two=21.962747, single=50.503482, congruence=79.044216, zero=101.006963
+N=16384, m=128, primes=34081, D=28.484133, two=21.992870, single=50.539503, congruence=79.086136, zero=101.079006
+N=65536, m=256, primes=123808, D=28.488570, two=22.002262, single=50.553332, congruence=79.104401, zero=101.106663
