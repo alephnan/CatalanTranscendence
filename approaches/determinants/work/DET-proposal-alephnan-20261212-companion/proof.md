@@ -23,7 +23,7 @@ $$
 $$
 At every sufficiently large prime $N$, $M(G)$ is nonsingular. For each fixed $r,s\in\mathbb Q$ and all sufficiently large prime $N$, the map $(u,v)\mapsto Bv+A(rv-su)$ has rank $n$ on the kernel. See [the prime theorem](prime.md).
 
-**Theorem B (conditional).** Assume the real bound of [Sean Litsey, v7, Theorem 5.1](https://hexagonmath.org/pdf/2610.00187v7#page=27) at the center $x=G$, in the normalization of §4. After the basis change the available decay of $|\det M(G)|$ per $N^2$ is
+**Theorem B (conditional on the center estimate (5)).** Assume the real bound of [Sean Litsey, v7, Theorem 5.1](https://hexagonmath.org/pdf/2610.00187v7#page=27) at the center $x=G$, in the normalization of §4. After the basis change the available decay of $|\det M(G)|$ per $N^2$ is
 $$
  D_*=58^2(2.255858836-\tfrac12\log 2)+24.64+1417\log 2
       =7429.665121\ldots .
@@ -39,7 +39,7 @@ $$
  B_P v+A_P(rv-su)=0
  \tag{1}
 $$
-on the $I=\lfloor N/16\rfloor$ rows $P=t^i(1-t)^h(1+t)^{5N-I}, D=0$, $L\le i<L+I$. Here the subscript $P$ denotes the corresponding row combination in §2. For large prime $N$ these equations cut the rational kernel down to dimension exactly $n-I$ by Theorem A. This leaves room for $N/10$ short pairs.
+on the $I=\lfloor N/16\rfloor$ rows $P=t^i(1-t)^h(1+t)^{5N-I}, D=0$, $L\le i<L+I$. Here the subscript $P$ denotes the corresponding row combination in §2. For large prime $N$ these equations cut the rational kernel down to dimension exactly $n-I$ by the [prime-index part of Theorem A](prime.md). This leaves room for $N/10$ short pairs.
 
 **Three sizes.** The quantities in the table use the primitive *joint* gcd and the physical matrix in the same split basis. They are divided by $n^2$ for the finite comparisons. Multiply by $58^2$ for the $N^2$ convention above. The entries are rounded. The finite checks are independent of the analytic hypothesis.
 

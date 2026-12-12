@@ -73,7 +73,20 @@
         "locator": "Sections 1 to 4, Theorem C, analytic hypotheses and (C1) to (C7)"
       }
     ],
-    "depends_on": [],
+    "depends_on": [
+      {
+        "id": "DET-20261212.companion-minors",
+        "revision": "2f58bf74326546b7a1613616328ebd399a87bd6f",
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-companion/proof.md",
+        "use": "Theorem A, (A1) and (4), supplies the joint gcd bound and the projection determinant used in the packing for Theorems B and C."
+      },
+      {
+        "id": "DET-20261212.companion-prime",
+        "revision": "2f58bf74326546b7a1613616328ebd399a87bd6f",
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-companion/prime.md",
+        "use": "The prime-index isomorphism gives the exact codimension of the additional output equations (C2) in the rational kernel. Their short solutions require the separate assumptions in Theorem C."
+      }
+    ],
     "supersedes": []
   },
   {
