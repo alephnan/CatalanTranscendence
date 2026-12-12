@@ -1,0 +1,71 @@
+[
+  {
+    "id": "PER-20261212.periodic-hilbert",
+    "family": "Products of odd Hilbert matrices with weights of period two at every rational Catalan slope",
+    "target": "M2",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "Fix rational q >= -1 other than 1 and an integer h >= 0. With a_(2j) = 1 and a_(2j+1) = sqrt(q), the transpose product (3) on increasing nonnegative integer indices r_j congruent to j modulo 2 has positive determinant at every size n. It is the specialization at S_h of the monic degree n rational determinant P_n in (2). For h = o(n) and r_(n-1) = n-1+o(n), -log P_n(S_h)/n^2 tends to log 3. The affine formula (1) gives every G+b pi^2 with b rational, G=L(2,chi_-4).",
+    "delta": "DET-20261212.trigamma-minors at 71afe5f6e59bfc298159a2cc0facf61cd9622521, section 1, treats two subtracted progressions and includes the even block at q=-1. The new product includes both parities with cross terms, a different energy and a variable slope.",
+    "decision": "Use the log 3 rate and the exact sign in a comparison that needs the full periodic product, including imaginary odd weights in the stated range.",
+    "next": "For nonsymmetric choices of the row and column index sets, recheck sign and size together with the determinant degree before using a primitive bound.",
+    "sources": [
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-periodic-hilbert/proof.md",
+        "locator": "Theorem 1, equations (1)-(8), Laplace expansion, energy average and section 4 rank-one update"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-periodic-hilbert/energy.md",
+        "locator": "Lemma (E1)-(E3), constant potential and Cauchy determinant bound"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-periodic-hilbert/scope.md",
+        "locator": "Assignment, base, comparisons and decision test"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-periodic-hilbert/README.md",
+        "locator": "Claim review and scope of author checks"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "PER-20261212.periodic-primitive",
+    "family": "Primitive cost of degree n periodic Hilbert pencil determinants at rational Catalan slopes",
+    "target": "M2",
+    "rung": "none",
+    "evidence": "obstructed",
+    "statement": "For each fixed rational q >= -1, q != 1, take nonnegative integer h = o(n), increasing nonnegative integer indices r_j congruent to j modulo 2 with r_(n-1) = n-1+o(n), and the primitive positive-leading polynomial Q_n in (4). With b = (-1)^h (1+q)/(8(1-q)), liminf log |Q_n(G+b pi^2)|/n^2 is at least 5/4 - log 3 for q != 0 and 81/70 - log 3 for q = 0. Each rational b is realized. The logarithms of the primitive scaling factor, height and coefficient length agree up to o(n^2).",
+    "delta": "The two subtracted progressions in DET-20261212.trigamma-minors at 71afe5f6e59bfc298159a2cc0facf61cd9622521 do not include the mixed parity terms here. Reducing the scaled polynomial detects unavoidable prime squares in its coefficients. For q=0 the two quarter progressions use the same variable and their minimum coefficient valuations add.",
+    "decision": "Stop attempts to obtain an integer contradiction by evaluating the individual primitive determinants in (4) for any fixed rational slope, including the exceptional pair b = +/-1/8.",
+    "next": "A different determinant design or a combination with proven cancellation would need a new comparison of decay and primitive cost. The exact full clearing rate is still open.",
+    "sources": [
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-periodic-hilbert/proof.md",
+        "locator": "Rate check, Theorem 1 and section 5 on exact finite controls"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-periodic-hilbert/arithmetic.md",
+        "locator": "Equations (A1)-(A6) and section 4 on primitive normalization"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-periodic-hilbert/replay.py",
+        "locator": "check_blocks, check, enclosure and primitive"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-periodic-hilbert/output.txt",
+        "locator": "Rational determinant table for (A5) and finite rates at 21 parameter choices"
+      }
+    ],
+    "depends_on": [
+      {
+        "id": "PER-20261212.periodic-hilbert",
+        "revision": "12e8559f4390c4493c6f5082e60f08acb88bc0e3",
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-periodic-hilbert/proof.md",
+        "use": "Theorem 1, equation (5), gives positivity and the real log-3 decay of the reference determinant. These rates combine with the primitive multiplier bounds for the stated index sets."
+      }
+    ],
+    "supersedes": []
+  }
+]
