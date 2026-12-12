@@ -1,0 +1,14 @@
+v7 and G239 rates, times 1e6 rounded down 269786965 238979062
+Odd before saving, dyadic coefficient 203990935/32768 28937839/16384
+Pieces and saving scaled by 1e9, rounded down 15313 29494603094
+Vertices, cells, patched edges 131841 131072 254643
+Path spread per n 4422749/1000000 4566381/1000000 114163/25000 905659/200000
+Coarse decay per N^2 scaled by 10^6, rounded down 7480461786
+Gain per N^2 scaled by 10^6, rounded down 1039774
+Decay per N^2 scaled by 1e6, rounded down 7481501561
+Degree rate, radius rate, normalized gap 6661/128 13242937/50000 767907/12500
+Threshold and strict upper bound 88211203357/393168384 224.36
+N degree log(degree!)/N^2 threshold-with-factorial
+4096 213152 0.14318103 224.88399714
+16384 852608 0.04019835 224.50676523
+65536 3410432 0.01115037 224.40058944
