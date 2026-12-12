@@ -51,7 +51,25 @@
       },
       {
         "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-deformed-energy/controls.md",
-        "locator": "Sections 1-3, finite comparisons"
+        "locator": "Sections 1-4, finite comparisons and three additional primitive normalization checks"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-deformed-energy/primitive.py",
+        "locator": "primitive_record, exact split rows, interpolation and enclosure of the primitive determinant"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-deformed-energy/primitive.txt",
+        "locator": "Three control shapes, degrees, logs per n squared and digests of the full records"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-double-pencil/arithmetic_checks.py",
+        "revision": "30fd5dd14e6480ebecec90d26c0cf47bc4a973d9",
+        "locator": "arrays, monomial rational moment data for the finite controls"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-double-pencil/finite.py",
+        "revision": "30fd5dd14e6480ebecec90d26c0cf47bc4a973d9",
+        "locator": "determinant, interpolate, scale, central, constants and horner used by the finite controls"
       },
       {
         "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-deformed-energy/arithmetic.py",

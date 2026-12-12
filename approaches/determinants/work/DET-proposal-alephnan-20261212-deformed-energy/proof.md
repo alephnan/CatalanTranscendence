@@ -38,6 +38,19 @@ The arithmetic includes all necessary prime powers and a factorial of log size $
 | 16384 | 852608 | .04019835 | 224.50677 |
 | 65536 | 3410432 | .01115037 | 224.40059 |
 
+As a separate finite check, the [primitive determinant replay](controls.md#4-primitive-determinants)
+uses the full pencil at three smaller polynomial shapes with positive split.
+Writing $R=\det\widehat{\mathcal A}$ and $fR$ for its positive-leading
+primitive normalization, the entries are $-\log|R(G)|$, $\log|f|$ and
+$-\log|(fR)(G)|$, each divided by $n^2$. The exact enclosures exclude zero
+at each of these sizes. All three shapes are outside the asymptotic ray.
+
+| $(n,b,q,g,h,\kappa)$ | Degree | Raw decay | Primitive cost | Net decay |
+| --- | ---: | ---: | ---: | ---: |
+| $(12,2,1,1,1,1)$ | 10 | 1.9815542 | 1.6550163 | 0.3265379 |
+| $(20,3,1,2,1,1)$ | 17 | 1.9914980 | 1.7812001 | 0.2102978 |
+| $(32,5,2,3,2,1)$ | 28 | 2.1253469 | 1.9692469 | 0.1561000 |
+
 **Change of method.** [G239, Theorem 1.1][g239] states $238.9791$ and the accompanying remark reports $238.5225$ for an alternate computation. [The split manuscript #143][split] gives the conditional threshold $224.688773\ldots$ at different ratios. There the analytic hypotheses concern an auxiliary arc, a kernel and a block of endpoint coefficients. Here we impose the two endpoint orders directly, and changing $G$ changes one entry of a local holomorphic matrix. The energy inequality applied to that matrix controls all points of the disk, including possible zeros. It does not establish the hypotheses of #143 at its original parameters. See [scope and attribution](scope.md) for the reused arguments, comparisons and their review status.
 
 ## 2. The minors

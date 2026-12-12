@@ -31,3 +31,24 @@ Squaring removes the row and column ordering sign. Indeed the product of the dia
 [residual.py](residual.py) tests the residue equations of [corank.md](corank.md) at $N=128$ for eight primes. It uses the first-digit formula, retaining the whole solution space of each residue before imposing the conditions at $1,-1$. It row-reduces the remaining system directly, without any generic rank assumption. Thus this comparison tests the combinatorial estimate **given** the reduction. It does not assemble the original $7424$ by $7424$ array. At $p=211,229,241,257,263,307,337,359$ the nullities are respectively $14,0,0,6,40,4,78,64$. Each agrees with its lower bound. See [residual.txt](residual.txt).
 
 [prior]: https://github.com/alephnan/CatalanTranscendence/blob/30fd5dd14e6480ebecec90d26c0cf47bc4a973d9/approaches/determinants/work/DET-proposal-alephnan-20261212-dual-kernel/analytic.md
+
+## 4. Primitive determinants
+
+[The replay](primitive.py) builds the matrix of §2 of the [proof](proof.md)
+over $\mathbb Q[X]$. It applies the finite differences to the moments and
+the prescribed contact correction to the second component. For the full
+determinant it clears denominators by row, interpolates through the degree
+bound, checks the value at $X=-1$, and divides by the coefficient gcd
+with positive leading sign. Run `python3 -B primitive.py --details` for
+ascending integer coefficients, degree, height, coefficient $\ell^1$ norm,
+signed primitive multiplier and the enclosing dyadic interval. The two
+integer endpoints share the power-of-two denominator in each record.
+The [three summaries](primitive.txt) give the shape, degree, logarithms
+in the order used in the rate table, and SHA-256 of the compact JSON
+containing the exact data.
+
+This calculation reuses the monomial rational arrays, Bareiss elimination,
+integer interpolation and enclosure arithmetic from the double-pencil
+package at canonical revision `30fd5dd14e6480ebecec90d26c0cf47bc4a973d9`.
+OpenAI Codex (GPT-6, effort not exposed) supplied the three finite controls
+as a same-family advisory check of the normalization. [Rational arrays](https://github.com/alephnan/CatalanTranscendence/blob/30fd5dd14e6480ebecec90d26c0cf47bc4a973d9/approaches/determinants/work/DET-proposal-alephnan-20261212-double-pencil/arithmetic_checks.py) · [Interpolation and enclosure](https://github.com/alephnan/CatalanTranscendence/blob/30fd5dd14e6480ebecec90d26c0cf47bc4a973d9/approaches/determinants/work/DET-proposal-alephnan-20261212-double-pencil/finite.py)

@@ -17,6 +17,7 @@ python3 -B replay.py | diff -u output.txt -
 python3 -B checks.py | diff -u digits.txt -
 python3 -B residual.py | diff -u residual.txt -
 python3 -B matrix_check.py | diff -u matrix.txt -
+python3 -B primitive.py | diff -u primitive.txt -
 ```
 
 See [scope and provenance](scope.md) for the assignment, authorship, pinned sources and review status. Request scoped incorporation of the [claims](knowledge.json) after review. No existing claim is superseded.
