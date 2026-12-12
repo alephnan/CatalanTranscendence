@@ -1,0 +1,36 @@
+Distinguished leading cap < 119/20 by rational intervals
+r | L upper bounds for unmatched d>=2, matched d>=3,
+  | matched Mobius d=2, matched d=2 | gap below 11/(3r)
+1 | 0.891696, 2.442857, 2.624564, 3.664285 | 0.002382
+2 | 0.445848, 1.221429, 1.312282, 1.832143 | 0.001191
+4 | 0.222924, 0.610715, 0.656141, 0.916072 | 0.000595
+Tower surplus at u=3 > 0.308, u=6 > 0.862
+Signed transport b=(-1, -2), winding states modulo 4 8
+Signed transport b=(-1, 2), winding states modulo 4 8
+Twisted equation through index 131, odd prime powers 38
+Orders 1..3 for Y^k and singular T, residues 324, nonzero 318
+Frobenius and derivative checks 522, inert primes 15
+Matched series through z^16 modulo 2^160, homogeneous powers through z^128
+vV prefix N=32 r=1 log denominator / N (1.821118, 1.821119)
+vV prefix N=64 r=2 log denominator / N (0.910559, 0.910560)
+vV prefix N=128 r=4 log denominator / N (0.455279, 0.455280)
+vV prefix N=64 r=1 log denominator / N (1.818073, 1.818074)
+vV prefix N=128 r=2 log denominator / N (0.909036, 0.909037)
+vV prefix N=256 r=4 log denominator / N (0.454518, 0.454519)
+vV prefix N=128 r=1 log denominator / N (1.907490, 1.907491)
+vV prefix N=256 r=2 log denominator / N (0.953745, 0.953746)
+vV prefix N=512 r=4 log denominator / N (0.476872, 0.476873)
+Dyadic determinant test for theta=x, b^2=1-1024x, phi=x/256
+D k N | last selected index | lower bound and actual v2(Delta_N)
+1 2 2 | 3 | 8 10
+1 2 4 | 7 | 32 36
+1 2 8 | 15 | 128 136
+1 4 2 | 7 | 8 24
+1 4 4 | 15 | 32 80
+1 4 8 | 31 | 128 288
+2 2 2 | 7 | 96 104
+2 2 4 | 15 | 384 400
+2 2 8 | 31 | 1536 1568
+2 4 2 | 15 | 160 216
+2 4 4 | 31 | 640 816
+2 4 8 | 63 | 2560 3168

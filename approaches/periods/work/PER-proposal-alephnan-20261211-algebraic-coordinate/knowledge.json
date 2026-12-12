@@ -1,0 +1,93 @@
+[
+  {
+    "id": "PER-20261211.algebraic-tower",
+    "family": "Adelic determinant for a tower of algebraic functions at unequal local radii",
+    "target": "none",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "For a number field K, a tower K(x) ⊂ F0 ⊂ F1 ⊂ K((x)) of successive finite degrees D,k, and analytic disk templates fixing zero with nonzero derivative, defined past the closed disks and equal to the identity almost everywhere, let L,I be the weighted log derivative and boundary numerator in the main note. Assume F0 is meromorphic under every template and a Taylor basis of F1/F0 is meromorphic at each place λ on open source radii exp(−α_{λ,i}) in usual norms, with the α nonnegative and nondecreasing in i and zero except at finitely many finite places. Then I/D ≥ kL−(2/k)∑_λ w_λ ∑_{i=1}^k (i−1)α_{λ,i}, with w_λ the local degree divided by [K:Q].",
+    "delta": "The zero-type comparison in PR #105 uses one full radius for all basis elements. Ordering a degree-D coefficient basis by its first DN Taylor positions at the exceptional place bounds the cost when extension elements continue on smaller disks.",
+    "decision": "Use two successive quadratic extensions at distinct dyadic radii in the matched d=2 case of the Catalan rank test.",
+    "next": "For another proposed algebraic tower, prove its extension degrees over the actual coefficient field and the local radii of a common Taylor basis.",
+    "sources": [
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-algebraic-coordinate/determinant.md",
+        "locator": "Statement (D), one global determinant, finite and infinite place bounds, product formula"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-algebraic-coordinate/proof.md",
+        "locator": "Rate check and theorem for L,I, and checks and boundaries for finite determinant valuations"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-algebraic-coordinate/replay.py",
+        "locator": "jumps and tower for the four choices of D,k"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-algebraic-coordinate/output.txt",
+        "locator": "Dyadic determinant test, N=2,4,8"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "PER-20261211.adelic-coordinates",
+    "family": "Adelic holonomy under algebraic changes of the conductor-four Legendre parameter",
+    "target": "M3",
+    "rung": "none",
+    "evidence": "obstructed",
+    "statement": "Assume g=G/2 is algebraic of degree d≥2, K=Q(g). For Y=Y0(θ) with Y0(z)=√(1−16z)(gF(16z)+V(16z)) as in the main note and any nonconstant algebraic Puiseux germ θ over C(x) of positive order, take m Taylor rows over K, independent over K(x), algebraic over C(x,Y,Y′), meromorphic on every prescribed adelic template, each cleared by fixed lcm widths outside finitely many primes. In nondecreasing order of the row sums σ_i, set τ=m^(−2)∑(2i−1)σ_i. Then I≥m(L−τ) for the weighted derivative and numerator in the theorem, including any match of a dyadic conjugate with −(1/4)∑e_j.",
+    "delta": "PR #105 left the Möbius coordinate x=(1−v)/2 open. Recovering the Legendre parameter from the derivative field handles algebraic Puiseux changes. Three prime blocks and two algebraic roots at unequal radii settle even a matched quadratic field.",
+    "decision": "Stop the basic adelic rank test on the single Catalan particular-solution field after algebraic parameter changes, including the proposed Möbius map and the variable z=t/16.",
+    "next": "Find a system outside every such single pullback or an effective denominator or approximation inequality that improves the stated rank test. The result excludes no degree of G and does not establish a dyadic match.",
+    "sources": [
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-algebraic-coordinate/proof.md",
+        "locator": "Rate check and theorem (1), changed rates (2), and rank comparison (3)–(4)"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-algebraic-coordinate/parameter.md",
+        "locator": "Signed equation and marked cusp comparison (P1)–(P2), differential recovery (P3)"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-algebraic-coordinate/arithmetic.md",
+        "locator": "Prime powers, first block and implicit rows (A1)–(A4), cost floors"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-algebraic-coordinate/local.md",
+        "locator": "Infinite places (L1)–(L2), finite disks, and the two algebraic roots"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-algebraic-coordinate/determinant.md",
+        "locator": "Algebraic tower bound (D) applied at ranks two and four"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-algebraic-coordinate/replay.py",
+        "locator": "rates, monodromy, coefficient_checks, tower"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-algebraic-coordinate/output.txt",
+        "locator": "Rational comparisons, signed transport states, residues and dyadic tower controls"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261211-algebraic-coordinate/README.md",
+        "locator": "Scope, decision and challenge"
+      }
+    ],
+    "depends_on": [
+      {
+        "id": "PR81.real-connection",
+        "revision": "fe3b5abcf1024f6a8de7fff023a392ad07505226",
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261125-calegari-real/real.md",
+        "use": "Equations (3)–(4) give the real positive G/2 normalization. The signed equation section derives the connection independently."
+      },
+      {
+        "id": "PR99.reflected-mixed-germ",
+        "revision": "fe3b5abcf1024f6a8de7fff023a392ad07505226",
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261128-reflected-legendre/construction.md",
+        "use": "The signed conic comparison uses the two separate forcings underlying (1)–(4) to distinguish t and 1−t. Their translation actions are rederived in the parameter proof."
+      }
+    ],
+    "supersedes": []
+  }
+]
