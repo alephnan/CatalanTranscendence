@@ -1,0 +1,6 @@
+D [140088532997,140088532998]*10^-11
+U [-17328679514,-17328679513]*10^-11
+D-U [157417212511,157417212512]*10^-11
+4 16 entries checked at G and in the X coefficient
+8 64 entries checked at G and in the X coefficient
+12 144 entries checked at G and in the X coefficient

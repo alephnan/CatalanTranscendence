@@ -1,0 +1,9 @@
+Large-prime interpolation checks 12 area 8/9
+Small-prime samples 160
+D, U, Lambda, M, W 1.40088532998 -0.17328679514 2.48530032118 0.04042625303 1.15372237676
+Stability and separation checks passed.
+n degree v_2(P(eta)) odd multiplier length value score
+8 8 241 1.212326 1.309800 1.466999 0.538131 -0.605003
+16 16 1098 1.680994 1.773053 1.794180 0.717184 -0.461588
+24 24 2589 1.888296 1.961702 1.928215 0.801449 -0.385888
+Primitive polynomials, both local evaluations and certificates agree.

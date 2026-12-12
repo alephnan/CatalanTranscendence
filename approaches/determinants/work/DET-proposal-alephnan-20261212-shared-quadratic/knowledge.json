@@ -1,0 +1,73 @@
+[
+  {
+    "id": "DET-20261212.shared-quadratic",
+    "family": "A common quadratic for the real and dyadic Ramanujan evaluations",
+    "target": "M3",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "No nonzero polynomial over Q of degree at most two vanishes at both G=L(2,chi_{-4}) and eta, the dyadic sum (1/2) sum_{k>=0} 4^k/((2k+1)^2 binom(2k,k)). For all nonzero F in Z[X] of degree at most two and sufficiently large maximum coefficient height H, max(|F(G)|,|F(eta)|_2)>H^(-190). The dyadic irrationality exponent of eta in reduced rational height is at most 11 log(2)/(5 log(2)-Lambda-U)<6.609. This does not exclude a quadratic G alone.",
+    "delta": "The positive even two-place pencil left the low-degree common resultant test open. Disjoint negative node sets with common nonnegative nodes allow simple and double pole representations and a primitive joint margin greater than 0.04042625 per n^2.",
+    "decision": "In the split moment companion and trace tests for a candidate minimal quadratic F of G, restrict to F(eta) nonzero. The real and dyadic smallness estimates cannot be attached to the same quadratic by assuming G quadratic alone.",
+    "next": "Construct short pairs at unbounded indices with exact trace cancellation and a violation of the forced divisibility in #162 (10) for each unmatched quadratic, or supply another nonvanishing argument.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-shared-quadratic/proof.md",
+        "locator": "Sections 1\u20133, determinant construction and fixed common quadratic"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-shared-quadratic/analytic.md",
+        "locator": "(R1)\u2013(R8), reflected representation and real bounds"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-shared-quadratic/odd.md",
+        "locator": "(8)\u2013(14), odd-prime normalization and both integrals"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-shared-quadratic/dyadic.md",
+        "locator": "(6)\u2013(7), all minors and primitive coefficient bound"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-shared-quadratic/stability.md",
+        "locator": "(16)\u2013(17), uniform comparison through deleted minors"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-shared-quadratic/separation.md",
+        "locator": "(15) and (18), inequalities for growing height"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-shared-quadratic/controls.md",
+        "locator": "Finite certificates, interval arithmetic and independent kernel controls"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-shared-quadratic/witnesses.json",
+        "locator": "All coefficients, height, length, rational interval and dyadic valuation at n=8,16,24"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-shared-quadratic/scope.md",
+        "locator": "Assignment, consumer, comparison and review limits"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-shared-quadratic/analytic_checks.md",
+        "locator": "Residue and tail calculations for the real controls"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-shared-quadratic/analytic.py",
+        "locator": "Rate and kernel arithmetic checks"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-shared-quadratic/analytic_output.txt",
+        "locator": "Finite intervals for the real constants and entry checks"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-shared-quadratic/replay.py",
+        "locator": "Prime counts, constants and primitive determinant certificates"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-shared-quadratic/output.txt",
+        "locator": "Rate comparisons and integer witness scores"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  }
+]
