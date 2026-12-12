@@ -12,7 +12,7 @@ $$
   H=C+h=78N,\qquad A_0=C-m=22N.
  \end{gathered}
 $$
-Write $c_j=[t^j](1-t^2)^{-1/2}$, zero at negative indices and at odd indices. Thus $2^jc_j=\binom{j}{j/2}$ for even $j\ge0$. For a column $f=(f_j)_{0\le j<n}$ write
+Write $c_j=[t^j]\,(1-t^2)^{-1/2}$, zero at negative indices and at odd indices. Thus $2^jc_j=\binom{j}{j/2}$ for even $j\ge0$. For a column $f=(f_j)_{0\le j<n}$ write
 $\phi_f(x)=x^b(1-x)^q f(x)$ with $f(x)=\sum f_j x^j$.
 There are $n$ row pairs $(P,D_*)$ in two blocks,
 $$
@@ -86,7 +86,7 @@ Put
 $$
  \begin{aligned}
    S_i(f)&=S(t^i(1-t)^h,\phi_f),\\
-   V_k(f)&=-\omega\sum_j [t^j](t^k(1-t)^h)\,[x^j]\phi_f
+   V_k(f)&=-\omega\sum_j [t^j]\,(t^k(1-t)^h)\,[x^j]\phi_f
       -\tfrac32 Z^0(t^k(1-t)^h,\phi_f).
  \end{aligned}
 $$

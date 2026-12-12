@@ -49,7 +49,7 @@ $$
 If $F(\theta)\ne0$, both $A_i^R T^ju$ and $A_i^R T^jv$ therefore have valuation at least $i-O(\log(N+2))$. The valuation loss from dividing by the nonzero fixed $F(\theta)$ is constant. We have $A_i^R T^jf=A_{i-j}^R f$, so this covers every effective index $p=i-j$ in $[L,L+J_0)$. As in (M4), now with $w_0=g-I-\ell$,
 $$
     A_p^R f=4(-1)^h 2^{6N-p-w_0}
-        [t^{p+w_0-6N}](1+2t)^{w_0}g_*(t)f(2t).
+        [t^{p+w_0-6N}]\,(1+2t)^{w_0}g_*(t)f(2t).
 $$
 Indeed the reciprocal of the extra factor contributes $t^{-w_0}(1+t)^{w_0}$. With the common zero prefix stripped from $f$ itself, (G1) of [the gap estimate](gap.md) applies to $(t^{-e}f)(2t)$, with $D=L+w_0-6N-e>0$, length $J_0$, and $W=(1+2t)^{w_0}(1-2t)^{6N}$. The gap coefficients have valuation at least $2p+w_0-6N-2-e-O(\log(N+2))$, which exceeds $J_0$ for large $N$. Tail coefficients at index $k\ge J_0-1$ have valuation at least $k$. This proves (C2) for $J_0\ge2$, and the length-one estimate follows from integrality.
 
