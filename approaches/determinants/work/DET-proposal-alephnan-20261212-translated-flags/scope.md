@@ -38,6 +38,24 @@ are still outstanding. Stop if the metric loss has a fixed deficit.
   in [the local calculation](matrix.md) is over formal series and
   has an exact rank result. It is separate from the moment determinant.
 
+## Proof used by the moment application
+
+In `DET-20261212.translated-flags`, continuation invariance and
+the projected weight lists in [§2](moments.md) give the two
+inclusions (2). For two distinct shifts this permits the use of
+`DET-20261212.shifted-polynomial-flags`. The [polynomial proof](proof.md)
+bounds the displacement and opposition sum (4) in §5. The exact
+reversal in §6 requires transversality and exact alignment at one
+shift.
+
+The original Codex proof under Rafael Guevara's direction is in
+`85219c29ae516aa8c28e6ab707c91d84a20def82` (advisory review only).
+For a squash archive, verify that the canonical commit cited in
+[the claim record](knowledge.json) contains the original Git blob
+`ab6ab813aa078b9d0c52fd3d4568db84932c5010` at this package's
+`proof.md` path. A fresh checkout of main must resolve the
+dependency without fetching the PR branch.
+
 ## Checks and review request
 
 Author checks by Codex only, without an independent verdict, formal
