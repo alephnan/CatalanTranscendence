@@ -71,8 +71,8 @@ The [rank proof](rank.md) includes the argument of #134. The
 [comparison](proof.md) uses the unreviewed #129 and #135 only to
 describe the change. External methods, including the mixed moments,
 the prime count, the analytic setup and the model curve, are cited
-where used. The arithmetic and analytic deductions here are
-self-contained apart from standard mathematical results, including
+where used. The conditional argument uses (2) in the main proof.
+The proposed derivation also uses standard results including
 the prime number theorem and the classical Airy identities and
 asymptotics linked in [local.md](local.md). No source proof or
 formalization has been independently certified by this work.
@@ -110,3 +110,34 @@ a same-family author check by OpenAI Codex (GPT-6, effort not exposed).
 The split-order proposal #143 refers to the earlier shared files
 at the pinned #138 revision. Its additional endpoint estimates
 are outside this check.
+
+## Explicit arc and historical editions
+
+On December 12, 2026 UTC Rafael assigned a repair of the common-arc
+argument on #138 and its use in #143. The archive base is
+`3dbee8caca340024cbae3a6944128ffee51f20ae`. The active result is
+`DET-20261211.mixed-measure-conditional`, target M1, attained rung none.
+It assumes (2) of [the proof](proof.md) directly. Under the fixed
+curve data and marked-disk lemma the proposed derivation uses
+conjugation of an individual exceptional set with at most one
+element. The [sum](rh.md#5-using-the-compactness-bound) stops at
+the first scale valid for all 27,918 prefixes. The first index is
+ineffective. Independent review of these steps remains open.
+
+The common argument starts at #138 `0953500476b09eb39a833b51a430cea2459e5f81` and #143 `04f4ad7c820186b4fd5987a3478e153cc5eef702`.
+Its revised Git blobs are `d14da9d62b7bbfd1406f09203dc0dd23aabefc43` for [compact.md](compact.md)
+and `b2b352a8de0b95fb469e2bcc3665339ab672f069` for [rh.md](rh.md).
+The [local charts](local.md) and [ratio checks](ratios.py) retain their
+source blobs `0deed37591a8dbcbe617ab8ef022e1b2c5887854` and
+`35380f200b1b3354ebe97644084ac6aab1f13fc9`.
+
+The historical `DET-20261211.mixed-measure` at `0953500476b09eb39a833b51a430cea2459e5f81`
+retains its submitted statement, evidence label, rung and all 16 source
+locators. For the five changed editions use the archive from #176 at
+`969252db6b951f35fc83ac9ae5c9e5be64d360b4`, in particular the submitted
+[README.md](https://github.com/alephnan/CatalanTranscendence/blob/969252db6b951f35fc83ac9ae5c9e5be64d360b4/docs/knowledge/inputs/DET-proposal-alephnan-20261211-unconditional/0953500476b09eb39a833b51a430cea2459e5f81/README.md), [proof.md](https://github.com/alephnan/CatalanTranscendence/blob/969252db6b951f35fc83ac9ae5c9e5be64d360b4/docs/knowledge/inputs/DET-proposal-alephnan-20261211-unconditional/0953500476b09eb39a833b51a430cea2459e5f81/proof.md),
+[scope.md](https://github.com/alephnan/CatalanTranscendence/blob/969252db6b951f35fc83ac9ae5c9e5be64d360b4/docs/knowledge/inputs/DET-proposal-alephnan-20261211-unconditional/0953500476b09eb39a833b51a430cea2459e5f81/scope.md), [compact.md](https://github.com/alephnan/CatalanTranscendence/blob/969252db6b951f35fc83ac9ae5c9e5be64d360b4/docs/knowledge/inputs/DET-proposal-alephnan-20261211-unconditional/0953500476b09eb39a833b51a430cea2459e5f81/compact.md) and [rh.md](https://github.com/alephnan/CatalanTranscendence/blob/969252db6b951f35fc83ac9ae5c9e5be64d360b4/docs/knowledge/inputs/DET-proposal-alephnan-20261211-unconditional/0953500476b09eb39a833b51a430cea2459e5f81/rh.md).
+The earlier finite input `a39b7706490ecbeb56aa2d0a981cc5c7cdff11d1` is represented
+by the identical [replay.py](https://github.com/alephnan/CatalanTranscendence/blob/969252db6b951f35fc83ac9ae5c9e5be64d360b4/docs/knowledge/inputs/DET-proposal-alephnan-20261211-unconditional/0953500476b09eb39a833b51a430cea2459e5f81/replay.py) and its eight unchanged
+imports. The original labels describe that submission only. The
+revision provides no independent approval of the exponent.

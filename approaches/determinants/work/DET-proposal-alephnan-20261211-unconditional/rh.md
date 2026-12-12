@@ -2,8 +2,8 @@
 
 ## 1. Quantifiers and notation
 
-This note proves (2) of [the main proof](proof.md) with the curve
-certified in [the curve note](curve.md). It uses Sean Litsey's
+This note gives a proposed derivation of (2) of [the main proof](proof.md)
+from the fixed curve and local estimates below. It uses Sean Litsey's
 four-component Riemann–Hilbert method, in particular the deformation
 of the positive weights, the choice of six determinant ratios and
 the limit argument in [G239, §§5–7][lit]. We give the details since
@@ -23,11 +23,20 @@ $$
 where $d(z)\sim z$ at infinity off $[-1,1]$.
 Thus $J(Z)=J(Z^{-1})=z$.
 
-**Analytic theorem.** Fix $\sigma>0$ and a finite set $\mathcal O$
-of offsets containing the prefixes specified below. There is one
-closed arc of positive length in $|\alpha|=1$ on which the following
-hold for all sufficiently large $k$, uniformly in $\alpha$ on this
-arc, $|\beta|\le e^{-\sigma N}$ and every offset in $\mathcal O$.
+**Analytic implication under review.** Fix one zero-period
+curve with (C1)–(C6), the edge and infinity expansions and
+the rate inequality of [the curve proof](curve.md). Assume
+the [marked-disk lemma](local.md) for each fixed $\sigma>0$
+and finite offset set $\mathcal O$ containing the prefixes
+specified below. In particular its comparison holds on both
+faces of each fixed annulus with constants independent of all
+offsets and parameters in these ranges. Then on
+$$
+             \mathcal A=\{e^{i\theta}:\pi/4\le\theta\le3\pi/4\}
+$$
+for each fixed $\sigma>0$ the following hold for all sufficiently
+large $k$, uniformly in $\alpha\in\mathcal A$,
+$|\beta|\le e^{-\sigma N}$ and every offset in $\mathcal O$.
 
 * Each offset matrix defined below is nonsingular. At the nominal
   size $|\det A|\le\exp((-D+o(1))N^2)$, with $D=6548.63082$.
@@ -296,12 +305,22 @@ scale only after finishing the word. No comparison of differently
 normalized rows at this junction is needed.
 
 Let $\Delta_j$ denote the unnormalized determinant at scale $j$.
-Choose one fixed $j_0\ge6$ beyond all first indices used for these
-ratios. At final scale $k>j_0$, hold $\alpha$ and $\beta$ fixed
-throughout. For $j_0\le j\le k$ we have
+For fixed $\sigma$ choose one $j_0\ge6$ beyond the thresholds for
+nonsingularity, the three coefficient circles and (13) for all
+27,918 prefixes. This maximum is finite. No first index has to be
+uniform as $\sigma$ decreases. At terminal scale $k>j_0$ choose
+$\alpha\in\mathcal A$ and $|\beta|\le e^{-128\sigma k}$ once.
+At each earlier scale $j$ use the nominal $7424j$ in the phases
+and the actual pre-step size $m$ in the signed ratios.
+For $j_0\le j\le k$ we have
 $|\beta|\le e^{-128\sigma k}\le e^{-128\sigma j}$. Every denominator
 is therefore nonzero, and $|\Delta_{j_0}|$ is bounded above on
-the fixed compact parameter set at $j_0$. With $T=\sum_i t_i L_i$,
+the fixed compact parameter set at $j_0$. Stop there. No ratio
+at $j<j_0$ is used. The full prefix at $j$ gives exactly
+$\Delta_{j+1}$ before normalization. Only the coefficients in (13)
+are needed along this sum. Any growing Taylor block is taken
+at the terminal empty prefix, never imposed on earlier matrices.
+With $T=\sum_i t_i L_i$,
 $$
  \log|\Delta_k|\le O_\sigma(1)+
  \sum_{j=j_0}^{k-1}\big(n_*j\,T+O_\sigma(\log(j+2))\big)

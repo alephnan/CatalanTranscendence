@@ -1,13 +1,15 @@
-# An irrationality exponent below 237.97 for Catalan’s constant
+# A conditional irrationality exponent below 237.97 for Catalan’s constant
 
 ## 1. Rate check
 
-**Theorem (proved here).** The irrationality exponent of
+**Conditional theorem.** Assume the two simultaneous estimates
+and nonsingularity in (2) of §3 for every fixed $\sigma>0$ on the
+specified arc and disk. Then the irrationality exponent of
 $G=L(2,\chi_{-4})=\sum_{j\ge0}(-1)^j/(2j+1)^2$, for the primitive odd character of conductor four, satisfies
 $$
  \mu(G)\le \frac{11173157891}{46952040}<237.97 .
 $$
-In particular $|G-a/b'|>(b')^{-237.97}$ for all integers $a$ and all sufficiently large positive integers $b'$. The target is M1. There is no conclusion about higher algebraic degrees or the independence of $1,\pi^2,G$.
+In particular $|G-a/b'|>(b')^{-237.97}$ for all integers $a$ and all sufficiently large positive integers $b'$. The target is M1. The attained rung is none. There is no conclusion about higher algebraic degrees or the independence of $1,\pi^2,G$.
 
 Take $S=128$, $S\mid N$, and
 $$
@@ -26,9 +28,9 @@ $$
  \delta&=1.15,& F&=0.11913,& \eta&=58.69005 .
  \end{aligned}
 $$
-Then $\rho-\delta=264.92372$ and the threshold in (1) is $237.969593887\ldots$. The positive margin warrants the proof. Multiplying by the common clearing factor for integer values and by $(dN)!$ clears the coefficients. For every nonzero polynomial take them in ascending powers, divide by their positive gcd and choose the leading coefficient positive. This operation can only improve the upper bound. The bounds below apply to the cleared polynomials before division by the gcd.
+Then $\rho-\delta=264.92372$ and the threshold in (1) is $237.969593887\ldots$. With (2), the positive margin yields the stated conditional bound. Multiplying by the common clearing factor for integer values and by $(dN)!$ clears the coefficients. For every nonzero polynomial take them in ascending powers, divide by their positive gcd and choose the leading coefficient positive. This operation can only improve the upper bound. The bounds below apply to the cleared polynomials before division by the gcd.
 
-**Controls.** The [replay](replay.py) evaluates the rate from [Litsey v7, Proposition 2.2 and §8](https://hexagonmath.org/pdf/2610.00187v7) as $53\cdot278.376313578/(54.68745-4\cdot53\cdot 0.00000029)=269.78696586\ldots$. The corresponding [G239, §§2–3, 8][paper] threshold is $238.97906222\ldots$ at stride four. G239 Remark 1.2 reports $238.5225$ at stride 32, separately from its formal proof. The conditional [stride-four alternation proposal][alt] has threshold $238.44868378\ldots$. The [conditional stride-128 proposal][stride] gives $237.976365402\ldots$ for this same design. Here we prove the three additional inputs, including simultaneous control of the two-variable kernel and of the deleted minors. We also enlarge the domain for the column estimate using a conformal map, reducing $F$ from $0.1208$ to $0.11913$.
+**Controls.** The [replay](replay.py) evaluates the rate from [Litsey v7, Proposition 2.2 and §8](https://hexagonmath.org/pdf/2610.00187v7) as $53\cdot278.376313578/(54.68745-4\cdot53\cdot 0.00000029)=269.78696586\ldots$. The corresponding [G239, §§2–3, 8][paper] threshold is $238.97906222\ldots$ at stride four. G239 Remark 1.2 reports $238.5225$ at stride 32, separately from its formal proof. The conditional [stride-four alternation proposal][alt] has threshold $238.44868378\ldots$. The [conditional stride-128 proposal][stride] gives $237.976365402\ldots$ for this same design. Here we give the rank and arithmetic arguments and assume the simultaneous determinant and kernel estimate in (2). We also enlarge the domain for the column estimate using a conformal map, reducing $F$ from $0.1208$ to $0.11913$.
 
 The [finite displays](output.txt) below use the Gaussian product of §5 with $k=l$ close to the maximizing point of the fine bound. Both columns on the right are logs divided by $N^2$. They show finite corrections to the cost and coefficient clearing. They omit the other lower-order terms in the proof. The proof bounds all $k,l$.
 
@@ -40,7 +42,7 @@ The [finite displays](output.txt) below use the Gaussian product of §5 with $k=
 
 ## 2. Pencil and proof structure
 
-We use the mixed moments of [OpenAI, §2][oai] at `adc7f1241b42e322a6451854ab7e4b4c146bf78a`. [Sean Litsey’s G239][paper] at `e0600b0eb920c02237c14515057b77f2638423e8` is unreviewed by this repository. Its role here is methodological comparison, including the single-determinant integer argument of Proposition 2.1. The premises for this stride-128 family are established in the proofs of R, A and K below. The revised analytic estimates await a second referee pass.
+We use the mixed moments of [OpenAI, §2][oai] at `adc7f1241b42e322a6451854ab7e4b4c146bf78a`. [Sean Litsey’s G239][paper] at `e0600b0eb920c02237c14515057b77f2638423e8` is unreviewed by this repository. Its role here is methodological comparison, including the single-determinant integer argument of Proposition 2.1. For this stride-128 family the proposed derivation of K from the curve and marked charts awaits independent review. The present implication assumes K directly.
 
 Set $L=n+b+q$, $C=L+g$, $H=C+h$, $A_0=b+q+2g$. For $0\le i,j<n$, put $d_i=|i-g|$ and
 $$
@@ -68,13 +70,13 @@ $$
 $$
 The first $g$ rows have zero slope. Thus $\deg P_{I,J}\le n-g=dN$.
 
-Three results enter the argument. We prove all three in this directory.
+Three inputs enter the argument. This package gives proofs of R and A. The measure statement assumes K.
 
 * **R, nonvanishing.** For each sufficiently large permitted $N$ and each rational $x$, some $P_{I,J}(x)\ne0$. The [rank proof](rank.md) gives this over $\mathbb C$ by a four-row Wronskian. It reproduces the argument of the [earlier rank proposal][rank], claim `DET-20261211.pencil-corank`, #134 at `c2e73f106b83c8d69d59efed4c7d51b232339f20`, with the conventions above. The undeleted determinant is allowed to vanish at $x$.
 * **A, arithmetic.** The [arithmetic proof](arithmetic.md) gives a common coefficient multiplier of log at most $(\Lambda+o(1))N^2$ using [the local reductions](digits.md) and [the corank estimates](corank.md). It includes the effect of deleting arbitrary columns.
-* **K, analytic estimates.** The [matrix argument](rh.md) gives the auxiliary estimates of §3 for [the certified curve](curve.md). The [compactness proof](compact.md) with [local bounds](local.md) supplies a common arc for all scales, offsets and both kernel arguments.
+* **K, analytic hypothesis.** Use (2) of §3 on one arc. The proposed [matrix argument](rh.md) needs the fixed [curve](curve.md), the [marked-disk lemma](local.md) and the passage to [one simultaneous bound](compact.md) for all offsets and both kernel arguments.
 
-The preceding proposals #129, #134 and #135 are unreviewed comparisons. No proposed exponent or unreviewed result is a hypothesis here.
+The preceding proposals #129, #134 and #135 are unreviewed comparisons. The present statement assumes the explicit analytic inequalities below. No earlier irrationality exponent is required.
 
 ## 3. Analytic estimates needed on one arc
 
@@ -106,7 +108,10 @@ $$
  K_N(\xi,\zeta)=\sum_{j,i=0}^{n-1}\xi^j(A^{-1})_{ji}T_{|i-g|}(\zeta).
 $$
 
-**Result K.** For each fixed $\sigma>0$, there exists a closed arc of positive length of $|\alpha|=1$ that can depend on $\sigma$. For all sufficiently large integral scales $N/S$, uniformly on that arc and $|\beta|\le e^{-\sigma N}$, we have
+**Hypothesis K.** Use $\mathcal A=\{e^{i\theta}:\pi/4\le\theta\le3\pi/4\}$.
+For each fixed $\sigma>0$ assume that for all sufficiently large
+integral scales $N/S$, uniformly in $\alpha\in\mathcal A$ and
+$|\beta|\le e^{-\sigma N}$,
 $$
  \det A\ne0,\qquad |\det A|\le e^{(-D+o(1))N^2},
  \qquad
@@ -115,7 +120,18 @@ $$
 $$
 The last bound is for nonreal $\xi,\zeta$ on any fixed compact set avoiding the finitely many marked points of the curve. Its constant and first index can also depend on the compact set.
 
-For (2), the [marked-disk lemma](local.md) and [common-arc argument](compact.md) bound the normalized matrix and its inverse at every required offset of this design. The six ratios then telescope on that arc because at earlier scales the allowed $\beta$-disk contains the final one. Equation (10) uses those same matrix bounds at the two kernel arguments. The [determinant and kernel proof, §§3–5](rh.md) gives both estimates, with the rate from [the curve calculation, §4](curve.md). Constants and first indices may depend on the fixed $\sigma$ throughout §3.
+For a proposed derivation, fix one zero-period curve with (C1)–(C6),
+its local expansions and the rate bound of [§4 of the curve note](curve.md).
+Take the [marked-disk lemma](local.md) on both faces, with fixed
+annuli for all 27,918 prefixes. In [compact.md, §§4–5](compact.md)
+each individual offset and parity admits at most one exceptional
+unit parameter. Reflection preserves that pair of indices and
+conjugates the parameter. Thus the entire union lies in $\{-1,1\}$.
+The [signed telescope](rh.md#5-using-the-compactness-bound) stops
+at a fixed first valid scale for the whole word. Its terminal
+parameters belong to the disks at all those earlier scales.
+Equation (10) at the terminal empty prefix uses the same arc.
+Independent verification of this chain remains open.
 
 On every fixed compact set, including all real points and the diagonal,
 $$
@@ -234,14 +250,14 @@ For any $\mu$ satisfying (1), choose constants $d/\eta<u_1<u_2<\mu/(\rho-\delta)
 $$
  \exp((d/u_1-\eta+o(1))N^2),
 $$
-tending to zero. This contradiction proves the theorem.
+tending to zero. Under (2), this contradiction proves the conditional theorem.
 
 ## 7. What this bounds for higher degrees
 
 For a nonzero minor let $P(X)=\sum_{j=0}^m a_j X^j$ denote its
 primitive polynomial, with $(a_0,\ldots,a_m)$ in ascending powers,
 positive leading coefficient, $m\le dN$, $H(P)=\max_j |a_j|$ and
-$\|P\|_1=\sum_j |a_j|$. The preceding proof gives the uniform estimates
+$\|P\|_1=\sum_j |a_j|$. Under (2), the preceding proof gives the uniform estimates
 $$
  |P(G)|\le e^{(-\eta+o(1))N^2},\qquad
  H(P)\le\|P\|_1\le e^{(13907.75731375+o(1))N^2}.
