@@ -35,8 +35,10 @@ No priority or formal verification claim is intended.
 
 The [analytic argument](rh.md), [compactness proof](compact.md)
 and [local charts](local.md) originally matched #138 at
-a39b7706490ecbeb56aa2d0a981cc5c7cdff11d1. All three now match the Git
-blobs in the [#138 repair at 8772562ce4976bd368f418873991554e4ed9d910](https://github.com/alephnan/CatalanTranscendence/tree/8772562ce4976bd368f418873991554e4ed9d910/approaches/determinants/work/DET-proposal-alephnan-20261211-unconditional).
+a39b7706490ecbeb56aa2d0a981cc5c7cdff11d1. At the [previous #143 head](https://github.com/alephnan/CatalanTranscendence/commit/9286bfbd1ecc89a75a875826a369c1f06d44ff09)
+all three matched the [#138 repair at 8772562ce4976bd368f418873991554e4ed9d910](https://github.com/alephnan/CatalanTranscendence/tree/8772562ce4976bd368f418873991554e4ed9d910/approaches/determinants/work/DET-proposal-alephnan-20261211-unconditional).
+The [later #138 revision](https://github.com/alephnan/CatalanTranscendence/tree/0953500476b09eb39a833b51a430cea2459e5f81/approaches/determinants/work/DET-proposal-alephnan-20261211-unconditional) updates the first two notes
+and supplies [ratios.py](ratios.py). The local charts are unchanged.
 With $k=N/128$, both designs have $(n,b,q,g,h)=(7424,1118,405,676,490)k$.
 The auxiliary matrix still uses the common order $h$, the same two branch
 weights, the column weight $s^b(1-s)^q$ and the same Chebyshev kernel.
@@ -93,6 +95,7 @@ python3 -B scripts/knowledge.py check --base origin/main --pins
 cd approaches/determinants/work/DET-proposal-alephnan-20261212-joint
 python3 -B replay.py
 python3 -B checks.py
+python3 -B ratios.py
 python3 -B border.py
 python3 -B kernel.py
 python3 -B slit.py
@@ -202,7 +205,7 @@ four listed sizes.
 The analytic input for this reduction is the nominal normalized
 matrix bound in [compact.md, §2](compact.md#2-bounds-to-prove),
 conclusion 2, with the hypotheses of [jets.md, §4](jets.md).
-The three shared blobs match the #138 revision pinned above.
+At this stage the three shared blobs matched #138 at 8772562.
 [The advisory reading of #138](https://github.com/alephnan/CatalanTranscendence/pull/138#issuecomment-7645418532)
 leaves the passage from the local charts to a common arc and
 the determinant estimates for every fixed prefix offset open.
@@ -217,3 +220,28 @@ reported an unavailable revision for DET-20261212.shifts-controls.
 The same historical check reproduced that failure before the
 repair and passed on the repaired integration tree. No change
 to those dependencies is part of the split proof.
+
+## Transfer of the signed ratios and common arc
+
+Rafael assigned the transfer from
+[#138 at 0953500476b09eb39a833b51a430cea2459e5f81](https://github.com/alephnan/CatalanTranscendence/tree/0953500476b09eb39a833b51a430cea2459e5f81/approaches/determinants/work/DET-proposal-alephnan-20261211-unconditional)
+to #143 at `9286bfbd1ecc89a75a875826a369c1f06d44ff09` on December 12, 2026 UTC.
+Canonical main was `e6a0a3242e03910742a0dd3df1ef028d42a89873`.
+The question was whether the common arc for the determinant also
+supports the nominal matrix estimate on both slit faces through the
+last Taylor order. [Section 3](proof.md#3-analytic-estimates-needed-on-one-arc)
+specifies this use of DET-20261211.mixed-measure.
+[The endpoint reduction](jets.md#4-from-a-fixed-circle-to-both-faces-of-the-slit)
+distinguishes the exponential row scaling and real phase tolerance
+from the notation in the ratio table and kernel normalization.
+
+The Git blobs of `compact.md`, `rh.md`, `local.md` and `ratios.py`
+match the pinned source. With the split package's `arithmetic.py`,
+[ratios.py](ratios.py) checks all prefixes and both parities,
+24 band inputs, 48 signed determinant ratios and eight kernel
+identities. [kernel.py](kernel.py) checks the four transformed blocks
+and [slit.py](slit.py) checks the jumps and finite Taylor models.
+These are same-family author checks by OpenAI Codex (GPT-6, effort
+not exposed). The marked-disk argument, its common arc and telescope,
+and (J6)–(J9) on that arc still need independent review. The measure
+claim remains conditional with attained rung none.

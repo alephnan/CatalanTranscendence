@@ -187,6 +187,8 @@ $$
  r_0=.0017,\qquad R=r_0^2,\qquad \tau=5.72r_0,\qquad
  a=h/n,\quad a_3=H/n,\quad \gamma=g/n,\quad c_0=\Re g_1(1)=\Re g_2(1).
 $$
+Here $\tau$ is the real phase tolerance. We write $2\pi i$
+explicitly for the constant called $\tau$ in [the ratio table](rh.md#4-ratios).
 The necessary bound on the whole circle $|z-1|=R$ is
 $$
  \left|\Re g_j(z)\mp\gamma\log|Z(z)|-c_0\right|\le\tau
@@ -243,15 +245,21 @@ $N/128$. The shared input is conclusion 2 of
 [the compactness argument](compact.md#2-bounds-to-prove)
 at the nominal size on that same parameter set. This is an
 **explicit hypothesis** from the proposed proof of
-[DET-20261211.mixed-measure, #138 at 8772562](https://github.com/alephnan/CatalanTranscendence/blob/8772562ce4976bd368f418873991554e4ed9d910/approaches/determinants/work/DET-proposal-alephnan-20261211-unconditional/compact.md#2-bounds-to-prove).
-Its [advisory review](https://github.com/alephnan/CatalanTranscendence/pull/138#issuecomment-7645418532)
-deferred the common arc. The equal-order irrationality bound
+[DET-20261211.mixed-measure, #138 at 0953500](https://github.com/alephnan/CatalanTranscendence/blob/0953500476b09eb39a833b51a430cea2459e5f81/approaches/determinants/work/DET-proposal-alephnan-20261211-unconditional/compact.md#2-bounds-to-prove).
+For the measure application take the empty prefix of
+[the word in §5](rh.md#5-using-the-compactness-bound) on the same
+arc and disk used for every step of the determinant telescope.
+The growing order $\kappa$ is never a prefix offset. This hypothesis
+still awaits independent review. The equal-order irrationality bound
 plays no role. More explicitly, put
 $$
  D_l=\operatorname{diag}(e^{nl_1},\ldots,e^{nl_4}),\qquad
  \mathcal S=D_lY(I+a(z) Z^{2g} E_{21})
                     \operatorname{diag}(e^{-n g_j(z)}).
 $$
+Our $D_l$ is the exponential $e^{nD_l^{\rm rh}}$, where
+$D_l^{\rm rh}=\operatorname{diag}(l_i)$ is denoted by $D_l$ in
+[the kernel normalization](rh.md#5-using-the-compactness-bound).
 Here $a(z)$ is the lens coefficient in (12), distinct from the
 number $a=h/n$ in §3. On each fixed compact set avoiding the
 marked points, up to both faces of the cuts, assume

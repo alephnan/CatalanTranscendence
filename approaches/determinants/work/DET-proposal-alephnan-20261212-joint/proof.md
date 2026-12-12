@@ -195,12 +195,26 @@ The last bound is for nonreal $\xi,\zeta$ on any fixed compact set avoiding the 
 
 For the proposed derivation of (2), the integer design uses index $j=N/S$, parameter $\sigma S$ and rate $S^2D$. The common arc must support every step of the determinant telescope and the two-variable numerator bound. At earlier indices the allowed $\beta$-disk grows. Constants and starting indices may depend on fixed $\sigma$ until the limit in §6. The [curve certificate](curve.md) checks the curve and rate at the fixed ratios of §1, where $n\ge1$, $2g<n$, $b,q,h>0$ and $C=n+b+q+g$.
 
-The shared argument for DET-20261211.mixed-measure in
-[#138 at 8772562ce4976bd368f418873991554e4ed9d910](https://github.com/alephnan/CatalanTranscendence/tree/8772562ce4976bd368f418873991554e4ed9d910/approaches/determinants/work/DET-proposal-alephnan-20261211-unconditional)
-appears here in identical copies of [rh.md](rh.md),
-[compact.md](compact.md) and [local.md](local.md).
-Its [advisory re-review](https://github.com/alephnan/CatalanTranscendence/pull/138#issuecomment-7645418532)
-left the common arc and uniform ratio estimates open.
+The earlier [advisory reading of #138](https://github.com/alephnan/CatalanTranscendence/pull/138#issuecomment-7645418532)
+left the common arc and uniform ratio estimates open. We use the
+proposed derivation of DET-20261211.mixed-measure at
+[#138 revision 0953500476b09eb39a833b51a430cea2459e5f81](https://github.com/alephnan/CatalanTranscendence/tree/0953500476b09eb39a833b51a430cea2459e5f81/approaches/determinants/work/DET-proposal-alephnan-20261211-unconditional).
+The shared [row argument](rh.md), [compactness proof](compact.md),
+[local charts](local.md) and [finite ratio checks](ratios.py) are
+identical to that revision. Its analytic estimates remain hypotheses.
+
+Fix the zero-period curve of [§3 of the certificate](curve.md) and
+take all 27,918 prefixes, including the empty and full prefixes.
+[The exceptional sets](compact.md#5-only-finitely-many-bad-arc-parameters)
+are indexed by offset and parity of $k=N/128$. The band phases use
+nominal $n=7424k$ even when the actual matrix size $m$ is odd.
+[The signed ratios](rh.md#4-ratios) use the pre-step size $m$ and
+$[X^{-1}]p_2=1/2$ for the second size step. For fixed $\sigma$,
+hold $\alpha,\beta$ fixed throughout [the sum](rh.md#5-using-the-compactness-bound).
+The final disk lies in every earlier disk. Choose one arc for all
+prefixes before choosing any compact sets. Their constants and first
+indices may depend on the sets. Use the empty prefix on this same
+arc for both the two-point kernel and the endpoint rows.
 
 A sufficient condition for the four block bounds is the estimate
 for the normalized matrix at nominal size in [compact.md, §2, conclusion 2](compact.md#2-bounds-to-prove)
