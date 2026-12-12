@@ -1,0 +1,95 @@
+[
+  {
+    "id": "DET-20261212.moment-transport",
+    "family": "Two marked subspaces of the Catalan mixed-moment system",
+    "target": "M3",
+    "rung": "none",
+    "evidence": "obstructed",
+    "statement": "In system (2) in rank four or rank five with nonzero κ, a complex-linear horizontal automorphism over any finite cover carrying both (7) and (8) to their primed versions in the specified common charts exists exactly when κ′=κ and iτ′+σ′=iτ+σ. This preserves the offset (10). In rank four an initial zero offset cannot reach a nonzero real offset even allowing independent marked access paths and antilinear maps.",
+    "delta": "The signed Taylor and G239 fixed-input estimates address the cost at a second root. Here the rank-four and rank-five moments of #143 and #144 locate the determinant input in two local subspaces. The common centralizer determines every permitted input change.",
+    "decision": "Stop seeking a second copy of physical decay at the other quadratic conjugate of G by this simultaneous transport of the two local conditions.",
+    "next": "Obtain a bound at the actual second root without the indicated transport, retaining clearing, content and nonvanishing on unbounded indices.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-shear/proof.md",
+        "locator": "Sections 1–4, Theorem 1, antilinear variant and independent choices of paths"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-shear/controls.md",
+        "locator": "Equations (C1)–(C3), evaluation of the physical columns and finite rate controls"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-shear/controls.py",
+        "locator": "primitive, catalan, record and check for the three control polynomials"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-shear/controls.json",
+        "locator": "Ascending primitive coefficients, multipliers, heights, lengths and intervals for n = 6, 12, 18"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-shear/replay.py",
+        "locator": "jump and chart for both ranks, including independent paths and 12,120 coefficient tests, and differences for the 2,717 column combinations"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-shear/scope.md",
+        "locator": "Assignment, base revisions and review scope"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-shear/README.md",
+        "locator": "Decision on the conjugate estimate and summary of the three results"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-shear/output.txt",
+        "locator": "Replay counts and diagnostic normalized exponents in proof §1"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "DET-20261212.shear-descent",
+    "family": "Simultaneous shear on tensor constructions of the Catalan moment system",
+    "target": "M3",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "On a common finite cover the action (4) extends simultaneously to finite sums of tensor products and duals of (2), with auxiliary twists semisimple on a common positive power of the word (3), and descends to every subquotient invariant under the covering subgroup. All horizontal complex-linear maps intertwine the descended actions. They cannot invert a nontrivial action by conjugation. No horizontal automorphism of finite projective order or fixing one orbit point can move distinct points of a shear orbit of flags.",
+    "delta": "The marked subspace test on the original components does not by itself control a quotient defined only on a cover. The unipotent part of one monodromy word, recovered by polynomial interpolation, forces descent.",
+    "decision": "Exclude a horizontal involution implementing reflection of the Catalan input on any such retained nontrivial shear orbit.",
+    "next": "Find an operation outside this simultaneous action with a verified estimate at both conjugates. A one-way translation without finite order or a fixed point is outside the flag obstruction.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-shear/proof.md",
+        "locator": "Sections 2 and 5, word (3), Theorem 2 and interpolation (12), with limits in §7"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-shear/replay.py",
+        "locator": "jump, tensor and descent test the word, two invariant quotients and extraction with a semisimple twist"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "DET-20261212.moment-pullback",
+    "family": "Meromorphic substitutions of the Catalan mixed-moment system",
+    "target": "M3",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "For two nonconstant meromorphic functions f,g on a compact connected Riemann surface, equivalence of their pullbacks of the same rank-four or rank-five system (2) after any common finite-index restriction on the complement of the marked fibers and finitely many extra points forces f=g. This holds up to scalar characters and for antilinear equivalence.",
+    "delta": "PR #130 treats a different inhomogeneous Legendre equation. For (2), squares of local monodromies distinguish the fiber of one and ordered products distinguish zero from infinity, recovering ratios of local degrees.",
+    "decision": "Rule out identifying the original Catalan moment systems by distinct algebraic substitutions on a common finite cover before transporting the marked conditions.",
+    "next": "Determine whether a relation weaker than isomorphism of these original systems gives a bound at the second input. The assertion does not cover independently placed tensor factors.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-shear/proof.md",
+        "locator": "Section 6, Theorem 3, peripheral matrices (13), local degree ratios and the common meromorphic function h"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-shear/replay.py",
+        "locator": "peripheral checks both ranks and altered access paths"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  }
+]
