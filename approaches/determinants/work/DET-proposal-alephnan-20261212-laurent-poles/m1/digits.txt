@@ -1,0 +1,16 @@
+Dyadic comparisons 32 orders at 72 bits
+Monomial and central reductions 120252 6968
+Polar cells checked for the first-digit formula 59232
+Filtered corank tests 187 nonzero pole 140 positive split 52 negative split 52 dimensions [2, 3, 4, 5, 6, 7, 8]
+Filtered cases with pole above half the prime 46
+Filtered corank at x=1 modulo 11 bound 2 actual 2
+Exact design with x=0, N, p, dimension, lower bound, actual
+1 17 7 2 2
+1 19 4 2 2
+1 23 7 4 4
+1 29 5 0 8
+2 29 5 4 4
+1 31 5 2 12
+2 31 5 6 6
+1 37 5 2 17
+2 37 4 4 4

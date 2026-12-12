@@ -1,0 +1,5 @@
+Dyadic beta and discrepancy checks, 100 bits 75 450
+N, primes, monomial cells, polar cells, pairs, central
+1 9 200646 31950 20020 51870
+2 8 713408 113600 73164 154336
+3 6 1203876 191700 110292 297024
