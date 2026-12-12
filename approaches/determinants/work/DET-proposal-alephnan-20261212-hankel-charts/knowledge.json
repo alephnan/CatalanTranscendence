@@ -1,0 +1,80 @@
+[
+  {
+    "id": "DET-20261212.hankel-charts",
+    "family": "Two-place linear estimates via binomial Hankel determinants for Catalan",
+    "target": "M3",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "With G=L(2,chi_-4), eta=(1/2) sum 4^k/(binom(2k,k)(2k+1)^2) in Q_2 and H=max(|a|,|d|), all integers a,d of sufficiently large H satisfy |aG-d|<=H^(-alpha) implies |a eta-d|_2>H^(-beta) for either (alpha,beta)=(0,1.995) or (0.052,1.977).",
+    "delta": "Unreviewed #186 at afbf7b101c3d00cee49f1d4de3de0c5bdcfeb7d7 gave 2.055 at ordinary error up to H^0.075, plus a divisor restriction at exponent two. Growing Hankel determinants now cross two at ordinary error one without divisor restrictions.",
+    "decision": "Apply the first threshold to nearest integers and the second to real convergents. Check the hypotheses before applying either to a proposed short pair.",
+    "next": "To attack degree two, one would still need to derive sufficiently short simultaneous approximations from a hypothetical real quadratic equation, or find another mechanism.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-hankel-charts/proof.md",
+        "locator": "Theorem 1 and (1)–(3)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-hankel-charts/forms.md",
+        "locator": "(F1)–(F7) including the determinant Euler transformation"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-hankel-charts/odd.md",
+        "locator": "(O1)–(O9) and integral tail"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-hankel-charts/real.md",
+        "locator": "(R1)–(R5) and interpolation sign"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-hankel-charts/scope.md",
+        "locator": "Assignment and source checks"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "DET-20261212.hankel-charts-checks",
+    "family": "Two-place linear estimates via binomial Hankel determinants for Catalan",
+    "target": "M3",
+    "rung": "none",
+    "evidence": "finite certificate",
+    "statement": "The odd-prime integral is bounded by 6.054 and the real determinant charge by -3.75285 for the specified trial measure and parameters. Five primitive controls at r=6,12,18 give the polynomial equalities, joint Taylor coefficients and pole estimates specified in checks.md.",
+    "delta": "The scalar controls in #186 checked degree one. These include two full expansions of degree up to 19 and a six-way determinant identity.",
+    "decision": "Replay the rational comparisons and inspect where Euler improves prime charges.",
+    "next": "A sharper charge would require new analytic or arithmetic bounds beyond these certified comparisons.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-hankel-charts/checks.md",
+        "locator": "Finite controls and Taylor expansions"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-hankel-charts/odd.py",
+        "locator": "check and partition"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-hankel-charts/real.py",
+        "locator": "check and trial"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-hankel-charts/density.txt",
+        "locator": "96 rational intervals"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-hankel-charts/replay.py",
+        "locator": "rates, primitive, expanded and control"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-hankel-charts/certificates.json",
+        "locator": "Five complete primitive polynomial records"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-hankel-charts/output.txt",
+        "locator": "Logged rate and finite checks"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  }
+]

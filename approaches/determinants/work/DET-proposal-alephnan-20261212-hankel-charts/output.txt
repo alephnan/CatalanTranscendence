@@ -1,0 +1,19 @@
+Real certificate: 2418 segments, 96 density pieces
+  max <= -3.7085, min on support >= -3.714, max on bad set <= -4.5
+  energy >= 1.54435, archimedean charge <= -75057/20000
+Odd certificate: 3287 cells, 719 improved by Euler
+  rounded charges times 100000000000000: base 608436291012979, minimum 602472220345351
+  tail <= 1181/41472, total <= 6.054
+  alpha=0.000, beta=1.995, t=11.285, D lower approx 13.58781297 (rounded), margin>0.001662
+  alpha=0.052, beta=1.977, t=10.730, D lower approx 13.03250741 (rounded), margin>0.001357
+N=1, r= 6, offset=+0, degree=7, A=8.649475, B=23.006351, margin=1.191043
+  six charts, 16 prime costs, 14 tight, 1 improved
+N=2, r=12, offset=+0, degree=13, A=9.434310, B=21.859590, margin=0.199864
+  six charts, 29 prime costs, 29 tight, 1 improved
+N=3, r=18, offset=+0, degree=19, A=9.309092, B=21.511566, margin=0.290529
+  six charts, 40 prime costs, 39 tight, 5 improved
+N=2, r=12, offset=+1, degree=13, A=9.239222, B=21.676676, margin=0.212038
+  six charts, 29 prime costs, 28 tight, 1 improved
+N=2, r=12, offset=-1, degree=13, A=9.546815, B=22.036548, margin=0.264316
+  six charts, 29 prime costs, 28 tight, 1 improved
+All primitive controls agree with certificates.json
