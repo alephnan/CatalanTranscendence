@@ -1,0 +1,49 @@
+[
+  {
+    "id": "DET-20261212.trace-product",
+    "family": "Short quadratic relations and secant heights for pairs of conjugate approximation errors",
+    "target": "M3",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "For every fixed real quadratic irrational alpha with minimum polynomial X^2-rX+sigma and arbitrary finite arrays of integral coordinate pairs satisfying the uniform real, odd and dyadic hypotheses of (3) as N tends to infinity, the span of integral quadratic forms P with coefficient l1 norm at most exp(143.8N) and P(V-alpha U)=0 has codimension at most six eventually. On every four coordinates this forces at least four independent forms, also for the trace and congruence test (6), including at r=2 theta. Under the same hypotheses (6) is equivalent at this radius to (5) when r differs from 2 theta. The final paragraph of proof section 1 separately rules out a nonzero Q in the exact S=W=0 test at log radius 167.66N under the indicated nonzero factors, without assuming that G is quadratic. Under (3), every four coordinates admit either a nonzero simultaneous integral linear relation on U,V or a quadratic form satisfying S=T=0 and P(U) nonzero, in each case at coefficient l1 norm at most exp(107.45N). With only the real bounds the same alternative holds at log radius 119.42N. For any fixed nonzero real target in (3) and any fixed rational r, at log radius 128.26N either a nonzero simultaneous linear relation exists on the four positions or an integral quadratic form has S=0, D_N^2 dividing W and Q nonzero. If r differs from 2 theta its ratio approximates rG-G^2 to within exp(-17N) for real target G. With r also differing from 2G its primitive numerator and positive denominator have log size below 400.67N and give absolute linear-form error below exp(-17.4N), possibly zero. For any fixed irrational real target and arithmetic profiles in (3), four coordinates achieving the sharp log rate (B-I)/2 for the shortest simultaneous linear relation are constructed at unbounded N. They realize the nonzero Q branch at 128.26N without any matrix conditions.",
+    "delta": "The prefix tensor test used direct counting and individual congruences. At the larger combined-divisor rates, counting alone forces three relations on four coordinates. Elimination and a bound on a secant to a twisted cubic force a fourth under a quadratic equation. A comparison with the lattice of quadrics vanishing on the whole rational line gives a nonzero leading coefficient when there is no short common linear relation.",
+    "decision": "Test whether four chosen coordinates can attain just three independent trace and congruence relations at the stated radius for a proposed rational trace, using the coprimality condition to drop the constant denominator. The exact zero second product cannot give a nonzero leading coefficient in its stated regime.",
+    "next": "Construct arrays satisfying (3) at arbitrarily large indices with G as real target and certify failure of the fourth relation for every proposed monic quadratic, or produce another product that is provably nonzero within the admissible bounds.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-trace-product/proof.md",
+        "locator": "Theorem, determinant rates, exact and congruence tests, height reduction (1)–(9) and arbitrary finite arrays"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-trace-product/elimination.md",
+        "locator": "Three quadrics, reducible geometry, twisted cubic identification and isolated-point determinant"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-trace-product/secant.md",
+        "locator": "Bound (10) for the arithmetic height of the secant with local estimates (11)–(12)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-trace-product/nonzero.md",
+        "locator": "Alternative with nonzero leading coefficient, universal lattice volumes (13)–(17), ratio test and unbounded construction (18)–(19)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-trace-product/replay.py",
+        "locator": "Rate bounds, local secant samples, interpolation checks, square-root controls and isolated point determinant"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-trace-product/output.txt",
+        "locator": "Three model controls and algebraic checks"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-trace-product/scope.md",
+        "locator": "Assignment, provenance, external source statement, replay coverage and limits"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-trace-product/README.md",
+        "locator": "Claim review and mathematical handoff"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  }
+]
