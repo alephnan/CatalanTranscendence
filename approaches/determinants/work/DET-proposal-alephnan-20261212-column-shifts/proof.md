@@ -128,7 +128,7 @@ $$
 
 ## 3. Arithmetic, real hypothesis and weighted covolume
 
-The arithmetic estimate is proved here. The quantitative conclusion uses a real prescribed-column estimate, stronger than scalar decay. Theorem 1 and the two-interval improvement in [the digit proof](digits.md) are independent of the real estimate.
+The arithmetic estimate is proved here. The quantitative conclusion uses a real prescribed-column estimate, stronger than scalar decay. Both Theorem 2 and the pure-row argument in §7 retain (6) as a hypothesis. The [mixed-minor estimate in the later proposal](https://github.com/alephnan/CatalanTranscendence/blob/caac4ed7867edf26f0407ce74e529fd7b5f8e1aa/approaches/determinants/work/DET-proposal-alephnan-20261212-dual-kernel/proof.md) has its own constants and is not used to discharge (6). Theorem 1 and the two-interval improvement in [the digit proof](digits.md) are independent of the real estimate.
 
 **Arithmetic bound (proved here).** Let $\mathcal R_N$ be the primes on the two intervals of (D4), and $d_N$ the positive rational gcd of **all** $n$-minors of $[B\ A]$. The [outside-prime proof](outside.md) gives
 $$
