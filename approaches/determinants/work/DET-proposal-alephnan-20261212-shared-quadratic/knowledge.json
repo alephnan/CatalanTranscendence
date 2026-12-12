@@ -1,0 +1,49 @@
+[
+  {
+    "id": "DET-20261212.shared-quadratic",
+    "family": "A common quadratic for the real and dyadic Ramanujan evaluations",
+    "target": "M3",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "No nonzero polynomial over Q of degree at most two vanishes at both G=L(2,chi_{-4}) and eta, the dyadic sum (1/2) sum_{k>=0} 4^k/((2k+1)^2 binom(2k,k)). For all nonzero F in Z[X] of degree at most two and sufficiently large maximum coefficient height H, max(|F(G)|,|F(eta)|_2)>H^(-190). The dyadic irrationality exponent of eta in reduced rational height is at most 11 log(2)/(5 log(2)-Lambda-U)<6.609. This does not exclude a quadratic G alone.",
+    "delta": "The positive even two-place pencil left the low-degree common resultant test open. Disjoint negative node sets with common nonnegative nodes allow simple and double pole representations and a primitive joint margin greater than 0.04042625 per n^2.",
+    "decision": "In the split moment companion and trace tests for a candidate minimal quadratic F of G, restrict to F(eta) nonzero. The real and dyadic smallness estimates cannot be attached to the same quadratic by assuming G quadratic alone.",
+    "next": "Construct short pairs at unbounded indices with exact trace cancellation and a violation of the forced divisibility in #162 (10) for each unmatched quadratic, or supply another nonvanishing argument.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-shared-quadratic/proof.md",
+        "locator": "Sections 1–3, determinant construction and fixed common quadratic"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-shared-quadratic/analytic.md",
+        "locator": "(R1)–(R8), reflected representation and real bounds"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-shared-quadratic/odd.md",
+        "locator": "(8)–(14), odd-prime normalization and both integrals"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-shared-quadratic/dyadic.md",
+        "locator": "(6)–(7), all minors and primitive coefficient bound"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-shared-quadratic/stability.md",
+        "locator": "(16)–(17), uniform comparison through deleted minors"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-shared-quadratic/separation.md",
+        "locator": "(15) and (18), inequalities for growing height"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-shared-quadratic/controls.md",
+        "locator": "Finite certificates, interval arithmetic and independent kernel controls"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-shared-quadratic/witnesses.json",
+        "locator": "All coefficients, height, length, rational interval and dyadic valuation at n=8,16,24"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  }
+]
