@@ -123,7 +123,20 @@
         "locator": "Statement, limits and replay commands"
       }
     ],
-    "depends_on": [],
+    "depends_on": [
+      {
+        "id": "DET-20261212.row-volume",
+        "revision": "89d51dd3a9981489aeabaec146bc27a35616926a",
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-differential-orbit/proof.md",
+        "use": "The uniform bound with o(N) row deletions and the primitive weighted volume in section 3 give the short pairs used in the orbit selection."
+      },
+      {
+        "id": "DET-20261212.differential-rank",
+        "revision": "89d51dd3a9981489aeabaec146bc27a35616926a",
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-differential-orbit/rank.md",
+        "use": "The prime-index rank theorem and the three tests in (R7) supply independence on the full opposite spaces in sections 4–5 of proof.md."
+      }
+    ],
     "supersedes": []
   },
   {
