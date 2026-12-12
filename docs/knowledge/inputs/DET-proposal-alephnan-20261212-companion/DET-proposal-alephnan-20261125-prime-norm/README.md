@@ -1,0 +1,1 @@
+See [A height bound and a residue test for the prime-index Catalan determinant](../../../../../approaches/determinants/work/DET-proposal-alephnan-20261125-prime-norm/README.md) in the determinants collection.
