@@ -1,0 +1,214 @@
+[
+  {
+    "family": "Odd divisors for shifted pairings of the nonnegative Catalan graphs under simultaneous trace constraints",
+    "target": "M3",
+    "rung": "none",
+    "evidence": "proved here",
+    "depends_on": [],
+    "supersedes": [],
+    "id": "DET-20261212.odd-trace",
+    "statement": "On the graph inputs of (3) with a fixed rational trace r, arbitrary separate subspaces of codimension o(n) and every coupled trace equation (4) of order e=o(n), the odd gcd of u^t v has log rate 10/3 per n. Extra commutation equations do not change it. The common coordinate divisor between two sizes of bounded ratio has log rate 5/3 per smaller size.",
+    "delta": "Theorem 2 of #169 addressed separate linear restrictions. The present proof imposes all coupled equations simultaneously by enlarging the column space and proving a joint rank bound modulo the large primes.",
+    "decision": "At an integer pairing cap with log rate 3.63, a universal odd divisor from these coupled trace conditions alone cannot force vanishing. The common divisor across sizes is available for the proposed comparison at ratio 1.93.",
+    "next": "Decide whether nonzero pairings exist under the much stronger real error bounds of the two-place test.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-trace/proof.md",
+        "locator": "Main theorem, rate computation and common coordinate divisor in (1)–(5) and §4"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-trace/local.md",
+        "locator": "Entry bounds, nonvanishing of the quotient blocks and the middle-band rank argument in (6)–(7)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-trace/pearson.md",
+        "locator": "Truncated moment functionals, annihilator argument and joint rank in (8)–(11)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-trace/coupled.md",
+        "locator": "Commutator dimensions, the three bands and exact trace equations in (12)–(14)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-trace/exceptional.md",
+        "locator": "Height bound on the supporting minor and aggregate valuation cost in (15)–(16)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-trace/controls.md",
+        "locator": "Section 1, small-size determinant certificate"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-trace/matrix.py",
+        "locator": "coarse() and common arithmetic"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-trace/output.txt",
+        "locator": "All small determinant residues"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-trace/scope.md",
+        "locator": "Assignment, comparison to #169 and proposed two-place consumer"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-trace/README.md",
+        "locator": "Scope and limits"
+      }
+    ]
+  },
+  {
+    "family": "Odd divisors for shifted pairings of the nonnegative Catalan graphs under simultaneous trace constraints",
+    "target": "M3",
+    "rung": "none",
+    "evidence": "proved here",
+    "depends_on": [],
+    "supersedes": [],
+    "id": "DET-20261212.odd-trace-heights",
+    "statement": "The entire shifted pairing array spans its full rational space. For every sequence of nonzero integer matrices in the rational operator span of log height O(n), the log odd gcd of the selected pairing is at most (10/3+o(1))n plus that log height, and at least (10/3-o(1))n. Under the extra hypotheses of (18) the same holds at real log caps 4.40n and 13.44n, with the stated two dyadic accuracies.",
+    "delta": "An argument for all linear combinations gives full modular span after removing the necessary powers. Binomial weights on shorter low intervals, rescaled separately on consecutive pieces, give integral parameter matrices of subexponential height while retaining the needed shifts.",
+    "decision": "No universal linear relation or larger odd rate for subexponential operator height follows even at these relaxed exponential caps and dyadic accuracies. The existing construction uses powers of two for the latter.",
+    "next": "Obtain nonzero products with small real errors, or identify an obstruction to that stronger selection.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-trace/proof.md",
+        "locator": "Main theorem, rate computation and common coordinate divisor in (1)–(5) and §4"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-trace/local.md",
+        "locator": "Entry bounds, nonvanishing of the quotient blocks and the middle-band rank argument in (6)–(7)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-trace/pearson.md",
+        "locator": "Truncated moment functionals, annihilator argument and joint rank in (8)–(11)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-trace/coupled.md",
+        "locator": "Commutator dimensions, the three bands and exact trace equations in (12)–(14)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-trace/exceptional.md",
+        "locator": "Height bound on the supporting minor and aggregate valuation cost in (15)–(16)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-trace/controls.md",
+        "locator": "Section 1, small-size determinant certificate"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-trace/matrix.py",
+        "locator": "coarse() and common arithmetic"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-trace/output.txt",
+        "locator": "All small determinant residues"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-trace/span.md",
+        "locator": "Full array span and the odd gcd for every integral operator combination in (17)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-trace/heights.md",
+        "locator": "The bounded-height theorem, block scaling and dimension argument (18)–(19)"
+      }
+    ]
+  },
+  {
+    "family": "Odd divisors for shifted pairings of the nonnegative Catalan graphs under simultaneous trace constraints",
+    "target": "M3",
+    "rung": "none",
+    "evidence": "proved here",
+    "depends_on": [],
+    "supersedes": [],
+    "id": "DET-20261212.odd-single",
+    "statement": "With j=(e+1)^2 and limsup j/n at most 1/1000, take a dyadic rational column and an integral row satisfying (3), (4) and the commutation equations. The least positive odd integer attained by u^t v exists at all sufficiently large n, with log at most (10/3)n+(144+6(4+2 log 2))j+o(n), in particular below 3.51n. At j=o(n) its exact log rate is 10/3.",
+    "delta": "A generic affine line and finite congruences combine different local witnesses into a single nonzero scalar pairing. This controls the minimum in addition to the gcd and gives an explicit bound when the number of constraints is linear.",
+    "decision": "Stop seeking forced vanishing from the trace equations, graph integrality and the scalar cap 3.63 alone. They admit individual nonzero solutions in this range.",
+    "next": "Retain nonvanishing together with the required two-place error bounds. The separate height result concerns other pairs and does not establish that conjunction.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-trace/single.md",
+        "locator": "Combining local witnesses, the rank condition and (20)–(22)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-trace/span.md",
+        "locator": "Triangular and interpolation rank bounds in section 1"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-trace/heights.md",
+        "locator": "Section 1, denominator A_n and exact log rate"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-trace/proof.md",
+        "locator": "Main theorem, rate computation and common coordinate divisor in (1)–(5) and §4"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-trace/local.md",
+        "locator": "Entry bounds, nonvanishing of the quotient blocks and the middle-band rank argument in (6)–(7)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-trace/pearson.md",
+        "locator": "Truncated moment functionals, annihilator argument and joint rank in (8)–(11)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-trace/coupled.md",
+        "locator": "Commutator dimensions, the three bands and exact trace equations in (12)–(14)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-trace/exceptional.md",
+        "locator": "Height bound on the supporting minor and aggregate valuation cost in (15)–(16)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-trace/controls.md",
+        "locator": "Section 1, small-size determinant certificate"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-trace/matrix.py",
+        "locator": "coarse() and common arithmetic"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-trace/output.txt",
+        "locator": "All small determinant residues"
+      }
+    ]
+  },
+  {
+    "family": "Odd divisors for shifted pairings of the nonnegative Catalan graphs under simultaneous trace constraints",
+    "target": "M3",
+    "rung": "none",
+    "evidence": "finite certificate",
+    "depends_on": [],
+    "supersedes": [],
+    "id": "DET-20261212.odd-trace-controls",
+    "statement": "The exact replay verifies all F and K determinant residues required below size 50, the full and shortened moment ranks at three sizes each, and odd gcd bounds, single odd pairings, array span and clearing factors at n=16,32,48,64 for the stated four-equation controls.",
+    "delta": "The controls check trace witnesses against the original rational matrices. They include the proof of no extra odd factors above twice the size for these examples.",
+    "decision": "Use the residues in the quotient proof and the bounded tests to check scaling and arithmetic conventions.",
+    "next": "Check the unbounded estimates separately, since the examples supply neither an asymptotic threshold nor an effective first index.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-trace/controls.md",
+        "locator": "Replay design, normalization and exact scopes"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-trace/matrix.py",
+        "locator": "Matrix, quotient cases and graph lattice generators"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-trace/replay.py",
+        "locator": "Local trace witnesses, ranks, clearing factors and rational log bounds"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-trace/records.json",
+        "locator": "Integer divisors, prime valuations and witness seeds"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-trace/output.txt",
+        "locator": "Complete finite outputs"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-trace/single.py",
+        "locator": "Construction and direct verification of one odd scalar per size"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-trace/single.txt",
+        "locator": "Attained odd values, dyadic powers and normalized rates"
+      }
+    ]
+  }
+]
