@@ -46,8 +46,8 @@
     "depends_on": [
       {
         "id": "DET-20261212.odd-volume-checks",
-        "revision": "9d7ea026d398450c1a40a82e6aa60d4229e0aa1e",
-        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-volume/output.txt",
+        "revision": "012350bab21b13717b86481989ee5a0f6fe0f7df",
+        "path": "docs/knowledge/inputs/DET-proposal-alephnan-20261212-odd-volume/output.txt",
         "use": "For local.md §3, only output.txt lines 1–2 from coarse() in replay.py certify nonvanishing modulo 1000003 of det F_m (2 <= m < 50) and det K_m (1 <= m < 50). The resulting lemma supplies the full-rank quotient blocks in smith.md §1 for Theorem 1."
       }
     ],
@@ -96,8 +96,8 @@
     "depends_on": [
       {
         "id": "DET-20261212.odd-volume-checks",
-        "revision": "9d7ea026d398450c1a40a82e6aa60d4229e0aa1e",
-        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-volume/output.txt",
+        "revision": "012350bab21b13717b86481989ee5a0f6fe0f7df",
+        "path": "docs/knowledge/inputs/DET-proposal-alephnan-20261212-odd-volume/output.txt",
         "use": "For local.md §3, only output.txt lines 1–2 from coarse() in replay.py certify nonvanishing modulo 1000003 of det F_m (2 <= m < 50) and det K_m (1 <= m < 50). Theorem 2 uses the resulting small-band invertibility of p^2 M modulo p via smith.md §1 and pairing.md §2."
       }
     ],
