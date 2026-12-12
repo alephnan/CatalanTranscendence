@@ -38,8 +38,8 @@
     "depends_on": [
       {
         "id": "PER-20261212.arctangent-rank",
-        "revision": "d3e5f1eaaaa8a9c99ea9f28488ae21149ec916c1",
-        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-multilift/rank.md",
+        "revision": "012350bab21b13717b86481989ee5a0f6fe0f7df",
+        "path": "docs/knowledge/inputs/PER-proposal-alephnan-20261212-multilift/rank.md",
         "use": "The rank calculation and the two target coordinates give the evaluation at i used to eliminate all four nonconstant slots and to compare two solutions at fixed slope."
       }
     ],
@@ -72,14 +72,14 @@
     "depends_on": [
       {
         "id": "PER-20261212.arctangent-rank",
-        "revision": "d3e5f1eaaaa8a9c99ea9f28488ae21149ec916c1",
-        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-multilift/proof.md",
+        "revision": "012350bab21b13717b86481989ee5a0f6fe0f7df",
+        "path": "docs/knowledge/inputs/PER-proposal-alephnan-20261212-multilift/proof.md",
         "use": "Theorem 1 gives rank five on the first six shifts and the estimates adjusted in section 2 of shifts.md."
       },
       {
         "id": "PER-20261212.arctangent-projection",
-        "revision": "d3e5f1eaaaa8a9c99ea9f28488ae21149ec916c1",
-        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-multilift/rank.md",
+        "revision": "012350bab21b13717b86481989ee5a0f6fe0f7df",
+        "path": "docs/knowledge/inputs/PER-proposal-alephnan-20261212-multilift/rank.md",
         "use": "Theorem 2 and the Wronskian bound (21) give the projection argument extended in sections 3–4 of shifts.md after the cost in (26)."
       }
     ],
