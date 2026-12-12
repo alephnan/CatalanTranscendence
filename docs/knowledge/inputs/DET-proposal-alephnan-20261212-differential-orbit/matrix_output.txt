@@ -1,0 +1,18 @@
+shape 12 2 0 2 2 prime 1000081
+P, D, jets, bordered, factor 0 0 990598 9483 1
+P, D, jets, bordered, factor 0 1 100874 981316 217385
+P, D, jets, bordered, factor 4 2 166812 150952 983623
+P, D, jets, bordered, factor 10 2 813667 30677 548507
+P, D, jets, bordered, factor 11 1 0 0 548507
+shape 23 5 2 2 3 prime 1007861
+P, D, jets, bordered, factor 0 0 859606 859606 1
+P, D, jets, bordered, factor 1 1 755229 758357 17096
+P, D, jets, bordered, factor 10 1 64056 852737 823472
+P, D, jets, bordered, factor 21 2 206989 177349 935564
+shape 58 9 3 5 3 prime 1008853
+P, D, jets, bordered, factor 0 0 778453 778453 1
+P, D, jets, bordered, factor 0 3 47773 809806 884190
+P, D, jets, bordered, factor 11 0 284144 737858 58104
+P, D, jets, bordered, factor 27 2 242097 82367 218659
+P, D, jets, bordered, factor 53 5 127903 397888 123077
+P, D, jets, bordered, factor 54 4 0 0 779768
