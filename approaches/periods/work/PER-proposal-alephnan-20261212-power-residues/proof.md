@@ -77,7 +77,9 @@ $$
 $$
 Equivalently the row test
 $e_n\in\mathcal P(n,n,2n^2,n+1)$ from (13) succeeds for
-unbounded $n$. The two tests may differ at a single size.
+unbounded $n$. At each fixed size, (18) shows that success of
+the scalar test implies success of the row test. The converse
+below concerns success at unbounded indices.
 
 **Theorem 2 (proved here, attained rung none).** $G$ has
 no nonzero rational polynomial of degree at most two vanishing
