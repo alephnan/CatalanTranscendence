@@ -1,0 +1,48 @@
+shape 12 2 0 2 2 1 prime 1000003 eps 0
+a, jets, bordered, factor 0 894869 894869 1
+a, jets, bordered, factor 1 468374 676029 944969
+a, jets, bordered, factor 2 30967 817215 469206
+shape 23 5 2 2 3 2 prime 1000003 eps 0
+a, jets, bordered, factor 0 245347 245347 1
+a, jets, bordered, factor 1 532630 324725 565605
+a, jets, bordered, factor 2 264415 235071 332591
+shape 58 9 3 5 3 1 prime 1000003 eps 0
+a, jets, bordered, factor 0 712459 712459 1
+a, jets, bordered, factor 1 446161 80111 26419
+a, jets, bordered, factor 2 80964 595316 702661
+shape 16 1 1 3 2 0 prime 1000003 eps 0
+a, jets, bordered, factor 0 260352 260352 1
+a, jets, bordered, factor 1 567862 164335 282756
+a, jets, bordered, factor 2 911192 290092 749933
+shape 12 2 0 2 2 1 prime 1000003 eps 3
+a, jets, bordered, factor 0 669871 669871 1
+a, jets, bordered, factor 1 682783 322087 944969
+a, jets, bordered, factor 2 663626 793928 469206
+shape 23 5 2 2 3 2 prime 1000003 eps 3
+a, jets, bordered, factor 0 476305 476305 1
+a, jets, bordered, factor 1 558051 535134 565605
+a, jets, bordered, factor 2 998684 462335 332591
+shape 58 9 3 5 3 1 prime 1000003 eps 3
+a, jets, bordered, factor 0 145559 145559 1
+a, jets, bordered, factor 1 330948 74656 26419
+a, jets, bordered, factor 2 306276 545756 702661
+shape 16 1 1 3 2 0 prime 1000003 eps 3
+a, jets, bordered, factor 0 261402 261402 1
+a, jets, bordered, factor 1 378246 22176 282756
+a, jets, bordered, factor 2 744320 725716 749933
+shape 12 2 0 2 2 1 prime 1000003 eps -41
+a, jets, bordered, factor 0 769720 769720 1
+a, jets, bordered, factor 1 401727 735682 944969
+a, jets, bordered, factor 2 317730 278489 469206
+shape 23 5 2 2 3 2 prime 1000003 eps -41
+a, jets, bordered, factor 0 953766 953766 1
+a, jets, bordered, factor 1 421730 626827 565605
+a, jets, bordered, factor 2 513846 997518 332591
+shape 58 9 3 5 3 1 prime 1000003 eps -41
+a, jets, bordered, factor 0 850424 850424 1
+a, jets, bordered, factor 1 215338 555292 26419
+a, jets, bordered, factor 2 879260 853468 702661
+shape 16 1 1 3 2 0 prime 1000003 eps -41
+a, jets, bordered, factor 0 973621 973621 1
+a, jets, bordered, factor 1 648023 526914 282756
+a, jets, bordered, factor 2 256015 631684 749933

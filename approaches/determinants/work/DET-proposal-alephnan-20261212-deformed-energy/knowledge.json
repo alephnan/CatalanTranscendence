@@ -1,0 +1,157 @@
+[
+  {
+    "id": "DET-20261212.deformed-disk",
+    "family": "Uniform complex disk estimate for the split mixed-moment pencil",
+    "target": "M1",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "For positive integers M, N=128M and (n,b,q,g,h,kappa)=(7424,1113,380,673,483,90)M, every determinant of proof.md Section 2 with e=0,1,2 deletions in the first row range and arbitrary e deleted columns is bounded by exp((-7481.5015+o(1))N^2) uniformly for complex |X-G| <= exp(-264.85874N).",
+    "delta": "The conditional estimate in #143 uses a common arc at other ratios. The four-component elimination of #151 and determinant inequality in #144 are developed here with a holomorphic change in the chart at zero and the two different endpoint orders in the frame.",
+    "decision": "Use one trial to control every allowed minor throughout a disk, including changes of the nonzero minor as the rational argument varies.",
+    "next": "Audit the determinant inequality at coincident weights, holomorphic perturbation on the collar, chart jumps and interpolation near each terminal point.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-deformed-energy/analytic.md",
+        "locator": "Sections 1-6, (M1)-(M8)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-deformed-energy/energy.md",
+        "locator": "Sections 1-6, (E1)-(E16), including the multi-frame and uniform estimates"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-deformed-energy/surface.md",
+        "locator": "Sections 1-8, in particular (S5), the edge corrections and separating curve"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "DET-20261212.deformed-controls",
+    "family": "Rational trial and prime integrals for the split disk estimate",
+    "target": "M1",
+    "rung": "none",
+    "evidence": "finite certificate",
+    "statement": "At the design of proof.md Section 1 the 131072-cell trial including 254643 edge corrections gives decay greater than 7481.5015 and spread at most 4.566520 per n on the specified path. The clearing integral with 15313 retained line pieces and the dyadic term is below 7420.06894 per N^2. All 36 deformed determinant checks and eight first-dilation residual checks agree as specified in controls.md.",
+    "delta": "The trial of #151 and the prime integral of #143 have other ratios. This certificate pairs new data with a quadratic correction and tests the effect of the shear on evaluation borders.",
+    "decision": "Recompute the inequalities without rerunning a search and check the inserted slope and row contact directly in finite characteristic.",
+    "next": "Review the rational integration intervals, changed interpolation and propagation of local constraints, beyond the sampled modular tests.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-deformed-energy/surface.md",
+        "locator": "Sections 6-8, corrected decay and spread"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-deformed-energy/arithmetic.md",
+        "locator": "Section 3, normalized clearing integral"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-deformed-energy/replay.py",
+        "locator": "check, exact inequalities through threshold"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-deformed-energy/controls.md",
+        "locator": "Sections 1-4, finite comparisons and three additional primitive normalization checks"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-deformed-energy/primitive.py",
+        "locator": "primitive_record, exact split rows, interpolation and enclosure of the primitive determinant"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-deformed-energy/primitive.txt",
+        "locator": "Three control shapes, degrees, logs per n squared and digests of the full records"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-double-pencil/arithmetic_checks.py",
+        "revision": "30fd5dd14e6480ebecec90d26c0cf47bc4a973d9",
+        "locator": "arrays, monomial rational moment data for the finite controls"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-double-pencil/finite.py",
+        "revision": "30fd5dd14e6480ebecec90d26c0cf47bc4a973d9",
+        "locator": "determinant, interpolate, scale, central, constants and horner used by the finite controls"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-deformed-energy/arithmetic.py",
+        "locator": "pole_cost, dyadic and integrate"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-deformed-energy/surface.py",
+        "locator": "upper, interpolation, spread and energy bounds"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-deformed-energy/trial.txt",
+        "locator": "All encoded second differences in order of first use"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-deformed-energy/output.txt",
+        "locator": "All normalized comparisons and the three size checks"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-deformed-energy/checks.py",
+        "locator": "Small-prime and filtered calculations"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-deformed-energy/residual.py",
+        "locator": "First-dilation residue system"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-deformed-energy/matrix_check.py",
+        "locator": "check, 36 modular comparisons"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "DET-20261212.deformed-measure",
+    "family": "Irrationality measure of Catalan's constant from a deformed Taylor determinant",
+    "target": "M1",
+    "rung": "M1",
+    "evidence": "proved here",
+    "statement": "For G=L(2,chi_-4), every real mu>88211203357/393168384, every sufficiently large positive integer b and every integer a satisfy |G-a/b| > b^(-mu). The bound is ineffective.",
+    "delta": "DET-20261212.split-measure-conditional in #143 requires estimates for an auxiliary arc and endpoint blocks. Here the determinant, rank, clearing and analytic arguments are included for a new split, with the pencil parameter implemented by one local change of frame.",
+    "decision": "Review an M1 bound below 224.36 without assuming the conditional estimates in #138 or #143. Existing evidence labels are unchanged.",
+    "next": "Obtain independent scrutiny of uniformity of the energy argument, of the deleted minors in the clearing and of the full passage from physical to rational input.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-deformed-energy/proof.md",
+        "locator": "Sections 1-4, theorem and rational contradiction"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-deformed-energy/rank.md",
+        "locator": "Result R and Sections 1-4, rank and deletions"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-deformed-energy/digits.md",
+        "locator": "Sections 1-4, rationality, dyadic loss and the two odd digits"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-deformed-energy/corank.md",
+        "locator": "Sections 1-4, filtered residue inequalities"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-deformed-energy/arithmetic.md",
+        "locator": "Result A and Sections 1-3, common coefficient multiplier"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-deformed-energy/analytic.md",
+        "locator": "Estimate (M1) and derivation in Sections 2-6"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-deformed-energy/energy.md",
+        "locator": "Volume lemma, (E3)-(E4), Section 6 uniformity"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-deformed-energy/surface.md",
+        "locator": "Sections 1-8, admissibility and decay"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-deformed-energy/scope.md",
+        "locator": "Sources and boundaries, checks and decision"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  }
+]
