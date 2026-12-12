@@ -1,0 +1,207 @@
+[
+  {
+    "id": "DET-20261212.split-certificate",
+    "family": "A stride-128 quartic, conformal chart and endpoint inequalities for split moment determinants",
+    "target": "M1",
+    "rung": "none",
+    "evidence": "finite certificate",
+    "statement": "For the quartic in curve.md at (n,b,q,g,h)=(7424,1118,405,676,490)N/128, 128 dividing N, the curve conditions and estimates in Sections 1-7 hold, with Im f > 0.01 throughout the closed conformal disk. On |z-1|=0.0017^2 the two phases satisfy (J5) with tau = 5.72 times 0.0017, and |y_3(1+x)| <= 1000 for 0 <= x <= 0.0017^2.",
+    "delta": "The equal-order certificate in #138 did not require a fixed neighborhood of one with quantitative phase and sheet bounds. The new tests use the same quartic and check the ordinary and two ramified branches by explicit Rouche inequalities.",
+    "decision": "Use a fixed circle to estimate the first 74N/128 Taylor coefficients with uniform loss on the common auxiliary arc.",
+    "next": "Independently verify the branch labels of the quartic, the regularization, the scaled double-root identity at one, the estimates in endpoint.py and the separation of the circle from the ordinary column contours.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/curve.md",
+        "locator": "Sections 1-7, construction, curve conditions, path and conformal chart"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/model.py",
+        "locator": "certify, uniform contraction for the three nodes"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/curve.py",
+        "locator": "cuts, period and rate"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/paths.py",
+        "locator": "certified continuation on vertical and cubic paths"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/contour.py",
+        "locator": "contour, height derivatives and curvature"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/disk.py",
+        "locator": "test, charts and variation on the closed disk"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/pairs.py",
+        "locator": "pairs, inverse coordinates and weighted distance bounds"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/exact.py",
+        "locator": "Ball and polynomial operations"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/replay.py",
+        "locator": "run and tangents"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/output.txt",
+        "locator": "Certified curve and contour data"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/endpoint.py",
+        "locator": "endpoint, Rouche tests and phase constants"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/jets.md",
+        "locator": "Section 3, proof of (J5)"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "DET-20261212.endpoint-transfer",
+    "family": "Bordered mixed-moment minors with unequal vanishing orders at one",
+    "target": "M1",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "At (n,b,q,g,h,kappa)=(7424,1118,405,676,490,74)N/128 with 128 dividing N, replacing the common order h by h+kappa on P and h-kappa on D has basis factor (J2). In the bordered determinant of proof.md Section 4 the product of all Taylor row and column factors is at most exp(4.91496 N^2), up to exp(o(N^2)), uniformly on the arc and auxiliary disk for each fixed sigma > 0. The bounds apply with up to two first-range rows and as many arbitrary columns deleted.",
+    "delta": "The equal-order estimate in #138 used ordinary kernel values and bounded deletions. The shift now grows linearly with N. Unit triangular changes and the inverse matrix jump on the slit permit a growing block of Taylor rows and columns to be bounded together.",
+    "decision": "The arithmetic and degree gains of the split basis can now be tested against the same base determinant decay and the same Gaussian disk cost.",
+    "next": "Challenge the amplitude signs and the orthogonality identity (J3), the jump and coefficient estimates (J7)-(J8) and the preservation of both alternations under the changes of rows and columns.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/jets.md",
+        "locator": "Sections 1-5 and (J1)-(J8)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/proof.md",
+        "locator": "Section 4, extraction and alternation for the bordered minors"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/border.py",
+        "locator": "sample, direct signs and exact bounded-deletion determinant tests"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/rh.md",
+        "locator": "Sections 2-3, Cauchy transforms and inverse identities"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/compact.md",
+        "locator": "Sections 2-5, bounds on the common arc"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/local.md",
+        "locator": "Section 3, normalized coordinates near one"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/curve.md",
+        "locator": "Sections 1-6, quartic and conformal chart"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/endpoint.py",
+        "locator": "endpoint, quantitative phase tests"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/replay.py",
+        "locator": "control, product of endpoint costs"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/kernel.py",
+        "locator": "sample, six discrete Cauchy identities checking (J3) and (J4)"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "DET-20261212.split-measure",
+    "family": "Irrationality exponent for Catalan’s constant by splitting the two endpoint orders in a mixed-moment determinant",
+    "target": "M1",
+    "rung": "M1",
+    "evidence": "proved here",
+    "statement": "For the real G = L(2,chi_-4) and every real mu > 22101261341/98363888, all integers a and all sufficiently large positive integers d satisfy |G-a/d| > d^(-mu). In particular the irrationality exponent is below 224.69. The bound is ineffective.",
+    "delta": "The equal-order proposal DET-20261211.mixed-measure in #138 at a39b7706490ecbeb56aa2d0a981cc5c7cdff11d1 gave 237.97. Here the new endpoint transfer, dyadic valuation and first-digit count permit the unequal orders h plus or minus 74N/128. The degree drops to 3337N/64 and the normalized gap increases to 61.47743.",
+    "decision": "The resulting exponent is available for independent review without assuming the equal-order bound, its rank argument or a predecessor's analytic estimates. Both estimates apply to the minor selected at each input.",
+    "next": "Check the four-row Wronskian, dyadic row decomposition, split endpoint quotients in the filtered corank integral and analytic estimates including the growing Taylor block before accepting the bound. No higher degree is excluded.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/proof.md",
+        "locator": "Theorem and Sections 1-7, rate check, integer contradiction and coefficient height"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/rank.md",
+        "locator": "Result R, Sections 1-4"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/digits.md",
+        "locator": "Equations (1)-(12), rational moments and local reductions"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/corank.md",
+        "locator": "Equations (1)-(4), first-digit corank"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/arithmetic.md",
+        "locator": "Result A and integral (A), including arbitrary deletions"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/arithmetic.py",
+        "locator": "atoms, integrate, pole_cost and dyadic"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/rh.md",
+        "locator": "Analytic theorem and equations (9)-(11), ratios and kernel"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/compact.md",
+        "locator": "Sections 1-5 and bounds (12)-(13) on a common arc"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/local.md",
+        "locator": "Sections 1-4, edge estimates and endpoint coordinates"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/curve.md",
+        "locator": "Sections 1-7, certified curve and conformal distance estimates"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/replay.py",
+        "locator": "content, tangents and control"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/checks.py",
+        "locator": "Finite checks of (9), (12) and the filtered corank bounds"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/output.txt",
+        "locator": "Main replay with three finite samples"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/scope.md",
+        "locator": "Research question, reproduction and review scope"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/README.md",
+        "locator": "Claim review and proof guide"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/jets.md",
+        "locator": "Sections 1-5, endpoint transfer for the split minor"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/endpoint.py",
+        "locator": "endpoint, two sheet and phase bounds"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/border.py",
+        "locator": "sample, sign and basis checks"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  }
+]
