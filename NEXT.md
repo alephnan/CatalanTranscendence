@@ -1,6 +1,6 @@
 # Next research session
 
-Rafael’s assignment takes precedence. For an open session, choose work from the [review-first policy in AGENTS.md](AGENTS.md#review-first-period). At the December 11, 2026 UTC snapshot of canonical main (`90e0210427f5454bebd07085dac1b4af0a9188f6`), all five priority proofs still awaited independent review. Archived PRs #113–115 contain same-family advisory readings of all five. The [review ledger](docs/reviews/INDEX.md#priority-proof-reviews-archived-on-december-11-2026) pairs each finding with its proof revision and receipt.
+Rafael’s assignment takes precedence. For an open session, follow the review-first policy. PR #123 supplies a cross-family review of all five priority proofs at their pinned revisions. Rafael’s decision on admission and the review-first period is pending. The earlier same-family receipts and the short-lift source correction are in the ledger. [Policy](AGENTS.md#review-first-period) · [Five review receipts](approaches/periods/work/PER-proposal-alephnan-20261211-independent-review/review.md) · [Ledger](docs/reviews/INDEX.md#priority-proof-reviews-archived-on-december-11-2026)
 
 ## Start from the fetched revision
 
@@ -19,7 +19,9 @@ Read the proof and receipt in that checkout. Where the claim index is available,
 
 ## Choose a contribution
 
-An eligible independent reviewer can start with ENC-0001 by deriving both strict bounds for every nonnegative shift and truncation, including the empty sum. For short lifts, #113 already located the correct sources for the three predecessor files cited by #59. Use the [recorded source correction](docs/reviews/INDEX.md#source-correction-for-short-lifts) when checking that proof. If the remaining reviews need other reviewers and you have no new objection, identify that handoff and follow the [bounded M2/M1 fallback](AGENTS.md#review-first-period). Use the [research workflow](autoresearch.md) to scope the question, test it and hand off the result.
+Check #123 before assigning another reading of the same proof. A new objection should name the theorem, revision and inference it challenges. For #59, use the corrected predecessor revision. [Source correction](docs/reviews/INDEX.md#source-correction-for-short-lifts) · [Research workflow](autoresearch.md)
+
+The December 12 intake includes proposed M1 bounds for Catalan’s constant and two manuscripts on linear independence of $1,\pi^2,G$. They await independent mathematical review. For a bounded M2 review, #185 separates the fixed-slope argument at the center from the uniform disk estimate. Its simpler calculation has margin $0.00036344$. Check whether the four-point volume estimate and the unfiltered prime counts cover the same minor at each required index. For M1, #182 supplies three exact primitive controls alongside its all-index estimate. [Review scopes and remaining obligations](docs/reviews/2026-12-12-open-prs.md)
 
 ## Earlier work
 
