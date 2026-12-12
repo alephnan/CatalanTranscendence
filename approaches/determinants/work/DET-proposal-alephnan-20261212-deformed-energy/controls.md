@@ -20,7 +20,7 @@ $$
  \Delta^2 F(1)^{2h+3q} F_\infty^{\,2H-4H'+q-e+1}
               \prod_{l=1}^e F(\xi_l)(1-\xi_l)^q\right)^2 .
 $$
-Squaring removes the row and column ordering sign. Indeed the product of the diagonal basis evaluations in the fourth component is $\pm F_\infty^{-(b+q)+e-1}\Delta^2$. Include the other basis factors $(F_\infty^{H'}/\Delta)^4$ and divide them out of the determinant. At $z=0$ the triangular multiplier contributes $F_\infty^{2H-b}$, at $t=1$ it contributes $F(1)^{2h+3q}$, and at the ordinary points one obtains the displayed product. This is the calculation of [#147, (M8)][prior] with the changed units and split orders. All 36 tests have both sides nonzero. See [matrix.txt](matrix.txt).
+Squaring removes the row and column ordering sign. Indeed the product of the diagonal basis evaluations in the fourth component is $\pm F_\infty^{-(b+q)+e-1}\Delta^2$. Include the other basis factors $(F_\infty^{H'}/\Delta)^4$ and divide them out of the determinant. At $z=0$ the triangular multiplier contributes $F_\infty^{2H-b}$, at $t=1$ it contributes $F(1)^{2h+3q}$, and at the ordinary points one obtains the displayed product. This is the calculation of [#151, (M8)][prior] with the changed units and split orders. All 36 tests have both sides nonzero. See [matrix.txt](matrix.txt).
 
 ## 2. Local reductions
 

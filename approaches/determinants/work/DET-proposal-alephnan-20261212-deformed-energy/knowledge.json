@@ -6,7 +6,7 @@
     "rung": "none",
     "evidence": "proved here",
     "statement": "For positive integers M, N=128M and (n,b,q,g,h,kappa)=(7424,1113,380,673,483,90)M, every determinant of proof.md Section 2 with e=0,1,2 deletions in the first row range and arbitrary e deleted columns is bounded by exp((-7481.5015+o(1))N^2) uniformly for complex |X-G| <= exp(-264.85874N).",
-    "delta": "The conditional estimate in #143 uses a common arc at other ratios. The four-component elimination of #147 and determinant inequality in #144 are developed here with a holomorphic change in the chart at zero and the two different endpoint orders in the frame.",
+    "delta": "The conditional estimate in #143 uses a common arc at other ratios. The four-component elimination of #151 and determinant inequality in #144 are developed here with a holomorphic change in the chart at zero and the two different endpoint orders in the frame.",
     "decision": "Use one trial to control every allowed minor throughout a disk, including changes of the nonzero minor as the rational argument varies.",
     "next": "Audit the determinant inequality at coincident weights, holomorphic perturbation on the collar, chart jumps and interpolation near each terminal point.",
     "sources": [
@@ -33,7 +33,7 @@
     "rung": "none",
     "evidence": "finite certificate",
     "statement": "At the design of proof.md Section 1 the 131072-cell trial including 254643 edge corrections gives decay greater than 7481.5015 and spread at most 4.566520 per n on the specified path. The clearing integral with 15313 retained line pieces and the dyadic term is below 7420.06894 per N^2. All 36 deformed determinant checks and eight first-dilation residual checks agree as specified in controls.md.",
-    "delta": "The trial of #147 and the prime integral of #143 have other ratios. This certificate pairs new data with a quadratic correction and tests the effect of the shear on evaluation borders.",
+    "delta": "The trial of #151 and the prime integral of #143 have other ratios. This certificate pairs new data with a quadratic correction and tests the effect of the shear on evaluation borders.",
     "decision": "Recompute the inequalities without rerunning a search and check the inserted slope and row contact directly in finite characteristic.",
     "next": "Review the rational integration intervals, changed interpolation and propagation of local constraints, beyond the sampled modular tests.",
     "sources": [

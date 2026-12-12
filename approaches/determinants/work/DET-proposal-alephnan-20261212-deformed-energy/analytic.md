@@ -8,7 +8,7 @@ $$
         (A_0,L,C,H,H')=(2839,8917,9590,10073,10453)M,
                      \qquad H'=H+q .
 $$
-This proof develops the four-component method of [#147, §§1–5][physical] with unequal orders and a change to one of the holomorphic frames. Use $D$ for the second polynomial $D_*$ in this note.
+This proof develops the four-component method of [#151, §§1–5][physical] with unequal orders and a change to one of the holomorphic frames. Use $D$ for the second polynomial $D_*$ in this note.
 
 **Uniform estimate.** For every allowed deletion of $e\le2$ first-range rows and $e$ arbitrary columns, the resulting determinant at $X=G+\epsilon$ satisfies
 $$
