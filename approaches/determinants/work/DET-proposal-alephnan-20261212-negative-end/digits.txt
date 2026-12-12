@@ -1,0 +1,5 @@
+Dyadic comparisons 32 orders at 72 bits
+Monomial and central reductions 120252 6968
+Polar cells checked for p^2-integrality 59232
+Filtered corank tests 141 nonzero pole 94 positive split 39 negative split 39 dimensions [2, 3, 4, 5, 6, 7, 8]
+Filtered corank at x=1 modulo 11 bound 2 actual 2

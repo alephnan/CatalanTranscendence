@@ -1,0 +1,159 @@
+[
+  {
+    "id": "DET-20261212.negative-disk",
+    "family": "Uniform disk estimate for mixed moments with a prescribed pole at minus one",
+    "target": "M1",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "For positive integers M, N=128M and (n,b,q,g,h,kappa,w)=(7424,1113,380,735,229,-225,584)M, every determinant in proof.md Section 2 with e <= 2 first-range row and arbitrary column deletions satisfies log |P(X)| <= (-7349.59824+o(1))N^2 uniformly on the complex disk |X-G| <= exp(-264.85874 N).",
+    "delta": "The four components in #182 used polynomial inputs. The rational first input transfers w zeros to the positive endpoint at fixed growth, and requires both a nonzero scalar trace contribution and the removal of the factor 2^(w(h_D+2q)).",
+    "decision": "Check the new normalization directly at the Taylor determinant, including the principal parts, before using it in the exponent argument.",
+    "next": "Audit elimination at minus one in (M5)-(M6), the chart and trace in (E1)-(E4), and the uniform estimates at ties and on the separating collar.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-negative-end/analytic.md",
+        "locator": "Sections 1-6, (M1)-(M8)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-negative-end/energy.md",
+        "locator": "Sections 1-6, (E1)-(E16), including the multi-frame and uniform estimates"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-negative-end/surface.md",
+        "locator": "Sections 1-8, in particular (S5), the edge corrections and separating curve"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "DET-20261212.negative-controls",
+    "family": "Rate and modular controls for the negative-endpoint determinant",
+    "target": "M1",
+    "rung": "none",
+    "evidence": "finite certificate",
+    "statement": "The 131072-cell trial and 253777 edge corrections give decay above 7349.59824 with path spread at most 4.566520 per n. The clearing integral is below 7240.41535. The three primitive records, 36 modular determinant tests and three first-dilation residual comparisons agree with controls.md.",
+    "delta": "The data in #182 use a different design with no pole. This replay includes the polar recurrence, the signed endpoint conditions and the fourth jet block.",
+    "decision": "Verify the strict leading gap, with targeted finite tests of the pole arithmetic, Taylor determinants and first-digit estimates.",
+    "next": "Check that the verified finite expressions bound the intended asymptotic quantities. The small determinants alone do not establish any measure.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-negative-end/surface.md",
+        "locator": "Sections 6-8, corrected decay and spread"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-negative-end/arithmetic.md",
+        "locator": "Section 3, normalized clearing integral"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-negative-end/replay.py",
+        "locator": "check, exact inequalities through threshold"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-negative-end/controls.md",
+        "locator": "Checking the Taylor determinant, local reductions, primitive determinants and real intervals"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-negative-end/arithmetic.py",
+        "locator": "pole_cost, dyadic and integrate"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-negative-end/surface.py",
+        "locator": "upper, interpolation, scalar correction, spread and energy bounds"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-negative-end/trial.txt",
+        "locator": "All encoded second differences in order of first use"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-negative-end/output.txt",
+        "locator": "All normalized comparisons and the three size checks"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-negative-end/checks.py",
+        "locator": "Small-prime and filtered calculations"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-negative-end/residual.py",
+        "locator": "First-dilation residue system"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-negative-end/matrix_check.py",
+        "locator": "check, 36 modular comparisons"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-negative-end/finite.py",
+        "locator": "record and diagnostic, primitive coefficients and rigorous intervals"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-negative-end/finite.txt",
+        "locator": "All three degrees, rates and digests"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-negative-end/matrix.txt",
+        "locator": "All 36 modular determinant comparisons"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-negative-end/residual.txt",
+        "locator": "All three first-dilation examples"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-negative-end/digits.txt",
+        "locator": "All prime reduction counts"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "DET-20261212.negative-measure",
+    "family": "Irrationality exponent of Catalan’s constant from negative-endpoint poles",
+    "target": "M1",
+    "rung": "M1",
+    "evidence": "proved here",
+    "statement": "For G=L(2,chi_-4), every real mu>45780833209/349385248, every sufficiently large positive integer b and every integer a satisfy |G-a/b| > b^(-mu). The starting denominator is ineffective.",
+    "delta": "DET-20261212.deformed-measure in #182 gives an author threshold below 224.36 for polynomial rows. These rational rows give a larger leading gap, including new arithmetic and analytic costs at minus one.",
+    "decision": "Review the M1 bound below 131.033 from a proof requiring none of the conditional estimates in #138 or #143.",
+    "next": "Independently scrutinize pole cancellation in the Wronskian, the common clearing over all allowed minors, the centered energy and the scaling back to the physical moments.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-negative-end/proof.md",
+        "locator": "Sections 1-4, theorem and rational contradiction"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-negative-end/rank.md",
+        "locator": "Result R and Sections 1-4, rank and deletions"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-negative-end/digits.md",
+        "locator": "Sections 1-4, rationality, dyadic loss and the two odd digits"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-negative-end/corank.md",
+        "locator": "Sections 1-4, filtered residue inequalities"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-negative-end/arithmetic.md",
+        "locator": "Result A and Sections 1-3, common coefficient multiplier"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-negative-end/analytic.md",
+        "locator": "Estimate (M1) and derivation in Sections 2-6"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-negative-end/energy.md",
+        "locator": "Volume lemma, (E3)-(E4), Section 6 uniformity"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-negative-end/surface.md",
+        "locator": "Sections 1-8, admissibility and decay"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-negative-end/scope.md",
+        "locator": "Credits and review status, decision and challenge"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  }
+]
