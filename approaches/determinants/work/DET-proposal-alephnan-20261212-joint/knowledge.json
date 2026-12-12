@@ -74,61 +74,65 @@
     "next": "Challenge the amplitude signs and the orthogonality identity (J3), the jump and coefficient estimates (J7)-(J8) and the preservation of both alternations under the changes of rows and columns.",
     "sources": [
       {
-        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/jets.md",
+        "path": "docs/knowledge/inputs/DET-proposal-alephnan-20261212-joint/bf47867f7d1c5a27619ccf979d7375ac71213bed/jets.md",
         "locator": "Sections 1-5 and (J1)-(J8)",
-        "revision": "bf47867f7d1c5a27619ccf979d7375ac71213bed"
+        "revision": "969252db6b951f35fc83ac9ae5c9e5be64d360b4"
       },
       {
-        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/proof.md",
+        "path": "docs/knowledge/inputs/DET-proposal-alephnan-20261212-joint/bf47867f7d1c5a27619ccf979d7375ac71213bed/proof.md",
         "locator": "Section 4, extraction and alternation for the bordered minors",
-        "revision": "bf47867f7d1c5a27619ccf979d7375ac71213bed"
+        "revision": "969252db6b951f35fc83ac9ae5c9e5be64d360b4"
       },
       {
-        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/border.py",
+        "path": "docs/knowledge/inputs/DET-proposal-alephnan-20261212-joint/bf47867f7d1c5a27619ccf979d7375ac71213bed/border.py",
         "locator": "sample, direct signs and exact bounded-deletion determinant tests",
-        "revision": "bf47867f7d1c5a27619ccf979d7375ac71213bed"
+        "revision": "969252db6b951f35fc83ac9ae5c9e5be64d360b4"
       },
       {
-        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/rh.md",
+        "path": "docs/knowledge/inputs/DET-proposal-alephnan-20261212-joint/bf47867f7d1c5a27619ccf979d7375ac71213bed/rh.md",
         "locator": "Sections 2-3, Cauchy transforms and inverse identities",
-        "revision": "bf47867f7d1c5a27619ccf979d7375ac71213bed"
+        "revision": "969252db6b951f35fc83ac9ae5c9e5be64d360b4"
       },
       {
-        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/compact.md",
+        "path": "docs/knowledge/inputs/DET-proposal-alephnan-20261212-joint/bf47867f7d1c5a27619ccf979d7375ac71213bed/compact.md",
         "locator": "Sections 2-5, bounds on the common arc",
-        "revision": "bf47867f7d1c5a27619ccf979d7375ac71213bed"
+        "revision": "969252db6b951f35fc83ac9ae5c9e5be64d360b4"
       },
       {
-        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/local.md",
+        "path": "docs/knowledge/inputs/DET-proposal-alephnan-20261212-joint/bf47867f7d1c5a27619ccf979d7375ac71213bed/local.md",
         "locator": "Section 3, normalized coordinates near one",
-        "revision": "bf47867f7d1c5a27619ccf979d7375ac71213bed"
+        "revision": "969252db6b951f35fc83ac9ae5c9e5be64d360b4"
       },
       {
-        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/curve.md",
+        "path": "docs/knowledge/inputs/DET-proposal-alephnan-20261212-joint/bf47867f7d1c5a27619ccf979d7375ac71213bed/curve.md",
         "locator": "Sections 1-6, quartic and conformal chart",
-        "revision": "bf47867f7d1c5a27619ccf979d7375ac71213bed"
+        "revision": "969252db6b951f35fc83ac9ae5c9e5be64d360b4"
       },
       {
-        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/endpoint.py",
+        "path": "docs/knowledge/inputs/DET-proposal-alephnan-20261212-joint/bf47867f7d1c5a27619ccf979d7375ac71213bed/endpoint.py",
         "locator": "endpoint, quantitative phase tests",
-        "revision": "bf47867f7d1c5a27619ccf979d7375ac71213bed"
+        "revision": "969252db6b951f35fc83ac9ae5c9e5be64d360b4"
       },
       {
-        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/replay.py",
+        "path": "docs/knowledge/inputs/DET-proposal-alephnan-20261212-joint/bf47867f7d1c5a27619ccf979d7375ac71213bed/replay.py",
         "locator": "control, product of endpoint costs",
-        "revision": "bf47867f7d1c5a27619ccf979d7375ac71213bed"
+        "revision": "969252db6b951f35fc83ac9ae5c9e5be64d360b4"
       },
       {
-        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/kernel.py",
+        "path": "docs/knowledge/inputs/DET-proposal-alephnan-20261212-joint/bf47867f7d1c5a27619ccf979d7375ac71213bed/kernel.py",
         "locator": "sample, six discrete Cauchy identities checking (J3) and (J4)",
-        "revision": "bf47867f7d1c5a27619ccf979d7375ac71213bed"
+        "revision": "969252db6b951f35fc83ac9ae5c9e5be64d360b4"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/scope.md",
+        "locator": "Historical transfer and split measure, original endpoint transfer at bf47867 and the J2 basis input"
       }
     ],
     "depends_on": [
       {
         "id": "DET-20261212.split-certificate",
-        "revision": "bf47867f7d1c5a27619ccf979d7375ac71213bed",
-        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/curve.md",
+        "revision": "969252db6b951f35fc83ac9ae5c9e5be64d360b4",
+        "path": "docs/knowledge/inputs/DET-proposal-alephnan-20261212-joint/bf47867f7d1c5a27619ccf979d7375ac71213bed/curve.md",
         "use": "Sections 4–7 give the stride-128 curve rate, height, path and Gaussian distance bounds. The endpoint circle test in endpoint.py at the same revision certifies (J5)."
       }
     ],
@@ -143,7 +147,7 @@
     "statement": "For every positive multiple N of 128 in the split design, the absolute determinant of the change of basis is 2^(((n-g-1)(n-g-2)+g(g+1))/2). For R=0.0017^2, tau=5.72 times 0.0017, n=58N and kappa=74N/128, the product R^(-kappa(kappa-1)) exp(2 n kappa tau) is at most exp(4.91496 N^2).",
     "delta": "Retains (J2) and the explicit product inequality from the submitted transfer claim. Whether these factors bound every entry of the growing endpoint block requires common-arc and slit estimates.",
     "decision": "Use the basis correction and scalar product in the conditional rate check. A proof that the four block estimates hold uniformly would justify charging this endpoint cost to the determinants.",
-    "next": "Check compact.md Section 2, conclusion 2 from #138 at 0953500476b09eb39a833b51a430cea2459e5f81 on the determinant arc, then (J6)–(J9) at unbounded orders before using the scalar product as a block bound.",
+    "next": "Verify the normalized matrix input of compact.md Section 2 on the determinant arc before using the scalar endpoint product as a bound on the four growing blocks.",
     "sources": [
       {
         "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/jets.md",
@@ -175,107 +179,111 @@
     "next": "For the current scope use the superseding conditional record. Reassess the original claim only after the shared repair and a second referee pass on the common arc and endpoint transfer.",
     "sources": [
       {
-        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/proof.md",
+        "path": "docs/knowledge/inputs/DET-proposal-alephnan-20261212-joint/bf47867f7d1c5a27619ccf979d7375ac71213bed/proof.md",
         "locator": "Theorem and Sections 1-7, rate check, integer contradiction and coefficient height",
-        "revision": "bf47867f7d1c5a27619ccf979d7375ac71213bed"
+        "revision": "969252db6b951f35fc83ac9ae5c9e5be64d360b4"
       },
       {
-        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/rank.md",
+        "path": "docs/knowledge/inputs/DET-proposal-alephnan-20261212-joint/bf47867f7d1c5a27619ccf979d7375ac71213bed/rank.md",
         "locator": "Result R, Sections 1-4",
-        "revision": "bf47867f7d1c5a27619ccf979d7375ac71213bed"
+        "revision": "969252db6b951f35fc83ac9ae5c9e5be64d360b4"
       },
       {
-        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/digits.md",
+        "path": "docs/knowledge/inputs/DET-proposal-alephnan-20261212-joint/bf47867f7d1c5a27619ccf979d7375ac71213bed/digits.md",
         "locator": "Equations (1)-(12), rational moments and local reductions",
-        "revision": "bf47867f7d1c5a27619ccf979d7375ac71213bed"
+        "revision": "969252db6b951f35fc83ac9ae5c9e5be64d360b4"
       },
       {
-        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/corank.md",
+        "path": "docs/knowledge/inputs/DET-proposal-alephnan-20261212-joint/bf47867f7d1c5a27619ccf979d7375ac71213bed/corank.md",
         "locator": "Equations (1)-(4), first-digit corank",
-        "revision": "bf47867f7d1c5a27619ccf979d7375ac71213bed"
+        "revision": "969252db6b951f35fc83ac9ae5c9e5be64d360b4"
       },
       {
-        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/arithmetic.md",
+        "path": "docs/knowledge/inputs/DET-proposal-alephnan-20261212-joint/bf47867f7d1c5a27619ccf979d7375ac71213bed/arithmetic.md",
         "locator": "Result A and integral (A), including arbitrary deletions",
-        "revision": "bf47867f7d1c5a27619ccf979d7375ac71213bed"
+        "revision": "969252db6b951f35fc83ac9ae5c9e5be64d360b4"
       },
       {
-        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/arithmetic.py",
+        "path": "docs/knowledge/inputs/DET-proposal-alephnan-20261212-joint/bf47867f7d1c5a27619ccf979d7375ac71213bed/arithmetic.py",
         "locator": "atoms, integrate, pole_cost and dyadic",
-        "revision": "bf47867f7d1c5a27619ccf979d7375ac71213bed"
+        "revision": "969252db6b951f35fc83ac9ae5c9e5be64d360b4"
       },
       {
-        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/rh.md",
+        "path": "docs/knowledge/inputs/DET-proposal-alephnan-20261212-joint/bf47867f7d1c5a27619ccf979d7375ac71213bed/rh.md",
         "locator": "Analytic theorem and equations (9)-(11), ratios and kernel",
-        "revision": "bf47867f7d1c5a27619ccf979d7375ac71213bed"
+        "revision": "969252db6b951f35fc83ac9ae5c9e5be64d360b4"
       },
       {
-        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/compact.md",
+        "path": "docs/knowledge/inputs/DET-proposal-alephnan-20261212-joint/bf47867f7d1c5a27619ccf979d7375ac71213bed/compact.md",
         "locator": "Sections 1-5 and bounds (12)-(13) on a common arc",
-        "revision": "bf47867f7d1c5a27619ccf979d7375ac71213bed"
+        "revision": "969252db6b951f35fc83ac9ae5c9e5be64d360b4"
       },
       {
-        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/local.md",
+        "path": "docs/knowledge/inputs/DET-proposal-alephnan-20261212-joint/bf47867f7d1c5a27619ccf979d7375ac71213bed/local.md",
         "locator": "Sections 1-4, edge estimates and endpoint coordinates",
-        "revision": "bf47867f7d1c5a27619ccf979d7375ac71213bed"
+        "revision": "969252db6b951f35fc83ac9ae5c9e5be64d360b4"
       },
       {
-        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/curve.md",
+        "path": "docs/knowledge/inputs/DET-proposal-alephnan-20261212-joint/bf47867f7d1c5a27619ccf979d7375ac71213bed/curve.md",
         "locator": "Sections 1-7, certified curve and conformal distance estimates",
-        "revision": "bf47867f7d1c5a27619ccf979d7375ac71213bed"
+        "revision": "969252db6b951f35fc83ac9ae5c9e5be64d360b4"
       },
       {
-        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/replay.py",
+        "path": "docs/knowledge/inputs/DET-proposal-alephnan-20261212-joint/bf47867f7d1c5a27619ccf979d7375ac71213bed/replay.py",
         "locator": "content, tangents and control",
-        "revision": "bf47867f7d1c5a27619ccf979d7375ac71213bed"
+        "revision": "969252db6b951f35fc83ac9ae5c9e5be64d360b4"
       },
       {
-        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/checks.py",
+        "path": "docs/knowledge/inputs/DET-proposal-alephnan-20261212-joint/bf47867f7d1c5a27619ccf979d7375ac71213bed/checks.py",
         "locator": "Finite checks of (9), (12) and the filtered corank bounds",
-        "revision": "bf47867f7d1c5a27619ccf979d7375ac71213bed"
+        "revision": "969252db6b951f35fc83ac9ae5c9e5be64d360b4"
       },
       {
-        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/output.txt",
+        "path": "docs/knowledge/inputs/DET-proposal-alephnan-20261212-joint/bf47867f7d1c5a27619ccf979d7375ac71213bed/output.txt",
         "locator": "Main replay with three finite samples",
-        "revision": "bf47867f7d1c5a27619ccf979d7375ac71213bed"
+        "revision": "969252db6b951f35fc83ac9ae5c9e5be64d360b4"
+      },
+      {
+        "path": "docs/knowledge/inputs/DET-proposal-alephnan-20261212-joint/bf47867f7d1c5a27619ccf979d7375ac71213bed/scope.md",
+        "locator": "Research question, reproduction and review scope",
+        "revision": "969252db6b951f35fc83ac9ae5c9e5be64d360b4"
+      },
+      {
+        "path": "docs/knowledge/inputs/DET-proposal-alephnan-20261212-joint/bf47867f7d1c5a27619ccf979d7375ac71213bed/README.md",
+        "locator": "Claim review and proof guide",
+        "revision": "969252db6b951f35fc83ac9ae5c9e5be64d360b4"
+      },
+      {
+        "path": "docs/knowledge/inputs/DET-proposal-alephnan-20261212-joint/bf47867f7d1c5a27619ccf979d7375ac71213bed/jets.md",
+        "locator": "Sections 1-5, endpoint transfer for the split minor",
+        "revision": "969252db6b951f35fc83ac9ae5c9e5be64d360b4"
+      },
+      {
+        "path": "docs/knowledge/inputs/DET-proposal-alephnan-20261212-joint/bf47867f7d1c5a27619ccf979d7375ac71213bed/endpoint.py",
+        "locator": "endpoint, two sheet and phase bounds",
+        "revision": "969252db6b951f35fc83ac9ae5c9e5be64d360b4"
+      },
+      {
+        "path": "docs/knowledge/inputs/DET-proposal-alephnan-20261212-joint/bf47867f7d1c5a27619ccf979d7375ac71213bed/border.py",
+        "locator": "sample, sign and basis checks",
+        "revision": "969252db6b951f35fc83ac9ae5c9e5be64d360b4"
       },
       {
         "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/scope.md",
-        "locator": "Research question, reproduction and review scope",
-        "revision": "bf47867f7d1c5a27619ccf979d7375ac71213bed"
-      },
-      {
-        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/README.md",
-        "locator": "Claim review and proof guide",
-        "revision": "bf47867f7d1c5a27619ccf979d7375ac71213bed"
-      },
-      {
-        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/jets.md",
-        "locator": "Sections 1-5, endpoint transfer for the split minor",
-        "revision": "bf47867f7d1c5a27619ccf979d7375ac71213bed"
-      },
-      {
-        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/endpoint.py",
-        "locator": "endpoint, two sheet and phase bounds",
-        "revision": "bf47867f7d1c5a27619ccf979d7375ac71213bed"
-      },
-      {
-        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/border.py",
-        "locator": "sample, sign and basis checks",
-        "revision": "bf47867f7d1c5a27619ccf979d7375ac71213bed"
+        "locator": "Historical transfer and split measure, original measure submission at bf47867 and its reliance on the submitted transfer"
       }
     ],
     "depends_on": [
       {
         "id": "DET-20261212.split-certificate",
-        "revision": "bf47867f7d1c5a27619ccf979d7375ac71213bed",
-        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/curve.md",
+        "revision": "969252db6b951f35fc83ac9ae5c9e5be64d360b4",
+        "path": "docs/knowledge/inputs/DET-proposal-alephnan-20261212-joint/bf47867f7d1c5a27619ccf979d7375ac71213bed/curve.md",
         "use": "Sections 4–7 give the stride-128 curve rate, height, path and Gaussian distance bounds. The endpoint circle test in endpoint.py at the same revision certifies (J5)."
       },
       {
         "id": "DET-20261212.endpoint-transfer",
-        "revision": "bf47867f7d1c5a27619ccf979d7375ac71213bed",
-        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/jets.md",
+        "revision": "969252db6b951f35fc83ac9ae5c9e5be64d360b4",
+        "path": "docs/knowledge/inputs/DET-proposal-alephnan-20261212-joint/bf47867f7d1c5a27619ccf979d7375ac71213bed/jets.md",
         "use": "The submitted proof uses (J2) for the split basis and Sections 4–5 for the growing Taylor block. The analytic use was challenged at this revision."
       }
     ],
@@ -290,7 +298,7 @@
     "statement": "Fix sigma > 0 and the stride-128 design of proof.md. Suppose for all sufficiently large integral N/128 the nominal row problem (9) has a matrix solution with the uniform bounds of compact.md Section 2, conclusion 2 on fixed compact sets off the marks, on one closed arc of positive length in |alpha|=1 and |beta| <= exp(-sigma N). Then (J6a) holds on both faces through the endpoint, (J8) has common coefficients and a uniform remainder through order kappa-1, and (J9) satisfies all four bounds of jets.md Section 5 on that same arc and disk, with kappa = 74N/128.",
     "delta": "The vertical expansion at 22a9588550111941743e022baf51c14908573174 is extended to tangential approach on both faces, with fixed deformed contours, a bound through the last order and explicit triangular matrices for every block.",
     "decision": "Assume the nominal matrix bound on both faces from compact.md Section 2, conclusion 2. In the measure application use the empty prefix on the arc and disk of (2) for every block. The determinant telescope is a separate obligation.",
-    "next": "Independently check the normalized matrix hypothesis from the proposed proof of DET-20261211.mixed-measure at 0953500476b09eb39a833b51a430cea2459e5f81, including compact.md Sections 3–5. Check (J6b)–(J9) on this same arc through the last Taylor order.",
+    "next": "Independently verify the normalized matrix input for the empty prefix, the jumps in J6b, both fixed detours, the separate Q and H0 logarithmic thresholds and every entry of J9. Check the explicit arc using the singleton for each offset and parity.",
     "sources": [
       {
         "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/jets.md",
@@ -319,19 +327,27 @@
       {
         "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/kernel.py",
         "locator": "sample, exact discrete comparisons for each block of (J9)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/uniform.md",
+        "locator": "Sections 1–4, fixed disk, face limits, stopping condition and application to J9"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/uniform.py",
+        "locator": "margins and log_derivatives, exact tests for the fixed-disk proof"
       }
     ],
     "depends_on": [
       {
         "id": "DET-20261212.split-certificate",
-        "revision": "12c3e16c2623b57cf11ca60a087c0c84a11896b9",
-        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/curve.md",
+        "revision": "969252db6b951f35fc83ac9ae5c9e5be64d360b4",
+        "path": "docs/knowledge/inputs/DET-proposal-alephnan-20261212-joint/12c3e16c2623b57cf11ca60a087c0c84a11896b9/curve.md",
         "use": "Use the sheet labels and phase conditions in Sections 2–4, together with the fixed-circle and ordinary-root tests in jets.md Section 3 and endpoint.py at this revision."
       },
       {
         "id": "DET-20261212.endpoint-factors",
-        "revision": "12c3e16c2623b57cf11ca60a087c0c84a11896b9",
-        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/jets.md",
+        "revision": "969252db6b951f35fc83ac9ae5c9e5be64d360b4",
+        "path": "docs/knowledge/inputs/DET-proposal-alephnan-20261212-joint/12c3e16c2623b57cf11ca60a087c0c84a11896b9/jets.md",
         "use": "Use the scalar product of all row and column weights in Section 5 to bound the determinant cost after (J9)."
       }
     ],
@@ -346,7 +362,7 @@
     "statement": "Assume that at every fixed sigma > 0 and every sufficiently large scale N/128, Result K (2) in proof.md and all four bounds in the table in jets.md Section 5 hold on the same auxiliary arc and disk, uniformly as stated there. For real G = L(2,chi_-4), every real mu > 22101261341/98363888, every integer a and all sufficiently large positive integers d then satisfy |G-a/d| > d^(-mu). The proposed bound is ineffective.",
     "delta": "The split-order rational-input argument and exact threshold are retained. The uniform common-arc and endpoint estimates have become explicit hypotheses after the review of bf47867.",
     "decision": "Assume Result K (2) and the four (J9) bounds together for each fixed sigma on one arc and disk. The proposed rate is 61.47743 and the threshold is below 224.69. The unconditional M1 bound is pending.",
-    "next": "Independently check the marked-disk lemma and common arc in DET-20261211.mixed-measure at 0953500476b09eb39a833b51a430cea2459e5f81 for all 27,918 prefixes, then the signed-ratio telescope. Verify DET-20261212.slit-reduction at the empty prefix on that arc, including both detours and all four blocks.",
+    "next": "Independently verify the marked charts, the individual singleton argument and the signed telescope through its first common valid scale for all 27,918 prefixes. Then check the nominal endpoint transfer on the same arc, including both faces and the last required Taylor order.",
     "sources": [
       {
         "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/proof.md",
@@ -432,14 +448,14 @@
     "depends_on": [
       {
         "id": "DET-20261212.split-certificate",
-        "revision": "12c3e16c2623b57cf11ca60a087c0c84a11896b9",
-        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/curve.md",
+        "revision": "969252db6b951f35fc83ac9ae5c9e5be64d360b4",
+        "path": "docs/knowledge/inputs/DET-proposal-alephnan-20261212-joint/12c3e16c2623b57cf11ca60a087c0c84a11896b9/curve.md",
         "use": "Sections 4–7 give the normalized curve rate and height, cubic path and pair bounds. endpoint.py and jets.md Section 3 in the same revision supply the fixed-circle tests."
       },
       {
         "id": "DET-20261212.endpoint-factors",
-        "revision": "12c3e16c2623b57cf11ca60a087c0c84a11896b9",
-        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-joint/jets.md",
+        "revision": "969252db6b951f35fc83ac9ae5c9e5be64d360b4",
+        "path": "docs/knowledge/inputs/DET-proposal-alephnan-20261212-joint/12c3e16c2623b57cf11ca60a087c0c84a11896b9/jets.md",
         "use": "Use the exact basis determinant (J2) and the scalar product inequality in Section 5. Uniform application of the factors to the four analytic blocks is an explicit hypothesis."
       }
     ],

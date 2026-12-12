@@ -10,7 +10,7 @@ The [equal-order proposal, §§1–2](https://github.com/alephnan/CatalanTransce
 
 1. Start with the [theorem and rate](proof.md). Check (J1)–(J4) and the two triangular matrices in [the transfer](jets.md). Under the shared matrix hypothesis, [the two deformed contours](jets.md#estimates-up-to-and-along-either-face) give the same coefficients and a uniform remainder on both slit faces. Check (J6a)–(J8a) and the four blocks of (J9) on the same arc and disk. This reduction is indexed as `DET-20261212.slit-reduction`.
 2. Check that the [rank argument](rank.md) selects minors covered by both the [arithmetic proof](arithmetic.md) and the [disk estimate](proof.md). The new endpoint orders change the [dyadic valuation](digits.md) and the [filtered corank count](corank.md).
-3. The [base analytic estimate](rh.md) uses the [certified curve](curve.md), [compactness argument](compact.md) and [local charts](local.md). The [#138 revision at 0953500](https://github.com/alephnan/CatalanTranscendence/tree/0953500476b09eb39a833b51a430cea2459e5f81/approaches/determinants/work/DET-proposal-alephnan-20261211-unconditional) supplies `rh.md`, `compact.md`, `local.md` and [the signed-ratio checks](ratios.py). Verify that the arc used for all 27,918 prefixes also gives the nominal matrix bound needed for (J6)–(J9). Independent review is pending.
+3. The [base analytic estimate](rh.md) uses the [certified curve](curve.md), [compactness argument](compact.md) and [local charts](local.md). At [#138 revision 0953500](https://github.com/alephnan/CatalanTranscendence/commit/0953500476b09eb39a833b51a430cea2459e5f81) the shared files matched our previous head. The [new reflection argument](compact.md#reflection-fixes-the-offset-and-parity) proposes $\pi/4\le\arg\alpha\le3\pi/4$ for all 27,918 prefixes. The [fixed disk](uniform.md) gives the two logarithmic thresholds and explains why only the terminal empty prefix needs the growing block. Independent review is pending.
 
 **Reproduce** in this directory with standard-library Python 3.10+ and assertions enabled.
 
@@ -21,6 +21,7 @@ python3 -B ratios.py
 python3 -B border.py
 python3 -B kernel.py
 python3 -B slit.py
+python3 -B uniform.py
 ~~~
 
 [Output](output.txt) · [Provenance and checks](scope.md) · [Claims](knowledge.json)

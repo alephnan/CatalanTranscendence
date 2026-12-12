@@ -235,8 +235,8 @@ specifies this use of DET-20261211.mixed-measure.
 distinguishes the exponential row scaling and real phase tolerance
 from the notation in the ratio table and kernel normalization.
 
-The Git blobs of `compact.md`, `rh.md`, `local.md` and `ratios.py`
-match the pinned source. With the split package's `arithmetic.py`,
+At that transfer the Git blobs of `compact.md`, `rh.md`, `local.md` and `ratios.py`
+matched the pinned source. With the split package's `arithmetic.py`,
 [ratios.py](ratios.py) checks all prefixes and both parities,
 24 band inputs, 48 signed determinant ratios and eight kernel
 identities. [kernel.py](kernel.py) checks the four transformed blocks
@@ -245,3 +245,53 @@ These are same-family author checks by OpenAI Codex (GPT-6, effort
 not exposed). The marked-disk argument, its common arc and telescope,
 and (J6)–(J9) on that arc still need independent review. The measure
 claim remains conditional with attained rung none.
+
+## Explicit arc and historical editions
+
+Rafael assigned the explicit-arc and fixed-disk check on December 12,
+2026 UTC with canonical base `3dbee8caca340024cbae3a6944128ffee51f20ae`.
+The estimates in [§3 of the proof](proof.md#3-analytic-estimates-needed-on-one-arc)
+remain necessary hypotheses of the active measure claim. The
+[fixed-disk proof](uniform.md) uses the marked charts for all
+prefixes only in its simultaneous extension. The nominal slit
+reduction uses the normalized matrix bound at the empty prefix
+on the determinant arc. The first possible logarithmic orders are
+$Q$ for the third inverse row and $H_0$ for the Taylor row.
+
+The common argument starts at #138 `0953500476b09eb39a833b51a430cea2459e5f81` and #143 `04f4ad7c820186b4fd5987a3478e153cc5eef702`.
+Its revised Git blobs are `d14da9d62b7bbfd1406f09203dc0dd23aabefc43` for [compact.md](compact.md)
+and `b2b352a8de0b95fb469e2bcc3665339ab672f069` for [rh.md](rh.md).
+The [local charts](local.md) and [ratio checks](ratios.py) retain their
+source blobs `0deed37591a8dbcbe617ab8ef022e1b2c5887854` and
+`35380f200b1b3354ebe97644084ac6aab1f13fc9`.
+
+The four shared files agree byte for byte with [revised #138](https://github.com/alephnan/CatalanTranscendence/tree/934a1314646dc4510133146ab86a1ffa2bdc34f9/approaches/determinants/work/DET-proposal-alephnan-20261211-unconditional) at `934a1314646dc4510133146ab86a1ffa2bdc34f9`.
+The analytic input remains explicit. No equal-order exponent is used.
+
+### Historical transfer and split measure
+
+The superseded `DET-20261212.endpoint-transfer` and
+`DET-20261212.split-measure` retain all their original
+source locators at `bf47867f7d1c5a27619ccf979d7375ac71213bed`. The archive
+from #176 at `969252db6b951f35fc83ac9ae5c9e5be64d360b4` preserves that
+edition of [jets.md](https://github.com/alephnan/CatalanTranscendence/blob/969252db6b951f35fc83ac9ae5c9e5be64d360b4/docs/knowledge/inputs/DET-proposal-alephnan-20261212-joint/bf47867f7d1c5a27619ccf979d7375ac71213bed/jets.md) for J2 and the proposed
+endpoint transfer, plus [proof.md](https://github.com/alephnan/CatalanTranscendence/blob/969252db6b951f35fc83ac9ae5c9e5be64d360b4/docs/knowledge/inputs/DET-proposal-alephnan-20261212-joint/bf47867f7d1c5a27619ccf979d7375ac71213bed/proof.md) for the
+measure statement and its use of the endpoint block. Compare the
+[knowledge.json](https://github.com/alephnan/CatalanTranscendence/blob/969252db6b951f35fc83ac9ae5c9e5be64d360b4/docs/knowledge/inputs/DET-proposal-alephnan-20261212-joint/bf47867f7d1c5a27619ccf979d7375ac71213bed/knowledge.json) submitted with those texts.
+The original proposal used those files together, before the
+conditional supersession and the signed-ratio correction.
+
+The different `12c3e16c2623b57cf11ca60a087c0c84a11896b9` edition of
+[curve.md](https://github.com/alephnan/CatalanTranscendence/blob/969252db6b951f35fc83ac9ae5c9e5be64d360b4/docs/knowledge/inputs/DET-proposal-alephnan-20261212-joint/12c3e16c2623b57cf11ca60a087c0c84a11896b9/curve.md) and [jets.md](https://github.com/alephnan/CatalanTranscendence/blob/969252db6b951f35fc83ac9ae5c9e5be64d360b4/docs/knowledge/inputs/DET-proposal-alephnan-20261212-joint/12c3e16c2623b57cf11ca60a087c0c84a11896b9/jets.md) supplies
+the pinned inputs for the active conditional records. These two
+versions have distinct relative links to their own local files.
+The active rows use the curve and scalar basis facts at that
+edition and assume the uniform bounds separately. They retain
+attained rung none.
+
+Run `python -B uniform.py` in this directory for the rational
+margins and exact polynomial recurrence in log(-Ry). The finite
+comparisons exercise the last possible order and its neighbors.
+The proof for arbitrary orders is in [uniform.md](uniform.md).
+OpenAI Codex (GPT-6, effort not exposed) performed this same-family
+author check. Both active claims await independent review.

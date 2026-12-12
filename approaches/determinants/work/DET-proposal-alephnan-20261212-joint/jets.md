@@ -243,9 +243,13 @@ $\mathcal A_\sigma\subset\{|\alpha|=1\}$ of positive length
 and on $|\beta|\le e^{-\sigma N}$ for all sufficiently large
 $N/128$. The shared input is conclusion 2 of
 [the compactness argument](compact.md#2-bounds-to-prove)
-at the nominal size on that same parameter set. This is an
-**explicit hypothesis** from the proposed proof of
-[DET-20261211.mixed-measure, #138 at 0953500](https://github.com/alephnan/CatalanTranscendence/blob/0953500476b09eb39a833b51a430cea2459e5f81/approaches/determinants/work/DET-proposal-alephnan-20261211-unconditional/compact.md#2-bounds-to-prove).
+at the nominal size on that same parameter set. It remains an
+**explicit hypothesis**. Its earlier formulation is in
+[#138 at 0953500](https://github.com/alephnan/CatalanTranscendence/blob/0953500476b09eb39a833b51a430cea2459e5f81/approaches/determinants/work/DET-proposal-alephnan-20261211-unconditional/compact.md#2-bounds-to-prove).
+The [revised reflection calculation](compact.md#reflection-fixes-the-offset-and-parity)
+uses the arc $\pi/4\le\arg\alpha\le3\pi/4$ under the curve and
+marked-chart hypotheses. This implication works on any arc
+satisfying the stated input.
 For the measure application take the empty prefix of
 [the word in §5](rh.md#5-using-the-compactness-bound) on the same
 arc and disk used for every step of the determinant telescope.
@@ -497,6 +501,14 @@ The second line follows by integrating
 $D_{j,\pm}'=(j+1)D_{j+1,\pm}$. Only the evaluation range
 shrinks here. The contours and all compact sets used to obtain
 the constant were fixed before choosing $j$ or $N$.
+
+The [fixed-disk supplement](uniform.md) retains the strict J5 margin
+and proves the derivative estimate on $|w|\le R/16384$ through
+every order below $h$ for the nominal Taylor row. At the nominal
+third inverse row the first logarithmic obstruction occurs at $q$.
+Both exceed $\kappa=74k$. The extension to a nonempty prefix
+requires the normalized matrix bounds there as well. The four
+blocks below use only the nominal hypothesis.
 
 ## 5. Costs in a bordered determinant
 

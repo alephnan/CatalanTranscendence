@@ -1,6 +1,7 @@
 # A single arc for all indices and offsets
 
-We prove the uniform bounds used in [the determinant argument](rh.md).
+Under the curve and marked-chart hypotheses of §§1–2 we derive
+the uniform bounds used in [the determinant argument](rh.md).
 The idea of excluding at most one bad value of $\alpha$ for each
 choice of discrete phases is due to [Litsey, G239 §7][lit]. Here we
 work directly with the four entries of a row from (9), rephasing them
@@ -159,12 +160,15 @@ $$
             h_\infty=\max_i |v_{\infty,i}|e^{-nl_i}.
 $$
 Fix $\sigma>0$ and a nonempty finite offset set $\mathcal O$
-containing every prefix of [the word in §5](rh.md). We seek one
-closed arc of positive length in $|\alpha|=1$ for all offsets in
-$\mathcal O$, all sufficiently large $k$ and all
-$|\beta|\le e^{-128\sigma k}$. The arc must also be independent
-of the compact set in assertion 2. The constants and first index
-there may depend on that set.
+containing every prefix of [the word in §5](rh.md). Assume the fixed curve data and local expansions of §1 and
+the [marked-disk lemma](local.md) with its uniformity on each
+fixed annulus. Under these hypotheses use the single arc
+$\mathcal A=\{e^{i\theta}:\pi/4\le\theta\le3\pi/4\}$.
+For every fixed $\sigma>0$ the assertions hold for all sufficiently
+large $k$, every offset in $\mathcal O$, $\alpha\in\mathcal A$
+and $|\beta|\le e^{-128\sigma k}$. The constants and first index
+in assertion 2 may also depend on the fixed compact set. The
+arc is independent of this choice and of $\sigma$.
 
 1. If $h_\infty=0$ the row is zero. Consequently the matrix solution
    of [§2](rh.md) exists.
@@ -354,29 +358,25 @@ band and the exact left pair for $o,p$. Allow all choices of
 the other constant unit phases consistent with §3. This definition
 uses neither a compact set nor a choice of subsequence.
 
-We show that any failure of the row assertions on a closed arc
-yields a member of some $B_{o,p}$ on that arc. For a failure of
-assertion 1 take nonzero rows with $h_\infty=0$ along $k\to\infty$.
-Otherwise a failure of assertion 2 for rows gives a fixed compact
-set $K$ and rows at $k\ge j$ with $\sup_K|F|_\infty>j h_\infty$
-as $j\to\infty$. In both cases pass to a common offset and parity,
-a limit $\alpha\to a$ on the arc and convergent constant phases
-as in §3. Normalize each row by its supremum in
-(12) on the sphere outside smaller disjoint open disks at the marked
-points. Take the smaller disks strictly inside the chart disks and,
-in the second case, small enough that the offending compact set is
-in the remaining region. The supremum is finite and positive for
-every nonzero row by analyticity, the jumps and the explicit form
-(9). After division it is one, and $h_\infty$ tends to zero.
+Choose fixed disjoint chart disks $|w_e|<3r_e$ inside the disks
+of the lemma for this $\sigma$ and the finite family. Use one norm
+$T(Y)=\sup_{\mathcal E}|F|_\infty$ with $\mathcal E$ the sphere outside $|w_e|<r_e$
+for all marks, including both faces of all cuts. It is finite and
+positive on nonzero rows by (9). On each circle $|w_e|=2r_e$,
+$|H_e|\le C T(Y)$ by the fixed-annulus comparison. The maximum
+principle gives this bound inside, component by component. On
+each fixed annulus farther in the reverse comparison bounds $F$.
+Thus every compact off the marks has a bound $C_K T(Y)$ with its
+own threshold. All these statements precede any claim of
+nonsingularity.
 
-For each disk choose a circle in the normalization region, strictly
-outside the removed disk and strictly inside $D_e$. On that circle
-the lemma gives $|H_e|_\infty\le C_A$. The maximum modulus principle
-bounds each component by the same constant throughout the enclosed
-disk. On any fixed annulus farther in, the other inequality of the
-lemma bounds $F$. Together with the normalization these bounds cover
-every compact set away from the marks. Extract a diagonal
-subsequence converging locally uniformly in each member of a
+If no uniform inequality $T(Y)\le C h_\infty$ holds for all
+large $k$ on a given closed arc, take $k\ge j$ with
+$T(Y)>j h_\infty$ and divide each row by $T(Y)$. This includes
+the case of nonzero rows with $h_\infty=0$. Then $T=1$ and
+$h_\infty\to0$. Pass to a common offset and parity, a limit
+$\alpha\to a$ on the arc and convergent constant phases as in §3.
+Extract a diagonal subsequence converging locally uniformly in each member of a
 countable cover by the ordinary charts of §3. In the open half-disks
 the changes from $F$ tend locally uniformly to the identity apart
 from the analytic jump multiplier used to glue the two sides.
@@ -390,7 +390,7 @@ the entrywise estimates of the marked-disk lemma with the uniform
 interior bounds on $H_e$. This gives the table, including the extra
 power at infinity from $h_\infty\to0$.
 
-Choose points with $|F|_\infty\ge1/2$ in the normalization region
+Choose points with $|F|_\infty\ge1/2$ in $\mathcal E$
 and pass to an accumulation point there. If $f=0$, the chart
 limit near that point vanishes on an open off-real set, hence
 identically. Local uniform convergence of the chart and the
@@ -439,14 +439,65 @@ $$
 Hence $a=a'$ even if the remaining phases came from different
 subsequences.
 
-There are at most $2|\mathcal O|$ points in the union of all
-$B_{o,p}$. Choose a closed arc in its complement, for example
-of angular length $\pi/(2|\mathcal O|)$ in a largest gap (any
-such arc if the union is empty). The contradiction in §4 proves
-assertions 1 and 2 on this one arc. In particular for the $27918$
-prefixes alone one may take angular length $\pi/55836$. This does
-not locate the arc or give an effective first index.
-The inverse bound follows by
+### Reflection fixes the offset and parity
+
+This gives a more precise location. Fix the **same** curve, offset
+$o$ and parity $p$ as in §4. We have just proved
+$|B_{o,p}|\le1$, even with the remaining unit phases allowed to
+vary. We show that this individual set is invariant under complex
+conjugation. No relation between distinct offsets or parities is
+required.
+
+Given a witness for $a\in B_{o,p}$, put
+$$
+ \varepsilon=(1,1,1,-1),\qquad
+ f^\sharp_j(z)=\varepsilon_j\overline{f_j(\bar z)} .
+$$
+This is a nonzero row of the same growth orders. The sign in the
+fourth position accounts for the factor $1/(2\pi i)$ in (9).
+Reflection exchanges faces. For any of the involutions $\pi_I$
+in §1 we therefore have on its interval
+$$
+ w^\sharp_{I,j}(x)=
+ \frac{\varepsilon_j}{\varepsilon_{\pi_I(j)}}
+ \frac{1}{\overline{w_{I,\pi_I(j)}(x)}} .
+$$
+Indeed apply the original jump at the permuted index to recover
+the lower value from the upper one. The formula extends locally
+using $\overline{w_{I,\pi_I(j)}(\bar z)}$.
+
+* Diagonal weights have modulus one on the real diameter,
+  including the powers of $Z_+$ on $I_2$, so are unchanged. For a
+  pure interchange of $1,2$ both weights are the same unit phase
+  by reflection and equality of real parts, hence unchanged too.
+  This applies also to that pair on $I_4$.
+* For a band pair $(i,j)$ write the weights as
+  $\eta(-A^{-1},A)$, $|\eta|=1$. Substitution gives the same
+  $\eta$ and $A^\sharp=-(\varepsilon_i/\varepsilon_j)\bar A$.
+  On $I_4$ the column amplitude $x^{B-b}(1-x)^{Q-q}$ is real,
+  and the signs of coordinates three and four are opposite.
+  Thus the amplitude is unchanged.
+* On $I_1$ the row amplitude is purely imaginary, including
+  $(-1)^{C_0+G_0}$ and the signed $d$. Both coordinate signs
+  are positive, so the amplitude is unchanged for this $o,p$.
+  On $I_7$ it is $-ia$ times a real function. Its reflection is
+  exactly the amplitude for $\bar a$.
+
+These identities on the diameter determine the analytic weights.
+All other phases are preserved. Thus $f^\sharp$ witnesses
+$\bar a\in B_{o,p}$, even for the abstract witnesses of §4.
+Uniqueness **within this set** gives $a=\bar a$. In particular
+$$
+ \bigcup_{o,p} B_{o,p}\subseteq\{-1,1\},\qquad
+ \mathcal A=\{e^{i\theta}:\pi/4\le\theta\le3\pi/4\}
+$$
+avoids the entire union. Conjugation invariance of a two-point set
+alone would allow $\{i,-i\}$. The individual singleton bound is
+essential. Neither real point is asserted to be exceptional.
+
+This arc works for each fixed $\sigma>0$ and every prefix in
+the word. The proof gives no effective first index. The contradiction
+in §4 proves assertions 1 and 2 uniformly there. The inverse bound follows by
 the adjugate formula since $|d|$ has a positive minimum on each
 such compact set. Apply the same marked charts to
 the rows of the matrix solution scaled by $e^{nl_i}$, which have
