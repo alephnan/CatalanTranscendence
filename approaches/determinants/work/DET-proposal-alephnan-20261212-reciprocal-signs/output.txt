@@ -1,0 +1,8 @@
+N=1  nu(d)=-1964  nu(X)>=27  nu(Y)>=12  max(j-nu(a_j))=27  slope>=51  companion>=5
+N=2  nu(d)=-7521  nu(X)>=57  nu(Y)>=30  max(j-nu(a_j))=60  slope>=104  companion>=10
+N=3  nu(d)=-16626  nu(X)>=89  nu(Y)>=52  max(j-nu(a_j))=91  slope>=157  companion>=15
+Harmonic pivots, mixed scales and correction strips passed N=1..128.
+N=29  P=2048  types=[569, 0, 214]  critical=2969  rounded_cost/N^2=1754.781213  shift_log_rate=5.837489
+N=31  P=2048  types=[467, 213, 157]  critical=3406  rounded_cost/N^2=1754.545265  shift_log_rate=5.826695
+N=37  P=2048  types=[161, 838, 0]  critical=4858  rounded_cost/N^2=1753.990504  shift_log_rate=5.838781
+N=47  P=2048  types=[0, 1269, 0]  critical=7845  rounded_cost/N^2=1753.380715  shift_log_rate=5.832403
