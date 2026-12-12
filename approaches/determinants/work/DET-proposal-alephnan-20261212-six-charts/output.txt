@@ -1,0 +1,19 @@
+Euler tuples [(24, 26, 7, 34, 36), (24, 27, 8, 34, 37), (24, 29, 10, 36, 37), (26, 27, 10, 34, 39), (26, 29, 12, 36, 39), (27, 29, 13, 37, 39)]
+Prime cells 1856 merged blocks 73
+Odd mass <= 50995201757387/1000000000000 < 50.99521
+Real raw f < -35.2213 and g < 30.7143
+Primitive sigma <= 141.322 lambda <= 75.386 gain >= 146.947
+T .01398 delta .075 beta 2.055 gcd 0 margin 21139/50000000
+T .01361 delta .10 beta 2 gcd .027 margin 94521/100000000
+T .00785 delta .46 beta 1.155 gcd .4396 margin 27077/20000000
+r= 2 log X/r=133.159778 log abs(real)/r=67.826072 dyadic gain/r=142.441746 nu=411
+  Six equalities, 15 odd primes, 15 tight pair costs, 0 improved by a change of representation
+r= 3 log X/r=135.128662 log abs(real)/r=69.596162 dyadic gain/r=143.712515 nu=622
+  Six equalities, 30 odd primes, 30 tight pair costs, 0 improved by a change of representation
+r= 4 log X/r=137.378662 log abs(real)/r=71.746079 dyadic gain/r=144.694474 nu=835
+  Six equalities, 43 odd primes, 43 tight pair costs, 5 improved by a change of representation
+r= 8 log X/r=136.513346 log abs(real)/r=70.729777 dyadic gain/r=145.820838 nu=1683
+  Six equalities, 93 odd primes, 92 tight pair costs, 9 improved by a change of representation
+r=16 log X/r=140.230317 log abs(real)/r=74.370868 dyadic gain/r=146.384020 nu=3379
+  Six equalities, 182 odd primes, 182 tight pair costs, 17 improved by a change of representation
+Exact controls agree with certificates.json
