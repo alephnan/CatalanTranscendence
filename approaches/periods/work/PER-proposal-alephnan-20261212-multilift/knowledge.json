@@ -1,0 +1,95 @@
+[
+  {
+    "id": "PER-20261212.arctangent-rank",
+    "family": "Jacobi shifts of an arctangent integral",
+    "target": "M2",
+    "rung": "none",
+    "depends_on": [],
+    "supersedes": [],
+    "evidence": "proved here",
+    "statement": "For integer N>=1, d=12N, the six rows of (1) in G, pi^2, pi, log 2, 1 have formal rank five and their first two rows have rank two on G and pi^2. The common integer normalization (10) has log height <2.912d and maximum absolute real value <exp(-.117d) for all sufficiently large N.",
+    "delta": "Earlier cubic forms address each slope by a separate projection. These six rational rows at the same degree have two independent leading columns, a common denominator saving, and two additional logarithm columns.",
+    "decision": "Use the simultaneous block and its explicit rank when testing elimination of the two logarithms and one prescribed slope.",
+    "next": "Remove the logarithms without losing the exponential margin, testing the directional cost in (22) before using a single block.",
+    "sources": [
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-multilift/proof.md",
+        "locator": "Sections 1-4, Theorem 1, clearing (7)-(10) and decay (11)-(13)"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-multilift/rank.md",
+        "locator": "Sections 1-2, Wronskian and five-coordinate rank"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-multilift/checks.md",
+        "locator": "Exact coefficient and interval controls"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-multilift/scope.md",
+        "locator": "Prior work and source comparisons"
+      }
+    ]
+  },
+  {
+    "id": "PER-20261212.arctangent-projection",
+    "family": "Jacobi shifts of an arctangent integral",
+    "target": "M2",
+    "rung": "none",
+    "depends_on": [],
+    "supersedes": [],
+    "evidence": "proved here",
+    "statement": "For the six shifts in (1), every nonzero integer vector killing all four nonconstant columns has log maximum norm >.353d for all sufficiently large d=12N. Uniformly in rational kappa, nonzero integer vectors of norm <=exp(.117d) satisfying the three eliminations (4) retain a nonzero G coefficient and span at most one rational line per index. A seventh shift permits polynomial-size exact kernel vectors.",
+    "delta": "The formal rank alone would leave exact integral kernel vectors possible at any height. The Gaussian Wronskian divisibility bound separates the allowed height from the kernel threshold.",
+    "decision": "Check (22) before lattice searches and do not require two independent small eliminations in a single six-row block.",
+    "next": "At unbounded indices, obtain short vectors satisfying (4) with changing rational quotients, or establish nonvanishing by another argument. The existence of short vectors itself remains open.",
+    "sources": [
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-multilift/proof.md",
+        "locator": "Section 1, Theorem 2, slope criterion and size budget"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-multilift/rank.md",
+        "locator": "Sections 1-5, formal kernel, projection, seven shifts and direction test"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-multilift/replay.py",
+        "locator": "Functions wronskian, seven and check"
+      }
+    ]
+  },
+  {
+    "id": "PER-20261212.arctangent-shifts",
+    "family": "Jacobi shifts of an arctangent integral",
+    "target": "M2",
+    "rung": "none",
+    "depends_on": [],
+    "supersedes": [],
+    "evidence": "proved here",
+    "statement": "For d=12N and 5<=J<=d/100 the J+1 shifted forms have formal rank five, integer normalized height <exp(2.927d), and absolute values <exp(-.102d) for all sufficiently large N. Remove the explicit J-5 dimensional space (23). Modulo it, all integer solutions to the three fixed slope constraints of norm <=exp(.102d) span at most one rational line, uniformly in the rational slope. A nonzero image retains a nonzero G coefficient.",
+    "delta": "The seventh shift already permits a polynomial-size exact relation. Control of the full triangular inverse by two lcm factors extends the effective projection bound after quotienting the growing space of such relations.",
+    "decision": "Discard the explicit kernel before interpreting any success from short combinations of shifted rows. Seek other evaluations at i to change the direction test.",
+    "next": "Combine blocks with distinct Jacobi polynomials while checking their joint coefficient content, heights and effective image rank.",
+    "sources": [
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-multilift/proof.md",
+        "locator": "Sections 1-4, six-shift normalization and contour"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-multilift/rank.md",
+        "locator": "Sections 1-5, rank and Gaussian divisibility"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-multilift/shifts.md",
+        "locator": "Theorem 3 and equations (23)-(26)"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-multilift/replay.py",
+        "locator": "Function many_shifts"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-multilift/checks.md",
+        "locator": "Three extended controls and interval arithmetic"
+      }
+    ]
+  }
+]
