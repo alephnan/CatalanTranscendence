@@ -1,0 +1,236 @@
+[
+  {
+    "id": "DET-20261211.conformal-certificate",
+    "family": "Two-variable alternation in mixed-moment minors using a conformal column map",
+    "target": "M1",
+    "rung": "none",
+    "evidence": "finite certificate",
+    "statement": "For the design (7424,1118,405,676,490)N/128, 128 dividing N, there is a quartic with the sheet, period and regularity properties of curve.md Sections 1-4. The rate exceeds 6548.63082 and the two heights along the cubic are below 266.07372. The stated conformal chart and all pairs on the inner arcs satisfy the bounds of proof.md Sections 4-5, in particular the constant 0.300 for the weighted same-copy product.",
+    "delta": "The stride-128 proposal #135 used a round disk and the weighted constant 0.344. The new chart f(u) = w + 1.33u/(1+Au+Bu^2) supplies more room for column alternation while preserving strict dominance of the first height.",
+    "decision": "The bound for the normalized cost of expanding the disk by exp(1.15N) drops from 0.1208 to 0.11913.",
+    "next": "Independently inspect the sheet labels through the nodes, the period enclosures, the inverse coordinate estimates and the 93,528 pairs of inner-arc boxes.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-unconditional/curve.md",
+        "locator": "Sections 1-7, construction, curve conditions, path and conformal chart"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-unconditional/model.py",
+        "locator": "certify, uniform contraction for the three nodes"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-unconditional/curve.py",
+        "locator": "cuts, period and rate"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-unconditional/paths.py",
+        "locator": "certified continuation on vertical and cubic paths"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-unconditional/contour.py",
+        "locator": "contour, height derivatives and curvature"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-unconditional/disk.py",
+        "locator": "test, charts and variation on the closed disk"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-unconditional/pairs.py",
+        "locator": "pairs, inverse coordinates and weighted distance bounds"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-unconditional/exact.py",
+        "locator": "Ball and polynomial operations"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-unconditional/replay.py",
+        "locator": "run and tangents"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-unconditional/output.txt",
+        "locator": "Certified curve and contour data"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "DET-20261211.mixed-measure",
+    "family": "Irrationality exponent for Catalan’s constant by large mixed-moment minors",
+    "target": "M1",
+    "rung": "M1",
+    "evidence": "proved here",
+    "statement": "For the real G = L(2,chi_-4) and every real mu > 11173157891/46952040, all integers a and all sufficiently large positive integers d satisfy |G-a/d| > d^(-mu). In particular the irrationality exponent is below 237.97. The statement is ineffective.",
+    "delta": "Litsey G239 Theorem 1.1 and Remark 1.2 give the stride-four theorem and a stride-32 calculation. Proposal #135 gave a conditional stride-128 exponent. Here R, A and K are proved for this design, including the restricted deletions, all required prime costs and one auxiliary arc for all scales, and a larger conformal chart improves the kernel estimate.",
+    "decision": "Historical submission at 0953500476b09eb39a833b51a430cea2459e5f81. Its original evidence and locators are preserved. Use the superseding conditional record for the current conclusion.",
+    "next": "Reconsider this M1 assertion only after independent verification of Result K, the rank and arithmetic arguments and their simultaneous use on the deleted minors.",
+    "sources": [
+      {
+        "path": "docs/knowledge/inputs/DET-proposal-alephnan-20261211-unconditional/0953500476b09eb39a833b51a430cea2459e5f81/proof.md",
+        "locator": "Theorem and Sections 1-7, rate check, integer contradiction and coefficient height",
+        "revision": "969252db6b951f35fc83ac9ae5c9e5be64d360b4"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-unconditional/rank.md",
+        "locator": "Result R, Sections 1-4"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-unconditional/digits.md",
+        "locator": "Equations (1)-(12), rational moments and local reductions"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-unconditional/corank.md",
+        "locator": "Equations (1)-(4), first-digit corank"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-unconditional/arithmetic.md",
+        "locator": "Result A and integral (A), including arbitrary deletions"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-unconditional/arithmetic.py",
+        "locator": "atoms, integrate, pole_cost and dyadic"
+      },
+      {
+        "path": "docs/knowledge/inputs/DET-proposal-alephnan-20261211-unconditional/0953500476b09eb39a833b51a430cea2459e5f81/rh.md",
+        "locator": "Analytic theorem and Sections 2–5, signed ratios, common-arc telescope and kernel normalization",
+        "revision": "969252db6b951f35fc83ac9ae5c9e5be64d360b4"
+      },
+      {
+        "path": "docs/knowledge/inputs/DET-proposal-alephnan-20261211-unconditional/0953500476b09eb39a833b51a430cea2459e5f81/compact.md",
+        "locator": "Sections 1–5, band weights, exceptional sets for each offset and parity, and bounds (12)–(13)",
+        "revision": "969252db6b951f35fc83ac9ae5c9e5be64d360b4"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-unconditional/ratios.py",
+        "locator": "word, band and check, finite tests of prefixes, phase signs, signed ratios and the two-point identity"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-unconditional/local.md",
+        "locator": "Sections 1-4, edge estimates and endpoint coordinates"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-unconditional/curve.md",
+        "locator": "Sections 1-7, certified curve and conformal distance estimates"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-unconditional/replay.py",
+        "locator": "content, tangents and control"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-unconditional/checks.py",
+        "locator": "Finite checks of (9), (12) and the filtered corank bounds"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-unconditional/output.txt",
+        "locator": "Main replay with three finite samples"
+      },
+      {
+        "path": "docs/knowledge/inputs/DET-proposal-alephnan-20261211-unconditional/0953500476b09eb39a833b51a430cea2459e5f81/scope.md",
+        "locator": "Research question, reproduction and review scope",
+        "revision": "969252db6b951f35fc83ac9ae5c9e5be64d360b4"
+      },
+      {
+        "path": "docs/knowledge/inputs/DET-proposal-alephnan-20261211-unconditional/0953500476b09eb39a833b51a430cea2459e5f81/README.md",
+        "locator": "Claim review and proof guide",
+        "revision": "969252db6b951f35fc83ac9ae5c9e5be64d360b4"
+      }
+    ],
+    "depends_on": [
+      {
+        "id": "DET-20261211.conformal-certificate",
+        "revision": "969252db6b951f35fc83ac9ae5c9e5be64d360b4",
+        "path": "docs/knowledge/inputs/DET-proposal-alephnan-20261211-unconditional/0953500476b09eb39a833b51a430cea2459e5f81/replay.py",
+        "use": "Use the certified sheet order and zero period, the rate exceeding 6548.63082, the height below 266.07372, and the conformal pair bounds for the cost F in Sections 3–5 of proof.md. This pin identifies the replay for the finite certificate at the reviewed head."
+      }
+    ],
+    "supersedes": []
+  },
+  {
+    "id": "DET-20261211.mixed-measure-conditional",
+    "family": "Irrationality exponent for Catalan’s constant by large mixed-moment minors",
+    "target": "M1",
+    "rung": "none",
+    "evidence": "conditional",
+    "statement": "For G = L(2,chi_-4), assume (2) of proof.md for each fixed sigma > 0, all sufficiently large integers N/128, pi/4 <= arg(alpha) <= 3pi/4 on the unit circle and |beta| <= exp(-sigma N). Require nonsingularity, the determinant rate D = 6548.63082 and the simultaneous two-point numerator estimate on each fixed compact set off the marks. Then for each real mu > 11173157891/46952040, every integer a and all sufficiently large positive integers d satisfy |G-a/d| > d^(-mu). The bound is ineffective.",
+    "delta": "Retains the mixed-moment design and numerical threshold of DET-20261211.mixed-measure. The uniform estimate is now an explicit hypothesis. Reflection fixes each individual offset and parity in the candidate proof, so the common arc can be specified before the Taylor orders or test compacts.",
+    "decision": "Use (2) as the analytic input. The proposed passage from the fixed curve and marked charts to this input is advisory. The simultaneous matrix estimate at the empty prefix also supplies the hypothesis for the separate slit reduction in #143.",
+    "next": "Independently check the marked-disk lemma, the exterior norm and singleton reflection in compact.md Sections 4–5, then the signed word and stopping scale in rh.md Sections 4–5. Verify the rank, arithmetic, minor and integer steps at the same design.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-unconditional/proof.md",
+        "locator": "Conditional theorem and Sections 1–7, hypothesis (2), rational inputs and coefficient height"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-unconditional/rank.md",
+        "locator": "Result R, Sections 1-4"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-unconditional/digits.md",
+        "locator": "Equations (1)-(12), rational moments and local reductions"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-unconditional/corank.md",
+        "locator": "Equations (1)-(4), first-digit corank"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-unconditional/arithmetic.md",
+        "locator": "Result A and integral (A), including arbitrary deletions"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-unconditional/arithmetic.py",
+        "locator": "atoms, integrate, pole_cost and dyadic"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-unconditional/rh.md",
+        "locator": "Analytic theorem and Sections 2–5, signed ratios, common-arc telescope and kernel normalization"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-unconditional/compact.md",
+        "locator": "Sections 1–5, both-face estimates (12)–(13) and reflection for fixed offset and parity"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-unconditional/ratios.py",
+        "locator": "word, band and check, finite tests of prefixes, phase signs, signed ratios and the two-point identity"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-unconditional/local.md",
+        "locator": "Sections 1-4, edge estimates and endpoint coordinates"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-unconditional/curve.md",
+        "locator": "Sections 1-7, certified curve and conformal distance estimates"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-unconditional/replay.py",
+        "locator": "content, tangents and control"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-unconditional/checks.py",
+        "locator": "Finite checks of (9), (12) and the filtered corank bounds"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-unconditional/output.txt",
+        "locator": "Main replay with three finite samples"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-unconditional/scope.md",
+        "locator": "Explicit arc and historical editions, source comparisons and limits of verification"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-unconditional/README.md",
+        "locator": "Claim review and proof guide"
+      }
+    ],
+    "depends_on": [
+      {
+        "id": "DET-20261211.conformal-certificate",
+        "revision": "969252db6b951f35fc83ac9ae5c9e5be64d360b4",
+        "path": "docs/knowledge/inputs/DET-proposal-alephnan-20261211-unconditional/0953500476b09eb39a833b51a430cea2459e5f81/replay.py",
+        "use": "Use the certified sheet order and zero period, the rate exceeding 6548.63082, the height below 266.07372, and the conformal pair bounds for the cost F in Sections 3–5 of proof.md. This pin identifies the replay for the finite certificate at the reviewed head."
+      }
+    ],
+    "supersedes": [
+      "DET-20261211.mixed-measure"
+    ]
+  }
+]
