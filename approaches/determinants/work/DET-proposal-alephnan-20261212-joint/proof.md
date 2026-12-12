@@ -1,8 +1,8 @@
-# An irrationality exponent below 224.69 for Catalan’s constant
+# A proposed irrationality exponent below 224.69 for Catalan’s constant
 
 ## 1. Rate check
 
-**Theorem (proved here).** The irrationality exponent of
+**Conditional, target M1.** Assume (2) of §3 and the four uniform block bounds in [the endpoint transfer, §5](jets.md) on the same auxiliary arc and disk for each fixed $\sigma>0$, at every sufficiently large scale $N/128$. Under these hypotheses the irrationality exponent of
 $G=L(2,\chi_{-4})=\sum_{j\ge0}(-1)^j/(2j+1)^2$, for the primitive
 odd character of conductor four, satisfies
 $$
@@ -23,11 +23,9 @@ row of the mixed-moment pencil from $h,h$ to $h+\kappa,h-\kappa$.
 The compensating shifts preserve the number of rows, create extra
 first-digit divisibility, and reduce the polynomial degree.
 Analytically the shift costs a determinant of $\kappa$ endpoint
-Taylor coefficients. We bound it uniformly by a single local contour.
+Taylor coefficients. The proposed uniform bound uses a fixed circle about one and the jump on the positive slit.
 
-Here are the quantities entering the rational-approximation
-criterion of [Litsey G239, Proposition 2.1][paper], applied directly
-in §6. The base determinant decay $D$, the correction $J_0$ for
+Section 6 reruns the rational-approximation argument of [Litsey G239, Proposition 2.1][paper] for this pencil. The enlarged disk can contain zeros. At each rational input Result R supplies a minor with nonzero value there, while the disk bound applies to every allowed minor. The base determinant decay $D$, the correction $J_0$ for
 the change of basis, the jet cost $F_1$, the disk cost $F$ and the
 log clearing $\Lambda$ are given per $N^2$. The negative log
 radius $\rho$ and its reduction $\delta$ are given per $N$.
@@ -45,8 +43,7 @@ $$
  F&=0.11913,&\eta&=61.47743 .
  \end{aligned}
 $$
-The threshold is $224.688773394\ldots$. The positive margin warrants
-the proof. Multiplication by the common clearing for integer values
+The threshold is $224.688773394\ldots$. The positive margin yields a bound once the two uniform estimates hold. Multiplication by the common clearing for integer values
 and by $(dN)!$ clears the coefficients. For every nonzero polynomial
 take coefficients in ascending powers, divide by their positive gcd
 and choose the leading coefficient positive. This operation can only
@@ -63,21 +60,14 @@ Here the saving exceeds $28.0454579$. The raw dyadic costs have
 different basis conventions. The change of basis in (1) precisely
 accounts for the difference in normalization.
 
-We reproduce the common analytic estimates, curve and reductions
-of that manuscript and adapt its rank, arithmetic and disk arguments.
-In particular the estimates concern the same base matrix at every
-offset. The [endpoint argument](jets.md) supplies the transfer
-to the new family. The predecessor manuscripts are unreviewed.
-No proposed bound or unreviewed claim is assumed. This is a mathematical
-manuscript with exact computer-assisted bounds. There is no independent
-review or Lean build here.
+G239 at e0600b0eb920c02237c14515057b77f2638423e8 is unreviewed by this repository. It provides method and comparison. The hypotheses above refer directly to this design and its auxiliary parameters. The equal-order manuscript and this package share the proposed analytic argument for the base matrix at every offset. The [endpoint argument](jets.md) treats the additional growing Taylor block. The outstanding estimates and review scope are recorded in [scope.md](scope.md).
 
 The [finite displays](output.txt) use the Gaussian product of §5
 with $k=l$ near the maximizing point of the fine bound.
 The four columns on the right are logs divided by $N^2$. They
 include the exact basis determinant (J2), the displayed bound for
 the endpoint factors and coefficient clearing. Other lower-order
-terms in the proof are omitted. The proof covers all $k,l$.
+terms in the proof are omitted. The table evaluates the terms in the rate formula. It contains no numerical evaluations of the moment determinants. The estimates in §5 range over all $k,l$.
 
 | $N$ | $k$ | Gaussian | Endpoint | Basis | Coefficient clearing |
 | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -146,7 +136,7 @@ $$
 $$
 The degree bound holds because the second row range has zero slope.
 
-We prove the following inputs here.
+The argument uses the following three inputs.
 
 * **R, nonvanishing.** At every complex $x$ some $P_{I,J}(x)\ne0$.
   The [rank proof](rank.md) adapts the four-row Wronskian of the
@@ -154,12 +144,12 @@ We prove the following inputs here.
 * **A, arithmetic.** The [arithmetic proof](arithmetic.md) gives
   a common coefficient multiplier of log at most $(\Lambda+o(1))N^2$
   after arbitrary allowed deletions.
-* **K, analytic estimates.** The [base matrix argument](rh.md) gives
-  the estimates of §3 for [the curve](curve.md). The
-  [compactness proof](compact.md) with [local bounds](local.md)
-  supplies one arc for every scale, offset and both kernel arguments
-  at fixed auxiliary decay. [Endpoint estimates](jets.md) and §§4–5
-  give the required disk estimate on this arc.
+* **K, analytic hypothesis.** Section 3 needs one arc for every large scale,
+  the step offsets, and both kernel arguments at fixed auxiliary decay.
+  The proposed proof uses the [certified curve](curve.md), [base matrix](rh.md),
+  [compactness argument](compact.md) and [local bounds](local.md).
+  The [endpoint transfer](jets.md) requires additional uniform bounds
+  on that same arc for §§4–5.
 
 
 ## 3. Analytic estimates needed on one arc
@@ -192,7 +182,7 @@ $$
  K_N(\xi,\zeta)=\sum_{j,i=0}^{n-1}\xi^j(A^{-1})_{ji}T_{|i-g|}(\zeta).
 $$
 
-**Result K.** For each fixed $\sigma>0$, there exists a closed arc of positive length of $|\alpha|=1$ that can depend on $\sigma$. For all sufficiently large integral scales $N/S$, uniformly on that arc and $|\beta|\le e^{-\sigma N}$, we have
+**Result K (required estimate).** For each fixed $\sigma>0$, there exists a closed arc of positive length of $|\alpha|=1$ that can depend on $\sigma$. For all sufficiently large integral scales $N/S$, uniformly on that arc and $|\beta|\le e^{-\sigma N}$, we have
 $$
  \det A\ne0,\qquad |\det A|\le e^{(-D+o(1))N^2},
  \qquad
@@ -201,7 +191,7 @@ $$
 $$
 The last bound is for nonreal $\xi,\zeta$ on any fixed compact set avoiding the finitely many marked points of the curve. Its constant and first index can also depend on the compact set.
 
-For the corresponding source estimates see [G239, Theorems 6.1 and 7.4(a)][paper], [`curve_estimates`][construction], [`numerator_bound`][num] and [the rate definitions][rates] at the pinned revision. In the integer design use index $j=N/S$, parameter $\sigma S$, and rate $S^2D$. The step inequalities on the common arc telescope up to the final size because the allowed $\beta$-disk only grows at earlier indices. The numerator estimate uses the same chart bounds on that arc. All large-index thresholds and implied constants may depend on $\sigma$, which is held fixed until §6. No uniformity as $\sigma\downarrow0$ is required. The design has $n\ge1$, $2g<n$, $b,q,h>0$, $C=n+b+q+g$. The certificate here verifies the curve conditions and rate. A decay statement for the scalar determinant alone would not supply (2).
+For the proposed derivation of (2), the integer design uses index $j=N/S$, parameter $\sigma S$ and rate $S^2D$. The common arc must support every step of the determinant telescope and the two-variable numerator bound. At earlier indices the allowed $\beta$-disk grows. Constants and starting indices may depend on fixed $\sigma$ until the limit in §6. The finite curve certificate checks the curve and rate for $n\ge1$, $2g<n$, $b,q,h>0$ and $C=n+b+q+g$. The shared uniform estimates are the open step identified in [the review of #138](https://github.com/alephnan/CatalanTranscendence/pull/138#issuecomment-7642529500).
 
 On every fixed compact set, including all real points and the diagonal,
 $$
@@ -371,14 +361,14 @@ For any $\mu$ satisfying (1), choose constants $d/\eta<u_1<u_2<\mu/(\rho-\delta)
 $$
  \exp((d/u_1-\eta+o(1))N^2),
 $$
-tending to zero. This contradiction proves the theorem.
+tending to zero. Under the common-arc and endpoint hypotheses this contradiction proves the stated implication.
 
 ## 7. What this bounds for higher degrees
 
 For a nonzero minor let $P(X)=\sum_{j=0}^m a_j X^j$ denote its
 primitive polynomial, with $(a_0,\ldots,a_m)$ in ascending powers,
 positive leading coefficient, $m\le dN$, $H(P)=\max_j |a_j|$ and
-$\|P\|_1=\sum_j |a_j|$. The preceding proof gives the uniform estimates
+$\|P\|_1=\sum_j |a_j|$. Under the same hypotheses the preceding argument gives the uniform estimates
 $$
  |P(G)|\le e^{(-\eta+o(1))N^2},\qquad
  H(P)\le\|P\|_1\le e^{(13751.810908125+o(1))N^2}.
@@ -402,7 +392,4 @@ for a quadratic exclusion.
 [equal]: https://github.com/alephnan/CatalanTranscendence/blob/a39b7706490ecbeb56aa2d0a981cc5c7cdff11d1/approaches/determinants/work/DET-proposal-alephnan-20261211-unconditional/proof.md
 [paper]: https://github.com/slitsey/catalan-irrationality-measure/blob/e0600b0eb920c02237c14515057b77f2638423e8/paper-g239/catalan-measure-239-hexagon.tex
 [oai]: https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Catalans-constant-is-irrational-September-24-2026/build/sections/foundations.tex
-[construction]: https://github.com/slitsey/catalan-irrationality-measure/blob/e0600b0eb920c02237c14515057b77f2638423e8/lean-4.37/CatalanCore/Uniform/Decay/Machine/RH/Solves/Construction.lean
-[num]: https://github.com/slitsey/catalan-irrationality-measure/blob/e0600b0eb920c02237c14515057b77f2638423e8/lean-4.37/CatalanCore/Uniform/Decay/Machine/RH/Solves/Kernel/Numerator.lean
-[rates]: https://github.com/slitsey/catalan-irrationality-measure/blob/e0600b0eb920c02237c14515057b77f2638423e8/lean-4.37/CatalanCore/Uniform/Decay/Machine/RH/Solves/Kernel/Rates.lean
 [rank]: https://github.com/alephnan/CatalanTranscendence/blob/c2e73f106b83c8d69d59efed4c7d51b232339f20/approaches/determinants/work/DET-proposal-alephnan-20261211-pencil-corank/proof.md

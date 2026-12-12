@@ -41,10 +41,28 @@ stronger lower bound on the imaginary part in [disk.py](disk.py).
 The rank, arithmetic, finite tests and disk argument here adapt
 the corresponding notes and code to the split basis. The
 [endpoint proof](jets.md) and its [bounds](endpoint.py) treat
-the new terms. Thus no dependency on the correctness or review
-of an earlier manuscript is needed. The arguments use standard
-results such as the prime number theorem and the Airy identities
-and asymptotics cited in [the local proof](local.md).
+the new terms. G239 at e0600b0eb920c02237c14515057b77f2638423e8
+is unreviewed by this repository. The revised claim assumes the required
+estimates directly on the split design's auxiliary arc.
+
+## Review of the proposed bound
+
+The review at bf47867f7d1c5a27619ccf979d7375ac71213bed reproduced the
+rate and the split-order checks. It requested changes to the shared analytic
+proof. The conditional implication has target M1 and attained rung none.
+The original submission and its evidence remain pinned in the claim record.
+[Review of #143](https://github.com/alephnan/CatalanTranscendence/pull/143#issuecomment-7642529649)
+
+Result K remains blocked on five estimates in #138. They are the endpoint
+deformation uniform up to the cuts, the simple negative-phase lens arc from
+$c_b$, two-sided norm comparison on fixed annuli, the uniform Airy sector
+bounds in the large index, and the normalized shear bound across the lens at
+$c_b$. The second referee pass should check the pinned shared repair and,
+separately, the use of the direct and inverse estimates at one in (J6)–(J8).
+For $\kappa$ in the hundreds the computation evaluates the closed formula for
+the product of endpoint factors. A numerical evaluation of the corresponding
+continuous moment block at those orders is still outstanding.
+[Shared review of #138](https://github.com/alephnan/CatalanTranscendence/pull/138#issuecomment-7642529500)
 
 ## Reproduction
 
@@ -69,8 +87,7 @@ the endpoint estimates of (J5), the contour and all 93,528 pairs
 of boxes, both tangents, the 15,384 arithmetic pieces of (A) and
 the final rational threshold.
 
-The additional tests below are finite regression checks. Proofs at
-unbounded sizes are in the notes.
+The additional tests below are finite regression checks.
 
 * [checks.py](checks.py) builds the two arrays by recurrence for
   the ten primes $5\le p\le37$ and $0\le i,j<\min(170,(p^2-1)/4)$.
@@ -81,12 +98,17 @@ unbounded sizes are in the notes.
   through eight, tied cuts, empty contact ranges, $g=0$, $2g=n-1$
   and whole prime blocks. Each test compares all retained corank
   estimates with elimination modulo $p$ on the actual filtered matrix.
+  An additional exact test evaluates the pencil at $x=1$ before reducing
+  modulo $11$. Its first entry changes by $1763555/16384$ from $x=0$.
+  The predicted lower bound and the computed corank both equal one.
 * [border.py](border.py) checks (J1) at three rational Laurent
   arguments for every base row in three designs and compares 533
-  bordered determinants with the corresponding split minors.
-  This uses fixed integer linear functionals and all deletions
-  of size at most two at those sizes, including the cases
-  $\kappa=g$ and $\kappa=h$.
+  bordered determinants with the corresponding split minors for seeded
+  integer linear functionals. A further 201 comparisons use the rational
+  moments of [digits.md, (3)](digits.md) at $x=1$ for
+  $(n,b,q,g,h,\kappa)=(8,1,1,2,3,2)$. Integer column scalings clear
+  the denominators. Every deletion of size at most two is tested, with
+  a nonzero minor for each deletion size.
 * [kernel.py](kernel.py) checks the identity (J4) as a rational
   function for six appended rows at three sizes. It uses the
   discrete version of (9) on rational interior and exterior nodes.
