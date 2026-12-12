@@ -36,6 +36,30 @@ and the denominator in the triangular inverse. These are
 same-family advisory checks. No formal build or independent
 verdict is claimed.
 
+## Proofs used by the two projections
+
+For `PER-20261212.arctangent-projection`, the six-row rank and
+the evaluation at $i$ in [§§1–2](rank.md) come from
+`PER-20261212.arctangent-rank`. For `PER-20261212.arctangent-shifts`,
+[Theorem 1](proof.md) gives the same six-row rank and normalization.
+The extension also uses `PER-20261212.arctangent-projection`,
+specifically the Wronskian bound (21) and the argument in
+[§§3–4](rank.md) after the cost (26) and passage to the quotient
+by the space (23) in [the extension](shifts.md).
+
+The original Codex proofs under Rafael Guevara's direction are in
+`d3e5f1eaaaa8a9c99ea9f28488ae21149ec916c1` (advisory review only).
+For a squash archive, check the Git blobs at the package paths
+in the canonical revision cited by each [dependency](knowledge.json).
+
+| File | Original Git blob |
+| --- | --- |
+| `proof.md` | `cae6fd75e8d08ada3b04f52b1e117ce0be6c6d70` |
+| `rank.md` | `51992cdd05d4bd6742e7d514178affd3480755b3` |
+
+A fresh checkout of main must resolve all three dependencies
+without fetching the PR branch.
+
 ## Closest comparisons
 
 * [Filtered cubic forms, #142, rate check and theorem][cubic] at
