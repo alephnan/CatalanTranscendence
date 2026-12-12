@@ -10,7 +10,7 @@ The [equal-order proposal, §§1–2](https://github.com/alephnan/CatalanTransce
 
 1. Start with the [theorem and rate](proof.md). Check the sign in (J1), the basis determinant (J2) and the uniform slit estimate (J7) in [the endpoint proof](jets.md).
 2. Check that the [rank argument](rank.md) selects minors covered by both the [arithmetic proof](arithmetic.md) and the [disk estimate](proof.md). The new endpoint orders change the [dyadic valuation](digits.md) and the [filtered corank count](corank.md).
-3. The [base analytic estimate](rh.md) uses the [certified curve](curve.md), [compactness argument](compact.md) and [local charts](local.md). Result K is blocked on the five shared estimates requested in [the review of #138](https://github.com/alephnan/CatalanTranscendence/pull/138#issuecomment-7642529500). The endpoint cost still needs separate review at growing $\kappa$.
+3. The [base analytic estimate](rh.md) uses the [certified curve](curve.md), [compactness argument](compact.md) and [local charts](local.md). The five shared expansions come from [the pinned #138 repair](https://github.com/alephnan/CatalanTranscendence/tree/8772562ce4976bd368f418873991554e4ed9d910/approaches/determinants/work/DET-proposal-alephnan-20261211-unconditional). Result K awaits a second referee pass on those estimates. The endpoint cost also needs review at growing $\kappa$.
 
 **Reproduce** in this directory with standard-library Python 3.10+ and assertions enabled.
 

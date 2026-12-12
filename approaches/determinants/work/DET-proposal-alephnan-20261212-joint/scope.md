@@ -34,8 +34,19 @@ families. These comparisons describe unreviewed proposals.
 No priority or formal verification claim is intended.
 
 The [analytic argument](rh.md), [compactness proof](compact.md)
-and [local charts](local.md) are reproduced unchanged from
-[#138 at a39b7706490ecbeb56aa2d0a981cc5c7cdff11d1](https://github.com/alephnan/CatalanTranscendence/tree/a39b7706490ecbeb56aa2d0a981cc5c7cdff11d1/approaches/determinants/work/DET-proposal-alephnan-20261211-unconditional).
+and [local charts](local.md) originally matched #138 at
+a39b7706490ecbeb56aa2d0a981cc5c7cdff11d1. All three now match the Git
+blobs in the [#138 repair at 8772562ce4976bd368f418873991554e4ed9d910](https://github.com/alephnan/CatalanTranscendence/tree/8772562ce4976bd368f418873991554e4ed9d910/approaches/determinants/work/DET-proposal-alephnan-20261211-unconditional).
+With $k=N/128$, both designs have $(n,b,q,g,h)=(7424,1118,405,676,490)k$.
+The auxiliary matrix still uses the common order $h$, the same two branch
+weights, the column weight $s^b(1-s)^q$ and the same Chebyshev kernel.
+Here $n/58=N$, $n-2g=6072k$ and $C-n-g=1523k$, so the fixed prefix
+offsets obey the pole and support inequalities of (9) for large $k$.
+The signs and sheet normalizations required by the marked-disk lemma
+are the ones in [the curve conditions](curve.md). The growing
+$\kappa=74k$ enters the appended block after the base matrix is formed.
+It is never used as a fixed offset in these three files.
+
 The [curve](curve.md) and its code retain that design, with a
 stronger lower bound on the imaginary part in [disk.py](disk.py).
 The rank, arithmetic, finite tests and disk argument here adapt
@@ -53,12 +64,16 @@ proof. The conditional implication has target M1 and attained rung none.
 The original submission and its evidence remain pinned in the claim record.
 [Review of #143](https://github.com/alephnan/CatalanTranscendence/pull/143#issuecomment-7642529649)
 
-Result K remains blocked on five estimates in #138. They are the endpoint
-deformation uniform up to the cuts, the simple negative-phase lens arc from
-$c_b$, two-sided norm comparison on fixed annuli, the uniform Airy sector
-bounds in the large index, and the normalized shear bound across the lens at
-$c_b$. The second referee pass should check the pinned shared repair and,
-separately, the use of the direct and inverse estimates at one in (J6)–(J8).
+The pinned repair supplies the endpoint contour deformation up to either cut
+face, a simple negative-phase lens arc from $c_b$, the two-sided marked-disk
+lemma on fixed annuli, large-index Airy bounds and the normalized lens shear
+at $c_b$. A second referee pass is pending on these expansions and on
+their use in (J6)–(J8). In particular, a fixed annulus allows its comparison
+constant to depend on the inner radius. On the positive slit §4 of
+[jets.md](jets.md) needs one constant in the cofactor bound
+$\|e_3^tY_-^{-1}D_l^{-1}\|\le C x^{-1/2}e^{-n\Re g_3(1+x)}$ for
+$0<x\le R$, uniformly in large $n$. This is used to extract every
+coefficient up to $\kappa-1$.
 For $\kappa$ in the hundreds the computation evaluates the closed formula for
 the product of endpoint factors. A numerical evaluation of the corresponding
 continuous moment block at those orders is still outstanding.
@@ -67,7 +82,9 @@ continuous moment block at those orders is still outstanding.
 ## Reproduction
 
 From the repository root with Python 3.10+ and assertions enabled
-(the author used 3.14.7 and only the standard library), run
+using only the standard library, run the commands below. The original
+submission used Python 3.14.7. The review fixes were replayed on Linux
+with Python 3.12.16.
 
 ~~~sh
 python3 -B scripts/verify.py

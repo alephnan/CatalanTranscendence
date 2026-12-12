@@ -98,19 +98,58 @@ entries interchange. On $(0,1)$ one also has $v_+-v_-=Wu$.
 For analytic densities these identities follow by subtracting the
 density at the evaluation point and integrating $1/(t-z)$, or
 by deforming a short piece of contour and taking a residue. They
-are identities of analytic continuations locally. At $-1$ the
-two left weights are equal, so the density is analytic times
-$(t+1)^{-1/2}$. At $1$ the row density vanishes to order at least
-$H_0-1/2$. Hence $u=O(|z+1|^{-1/2})$ near $-1$ and it is bounded
-near $1$. The column density vanishes at both endpoints with
-positive order, and $v$ is bounded there. One can check these
-estimates uniformly up to the cuts by deforming a short endpoint
-segment to a ray at a fixed angle away from $z$ and adding the
-residue if crossed. The half powers use the continued local
-branches of the roots. On the deformed segment the bound is the
-integral of a constant times $r^\nu/(r+|z-e|)$ for density order
-$\nu$, with $e$ the endpoint. The same argument applies to the
-column integral using the bounded continuation of $u$ just proved.
+are identities of analytic continuations locally.
+
+**Endpoint contour.** Write $t=e+\eta s$ on a segment of the support
+issuing from $e$, with $\eta=1$ or $-1$ directed into the segment.
+Up to its orientation and the constant in (9), its contribution is
+$\int_0^\ell h(s)/(s-w)\,ds$, where $w=(z-e)/\eta$. Fix
+$\theta=\pi/4$. Suppose $h$ continues into $0<|s|\le\ell$,
+$|\arg s|\le\theta$ with $|h(s)|\le A|s|^\nu$, $\nu>-1$. Take
+$0<\ell<1/4$ and $0<|w|<\ell/2$. For $\Im w>0$ put $\phi=-\theta$, and for
+$\Im w<0$ put $\phi=\theta$. Replace the segment by
+$$
+ s=r e^{i\phi}\quad(0\le r\le\ell),\qquad
+ s=\ell e^{it}\quad(t\text{ from }\phi\text{ to }0).
+$$
+The pole stays outside the swept sector. Cauchy's theorem on the
+sector truncated at $\epsilon<|w|/2$ gives the equality on letting
+$\epsilon\downarrow0$, since the inner arc contributes
+$O(A\epsilon^{\nu+1}/|w|)$. Either boundary value on the original
+cut is given by the corresponding deformed contour. The angular
+separation on the ray is at least $\theta$, hence
+$|r e^{i\phi}-w|\ge\sin(\theta/2)(r+|w|)$ by the cosine rule.
+The circular connector is at distance at least $\ell/2$ from $w$.
+The absolute bound for the whole integral is therefore
+$$
+ A\left(\frac1{\sin(\theta/2)}\int_0^\ell\frac{r^\nu}{r+|w|}\,dr
+          +2\theta\ell^\nu\right).
+$$
+For $\nu=-1/2$ splitting at $|w|$ bounds the integral by
+$4|w|^{-1/2}$. For $\nu>0$ it is at most $\ell^\nu/\nu$. Thus
+one absolute constant times $A|w|^{-1/2}$ works for $\nu=-1/2$,
+and one times $A$ works for every $\nu\ge1/2$. In each application
+below the remaining contour is at distance at least $\ell/2$,
+so its contribution is bounded by $2/\ell$ times the integral of
+the absolute density on that remainder.
+
+On the left row ray take $e=-1$, $\eta=-1$. The equal weights make
+$Z^{-G_0}p(Z)+Z^{G_0}p(1/Z)$ invariant under the exchange of roots.
+It is analytic in $s$, and $1/d$ contributes $s^{-1/2}$ times a
+unit. On the right row ray take $e=1$, $\eta=1$. There
+$(1-1/t)^{H_0}/d(t)$ is $s^{H_0-1/2}$ times an analytic unit,
+and the remaining density is analytic in $\sqrt{s}$ on the sector.
+These choices give $u=O(|z+1|^{-1/2})$ at $-1$ and $u=O(1)$ at
+$1$, uniformly in the angle up to either face. For the column
+integral use $(e,\eta)=(0,1),(1,-1)$. The function $u$ is analytic
+near zero. In the sector about the ray going left from one it is
+holomorphic off the endpoint and bounded by the preceding row
+estimate. Thus $W u$ obeys the same sector hypothesis with
+$\nu=B,Q$, respectively, and $v=O(1)$ at both ends. The geometric
+constants in the contour bound are absolute. The density bound $A$
+can depend on the row and its size. This fixed-size estimate removes
+the endpoint singularities of the local charts. Uniform control
+in the size after normalization follows from [the local lemma](local.md).
 
 The determinant of the matrix solution is $d(z)$. Indeed it
 changes sign on the interior slit and has no other jump. Its first

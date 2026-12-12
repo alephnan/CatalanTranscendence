@@ -191,7 +191,7 @@ $$
 $$
 The last bound is for nonreal $\xi,\zeta$ on any fixed compact set avoiding the finitely many marked points of the curve. Its constant and first index can also depend on the compact set.
 
-For the proposed derivation of (2), the integer design uses index $j=N/S$, parameter $\sigma S$ and rate $S^2D$. The common arc must support every step of the determinant telescope and the two-variable numerator bound. At earlier indices the allowed $\beta$-disk grows. Constants and starting indices may depend on fixed $\sigma$ until the limit in §6. The finite curve certificate checks the curve and rate for $n\ge1$, $2g<n$, $b,q,h>0$ and $C=n+b+q+g$. The shared uniform estimates are the open step identified in [the review of #138](https://github.com/alephnan/CatalanTranscendence/pull/138#issuecomment-7642529500).
+For the proposed derivation of (2), the integer design uses index $j=N/S$, parameter $\sigma S$ and rate $S^2D$. The common arc must support every step of the determinant telescope and the two-variable numerator bound. At earlier indices the allowed $\beta$-disk grows. Constants and starting indices may depend on fixed $\sigma$ until the limit in §6. The finite curve certificate checks the curve and rate for $n\ge1$, $2g<n$, $b,q,h>0$ and $C=n+b+q+g$. The three shared files reproduce [the pinned #138 expansion](https://github.com/alephnan/CatalanTranscendence/tree/8772562ce4976bd368f418873991554e4ed9d910/approaches/determinants/work/DET-proposal-alephnan-20261211-unconditional) byte for byte. Result K remains a hypothesis until a second referee checks those uniform estimates. The endpoint transfer requires the additional slit bounds in [jets.md, §4](jets.md).
 
 On every fixed compact set, including all real points and the diagonal,
 $$
