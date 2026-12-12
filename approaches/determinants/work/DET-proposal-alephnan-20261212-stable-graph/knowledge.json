@@ -1,0 +1,49 @@
+[
+  {
+    "id": "DET-20261212.stable-graph",
+    "family": "Simultaneous prime divisors for shifted integral pairs of the split Catalan moment pencil",
+    "target": "M3",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "At (58,9,3,5,3)N for all sufficiently large integer N and every prime p with p/N in the 33 closed intervals of proof §1, p^2 B is p-integral with corank at most 125 modulo p. The common divisor Gamma_N, of log rate 86811680099425273/3071425569111900 per N, holds on every u or a coordinate of integral pairs preserving shifts through 125 with the corresponding end zeros, and away from 250 end labels for shifts through 250. At 59N<2p<78N the column family satisfies (R8)–(R10) under their stated shift and tail hypotheses. The shift families without size conditions have the rank bounds of §8. Under the separate size and shift assumptions in relations §§1–2, the common space for two concatenated vectors has dimension at most fifteen, with (S2) for subexponential total length and the product implication (S4). Under the additional profile (S5), complete arrays with the tail zeros have a common space of dimension at most nine, and prefixes through label floor(N/10) one of dimension at most five with the stated cutoffs. Sublinear prefix product implications reach log norms 145.66N and 167.66N under the respective conditions of relations §4.",
+    "delta": "The outside-prime and prefix analyses gave determinant costs or support on higher prime intervals. A step-two Casoratian with filtered endpoint equations now gives a uniform rank bound in the actual matrix, two powers on shifted pairs and recovery from low coefficients on an adjoining interval.",
+    "decision": "Use the joint divisibilities, including corrections modulo the squares of the adjacent primes, to test proposed nonzero trace products at the larger budgets and check candidate low-dimensional models of both arrays.",
+    "next": "For every proposed monic quadratic F produce a short family at unbounded indices with the applicable profile, S_J and V_J zero but Q_J nonzero in the stated budget, or find a violation of the conditional valuation test and cover the exceptional cases.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-stable-graph/proof.md",
+        "locator": "Theorem, rates, split normalization, Casoratian and applications (R1)–(R10), and shift-family dimensions"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-stable-graph/digits.md",
+        "locator": "Moment reductions and rational raw prime identities (P1)–(P5)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-stable-graph/certificate.md",
+        "locator": "Four- and three-coordinate inequalities (C1)–(C3), coverage and finite reduction"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-stable-graph/relations.md",
+        "locator": "Common relations, denominator, weighted simultaneous corrections and prefix trace tests (S1)–(S6)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-stable-graph/replay.py",
+        "locator": "Exact rational block ranks, exterior systems, vertex inequalities, raw-entry controls and prime products"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-stable-graph/output.txt",
+        "locator": "Complete finite certificate transcript and three rate controls"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-stable-graph/scope.md",
+        "locator": "Scope, source statements, comparison and author-team checks"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-stable-graph/README.md",
+        "locator": "Claim review and handoff"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  }
+]
