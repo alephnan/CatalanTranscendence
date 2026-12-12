@@ -35,3 +35,30 @@ prove the real result independently. Keep the quantitative
 two-place application explicitly conditional on the stated
 odd-prime bound. The archimedean coefficient estimate
 is independently proved here.
+
+## Inputs to (22)
+
+**Source statement checked.** For each positive $n=4a$, the
+[recurrence and determinant (2)–(3)](proof.md) agree with
+[#163, (3)–(4)](https://github.com/alephnan/CatalanTranscendence/blob/367daea6635e5a5f8a515489177fc821bbc53aeb/approaches/determinants/work/DET-proposal-alephnan-20261212-shared-quadratic/proof.md)
+at `367daea6635e5a5f8a515489177fc821bbc53aeb`. The initial
+values and ordered node sets coincide. Reversing both differences
+in an off-diagonal entry leaves its quotient unchanged. Both
+normalizations give the primitive integer polynomial with positive
+leading coefficient, so $f_n=\epsilon_n d_n$ in the notation of
+#163 and $\nu_p(f_n)=v_p(d_n)$ at every odd prime.
+
+**Conditional.** The second line of [(22)](application.md) assumes
+only `DET-20261212.shared-quadratic`,
+[odd.md (8)–(14)](https://github.com/alephnan/CatalanTranscendence/blob/367daea6635e5a5f8a515489177fc821bbc53aeb/approaches/determinants/work/DET-proposal-alephnan-20261212-shared-quadratic/odd.md)
+(blob `78f4a88f8a0fbb6a5dd45a14ec01fca0cacf85a8`). The bound is
+$$
+ \limsup_{4\mid n,\ n\to\infty} n^{-2}\sum_{p>2}\nu_p(f_n)\log p
+ \le \frac{197}{96}+\frac58\log 2.
+$$
+The odd part of the multiplier enters twice for an irreducible
+quadratic and once in the rational-root test. Theorem 2 supplies
+the first line of (22). Theorem 1, (4) and (7), controls the
+nearer complex root in §3. The dyadic estimates (24)–(26) are
+derived locally. Independent review of the odd-prime bound remains
+open. Corollary 3 excludes no algebraic degree of $G$ alone.

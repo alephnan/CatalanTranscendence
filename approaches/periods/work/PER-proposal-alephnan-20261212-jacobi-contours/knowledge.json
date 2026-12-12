@@ -1,0 +1,49 @@
+[
+  {
+    "id": "PER-20261212.jacobi-contours",
+    "family": "Two Gaussian paths and Rodrigues polynomials with three endpoint zeros",
+    "target": "M2",
+    "rung": "none",
+    "evidence": "obstructed",
+    "statement": "For every fixed sum M_n=Σ A_j(n,y) P_{n+j} in (1) with Gaussian integer polynomial weights and B nonzero, Re F(M_n) has only the slots 1,G,π². Its primitive absolute value exceeds exp(1.010 n) for all large n outside O(X/log X) indices up to X. The lower bound (2) on its primitive multiplier holds separately outside O_ε(X^{3/4}) indices, improved to O_ε(X^{2/3}) when B has fixed direction.",
+    "delta": "The second path cancels the endpoint logarithms identically. A continuation of the local saddle integral detects a pole forced by the target coefficient. Prime-square losses are controlled for both varying coordinates by a three-hit determinant.",
+    "decision": "Stop testing fixed finite polynomial changes of these three-endpoint Rodrigues forms for a small-value argument on any set of positive upper density, including every fixed rational slope.",
+    "next": "To pursue a sparse subsequence, prove that it can beat the primitive growth while preserving nonzero values. Different endpoint systems require a new rate check.",
+    "depends_on": [],
+    "supersedes": [],
+    "sources": [
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-jacobi-contours/proof.md",
+        "locator": "Theorem, rates (1)–(3) and identity (4)"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-jacobi-contours/primes.md",
+        "locator": "Sections 1–4, high block and gap determinants (5)–(10)"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-jacobi-contours/integral.md",
+        "locator": "Sections 1–4, analytic continuation and coefficients (11)–(17)"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-jacobi-contours/scope.md",
+        "locator": "Comparison, attribution, inputs and replay"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-jacobi-contours/replay.py",
+        "locator": "geometry, controls, residues and exact enclosures"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-jacobi-contours/shifted.py",
+        "locator": "Moving direction check at three consecutive indices"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-jacobi-contours/witnesses.json",
+        "locator": "Six primitive ascending-coefficient records and signed rational intervals"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-jacobi-contours/output.txt",
+        "locator": "Geometric slacks, prime checks and primitive controls"
+      }
+    ]
+  }
+]

@@ -101,7 +101,14 @@
         "locator": "(R1)–(R8), real moment representation and reduction to cardinal polynomials"
       }
     ],
-    "depends_on": [],
+    "depends_on": [
+      {
+        "id": "DET-20261212.real-edge-length",
+        "revision": "d0dd6f497d508739e12088699e8448bc1471e63d",
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-real-edge/proof.md",
+        "use": "Theorem 2 gives degree n and real-rootedness for every positive multiple of four. In distribution.md §3, after (30), this makes the log modulus convex in s and identifies its negative derivative as a smoothed count of all n zeros with multiplicity."
+      }
+    ],
     "supersedes": []
   },
   {
@@ -113,11 +120,20 @@
     "statement": "Assume just the odd-prime bound in (22), the unreviewed #163 (8) at 367daea6635e5a5f8a515489177fc821bbc53aeb. For every nonzero F in Z[X] of degree at most two and sufficiently large maximum coefficient height H, |F(G)|>H^(-107) or |F(eta)|_2>H^(-188.2), where eta is the dyadic Ramanujan sum in application.md.",
     "delta": "The predecessor used exponent 190 in both places. The exact real disk supplies nonvanishing, and the valuation estimate for the two dyadic roots together avoids a separate discriminant loss.",
     "decision": "Use the two different exponents for simultaneous approximation subject to the stated odd-prime hypothesis. This gives no exclusion of quadratic G alone.",
-    "next": "Independently validate the unindexed odd-prime input #163, (8)–(14), or replace it by an unconditional bound within the margin (27).",
+    "next": "Independently verify the odd-prime bound in #163, odd.md (8)–(14), for all sufficiently large multiples of four, or replace it by a bound preserving the strict margin in (27).",
     "sources": [
       {
         "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-real-edge/application.md",
         "locator": "Corollary 3, (22)–(27), the sole odd-prime assumption and product formula"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-real-edge/scope.md",
+        "locator": "Inputs to (22), matching the signed determinant and primitive multiplier to #163"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-shared-quadratic/odd.md",
+        "revision": "367daea6635e5a5f8a515489177fc821bbc53aeb",
+        "locator": "DET-20261212.shared-quadratic, #163 (8)–(14). The only external hypothesis in (22) is the unreviewed odd-prime bound (8) for n = 4a and the primitive positive-leading multiple of the signed determinant. With |f_n| = d_n, the limsup of n^(-2) sum_{p>2} v_p(f_n) log p is at most 197/96 + (5/8) log 2. This cost enters §3 twice and §4 once."
       },
       {
         "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-real-edge/proof.md",
@@ -132,7 +148,20 @@
         "locator": "Exact comparisons for (27)"
       }
     ],
-    "depends_on": [],
+    "depends_on": [
+      {
+        "id": "DET-20261212.real-edge",
+        "revision": "d0dd6f497d508739e12088699e8448bc1471e63d",
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-real-edge/proof.md",
+        "use": "Theorem 1, (4) and (7), gives nonvanishing and the rate -D at the nearer complex root in application.md §3. The strict inequality q gamma < 107 in (27) puts that root in the uniform stability disk."
+      },
+      {
+        "id": "DET-20261212.real-edge-length",
+        "revision": "d0dd6f497d508739e12088699e8448bc1471e63d",
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-real-edge/proof.md",
+        "use": "Theorem 2 supplies the upper bound U_0 = -log(2)/4 for the raw coefficient length in the first line of (22). Sections 3 and 4 apply it at the other conjugate and at a rational root, respectively."
+      }
+    ],
     "supersedes": []
   },
   {
