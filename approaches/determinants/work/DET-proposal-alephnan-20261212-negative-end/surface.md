@@ -1,6 +1,6 @@
 # A finite trial for the four components
 
-We use the four-component field of [#147][four] and [#182][previous], including the latter’s polynomial correction and separating curve, with new terminal data at four marks. We reproduce the geometric estimates below. The [energy lemma](energy.md) needs a single trial, with no minimization hypothesis. All coefficients are determined by [the integer data](trial.txt) and [surface.py](surface.py).
+We use the four-component field of [#151][four] and [#182][previous], including the latter’s polynomial correction and separating curve, with new terminal data at four marks. We reproduce the geometric estimates below. The [energy lemma](energy.md) needs a single trial, with no minimization hypothesis. All coefficients are determined by [the integer data](trial.txt) and [surface.py](surface.py).
 
 ## 1. Interpolation of flags
 

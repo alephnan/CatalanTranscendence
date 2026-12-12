@@ -20,7 +20,7 @@ $$
 
 Here are sufficient conditions on a trial system. The [construction of the trial system](surface.md) addresses these conditions for the determinant in this package.
 
-1. Off the marks use local holomorphic invertible frames of **component functionals** on $f$, each carrying $r$ smooth real weights $U_i$. In any such frame one can number them in nondecreasing order. They give the same multiset on overlaps. At every strict gap the span of the functionals at the lower weights agrees in the two frames. In particular any change of components $F'=B F$ satisfies $B_{ij}=0$ where $U_i<U_j$ in sorted order. The trace is
+1. Off the marks use local holomorphic invertible frames of **component functionals** on $f$, each carrying $r$ smooth real weights $U_i$. On each chart the components have one fixed numbering with the weights in nondecreasing order. They give the same multiset on overlaps. At every strict gap the span of the functionals at the lower weights agrees in the two frames. In particular any change of components $F'=B F$ satisfies $B_{ij}=0$ where $U_i<U_j$ in sorted order. The trace is
 $$
                        \sum_i U_i=D_0\log|t|+D_1\log|t-1|+D_{-1}\log|t+1|.             \tag{E1}
 $$
@@ -29,7 +29,7 @@ $$
                  |\nabla g|+|\nabla^2g|\le C_\epsilon g^{1-\epsilon}
                  \qquad (0<\epsilon<1).                             \tag{E2}
 $$
-It suffices to take weights with gaps made from finite sums of nonnegative smooth bumps flat at their boundaries, as specified in [the construction](surface.md). Close to each mark we use just its one frame.
+Near the zero sets in [the construction](surface.md) we use finite positive sums and products of translates and dilates of $\exp(-1/(1-|x|^2))$ on the unit disk, extended by zero outside. These satisfy (E2), since the two differentiations cost at most a polynomial in $(1-|x|^2)^{-1}$, absorbed by the $\epsilon$ fraction of the exponential. Flatness at the boundary alone would give no such estimate at an interior zero. Close to each mark we use just its one frame.
 
 **Energy lemma (proved here).** Under these hypotheses, uniformly in the ordinary points,
 $$

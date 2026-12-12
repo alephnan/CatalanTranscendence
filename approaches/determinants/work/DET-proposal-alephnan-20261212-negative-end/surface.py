@@ -1,4 +1,4 @@
-"""Exact split energy certificate. Based on the four-component checker of #147."""
+"""Exact split energy certificate. Based on the four-component checker of #151."""
 from collections import defaultdict
 from fractions import Fraction as Q
 from functools import cache
