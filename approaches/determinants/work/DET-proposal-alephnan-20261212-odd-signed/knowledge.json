@@ -68,24 +68,26 @@
       {
         "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-signed/replay.py",
         "locator": "Rational comparisons in constants()"
-      },
-      {
-        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-real-edge/proof.md",
-        "revision": "d0dd6f497d508739e12088699e8448bc1471e63d",
-        "locator": "DET-20261212.real-edge, #165 Theorem 1, (1), (3), (4) and (7). Conditional in (20) for 4 | n. Since gamma < 4.321, the required estimate is eventual nonvanishing with log|Delta_n(G+h)| = (-D+o(1))n^2 uniformly for complex |h| <= exp(-4.321n)."
-      },
-      {
-        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-real-edge/proof.md",
-        "revision": "d0dd6f497d508739e12088699e8448bc1471e63d",
-        "locator": "DET-20261212.real-edge-length, #165 Theorem 2 for (3). Conditional in (20) for 4 | n. Only the upper bound log ||Delta_n||_1 <= (-(log 2)/4+o(1))n^2 on the raw coefficient length is assumed."
       }
     ],
     "depends_on": [
       {
         "id": "DET-20261212.odd-signed",
-        "revision": "f76ab47deec8c88a0ba4013fda68c2f00961ee7b",
-        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-odd-signed/proof.md",
+        "revision": "5c123db21e23e28a283211249b6fc686e6ddb0a3",
+        "path": "docs/knowledge/inputs/DET-proposal-alephnan-20261212-odd-signed/proof.md",
         "use": "Theorem 1, (1) for the primitive multiplier of (3) through positive multiples of four. After dyadic cancellation, limsup L_n <= Lambda enters (22) twice via (23) and the rational-root estimate in §3 once."
+      },
+      {
+        "id": "DET-20261212.real-edge",
+        "revision": "ba42fecc2f0059bd3af89257fc59da2fee8b9359",
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-real-edge/proof.md",
+        "use": "DET-20261212.real-edge, #165 Theorem 1, (1), (3), (4) and (7). Conditional in (20) for 4 | n. Since gamma < 4.321, the required estimate is eventual nonvanishing with log|Delta_n(G+h)| = (-D+o(1))n^2 uniformly for complex |h| <= exp(-4.321n)."
+      },
+      {
+        "id": "DET-20261212.real-edge-length",
+        "revision": "ba42fecc2f0059bd3af89257fc59da2fee8b9359",
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-real-edge/proof.md",
+        "use": "DET-20261212.real-edge-length, #165 Theorem 2 for (3). Conditional in (20) for 4 | n. Only the upper bound log ||Delta_n||_1 <= (-(log 2)/4+o(1))n^2 on the raw coefficient length is assumed."
       }
     ],
     "supersedes": []
