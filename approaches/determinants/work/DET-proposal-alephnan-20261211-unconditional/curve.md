@@ -6,7 +6,7 @@
 $$
  (n_*,b_*,q_*,g_*,h_*)=(7424,1118,405,676,490),
 $$
-the explicit quartic below gives a curve satisfying (C1)–(C6) of [Sean Litsey, G239, Definition 7.1][paper]. Its rate divided by $S^2$ exceeds $6548.63082$. Its height divided by $S$ reaches $266.07372$ in the sense of Definition 7.2. We verify the stronger path and pair estimates in [§§4–5 of the proof](proof.md). The [analytic argument](rh.md) uses this curve to prove the uniform estimate K.
+the quartic below satisfies the six conditions stated in §4. Its rate divided by $S^2$ exceeds $6548.63082$. There is an upper half-plane path on which the height divided by $S$ is strictly below $266.07372$, including both endpoints. Sections 5–7 certify the path and pair estimates used in [the main proof](proof.md). The [analytic argument](rh.md) uses this curve for Result K.
 
 We write $n,b,q,g,h$ for the starred integers times $N/S$, $L=n+b+q$, $C=L+g$, $H=C+h$, $A_0=b+q+2g$. Use
 $$
@@ -132,11 +132,47 @@ is strictly negative at the left endpoint and strictly positive at the right one
 
 ## 4. Verification of (C1)–(C6) and of the rate
 
-Let $I_0,\dots,I_8$ denote the consecutive intervals cut out by
-$$
- u_L,-1,c_b,s_1,s_2,1,m_1,m_2
-$$
-as in (C1). The roots have the behavior of §2 at every exceptional point. We now identify the pairs. The only real discriminant zero within the intervals away from $0$ is the double node $c_a$.
+The curve conditions specialize [G239, Definition 7.1][paper] to
+this design. The eight separators, in increasing order, are
+$u_L,-1,c_b,s_1,s_2,1,m_1,m_2$, with $c_b<0<s_1$. Write
+$I_0,\dots,I_8$ for the resulting intervals from left to right. Thus $I_1=(u_L,-1)$, $I_4=(s_1,s_2)$ and
+$I_7=(m_1,m_2)$. Put $d(z)=\sqrt{z-1}\sqrt{z+1}\sim z$ at
+infinity and $Z=z+d$. Boundary values below are taken from above.
+
+1. **(C1) Continuation.** The four $y_i$ are holomorphic in the
+   upper half-plane and extend analytically across every real point
+   except zero and the eight separators. At ordinary points of $I$,
+   $\overline{y_i}=y_{\pi_I(i)}$. The permutation is $(1\,3)$ on
+   $I_1,I_7$, $(1\,2)$ on $I_3,I_5$, $(1\,2)(3\,4)$ on $I_4$,
+   and the identity on $I_0,I_2,I_6,I_8$.
+2. **(C2) Signs.** $\Im y_3>0$ on $I_1,I_7$ and $\Im y_4>0$ on
+   $I_4$. Comparing real parts, $y_2<y_1$ on $I_2$,
+   $y_3<y_1$ on $I_0,I_6$, $y_1<y_3$ on $I_8$,
+   $y_4<y_3$ on $(0,s_1)$ and $y_3<y_4$ on $I_5$.
+3. **(C3) Edges.** At $u_L,m_1,m_2$ the pair $1,3$ is
+   $a(z)\pm b(z)(z-e)^{1/2}$ for analytic $a,b$ with $b(e)\ne0$.
+   The other two sheets extend holomorphically. The corresponding
+   pair is $1,2$ at $c_b$ and $3,4$ at $s_1,s_2$. At $-1$ the
+   same description holds for $1,3$ with power $-1/2$.
+4. **(C4) Poles.** At zero the sheets have at most simple poles
+   with residues $(-a_3,-a_3,0,-b/n)$. At one $y_3$ is analytic
+   and $y_4$ has a simple pole of residue $-q/n$. After subtracting
+   $(h/n)/(z-1)$ from each of $y_1,y_2$, this pair has the
+   inverse square-root form of (C3).
+5. **(C5) Primitives.** Each $g_i$ is holomorphic above and
+   continuous up to the finite real axis, with
+   $g'_{1,2}=y_{1,2}\pm\gamma/d-(h/n)/(z-1)+a_3/z$,
+   $g'_3=y_3$, $g'_4=y_4+(b/n)/z+(q/n)/(z-1)$.
+   At infinity $(g_1-\log z,g_2,g_3,g_4+\log z)\to(l_1,l_2,l_3,l_4)$
+   for real $l_i$, and $\sum_i g_i=0$.
+6. **(C6) Phase normalizations.** On the exterior real intervals let
+   $R=\Re(g_1-g_3)-\gamma\log|Z|+(h/n)\log|1-1/z|-(C/n)\log|z|$.
+   On $(0,1)$ let $S_c=\Re(g_3-g_4)+(b/n)\log z+(q/n)\log(1-z)$.
+   The lens phase is $V=\Re(g_2-g_1)+2\gamma\log|Z|$.
+   Require $R(u_L)=R(m_2)=0$, $S_c(s_1)=0$ and
+   $\Re(g_1-g_2)(c_b)=0$.
+
+The roots have the behavior of §2 at every exceptional point. We now identify the pairs. The only real discriminant zero within the intervals away from $0$ is the double node $c_a$.
 
 * All sheets are real near both ends of the line by the expansions at infinity and the $\mu$ tests. There $y_3<y_1$ on the left and $y_1<y_3$ on the right. These orders extend across $I_0,I_8$. On $I_1,I_7$ the unique nonreal pair is $1,3$, by the simple branch from the outer interval and the signs at $-2,2$. Thus $\Im y_3>0$ there, and $1,3$ meet at $u_L,m_2$.
 * $P(-.95,y)$ has alternating signs $+,-,+,-,+$ for $y=-4,0,1,2,4$ by `cuts`, giving four real roots on $I_2$. At $-1$ the divergent pair must therefore be $1,3$. Since $\Im y_1<0$ just to the left, the coefficient of $(z+1)^{-1/2}$ in $y_1$ is positive on the right by continuation through the upper half-plane. Thus $y_2<y_1$ on $I_2$.
@@ -169,7 +205,24 @@ $$
  (n-g)(l_4-l_1+\log2)+g(l_4-l_2)
  +(H-b)B_4(0)-(h+q)B_4(1)+H B_3(0)-h B_3(1)\right].
 $$
-[`rate`](curve.py) bounds it below by $6548.63082$. The log of two uses the first 48 odd terms of $2\operatorname{atanh}(1/3)$ with tail less than $10^{-46}$ by geometric summation. For the two heights $H_i$ of [§3 of the proof](proof.md) the same substitutions give
+[`rate`](curve.py) bounds it below by $6548.63082$. The log of two uses the first 48 odd terms of $2\operatorname{atanh}(1/3)$ with tail less than $10^{-46}$ by geometric summation.
+
+The rate of the integer design is minus
+$n_*/2$ times the sum of the six step exponents in [(11)](rh.md),
+counted with their starred multiplicities. The displayed rate above
+is this number divided by $S^2$. With $H_*=n_*+b_*+q_*+g_*+h_*$
+the height of that design at $z$ is
+$$
+ \mathcal H(z)=n_*\left[-\Re g_4+
+    \max\{\Re g_1-\gamma\log|Z|,\Re g_2+\gamma\log|Z|\}\right]
+   +(h_*+q_*)\log|1-z|-(H_*-b_*)\log|z|.
+$$
+To reach $\rho$ in units per $N$ means that a continuous path
+from $(0,1)$ to $(-1,0)$, with open interior in $\Im z>0$, has
+$\mathcal H(z)/S<\rho$ everywhere, including the endpoints.
+This is [G239, Definition 7.2][paper] with the stride converted.
+Here $\mathcal H/S=\max(H_1,H_2)$ for the two functions of
+[§3 of the proof](proof.md). The substitutions above give
 $$
  H_1(1/2)=H_2(1/2)=58(B_1(1/2)-B_3(1/2)-R_1),
  \qquad d H_i=58\Re((y_i-y_4)\,dz).

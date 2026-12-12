@@ -126,7 +126,14 @@
         "locator": "Claim review and proof guide"
       }
     ],
-    "depends_on": [],
+    "depends_on": [
+      {
+        "id": "DET-20261211.conformal-certificate",
+        "revision": "a39b7706490ecbeb56aa2d0a981cc5c7cdff11d1",
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-unconditional/replay.py",
+        "use": "Use the certified sheet order and zero period, the rate exceeding 6548.63082, the height below 266.07372, and the conformal pair bounds for the cost F in Sections 3–5 of proof.md. This pin identifies the replay for the finite certificate at the reviewed head."
+      }
+    ],
     "supersedes": []
   }
 ]

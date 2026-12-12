@@ -14,7 +14,7 @@ $$
  (n,b,q,g,h)=(7424,1118,405,676,490)\frac NS,\qquad
  d=\frac{n-g}{N}=\frac{1687}{32}.
 $$
-The polynomial family in §2 consists of determinants with at most two deleted rows and columns. Denote its log clearing exponent by $\Lambda$, log decay by $-D$, and negative log radius by $\rho$, per $N^2,N^2,N$ respectively. We expand the disk by $e^{\delta N}$, paying a log cost $F N^2+o(N^2)$. The criterion of [Litsey G239, Proposition 2.1][paper], applied in §6 directly to this family, needs
+The polynomial family in §2 consists of determinants with at most two deleted rows and columns. Denote its log clearing exponent by $\Lambda$, log decay by $-D$, and negative log radius by $\rho$, per $N^2,N^2,N$ respectively. We expand the disk by $e^{\delta N}$, paying a log cost $F N^2+o(N^2)$. The enlarged disk may contain zeros of individual minors. Section 6 derives the rational-approximation criterion for this family directly. It bounds all its minors on the disk, selects one with nonzero value at the given rational using R, and clears that value to an integer. The window of admissible sizes exists when
 $$
  \eta=D-\Lambda-F>0,\qquad \mu>\frac{d(\rho-\delta)}{\eta}.
  \tag{1}
@@ -40,7 +40,7 @@ The [finite displays](output.txt) below use the Gaussian product of §5 with $k=
 
 ## 2. Pencil and proof structure
 
-We use the construction of [OpenAI, §2][oai] at `adc7f1241b42e322a6451854ab7e4b4c146bf78a` and the method of [Sean Litsey, G239][paper] at `e0600b0eb920c02237c14515057b77f2638423e8`. We give proofs for the inputs used here. Source statements were checked for comparison. This argument is a mathematical manuscript with exact computer-assisted bounds. It has no independent review or Lean build.
+We use the mixed moments of [OpenAI, §2][oai] at `adc7f1241b42e322a6451854ab7e4b4c146bf78a`. [Sean Litsey’s G239][paper] at `e0600b0eb920c02237c14515057b77f2638423e8` is unreviewed by this repository. Its role here is methodological comparison, including the single-determinant integer argument of Proposition 2.1. The premises for this stride-128 family are established in the proofs of R, A and K below. The revised analytic estimates await a second referee pass.
 
 Set $L=n+b+q$, $C=L+g$, $H=C+h$, $A_0=b+q+2g$. For $0\le i,j<n$, put $d_i=|i-g|$ and
 $$
@@ -115,7 +115,7 @@ $$
 $$
 The last bound is for nonreal $\xi,\zeta$ on any fixed compact set avoiding the finitely many marked points of the curve. Its constant and first index can also depend on the compact set.
 
-For the corresponding source estimates see [G239, Theorems 6.1 and 7.4(a)][paper], [`curve_estimates`][construction], [`numerator_bound`][num] and [the rate definitions][rates] at the pinned revision. In the integer design use index $j=N/S$, parameter $\sigma S$, and rate $S^2D$. The step inequalities on the common arc telescope up to the final size because the allowed $\beta$-disk only grows at earlier indices. The numerator estimate uses the same chart bounds on that arc. All large-index thresholds and implied constants may depend on $\sigma$, which is held fixed until §6. No uniformity as $\sigma\downarrow0$ is required. The design has $n\ge1$, $2g<n$, $b,q,h>0$, $C=n+b+q+g$. The certificate here verifies the curve conditions and rate. A decay statement for the scalar determinant alone would not supply (2).
+For (2), the [marked-disk lemma](local.md) and [common-arc argument](compact.md) bound the normalized matrix and its inverse at every required offset of this design. The six ratios then telescope on that arc because at earlier scales the allowed $\beta$-disk contains the final one. Equation (10) uses those same matrix bounds at the two kernel arguments. The [determinant and kernel proof, §§3–5](rh.md) gives both estimates, with the rate from [the curve calculation, §4](curve.md). Constants and first indices may depend on the fixed $\sigma$ throughout §3.
 
 On every fixed compact set, including all real points and the diagonal,
 $$
@@ -265,8 +265,5 @@ for a quadratic exclusion.
 [stride]: https://github.com/alephnan/CatalanTranscendence/blob/a0f72203e4a8281e163a7b84456b37c3e979a5d2/approaches/determinants/work/DET-proposal-alephnan-20261211-stride/proof.md
 [paper]: https://github.com/slitsey/catalan-irrationality-measure/blob/e0600b0eb920c02237c14515057b77f2638423e8/paper-g239/catalan-measure-239-hexagon.tex
 [oai]: https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Catalans-constant-is-irrational-September-24-2026/build/sections/foundations.tex
-[construction]: https://github.com/slitsey/catalan-irrationality-measure/blob/e0600b0eb920c02237c14515057b77f2638423e8/lean-4.37/CatalanCore/Uniform/Decay/Machine/RH/Solves/Construction.lean
-[num]: https://github.com/slitsey/catalan-irrationality-measure/blob/e0600b0eb920c02237c14515057b77f2638423e8/lean-4.37/CatalanCore/Uniform/Decay/Machine/RH/Solves/Kernel/Numerator.lean
-[rates]: https://github.com/slitsey/catalan-irrationality-measure/blob/e0600b0eb920c02237c14515057b77f2638423e8/lean-4.37/CatalanCore/Uniform/Decay/Machine/RH/Solves/Kernel/Rates.lean
 [rank]: https://github.com/alephnan/CatalanTranscendence/blob/c2e73f106b83c8d69d59efed4c7d51b232339f20/approaches/determinants/work/DET-proposal-alephnan-20261211-pencil-corank/proof.md
 [alt]: https://github.com/alephnan/CatalanTranscendence/blob/4d9d4c30f5474c8a1ab510f1489a34d1b778d348/approaches/determinants/work/DET-proposal-alephnan-20261211-exponent/proof.md

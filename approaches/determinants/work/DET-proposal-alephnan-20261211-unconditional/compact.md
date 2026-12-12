@@ -62,28 +62,75 @@ from conjugacy and the three normalizations. On the slit $[-1,1]$,
 $V=0$ on $[c_b,1]$ and $V>0$ to its left, since there
 $V'=\Re(y_2-y_1)<0$.
 
-There is a simple arc in the upper half-plane from $c_b$ to some
-$x_L<u_L$, on which $V<0$ except at $c_b$. It can start along the
-ray of argument $\pi/3$ and end where $V<-1$ all the way to the left
-on the real axis. To see this, reflect $V$ across the exterior real
-axis. It is superharmonic off $[-1,1]$. Across the row bands its
-upper normal derivative in the increasing imaginary direction is
-$-\Im y_3<0$ and elsewhere it is zero. This gives a nonpositive
-distributional Laplacian by integration by parts, with vanishing
-small-circle contributions at the finite band endpoints off the
-slit by the square-root expansions. At infinity
-$V=-(1-2\gamma)\log|z|+O(1)$. Thus every negative component reaches
-the same exterior region by the minimum principle and nonnegative
-slit boundary values. Near $c_b$, $V$ is the real part of a
-positive multiple of $(c_b-z)^{3/2}$ times an analytic factor of
-value one, by integrating the simple sheet splitting. This gives
-the required initial direction. A connecting path can be folded
-into the closed upper half-plane by reflection, then pushed off
-the real line within the open negative set, and made simple by
-polygonal approximation and erasing loops.
+**A negative lens arc.** Extend $V$ evenly to
+$\Omega=\mathbb C\setminus[-1,1]$. In the upper half-plane it is
+the real part of a primitive of $y_2-y_1$, since the logarithmic
+derivatives cancel. The same real values on the slit are obtained
+from below. On each exterior real gap the upper derivative
+$\partial_y V=-\Im(y_2-y_1)$ vanishes. On each row band it equals
+$-\Im y_3<0$. In particular for every nonnegative smooth test
+function $\varphi$ of compact support in $\Omega$,
+$$
+ \langle\Delta V,\varphi\rangle
+   = -2\int_{I_1\cup I_7}\Im y_3(x)\,\varphi(x)\,dx\le0 .
+$$
+Indeed Green's formula on the two half-planes cancels the terms
+containing $V\,\partial_y\varphi$ and adds the two copies of the
+upper derivative. At $u_L,m_1,m_2$ the sheets, hence $\nabla V$,
+are bounded by their square-root expansions. Excising circles of
+radius $\epsilon$ about them adds $O(\epsilon)$ to the formula.
+Thus the continuous extension is superharmonic on $\Omega$.
 
-Join the arc and its reflection, and let $a(z)$ be $1$ in the
-bounded region and $\beta$ outside. Boundary values on the arcs may
+As $|z|\to\infty$, $V=-(1-2\gamma)\log|z|+O(1)$ uniformly by the
+expansions of $g_i$ and $Z$. Fix $R>1$ with $V<-1$ on $|z|>R$.
+Every component of $U=\{z\in\Omega:V(z)<0\}$ is unbounded. Indeed
+on its boundary in $\Omega$ the value is zero, and its boundary
+limits on the slit are nonnegative by the real signs above. A
+bounded component would attain a negative minimum in its interior.
+The strong minimum principle would make it constant there, contrary
+to the boundary values. Every component therefore meets the connected
+set $|z|>R$, so $U$ is connected. Also $U\cap\{\Im z>0\}$ is path
+connected. For two points there, join them in the open connected
+set $U$ and fold the path by $x+iy\mapsto x+i|y|$. Its compact
+image has positive distance from $\mathbb C\setminus U$. Translate
+it upwards by less than that distance and join its endpoints to
+the original two points by vertical segments. The resulting path
+stays in the open upper half-plane and in $U$.
+
+At $c_b$ the simple pair gives a primitive of $y_2-y_1$, zero at
+$c_b$, of the form $(c_b-z)^{3/2}a(z)$. Here $a$ is analytic and
+real on the real line, and $a(c_b)>0$ by $y_2-y_1<0$ in the left
+gap. Its real part is $V$, including its boundary values. With
+the locally positive branch put
+$$
+ f(z)=(c_b-z)(3a(z)/4)^{2/3},\qquad V=\tfrac43\Re f(z)^{3/2}.
+$$
+The power is principal off the negative $f$-axis. This conformal
+coordinate maps the gap to $f>0$, the band to $f<0$, and the
+upper side to $\Im f<0$. Start the arc along
+$f^{-1}(t e^{-2\pi i/3})$, $0\le t\le t_0$ small. It has initial
+direction $e^{i\pi/3}$ and $V=-4t^{3/2}/3$ for $t>0$.
+
+Choose $x_L<\min(u_L,-R)$ and a short vertical segment upwards
+from $x_L$ in $|z|>R$, disjoint from the initial arc. Join the
+upper endpoints of these two pieces by a simple polygonal path
+in $U\cap\{\Im z>0\}$. Subdivide a connecting path finely enough
+that each subpath lies in a disk in this open set and replace the
+subpaths by chords. Perturb the interior vertices within the open
+set to avoid overlapping edges, subdivide at the finitely many
+intersections and take a simple path in the resulting finite graph. Stop at its first meeting with the terminal
+segment and start at its last meeting with the initial arc before
+that stop. These times exist by compactness. Append the portions of
+the initial arc from $c_b$ and of the terminal segment to $x_L$.
+The three interiors are disjoint and the middle piece is compact
+in the upper half-plane. Thus the simple arc retains the specified
+germ at $c_b$, stays in $V<0$ through $x_L$, and $V<-1$ on the
+real ray $(-\infty,x_L]$.
+
+The arc and its reflection form a Jordan curve. The real ray to the
+right of $c_b$ runs to infinity in its exterior, and the open
+interval $(x_L,c_b)$ lies in its interior by the crossing at $c_b$.
+Let $a(z)$ be $1$ in the bounded region and $\beta$ outside. Boundary values on the arcs may
 be taken from either side. For a row $Y$ put
 $$
  \begin{aligned}
@@ -242,17 +289,24 @@ transmission statements for ordinary points.
 
 ## 4. Passing to a nonzero limit
 
-Set $\nu=m-n$, an integer fixed on the subsequence. We use the
-[local estimates](local.md) in the following form. Around each
-marked point take a small disk, using $1/z$ at infinity. There is
-a holomorphic row on the disk, obtained by an invertible change of
-the original row off its cuts. On fixed closed annuli inside it its
-norm and $|F|$ are comparable uniformly in the large index, including
-limits on either side. At infinity one may include fixed powers of
-$z$ on the annuli. If these holomorphic rows stay bounded on smaller
-disks and $h_\infty\to0$, every ordinary limit $f$ has orders bounded
-as follows. An entry with bound $r$ is $O(|z-e|^r)$ at a finite point
-and $O(|z|^r)$ at infinity.
+Set $\nu=m-n$, fixed on the subsequence. Apply the **marked-disk
+lemma** of [the local proof](local.md) with the $\sigma$ and the
+finite offset set of §2. At each mark $e$ choose its disk $D_e$,
+with coordinate $w=z-e$ or $1/z$ at infinity. For each row $Y$ of
+(9) the lemma constructs one holomorphic row $H_e$ on $D_e$.
+For every closed annulus $A=\{r\le |w|\le R\}\subset D_e$, $r>0$,
+there are $C_A,n_A$ such that on each side of every cut, up to
+its boundary,
+$$
+ C_A^{-1}|F(z)|_\infty\le |H_e(z)|_\infty\le C_A|F(z)|_\infty
+ \qquad(z\in A,\ n\ge n_A).
+$$
+The constants work for every allowed $\alpha,\beta$, offset and row.
+The fixed powers at infinity are already included in $H_e$. If the
+$H_e$ stay bounded on smaller disks and $h_\infty\to0$, the inverse
+formulas of the lemma give the following orders for every ordinary
+limit $f$. An entry with bound $s$ is $O(|z-e|^s)$ at a finite
+point and $O(|z|^s)$ at infinity.
 
 | Point | Upper growth bounds on the four entries |
 |---|---|
@@ -273,10 +327,13 @@ in the remaining region. The supremum is finite and positive for
 every nonzero row by analyticity, the jumps and the explicit form
 (9). After division it is one, and $h_\infty$ tends to zero.
 
-By annular comparison and the maximum principle the holomorphic rows
-in the marked disks are bounded on smaller disks reaching into the
-region of normalization. This bounds $F$ on every fixed compact
-set away from the marks, again by annular comparison. Extract
+For each disk choose a circle in the normalization region, strictly
+outside the removed disk and strictly inside $D_e$. On that circle
+the lemma gives $|H_e|_\infty\le C_A$. The maximum modulus principle
+bounds each component by the same constant throughout the enclosed
+disk. On any fixed annulus farther in, the other inequality of the
+lemma bounds $F$. Together with the normalization these bounds cover
+every compact set away from the marks. Extract
 subsequences on a countable compact exhaustion in the ordinary
 charts of §3. Their limits give a row $f$ with the jumps of §3
 and the growth in the table. This row is nonzero. Otherwise near
