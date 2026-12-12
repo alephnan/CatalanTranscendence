@@ -1,0 +1,45 @@
+[
+  {
+    "id": "PER-20261212.single-outer",
+    "family": "Thirteen Jacobi shifts of logarithmic integrals with real outer pole at 2",
+    "target": "M2",
+    "rung": "none",
+    "evidence": "obstructed",
+    "statement": "For n=5N, b=N, d=7N the pair (5) has formal rank nine on the thirteen monomial shifts of P_N. For every fixed rational kappa the projection with tau=48 kappa is nonzero with normalized absolute value below exp(-.011d) on all inputs (2) for sufficiently large N, under (9) of log rate below 1.199 per d. But the first elimination equation in (3) forces log|T(2)| >= (29/105-o(1))d whenever T(2) is nonzero. This excludes (2)-(3) at all sufficiently large indices, uniformly in the slope. Allowing T(2)=0 gives only the formally zero projection at a fixed slope within the other bounds. Part 4 extends the test and obstruction to caps J_N>=12 with limsup J_N/d<=1/5000, with evaluation lower rate above .2755.",
+    "delta": "An earlier arctangent projection required a Gaussian direction and left real nonvanishing open. The real outer pole fixes the residue at every slope. Two independent low Jacobi polynomials modulo p give an evaluation divisor, including at primes of polynomial content by a calculation modulo p squared.",
+    "decision": "Stop the thirteen-shift test and the specified growing-shift extension at this scale, even on sparse subsequences. Include the second prime window when calculating any changed Jacobi shape.",
+    "next": "Change the analytic or arithmetic input, for example the Jacobi parameter ratio. Verify that the new forced evaluation lower rate falls below both the pole budget and a usable multiplier cap.",
+    "sources": [
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-single-outer/proof.md",
+        "locator": "Theorem, all four parts, equations (1)-(13) and rate table"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-single-outer/rank.md",
+        "locator": "Jacobi Wronskian and formal ranks (R1)-(R6)"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-single-outer/arithmetic.md",
+        "locator": "Two prime windows, the reduction modulo p squared and the forced divisor (A1)-(A8)"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-single-outer/growth.md",
+        "locator": "Part 4, extended shifts, explicit zero space and prime weights"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-single-outer/checks.md",
+        "locator": "Coefficient comparisons, finite denominator test and outward intervals"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-single-outer/replay.py",
+        "locator": "Functions check, check_prime_table, verify_cartier, all_windows_at_512, growth and growth_rates"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-single-outer/scope.md",
+        "locator": "Prior work, evidence status and credit"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  }
+]
