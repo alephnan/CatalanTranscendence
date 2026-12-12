@@ -92,9 +92,14 @@ with these diagonal blocks.
 **Lemma.** Over $\mathbb Q$, $F_m$ is invertible for all
 $m\ge2$ and $K_m$ for all $m\ge1$. In contrast $F_1=0$.
 
-For $m<50$ the [finite certificate](controls.md) computes
-every required determinant modulo $1000003$ and finds all
-nonzero. For $m\ge50$ choose an odd prime $q$ with
+For $m<50$ both theorems use only the first two lines of
+[`DET-20261212.odd-volume-checks`](https://github.com/alephnan/CatalanTranscendence/blob/9d7ea026d398450c1a40a82e6aa60d4229e0aa1e/approaches/determinants/work/DET-proposal-alephnan-20261212-odd-volume/output.txt#L1-L2).
+The [finite certificate](controls.md#1-small-determinants-and-smith-powers)
+computes $\det F_m$ for $2\le m<50$ and $\det K_m$ for
+$1\le m<50$ modulo $1000003$. All 97 residues are nonzero.
+The sampled volume and pairing rates play no role in the proof.
+
+For $m\ge50$ choose an odd prime $q$ with
 $$
        (m+1)/2<q<3(m+1)/5<2m/3
 $$
