@@ -34,7 +34,7 @@
     "depends_on": [
       {
         "id": "PER-20261212.reciprocal-poles",
-        "revision": "1f7702b584bbb725de8c31105eb1d82eb1f4d341",
+        "revision": "8cfd3b7c89c3985e4c3b6e8a6527504b47b5121b",
         "path": "approaches/periods/work/PER-proposal-alephnan-20261212-translate-grid/pullback.md",
         "use": "Section 4 of proof.md applies the lower bounds (P3)–(P4) in poles.md and the transformed norm bound (A3) here to the two-center comparison for nontrivial unit corrections."
       }
