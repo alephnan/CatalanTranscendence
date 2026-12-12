@@ -1,0 +1,96 @@
+[
+  {
+    "id": "DET-20261211.stride-curve",
+    "family": "Catalan mixed-moment pencils and large minors at stride 128",
+    "target": "M1",
+    "rung": "none",
+    "evidence": "finite certificate",
+    "statement": "For Litsey's integer design (7424,1118,405,676,490), a quartic satisfies G239 Definition 7.1 with rate divided by 128^2 greater than 6548.63082 and height divided by 128 below 266.07372 on the cubic in curve.md Section 5. The two height functions, disks and pair factors satisfy all estimates of proof.md Sections 4-5 on the stated arcs.",
+    "delta": "G239 Theorem 8.1 treats (232,35,12,21,15). This certificate uses a different design, continuation on regularized vertical paths and a disk through the nonreal node to bound both column and row factors.",
+    "decision": "One can apply the analytic estimates in hypothesis K to the enlarged disk calculation for this design without extrapolating a curve from a neighboring design.",
+    "next": "Check the interval implementation and sheet identifications, including continuation through each ordinary node and both regularized poles.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-stride/curve.md",
+        "locator": "Sections 1-7, quartic, period, rate, cubic path, disk and pair estimates"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-stride/replay.py",
+        "locator": "run and tangents invoke the finite analytic and numerical tests"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-stride/model.py",
+        "locator": "certify supplies a uniform contraction through the nodes"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-stride/paths.py",
+        "locator": "vertical, saddle, certified and follow establish continuous root bounds"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-stride/curve.py",
+        "locator": "cuts, period and rate test all branch brackets and primitive data"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-stride/contour.py",
+        "locator": "contour integrates both height derivatives on the cubic"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-stride/disk.py",
+        "locator": "test and variation enclose the column difference"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-stride/pairs.py",
+        "locator": "pairs checks all 93528 unordered pairs of boxes"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-stride/exact.py",
+        "locator": "Ball and polynomial operations use outward integer bounds"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "DET-20261211.stride-exponent",
+    "family": "Catalan mixed-moment pencils and large minors at stride 128",
+    "target": "M1",
+    "rung": "none",
+    "evidence": "conditional",
+    "statement": "For G = L(2,chi_-4) assume R (the rational-point minor nonvanishing of proof.md Section 2), A (the local column and corank estimates of arithmetic.md Sections 1-2) and K (the common-arc determinant and inverse-kernel numerator estimates of proof.md Section 3) for (7424,1118,405,676,490)N/128. For every mu > 11173157891/46950704, |G-a/b| > b^(-mu) for all integers a and all sufficiently large positive integers b.",
+    "delta": "G239 Remark 1.2 reports 238.5225 at stride 32, and proposal #129 gives a conditional 238.45 at stride four. This design uses minors with up to two deletions, recomputed corank savings and a two-variable alternation estimate with separate Gaussian coefficients for the two point counts.",
+    "decision": "The bound below 237.977 is a concrete target for checking the nonvanishing, local arithmetic and common-arc inputs without computing new full-determinant nonvanishing seeds.",
+    "next": "Verify the restricted rank assertion R from the unreviewed #134 head pinned in proof.md Section 2, then check the local estimates A and K and their application to arbitrary deletions.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-stride/proof.md",
+        "locator": "Sections 1-6, hypotheses R, A, K, determinant expansion (5), separate alternation (6), Gaussian cost and integer contradiction"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-stride/arithmetic.md",
+        "locator": "Sections 1-3, valuation transfer and integral (A) for all allowed minor deletions"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-stride/curve.md",
+        "locator": "Sections 1-7, construction of the curve and path estimates"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-stride/arithmetic.py",
+        "locator": "atoms, lines, integrate and pole_cost evaluate rational integrals"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-stride/replay.py",
+        "locator": "content, tangents and control test the clearing exponent and final gap"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-stride/output.txt",
+        "locator": "Saved replay including the three finite cost samples"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261211-stride/README.md",
+        "locator": "Statement, nearest designs, conditions and verification scope"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  }
+]
