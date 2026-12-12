@@ -1,0 +1,288 @@
+# Arithmetic of the mixed moments
+
+This note proves local formulas common to the two applications. For polynomials the moment evaluation, smoothing at two and the two odd-prime reductions are due to OpenAI, [§2][moments] and [§3][odd]. The initial pole argument follows [the preceding four-component proof][previous] and [the preceding two-group proof][paired]. We include it in full and give a [residue transfer](laurent.md) for larger polar orders relative to $p$. The bounds are uniform in the integer substituted for $X$. Throughout, $v_p(p)=1$, $v_p(0)=+\infty$.
+
+## 1. Rational arrays and the pencil
+
+Take integers $H\ge1$, $0\le2w<H$ and $0\le b\le L\le H$. For a row use a rational function $P$ with polynomial part of degree $<H$ and sole possible finite pole at $-1$ of order at most $w$, and a polynomial $D$ of degree $<H$. The coefficients of $(1+t)^wP$ are integral and those of $D$ have only dyadic denominators. In the two-group application $w$ is denoted by $\ell$. For $i,j\ge0$ use the moments
+$$
+ \begin{aligned}
+ M(i,j)&=\int_{-1}^1\int_0^1
+        \frac{|t|}{\sqrt{1-t^2}}\frac{t^is^j}{1-ts}\,ds\,dt,\\
+ Z(i,j)&=\int_0^1\int_0^1\frac{t^is^j}{1-ts}\,ds\,dt .
+ \end{aligned}
+$$
+We extend linearly to polynomials in either argument. On monomials the geometric expansion of $(1-ts)^{-1}$ integrates absolutely since the majorant after integration in $s$ has at worst a logarithm times $(1-|t|)^{-1/2}$ at either endpoint.
+
+For the rational first argument of $M$ we use the finite part at $t=-1$. Integrate on $[-1+\delta,1]$ and keep the constant term as $\delta\downarrow0$. Near $-1$ the density has a convergent Laurent expansion in $1+t$ times $(1+t)^{-1/2}$, so all divergent terms are negative half-integral powers. Subtracting finitely many terms leaves an integrable function. On the negative endpoint neighborhood the kernel $1/(1-ts)$ is holomorphic in $t$ uniformly for $0\le s\le1$. The subtraction there can therefore be performed before or after integrating in $s$. At the other endpoints the preceding absolute integrability estimate suffices. We shall use the same finite part in single integrals.
+
+Write $c_k=4^{-k}\binom{2k}{k}$ for $k$ a nonnegative integer and $c_k=0$ otherwise. Set
+$$
+ m_i=\int_{-1}^1 t^i |t| (1-t^2)^{-1/2}\,dt,\qquad m_{-1}=0.
+$$
+For nonnegative $i$, odd moments vanish and $m_{2j}=2/((2j+1)c_j)$ by integration by parts, which gives $(i+1)m_i=i m_{i-2}$ for $i\ge1$. Consequently
+$$
+ M(i,j)=\sum_{u\ge0}\frac{m_{i+u}}{j+1+u},\qquad
+ M(i,j)-M(i+1,j+1)=\frac{m_i}{j+1}.
+$$
+The boundaries $K_d^-=M(d,0)$ and $K_d^+=M(0,d)$ satisfy
+$$
+ \begin{aligned}
+ dK_d^-&=(d-1)K_{d-2}^-+m_{d-2}+m_{d-1} &&(d\ge1),\\
+ (d-1)K_d^+&=(d-2)K_{d-2}^++2/(d-1) &&(d\ge2),
+ \end{aligned}
+ \tag{1}
+$$
+where a term with zero multiplier is dropped. In the first equation the difference of the two summands at $u$ equals $m_{d+u-2}-m_{d+u}$. In the second, pairing summand $u-2$ of $K_d^+$ with summand $u$ of $K_{d-2}^+$ for $u\ge2$ gives $m_{u-2}-m_u$. The two omitted terms contribute $-2(d-2)/(d-1)$. In both cases the tail moments go to zero.
+
+Integrating first in $s$, pairing the two signs of $t$ and setting $t=\sin\theta$ gives
+$$
+ K_0^-=K_0^+=\int_0^{\pi/2}\log\frac{1+\sin\theta}{1-\sin\theta}\,d\theta
+ =-4\int_0^1\frac{\log u}{1+u^2}\,du=4G.
+$$
+Here $u=\tan(\pi/4-\theta/2)$, and the last series is absolutely summable after integration. The other initial value is
+$$
+ K_1^+=\sum_{k\ge1}\frac1{2k^2c_k}=\frac{\pi^2}{4}=\frac32\zeta(2).
+$$
+Indeed the power series with these coefficients on $x^{2k}$ solves $(1-x^2)y''-xy'=2$ with zero initial data, so equals $(\arcsin x)^2$ for $0\le x<1$. Pass to $x=1$ by monotone convergence. The last equality is Euler's Basel identity, also immediate by Parseval for $x$ on $(-\pi,\pi)$ with sine coefficients $2(-1)^{k+1}/k$.
+
+Define $k_d^\pm$ using (1) with $k_0^\pm=k_1^+=0$, and let $M^0(i,j)$ be the rational array from these boundary values and the diagonal recurrence. More explicitly,
+$$
+ M^0(i,j)=
+ \begin{cases}
+ k_{i-j}^-&i\ge j,\\
+ k_{j-i}^+&i<j
+ \end{cases}
+ \ \ -\sum_{0\le l<\min(i,j)}\frac{m_{i-l-1}}{j-l}.
+ \tag{2}
+$$
+We use $M^0(-1,j)=k^+_{j+1}$ by convention. With $B_i^{(d)}=\sum_{l=1}^i l^{-d}$ put
+$$
+ Z^0(i,j)=
+ \begin{cases}
+  -B_i^{(2)}&i=j,\\
+  (B_i^{(1)}-B_j^{(1)})/(i-j)&i\ne j .
+ \end{cases}
+$$
+The homogeneous solutions of (1) propagate the two independent initial values along the diagonals. Partial fractions give the $Z$ identity from the sum of $1/((i+u+1)(j+u+1))$ over $u\ge0$. Thus
+$$
+ \begin{aligned}
+ M(i,j)&=M^0(i,j)+4G c_{(i-j)/2}+\tfrac32\zeta(2)c_{(j-i-1)/2},\\
+ Z(i,j)&=Z^0(i,j)+{\bf1}_{i=j}\zeta(2).
+ \end{aligned}
+$$
+### Polar terms
+
+Put $W_r(t)=W^{[r]}(t)=(1+t)^{-r}$ for $r\ge0$, $L_0(t)=-\log(1-t)$, and
+$$
+ \mathcal B(f)=\int_{-1}^1\frac{\operatorname{sgn}(t)f(t)}{\sqrt{1-t^2}}\,dt,\qquad
+ B_r=\mathcal B(W_r),\qquad K_r=\mathcal B(L_0 W_r)=M(W_r,0).
+$$
+We also write $B_r=\beta_r$ and $K_r=\gamma_r$. The last identity follows by integrating first in $s$. We have $B_0=0$, $K_0=4G$, and writing $m(W_r)=\mathcal B(t W_r)$ gives $m(W_r)=B_{r-1}-B_r$ for $r\ge1$. Integration by parts on the two intervals gives
+$\mathcal B((1-t^2)f'-tf)=-2 f(0)$ for $f=W_r,L_0W_r$. Indeed at $-1$ the boundary term has zero finite part by its half-integral exponents, and at $1$ even the logarithm times $\sqrt{1-t^2}$ tends to zero. It follows that
+$$
+ \begin{aligned}
+ (2r-1)B_r&=(r-1)B_{r-1}+2,\\
+ (2r-1)K_r&=(r-1)K_{r-1}+B_{r-1} \qquad(r\ge1).
+ \end{aligned} \tag{P1}
+$$
+In particular each $K_r$ with $r\ge1$ is rational and independent of the initial $K_0$. Also $tW_r=W_{r-1}-W_r$ gives
+$$
+ M(W_r,j)+M(W_r,j-1)=M(W_{r-1},j)+m(W_r)/j
+ \qquad(r,j\ge1).                                                  \tag{P2}
+$$
+These equations express each polar moment without a $G$ term. Indeed $M(W_0,j)$ has none when $j\ge1$. The coefficient of $\tfrac32\zeta(2)$ is $[t^j]_0\,tW_r/\sqrt{1-t^2}$, since these coefficients satisfy (P2) without its last summand, vanish at $j=0$ and agree at $r=0$.
+
+Write $M^0(W_r,j)$ for the rational array with $K_0$ and the $\zeta(2)$ term set to zero. Extend $M^0$ to a rational first argument by polynomial division and linearity on each $W_r$. For $j\ge0$ define the linear functional
+$$
+             W_j(P)=[t^j]_\infty\frac{P(t)}{\sqrt{1-t^{-2}}},
+             \qquad y(t)=\frac t{\sqrt{1-t^2}}\quad\text{at zero}.
+$$
+Here $W_j(P)$ acts on a row input and $W^{[r]}$ denotes a polar basis function. The subscript on a coefficient specifies the expansion point, with the square root having constant term one in the local variable. Polar basis functions of order $r\ge1$ contribute nothing to $W_j(P)$. Given a real parameter $\lambda$ and $b\le j<L$, consider
+$$
+ \begin{aligned}
+ F_j(x)&=M^0(P,j)+4x W_j(P)-\tfrac32 Z^0(D,j),\\
+ C_j&=[t^j]_0(yP-D)+\lambda W_j(P).
+ \end{aligned} \tag{3}
+$$
+Then at $X=G-\lambda\pi^2/16$ the physical moments satisfy
+$$
+ M(P,j)-\tfrac32 Z(D,j)=F_j(X)+(\pi^2/4) C_j .
+$$
+In the first application $\lambda=0$ and the contact conditions make $C_j=0$. The second application uses $\lambda$ as a variable parameter. To clear coefficients it suffices to treat integral $\lambda$, in which case every $C_j$ has only dyadic denominators. All valuation estimates on $F_j(x)$ below allow arbitrary $x\in\mathbb Z$.
+
+## 2. Small primes and the dyadic estimate
+
+For $z\ge0$ define
+$$
+ H_z^*=\begin{cases}c_{z/2}&z\text{ even},\\ 1/(z c_{(z-1)/2})&z\text{ odd}.\end{cases}
+$$
+In each parity $H^*_{z+2}/H^*_z=(z+1)/(z+2)$. Dividing (1) by the homogeneous factors gives
+$$
+ \frac{k^-_u}{H^*_u}=
+ \begin{cases}
+ \displaystyle\sum_{0<z\le u,\ z\text{ even}}\frac{2}{(zH^*_z)^2}&u\text{ even},\\
+ \displaystyle\sum_{0<z\le u,\ z\text{ odd}}\frac2z&u\text{ odd},
+ \end{cases}\qquad
+ \frac{k^+_{u+1}}{H^*_u}=\sum_{\substack{0<z\le u\\z\equiv u\bmod 2}}\frac2{z^2H_z^*}.
+ \tag{4}
+$$
+For example the successive even increments in the first formula are $m_{z-2}/(zH_z^*)$ and $m_{z-2}=2/(zH_z^*)$. At each odd prime, factorial valuations show that for $z\le H$ the valuations of $c_{z/2}$ at even $z$ and of $H_z^*$ have absolute value $O(1+\log_p H)$, since each power of $p$ contributes at most one to a central binomial valuation. Equations (2)–(4) therefore lose $O(1+\log_p H)$ powers per entry, uniformly in $x$. At odd primes $p>H$ all entries are integral.
+
+For $r\ge1$ the useful explicit denominators are
+$$
+ \begin{aligned}
+ B_r&=2^{2-r}\sum_{k=0}^{r-1}\binom{r-1}{k}\frac1{2k+1},\\
+ K_r&=2^{3-r}\sum_{k=0}^{r-1}\binom{r-1}{k}\frac1{2k+1}
+                      \sum_{j=1}^k\frac{(-1)^{k-j}}{2j-1}.
+ \end{aligned} \tag{P3}
+$$
+To see this set $t=(1-u^2)/(1+u^2)$. The transformed measure for $B_r$ is $2^{1-r}(1+u^2)^{r-1}\,du$ on $[0,1]$ and its negative on $[1,\infty)$. The constant term at infinity agrees with our finite part. Indeed the growing primitives are odd powers of $u$ at $u=\sqrt{2/\delta-1}$ and have no constant in $\delta$. For $K_r$ insert $-\log(2u^2/(1+u^2))$. Integration by parts against $u^{2k}$ gives $2/(2k+1)$ times the same signed integral of $u^{2k}/(1+u^2)$. The boundary term vanishes at zero and one and has zero finite part at infinity, by expansion in even powers of $1/u$ times an odd power of $u$. Polynomial division gives the inner sum with a factor two, since the remaining arctangent contributes $2\arctan(1)-\arctan(\infty)=0$.
+
+Since $2w<H$, at an odd prime $p$ the losses in $B_r,K_r$ for $r\le w$ are at most $\lfloor\log_p H\rfloor,2\lfloor\log_p H\rfloor$ respectively. Thus (P2) preserves the preceding small-prime estimate and integrality for $p>H$. Polynomial division of $P$ and expansion of its remainder into $W_r$ use integer coefficients since the denominator is monic.
+
+At two use the sum $S(i,j)=\sum_{k\ge0}m_{i+k}/(j+1+k)$ in $\mathbb Q_2$. The same factorial count gives $v_2(m_u)\ge u+1-\log_2(u+1)$ for $u\ge0$. For $j<H$ the valuation of the $k$th summand is at least
+$i+k+1-2\log_2(H+i+k+1)$, tending to infinity. Thus for $P(t)=\sum_{i\ge0}p_i t^i$ with integral Taylor coefficients and order at least $a=O(H)$, the sum $S(P,j)=\sum_i p_i S(i,j)$ converges and has valuation at least $a-O(\log(H+2))$, uniformly. The diagonal and telescoping identities (1) hold again by this convergence. Consequently on monomials
+$$
+ M^0(i,j)+4x c_{(i-j)/2}
+ =S(i,j)+(4x-S(0,0))c_{(i-j)/2}-S(0,1)c_{(j-i-1)/2}.
+$$
+The two discrepancy factors have valuations bounded below independently of $x\in\mathbb Z$.
+
+The polar terms require an exact cancellation. Define $\mathcal B_2(t^i)=m_{i-1}$ for $i\ge0$, including $m_{-1}=0$, and extend by summation to series with coefficient valuations bounded below by $-O(\log(i+2))$. The bound on $m_i$ justifies the extension and all rearrangements below. By the recurrence of $m_i$, on monomials and hence on these series
+$$
+              \mathcal B_2((1-t^2)f'-tf)=-2 f(0).
+$$
+Both $W_r$ and $L_0W_r$ are in this class of series. The same proof of (P1) applies, with $B_0=0$ and possibly changed $K_0$. Thus $\mathcal B_2(W_r)=B_r$ and $\mathcal B_2(L_0W_r)=K_r$ for $r\ge1$. In particular
+$S(W_r,0)=\mathcal B_2(L_0W_r)=K_r$.
+The diagonal recurrence for $S$ now gives exactly (P2) with $S$ in place of $M$, using $\mathcal B_2(t W_r)=m(W_r)$. By induction in $r,j$ and then linearity, the monomial discrepancy formula extends to
+$$
+ \begin{aligned}
+ M^0(P,j)+4x[t^j]_\infty\frac{P}{\sqrt{1-t^{-2}}}
+  =S(P,j)&+(4x-S(0,0))[t^j]_\infty\frac{P}{\sqrt{1-t^{-2}}}\\
+          &-S(0,1)[t^j]_0\frac{tP}{\sqrt{1-t^2}}
+ \end{aligned} \tag{P4}
+$$
+for every $P$ under consideration. In fact the first discrepancy is zero on $W_r$ for $r\ge1$, and the last coefficient obeys precisely the homogeneous recurrence used in §1.
+
+The applications give their own determinant estimates (5) from (P4).
+
+## 3. First digit for odd primes
+
+Fix $2\sqrt H<p\le H$, $p$ an odd prime, and set
+$$
+ s_p=(p-1)/2,\quad \varepsilon=(-1)^{s_p},\quad
+ E(t)=(1-t^2)^{s_p}=\sum_{r=0}^{p-1} E_rt^r \quad\text{over }\mathbb F_p.
+$$
+On this index range $E_r\equiv c_{r/2}$ since $s_p\equiv-1/2\bmod p$, and $E_{p-1-r}=\varepsilon E_r$ by reversal. All congruences in this section include integrality of the displayed sides at $p$.
+
+For $0\le z<H$ write $z=Pp+r$ with $0\le r<p$. The next table follows from base-$p$ digits.
+$$
+\begin{array}{c|cc}
+ &r\text{ even}&r\text{ odd}\\ \hline
+ z\text{ even}&H_z^*\equiv E_r H_P^*&v_p(H_z^*)=1\\
+ z\text{ odd}&pH_z^*\equiv\varepsilon E_r H_P^*&v_p(H_z^*)=0
+\end{array}
+\tag{6}
+$$
+In the even row, $z/2$ has low digit $r/2$ or $(p+r)/2$ according to the parity of $r$. The first case uses $4^p\equiv4$ and $(1+X)^z\equiv(1+X^p)^P(1+X)^r$, and the second has one carry in the central binomial valuation. For odd $z$ and odd $r$, both $z$ and $c_{(z-1)/2}$ are units. If $z=Pp$ is odd then $c_{(z-1)/2}\equiv\varepsilon c_{(P-1)/2}$ by the same binomial expansion. The ratio $H^*_{z+2}/H_z^*$ propagates that result to even $r>0$ with all step denominators units. Every reduced positive index here is below $p$ since $H<p^2/4$. Since $m_{z-1}=2H_z^*$ for odd $z$ and zero for even $z$, including $z=0$, this proves
+$$
+ p m_{z-1}\equiv E_{p-1-r}m_{P-1}.
+ \tag{7}
+$$
+
+With the same decomposition $u=Pp+r$ we claim
+$$
+ p^2 k^-_u\equiv E_{p-1-r} k^-_P,\qquad
+ p^2 k^+_{u+1}\equiv E_r k^+_{P+1}.
+ \tag{8}
+$$
+For odd $u$ multiply the prefactors $H_u^*$ in (4) by $p$ and the inner sums by $p$. In the odd sums only $z=mp$ can survive, where $m$ is odd. The respective summands reduce to $2/m$ and $2/(m^2\varepsilon H_m^*)$ by (6). Using (6) for the prefactor yields (8), since its reduction vanishes at odd $r$. For even $u$ multiply only the sums by $p^2$. In the $k^+$ sum, (6) leaves just the multiples $mp$ with $m$ even, contributing $2/(m^2H_m^*)$.
+
+In the remaining $k^-$ sum the numbers $p/(zH_z^*)$ are integral for positive even $z$. When $r$ is odd the prefactor kills the reduction. Otherwise $P$ is even and (6) leaves precisely the complete blocks
+$$
+ z=mp-\lambda,\quad m=2,4,\ldots,P,\quad \lambda=0,2,\ldots,p-1.
+$$
+Indeed each block includes its terminal multiple $mp$ and every even $z$ with odd residue just below that multiple. The next block starts at $(P+1)p+1$. Starting at $mp$ and stepping down by two multiplies $p/(zH_z^*)$ by $(z-1)/(z-2)$ per step, giving
+$$
+ \frac p{(mp-\lambda)H^*_{mp-\lambda}}\equiv\frac{c_{\lambda/2}}{m H_m^*}.
+$$
+The sum of the squared numerators over one block is
+$\sum_{j=0}^{s_p}c_j^2\equiv\binom{2s_p}{s_p}\equiv\varepsilon$ by the binomial convolution. Multiplying by $H_u^*\equiv E_r H_P^*$ proves the remaining case of (8).
+
+For $0\le i,j<H$ put
+$$
+ j=pJ+\ell,\quad d=(j-i-1)\bmod p,\quad I=(i+1+d-\ell)/p-1=\lfloor(i-\ell)/p\rfloor ,
+ \qquad 0\le d,\ell<p .
+$$
+Then
+$$
+ \begin{aligned}
+ p^2 M^0(i,j)&\equiv E_d M^0(I,J),\\
+ p^2 Z^0(i,j)&\equiv{\bf1}_{i\equiv j\bmod p}\, Z^0(\lfloor i/p\rfloor,J).
+ \end{aligned}
+ \tag{9}
+$$
+Indeed in (2) set $k=j-l$. By (7) only $k=mp$ can contribute to the scaled sum. If $i\ge j$, write $i-j=Pp+r$ so $d=p-1-r$, $I=P+J$. The reduced sum is $E_d\sum_{m=1}^J m_{P+m-1}/m$. If $i<j$, write $j-i-1=Pp+r$ so $d=r$, $I=J-P-1$. Now $u=j-i-1$ gives $k-u-1=(m-P-1)p+(p-1-r)$. Thus summands become $E_d m_{m-P-2}/m$ for $P+2\le m\le J$. A possible earlier multiple $m=P+1$ contributes zero by $m_{-1}=0$. Combining with (8) gives (9) including $I=-1$, where $J=P$ and the sum is empty. The second identity follows from $p^a B_i^{(a)}\equiv B_{\lfloor i/p\rfloor}^{(a)}$ for $a=1,2$, since off the diagonal only $p\mid i-j$ can supply a second power in the denominator.
+
+At all primes $2\sqrt H<p\le H$, (P3) gives $v_p(B_r)\ge-1$ and $v_p(K_r)\ge-2$ for $1\le r\le w$. Thus (P2) and (9) show $p^2F_j(x)$ is integral at $p$ for all raw columns.
+
+For a row or linear combination of rows over the local integers,
+abbreviate the inputs by $P,D$ and put
+$$
+ \sigma=\left\lceil(w-s_p)/p\right\rceil,\qquad
+ Q=tPE(1+t^p)^\sigma\quad\text{over }\mathbb F_p .
+$$
+Thus $Q$ is polynomial even when $s_p<w$. For $0\le\ell<p$
+define the polynomials
+$$
+ Q_\ell(y)=\sum_{u\ge0}([t^{up+\ell}]Q)y^u,\qquad
+ D_\ell(y)=\sum_{u\ge0}([t^{up+\ell}]D)y^u .
+$$
+Writing $X_j=p^2F_j(x)\bmod p$ and suppressing row indices, (3),
+(9) and [the Laurent formula (L1)](laurent.md) give
+$$
+ X_{pJ+\ell}=\Phi_J\!\left(\frac{Q_\ell}{(1+y)^\sigma}\right)
+ -\tfrac32\sum_{u\ge0}Z^0(u,J)[y^u]D_\ell .
+ \tag{10}
+$$
+Here $\Phi_J(R)$ is the reduced rational moment on $R/y$ with
+second label $J$, including the index $-1$ of (2). The $x$ term
+disappears modulo $p$ by odd-prime integrality. When $p>2w$
+we have $\sigma=0$, and the first term is simply the sum of
+$M^0(u-1,J)[y^u]Q_\ell$ over $u\ge0$. In particular on a polar
+term alone this gives
+$$
+ p^2 M^0(W_r,pJ+\ell)\equiv [t^\ell]\big(tEW_r\big)\, k^+_{J+1},
+ \qquad 1\le r\le w,\quad p>2w,                              \tag{P5}
+$$
+since $tEW_r$ then has degree $p-r<p$.
+
+## 4. Paired columns and the next digit
+
+Throughout this section assume $p>2w$, so $B_r,K_r$ with
+$1\le r\le w$ are integral at $p$. Use the vector form of (10)
+with $Q,D$ now denoting the columns of row polynomials. If $\ell\ge H-2p$, both $Q_\ell$ and $D_\ell$ have degree at most two and one respectively, since $\deg Q\le H+p-1$ and $\deg D\le H-1$. Directly from (1)–(2), the first three values of $M^0(u-1,J)$ are $(0,0,2)$ at $J=0$ and $(2,0,-2)$ at $J=1$. The first two of $Z^0(u,J)$ are $(0,1)$ and $(1,-1)$ respectively. Hence
+$$
+ \begin{aligned}
+ V_\ell&=2[t^{2p+\ell}]Q-\tfrac32[t^{p+\ell}]D,\qquad
+ U_\ell=2[t^\ell]Q-\tfrac32[t^\ell]D,\\
+ X_\ell&=V_\ell,\qquad X_{p+\ell}=U_\ell-V_\ell
+ \end{aligned}
+ \tag{11}
+$$
+where the corresponding columns exist. If $Q,D$ have no coefficients at degree $\ell$, then $U_\ell=0$.
+
+Assume $p>H/2$ and write $J_*=H-p$. For $\max(b,J_*)\le j<\min(p,L)$ we have
+$$
+ p F_j(x)\equiv -\sum_{0\le\ell<J_*}\frac{V_\ell}{j-\ell}.
+ \tag{12}
+$$
+To prove this, $|i-j|<p$ for $0\le i<H$, so the initial value in (2) is integral by (4). In the sum in (2), $j-l$ is a unit. By (7) we need $i-l\ge p$ for a nonzero contribution to the reduction after multiplication by $p$. Such $l$ satisfy $l<J_*$ and
+$p m_{i-l-1}\equiv2 E_{2p+l-1-i}$.
+Conversely for $l<J_*$ every contributing $i$ with $p+l\le i<H$ occurs since $l<j$. Thus the polynomial part of the first term in $V_\ell$ is accounted for. For each polar term $W_r$ we have $p M^0(W_r,j)\equiv0$ for $j<p$, by (P2), integrality at $j=0$ and (4) applied to $M^0(0,j)$. Its polynomial $tE W_r$ also has no term of degree $2p+\ell$. The nonintegral $Z^0(i,j)$ terms require $i=p+\ell$ with $\ell<J_*$, where $p Z^0(i,j)\equiv1/(\ell-j)$ by the harmonic formula. This gives the second term with the displayed sign. Every denominator in (12) is a unit and $pF_j(x)$ is integral at $p$.
+
+[previous]: https://github.com/alephnan/CatalanTranscendence/blob/012dca35d4494bb8f1fdccff151c813dde9698ef/approaches/determinants/work/DET-proposal-alephnan-20261212-negative-end/digits.md
+[moments]: https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Catalans-constant-is-irrational-September-24-2026/build/sections/foundations.tex
+[odd]: https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Catalans-constant-is-irrational-September-24-2026/build/sections/odd-primes.tex
+[paired]: https://github.com/alephnan/CatalanTranscendence/blob/f08cd0420bacaf192b92a1e1f81e7ae52856b3f3/approaches/determinants/work/DET-proposal-alephnan-20261212-all-slopes/digits.md

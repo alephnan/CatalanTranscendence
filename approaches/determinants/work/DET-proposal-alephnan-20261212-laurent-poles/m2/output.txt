@@ -1,0 +1,13 @@
+Affine pieces 328 integrated saving 103186642399843786082070039187946718617003/7938139523492828733243096668351336640
+Odd loss 210877909707626489919959837398705564207957/7938139523492828733243096668351336640 dyadic loss 7720 log(2) per N^2
+Clearing below 2.01034591 per n^2
+Finite counts checked at all odd moduli in range for N = 1, 2, 4
+Maximum spread on the infinity seam 1096717/250000
+Trial vertices, cells, flags 94689 94208 26
+Energy times 1e8, rounded up 1304786548
+Terminal terms times 1e8, rounded up -1507863777
+Modified edges and gain times 1e11, rounded down 179173 28280868
+Total including trace and basis terms, times 1e8, rounded up -202603420
+Gap, degree per n and radius rate 1568829/100000000 107/126 438687/100000
+Uniform linear form threshold 2596768697/10981803
+Irrationality exponent bound for each fixed rational slope 2607750500/10981803

@@ -1,0 +1,278 @@
+[
+  {
+    "id": "DET-20261212.laurent-poles",
+    "family": "First digit for negative-endpoint poles in Catalan moments",
+    "target": "M1",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "Let H be a positive integer, p a prime with 2 sqrt(H) < p <= H, 0 <= 2w < H, and P a rational function with p-integral polynomial part of degree < H and only possible principal part at -1 of order <= w with p-integral coefficients. For every j=pJ+a in [0,H), 0<=a<p, p^2 M^0(P,j) reduces to the rational moment on R_a/y in (L1). The same R_a gives both endpoint coefficients (L1a), including when 2w >= p.",
+    "delta": "DET-20261212.negative-measure (#184) and DET-20261212.all-slopes (#185) used the polynomial digit only above the pole cutoff. Decompose by residues with a common denominator (1+y)^sigma even below that cutoff.",
+    "decision": "Count kernels for the filtered moments and for the full pair of moment and contact columns with larger poles.",
+    "next": "Check the orientation of the finite part, (L3) and the step at a=0 for positive J.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-laurent-poles/digits.md",
+        "locator": "Sections 1–4, moment decomposition (3), discrepancy (P4), monomial digit (9) and paired columns (11)–(12)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-laurent-poles/laurent.md",
+        "locator": "Sections 1–3, identities (L1), (L1a), residue zero (L2)–(L3), passage across zero (L4)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-laurent-poles/proof.md",
+        "locator": "Section 2, question and uses in the two applications"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-laurent-poles/scope.md",
+        "locator": "Assignment, exact predecessors and review status"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "DET-20261212.laurent-single",
+    "family": "A four-component disk bound for Catalan’s constant",
+    "target": "M1",
+    "rung": "M1",
+    "evidence": "proved here",
+    "statement": "For G=L(2,chi_{-4}) and every real mu > 64125792/695983, all sufficiently large positive integers b and all integers a satisfy |G-a/b| > b^(-mu). For the indicated permitted minors the degree is at most 54N. The log decay on the complex disk of radius exp(-249.37808N) is at least (6458.45611-o(1))N^2 before common clearing of log cost at most (6312.29968+o(1))N^2.",
+    "delta": "DET-20261212.negative-measure (#184) proposed mu(G)<131.033. The shape (56,7,2,6,-1,-4,9)N uses a negative nominal degree, the digit with a surviving denominator and a changed trial.",
+    "decision": "Use the proposed threshold below 92.138 in place of the previous trial threshold if the proof passes independent review.",
+    "next": "Challenge the rank calculation at -1, the residual dimension after all divisibility conditions, and uniformity in the bordered family of minors.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-laurent-poles/m1/proof.md",
+        "locator": "Sections 1–4, shape and rational contradiction"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-laurent-poles/m1/rank.md",
+        "locator": "Result R and Sections 1–4, the two deletions"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-laurent-poles/m1/digits.md",
+        "locator": "Contact and dyadic loss (5)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-laurent-poles/m1/corank.md",
+        "locator": "Sections 1–4, filtered kernel and common denominator in (1)–(2)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-laurent-poles/m1/arithmetic.md",
+        "locator": "Result A, proof of the bound from (A)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-laurent-poles/m1/analytic.md",
+        "locator": "Sections 1–6, (M1) with the pole and the two border parameters"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-laurent-poles/m1/surface.md",
+        "locator": "Sections 1–8, trials (S5)–(S7) and the curve around z=0"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-laurent-poles/digits.md",
+        "locator": "Sections 1–4, moment decomposition (3), discrepancy (P4), monomial digit (9) and paired columns (11)–(12)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-laurent-poles/laurent.md",
+        "locator": "Sections 1–3, identities (L1), (L1a), residue zero (L2)–(L3), passage across zero (L4)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-laurent-poles/energy.md",
+        "locator": "Sections 1–6, determinant inequality (E3) and uniform estimates (E16) for a change of frame"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "DET-20261212.laurent-uniform",
+    "family": "A five-component measure for 1, pi^2 and G",
+    "target": "M2",
+    "rung": "M2",
+    "evidence": "proved here",
+    "statement": "For G=L(2,chi_{-4}), every real omega > 2596768697/10981803 and all sufficiently large H=max(|a|,|b|,|c|) for integers a,b,c, |a+b pi^2+cG| > H^(-omega). Consequently 1, pi^2 and G are Q-linearly independent and mu(G-c pi^2) <= 2607750500/10981803 for every rational c, including zero.",
+    "delta": "DET-20261212.uniform-triples (#185) proposed the threshold 1218888287/2503713. The new unfiltered rows with h<0 and large poles use both Laurent outputs, three residual orders and a five-component trial with interior edge corrections.",
+    "decision": "Test all rational slopes and all varying triples at one threshold below 236.462 for the linear form. No prior irrationality statement is required.",
+    "next": "Check the four-row projection when c+lambda=0, the normalized specialization at slope zero, (A5), the terminal flags and the passage to simultaneous coefficients.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-laurent-poles/m2/proof.md",
+        "locator": "Sections 1–3, shape and exponent consequence"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-laurent-poles/m2/uniform.md",
+        "locator": "Sections 1–7, corank at zero, total degree, (V2)–(V3), integer contradiction and c=0"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-laurent-poles/m2/rank.md",
+        "locator": "Sections 1–6, nonzero permitted minor at every nonzero slope"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-laurent-poles/m2/digits.md",
+        "locator": "Sections 1–4, integer parameters, (5) and the contact digit in (10)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-laurent-poles/m2/arithmetic.md",
+        "locator": "Sections 1–4, two-variable clearing (A1) and kernel lower bound (A5)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-laurent-poles/m2/matrix.md",
+        "locator": "The five frames and the elimination with the change (M7) and borders (M8)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-laurent-poles/m2/surface.md",
+        "locator": "Sections 1–7, trial at all real nonzero parameters and boundary around z=infinity"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-laurent-poles/m1/surface.md",
+        "locator": "Section 6, formulas (S6) and (S7) used with five coordinates"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-laurent-poles/digits.md",
+        "locator": "Sections 1–4, moment decomposition (3), discrepancy (P4), monomial digit (9) and paired columns (11)–(12)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-laurent-poles/laurent.md",
+        "locator": "Sections 1–3, identities (L1), (L1a), residue zero (L2)–(L3), passage across zero (L4)"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-laurent-poles/energy.md",
+        "locator": "Sections 1–6, determinant inequality (E3) and uniform estimates (E16) for a change of frame"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "DET-20261212.laurent-controls",
+    "family": "Finite checks of the two Laurent designs",
+    "target": "none",
+    "rung": "none",
+    "evidence": "finite certificate",
+    "statement": "For the two shapes in proof.md Section 1 the rate checks use 442 and 328 affine pieces and respectively 131072 and 94208 cells. The ten residual nullities for sigma=0 through 9 agree with the stated M1 bounds. The 36 and 26 modular Taylor comparisons match. The six primitive examples and 30 normalized two-variable line comparisons have the recorded outputs.",
+    "delta": "The finite trials of #184 and #185 used other pole caps and meshes. The new checks include poles exceeding (p-1)/2, nominally negative orders, a different prime integral and a quadratic correction for both trials.",
+    "decision": "Reconstruct the proposed rational inequalities and test the arithmetic and matrix signs without the exploratory optimization.",
+    "next": "Verify that the checked finite formulas have exactly the interpretation used in the asymptotic arguments. The primitive controls have no limiting force.",
+    "sources": [
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-laurent-poles/m1/controls.md",
+        "locator": "Exact scope, normalization and interval calculations"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-laurent-poles/m1/replay.py",
+        "locator": "check, rational rate controls and comparison arithmetic"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-laurent-poles/m1/output.txt",
+        "locator": "Rate certificate for the shape at n=56N"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-laurent-poles/m1/arithmetic.py",
+        "locator": "atoms, pieces, integrate, pole_cost and dyadic"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-laurent-poles/m1/surface.py",
+        "locator": "upper, patches and path, including exact bounds for the transcendental factors"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-laurent-poles/m1/trial.txt",
+        "locator": "Four-component flag codes and ordered second differences"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-laurent-poles/m1/checks.py",
+        "locator": "Monomial, polar and filtered comparisons"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-laurent-poles/m1/digits.txt",
+        "locator": "Complete counts of the dyadic, odd and filtered checks"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-laurent-poles/m1/residual.py",
+        "locator": "check and run, ten directly assembled residual systems"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-laurent-poles/m1/residual.txt",
+        "locator": "Nullities at sigma=0 through 9"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-laurent-poles/m1/finite.py",
+        "locator": "record, signed multipliers, height and primitive interval"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-laurent-poles/m1/finite.txt",
+        "locator": "All three primitive sizes and digests"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-laurent-poles/m1/matrix_check.py",
+        "locator": "Direct modular Taylor and physical comparisons"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-laurent-poles/m1/matrix.txt",
+        "locator": "All 36 bordered comparisons"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-laurent-poles/m2/controls.md",
+        "locator": "Taylor and physical conventions, including the exact design"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-laurent-poles/m2/replay.py",
+        "locator": "Joint rank, arithmetic and rate checks"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-laurent-poles/m2/output.txt",
+        "locator": "Rate certificate for the shape at n=126N"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-laurent-poles/m2/arithmetic.py",
+        "locator": "envelope and finite, piecewise integral and discrete checks"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-laurent-poles/m2/surface.py",
+        "locator": "rank, patches and upper, exact incidences and energy"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-laurent-poles/m2/trial.txt",
+        "locator": "Encoded five-component flags and vertex differences"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-laurent-poles/m2/digits_check.py",
+        "locator": "Endpoint and contact comparisons in two residue groups"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-laurent-poles/m2/digits.txt",
+        "locator": "All tested N and counts, both types of contact"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-laurent-poles/m2/finite.md",
+        "locator": "Intervals, primitive sign and multipliers"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-laurent-poles/m2/finite.py",
+        "locator": "record, exact integer coefficients and rational intervals"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-laurent-poles/m2/finite.txt",
+        "locator": "All three primitive sizes and digests"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-laurent-poles/m2/matrix_check.py",
+        "locator": "check, direct comparisons including n=126 with six deletions"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-laurent-poles/m2/matrix.txt",
+        "locator": "All 26 bordered comparisons"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-laurent-poles/m2/uniform_check.py",
+        "locator": "check, five affine lines at each size and prime"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-laurent-poles/m2/uniform.txt",
+        "locator": "All 30 normalized line comparisons"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  }
+]
