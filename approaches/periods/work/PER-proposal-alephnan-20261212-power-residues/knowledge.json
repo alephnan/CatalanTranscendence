@@ -1,0 +1,45 @@
+[
+  {
+    "id": "PER-20261212.power-residues",
+    "family": "Diagonal Wilf–Zeilberger recurrence, integral correction of Catalan powers and fixed-cutoff residue tests",
+    "target": "M5",
+    "rung": "none",
+    "evidence": "proved here",
+    "depends_on": [],
+    "supersedes": [],
+    "statement": "For G=L(2,chi_{-4}), transcendence over Q is equivalent to (22) at unbounded n. With h=d=n and N=2n^2, this asks for one integer b divisible by n+1, |b|<=T, with distance from b R_N^i to the residue 0 for i=1,...,n-1 and 1 for i=n modulo n+1 at most epsilon/2, using (2) and (8). Independently, absence of any algebraic relation of degree <=2 is equivalent to (23) for unbounded h. The corresponding bounded row tests are equivalent at unbounded indices. For fixed degree d with independent powers, the full coverage cutoff has limsup and liminf ratios given by (27).",
+    "delta": "PER-20261212.prime-carries at 89f1302622bba67e01e871b1722b31f5ebea519f, joint.md (17)-(22), treats G/2 and pi^2/16 with an unrestricted cutoff. The diagonal WZ system has exact correction classes at every power, degree-independent errors and explicit cutoffs even as degree grows.",
+    "decision": "Use one scalar system of rational congruence inequalities with prescribed length to target transcendence. The shorter three-coordinate version suffices for exclusion of degrees one and two.",
+    "next": "Prove unbounded attainment of the top-coordinate residue for the actual rational recurrence. No finite instance supplies that step.",
+    "sources": [
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-power-residues/proof.md",
+        "locator": "Rate check, Theorems 1 and 2 and elimination (24)-(26)"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-power-residues/endpoints.md",
+        "locator": "Sections 1 and 2, diagonal identities and prefix valuations (1)-(7)"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-power-residues/lattice.md",
+        "locator": "Exact index (10), digit bounds and uniform inclusions (11)-(12)"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-power-residues/parity.md",
+        "locator": "Finite transference (14)-(16), counts (17), scalar form and norm bound (18)-(19)"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-power-residues/exponents.md",
+        "locator": "Fixed-degree cutoff ratios (27)"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-power-residues/controls.md",
+        "locator": "Finite examples and verification, not hypotheses of the proofs"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-power-residues/scope.md",
+        "locator": "Base revisions, predecessors and claim scope"
+      }
+    ]
+  }
+]
