@@ -12,23 +12,23 @@
     "sources": [
       {
         "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-shared-quadratic/proof.md",
-        "locator": "Sections 1–3, determinant construction and fixed common quadratic"
+        "locator": "Sections 1\u20133, determinant construction and fixed common quadratic"
       },
       {
         "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-shared-quadratic/analytic.md",
-        "locator": "(R1)–(R8), reflected representation and real bounds"
+        "locator": "(R1)\u2013(R8), reflected representation and real bounds"
       },
       {
         "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-shared-quadratic/odd.md",
-        "locator": "(8)–(14), odd-prime normalization and both integrals"
+        "locator": "(8)\u2013(14), odd-prime normalization and both integrals"
       },
       {
         "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-shared-quadratic/dyadic.md",
-        "locator": "(6)–(7), all minors and primitive coefficient bound"
+        "locator": "(6)\u2013(7), all minors and primitive coefficient bound"
       },
       {
         "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-shared-quadratic/stability.md",
-        "locator": "(16)–(17), uniform comparison through deleted minors"
+        "locator": "(16)\u2013(17), uniform comparison through deleted minors"
       },
       {
         "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-shared-quadratic/separation.md",
@@ -41,6 +41,30 @@
       {
         "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-shared-quadratic/witnesses.json",
         "locator": "All coefficients, height, length, rational interval and dyadic valuation at n=8,16,24"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-shared-quadratic/scope.md",
+        "locator": "Assignment, consumer, comparison and review limits"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-shared-quadratic/analytic_checks.md",
+        "locator": "Residue and tail calculations for the real controls"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-shared-quadratic/analytic.py",
+        "locator": "Rate and kernel arithmetic checks"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-shared-quadratic/analytic_output.txt",
+        "locator": "Finite intervals for the real constants and entry checks"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-shared-quadratic/replay.py",
+        "locator": "Prime counts, constants and primitive determinant certificates"
+      },
+      {
+        "path": "approaches/determinants/work/DET-proposal-alephnan-20261212-shared-quadratic/output.txt",
+        "locator": "Rate comparisons and integer witness scores"
       }
     ],
     "depends_on": [],
