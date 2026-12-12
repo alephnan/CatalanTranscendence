@@ -1,0 +1,96 @@
+[
+  {
+    "id": "PER-20261212.cubic-signed-moments",
+    "family": "Signed moment densities for the cubic Catalan recurrence",
+    "target": "M2",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "For either s=±√3 the errors a_j(G/2+sπ²/32)−b_j of (1) are the moments of an integrable real density on [5−3√3,0]. The two densities have strict opposite signs inside the interval. Their absolute ratio is strictly increasing in the negative of the moment variable and exceeds 2+√3, yielding (9), (9a) and the sign test (9b).",
+    "delta": "The single-row limits of #136 and adjacent-row errors of #140 give exponential estimates at the endpoint. The reciprocal differential equation gives the whole moment interval and the sign ordering of the two jumps.",
+    "decision": "Bound the errors after integer polynomial combinations by the supremum on the interval, and certify independence of a nonnegative filter and its translate, and test a projected error by two pairs of algebraic inequalities.",
+    "next": "Investigate filters that also force the averaged output away from zero.",
+    "sources": [
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-filtered-cubic/proof.md",
+        "locator": "Rate check and definitions (1)–(5)"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-filtered-cubic/moments.md",
+        "locator": "Reciprocal equation, jump and signs, monotonicity and independence (7)–(9b)"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-filtered-cubic/inputs.md",
+        "locator": "Differential equation and real continuation"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-filtered-cubic/replay.py",
+        "locator": "filtered and run, finite determinant signs"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-filtered-cubic/output.txt",
+        "locator": "Filtered estimates at n=80,160,240"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-filtered-cubic/scope.md",
+        "locator": "Cubic sources and controls"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "PER-20261212.filtered-cubic-lattice",
+    "family": "Filtered rank-three cubic lattice at every rational Catalan slope",
+    "target": "M2",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "For every fixed rational r and all sufficiently large n=80m the filter (3) gives an input in (4) with t≠0, |t|+|k|≤exp(4.266n), and both signed errors and |t(G/2+rπ²/32)−k|≤exp(−0.055n). This is only an upper bound on the evaluation. Each nonzero input of norm at most exp(τn) in the same lattice has t≠0.",
+    "delta": "The adjacent unfiltered test in #140 has a favorable margin only at four slopes. The polynomial contraction and dyadic cost in (5) give a positive margin independently of the slope. For the pure kernel the odd denominator exponent is at most (1+H_7)/4, below the dyadic gain.",
+    "decision": "Test nonvanishing at arbitrary rational slopes with no special residue class. The sign of the filtered-row determinant proves only independence before the slope projection.",
+    "next": "For a fixed slope, prove strict nonvanishing on an unbounded sequence of short inputs, for example by the sign conditions (9b), the lower-bound test (13), or the dyadic test.",
+    "sources": [
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-filtered-cubic/proof.md",
+        "locator": "All-slope theorem, margins and open tests"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-filtered-cubic/lattice.md",
+        "locator": "Volume, homogeneous congruence and denominator in the pure kernel"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-filtered-cubic/moments.md",
+        "locator": "Analytic bound and independence"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-filtered-cubic/inputs.md",
+        "locator": "Cubic and local estimates"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-filtered-cubic/dyadic.md",
+        "locator": "Sufficient valuation condition"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-filtered-cubic/scope.md",
+        "locator": "Prior work and verification"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-filtered-cubic/replay.py",
+        "locator": "Exact lattice controls"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-filtered-cubic/output.txt",
+        "locator": "Three-size rate checks"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-filtered-cubic/witnesses.json",
+        "locator": "Primitive mixed-slope forms and exact enclosures"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-filtered-cubic/README.md",
+        "locator": "Decision and limits"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  }
+]
