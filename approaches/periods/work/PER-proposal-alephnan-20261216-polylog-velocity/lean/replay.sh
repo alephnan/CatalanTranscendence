@@ -3,7 +3,12 @@
 #
 #   sh replay.sh reduction                                     Mathlib only
 #   sh replay.sh challenge                                     Comparator challenge statements
+#   sh replay.sh recheck                                       second kernel pass, after reduction
+#   sh replay.sh recheck-fresh                                 the same from scratch, Mathlib included
+#   sh replay.sh recheck-control                               the checker must reject a forged theorem
 #   OPENAI_MATH=/path/to/openai/math sh replay.sh bridge       light OpenAI statement files
+#   OPENAI_MATH=/path/to/openai/math sh replay.sh recheck-bridge        second kernel pass, after bridge
+#   OPENAI_MATH=/path/to/openai/math sh replay.sh recheck-bridge-fresh  the same from scratch
 #   OPENAI_MATH=/path/to/openai/math sh replay.sh dryrun       Velocity.lean, Closed.lean against stubs
 #   OPENAI_MATH=/path/to/openai/math sh replay.sh velocity     OpenAI's own structure (434 modules)
 #   OPENAI_MATH=/path/to/openai/math sh replay.sh closed       OpenAI's proof cone (3,665 modules)
@@ -14,6 +19,12 @@
 set -eu
 cd "$(dirname "$0")"
 PIN=d8a83e95f2784780115951f4e26343f0de305676
+
+# One temporary directory per run, removed at exit.
+tmp=
+scratch() {
+  [ -n "$tmp" ] || { tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT; }
+}
 
 link_openai() {
   : "${OPENAI_MATH:?set OPENAI_MATH to a checkout of openai/math}"
@@ -38,8 +49,7 @@ dry_run() {
   [ -e "$lib/CatalanVelocityOAI/Statement.olean" ] || { echo "run the bridge stage first" >&2; exit 1; }
   sed -n '82p' "$src" | grep -q '^structure PolylogVelocity ' || { echo "unexpected text at $src:82" >&2; exit 1; }
   sed -n '91p' "$src" | grep -q 'def PolylogVelocityTheorem ' || { echo "unexpected text at $src:91" >&2; exit 1; }
-  tmp=$(mktemp -d)
-  trap 'rm -rf "$tmp"' EXIT
+  scratch
   mkdir -p "$tmp/src/$(dirname "$v")" "$tmp/src/$(dirname "$c")"
   {
     cat <<'EOF'
@@ -102,6 +112,46 @@ EOF
   diff "$tmp/dryrun.out" logs/dryrun.out
 }
 
+# Second pass through the Lean kernel with `leanchecker`, the checker shipped with the toolchain.
+# It reads the compiled file of a module and replays the declarations of that module in the kernel,
+# on top of the module's imports. One module at a time: the checker runs its targets in parallel
+# and each run holds the imports in memory. The modules must have been built.
+recheck() {
+  for m in "$@"; do
+    lake env leanchecker "$m"
+    echo "rechecked: $m"
+  done
+}
+
+# Control for the recheck stages. A module with a theorem of `False`, whose proof term has the wrong
+# type and was added with the kernel check switched off, compiles, and `#print axioms` lists no
+# axiom for it. `leanchecker` must reject it. Everything is written to a temporary directory.
+recheck_control() {
+  scratch
+  mkdir -p "$tmp/control/src" "$tmp/control/out"
+  cat > "$tmp/control/src/NegControl.lean" <<'EOF'
+import Lean
+open Lean
+
+run_cmd Elab.Command.liftCoreM do
+  let decl := Declaration.thmDecl
+    { name := `NegControl.bad, levelParams := [], type := mkConst ``False, value := mkConst ``True.intro }
+  withOptions (fun o => debug.skipKernelTC.set o true) (addDecl decl)
+
+#print axioms NegControl.bad
+EOF
+  lake env sh -c 'LEAN_PATH="$1/out:$LEAN_PATH" lean --root="$1/src" -o "$1/out/NegControl.olean" "$1/src/NegControl.lean"' \
+    sh "$tmp/control" > "$tmp/control/compile.out"
+  grep -q "does not depend on any axioms" "$tmp/control/compile.out" ||
+    { echo "control: unexpected compiler output" >&2; exit 1; }
+  if lake env sh -c 'LEAN_PATH="$1/out:$LEAN_PATH" leanchecker NegControl' sh "$tmp/control" \
+      > "$tmp/control/check.out" 2>&1; then
+    echo "control: leanchecker accepted a forged declaration" >&2; exit 1
+  fi
+  grep -q "declaration type mismatch" "$tmp/control/check.out" ||
+    { echo "control: unexpected checker output" >&2; cat "$tmp/control/check.out" >&2; exit 1; }
+}
+
 for stage in "$@"; do
   case "$stage" in
     reduction)
@@ -111,10 +161,32 @@ for stage in "$@"; do
     challenge)
       lake build Challenge
       ;;
+    recheck)
+      recheck CatalanVelocity.Derivation CatalanVelocity.Dilogarithm CatalanVelocity.Main
+      ;;
+    recheck-fresh)
+      # Replays every declaration that CatalanVelocity.Main depends on, those of Mathlib and of
+      # Lean's own library included, into an empty kernel environment. Slow.
+      lake env leanchecker --fresh -v CatalanVelocity.Main
+      ;;
+    recheck-control)
+      recheck_control
+      ;;
     bridge)
       link_openai
       lake build CatalanVelocityOAI
       lake env lean AuditOAI.lean | diff - logs/AuditOAI.out
+      ;;
+    recheck-bridge)
+      link_openai
+      recheck CatalanVelocityOAI.Statement CatalanVelocityOAI.Bounds CatalanVelocityOAI.Dirichlet \
+        CatalanVelocityOAI.Converse
+      ;;
+    recheck-bridge-fresh)
+      # As recheck-fresh, for everything the four compiled bridges depend on: the reduction, the
+      # OpenAI modules they import, Mathlib and Lean's own library.
+      link_openai
+      lake env leanchecker --fresh -v CatalanVelocityOAI
       ;;
     dryrun)
       link_openai

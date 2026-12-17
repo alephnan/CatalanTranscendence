@@ -46,4 +46,4 @@ Files under lean/ (SHA-256):
   8cfd06458958c27bc5a907b5327620ebc50ace0608459519fb667b54a130ab0f  lean/logs/alghodge-memory.txt
   2a65e5507ac948a235cb7ecfe8dd58c2d507b09da663d2fc8a6ec26eef547da2  lean/logs/dryrun.out
   04751c1f24bf3d8a834148f053223bd5e5584e155e599c1ee3b90de800ba60c3  lean/logs/partial-replay.txt
-  a29255b89ea0c426db288c037ddd752005070804936c0834443ebf7b3f5f4143  lean/replay.sh
+  1fd89c8821360f87b03307c4a49a88ce3f3d9d1b453a4bab4206be58ea13cd8d  lean/replay.sh
