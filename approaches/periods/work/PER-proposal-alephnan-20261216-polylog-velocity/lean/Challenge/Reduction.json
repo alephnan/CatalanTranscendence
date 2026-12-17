@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge.Reduction",
+  "solution_module": "CatalanVelocity.Main",
+  "theorem_names": [
+    "CatalanVelocity.derivation_catalan_series_and_pi_of_velocity",
+    "CatalanVelocity.transcendental_catalan_series_of_velocity",
+    "CatalanVelocity.transcendental_catalan_series_over_qbar_pi_of_velocity",
+    "CatalanVelocity.irrational_catalan_series_sub_of_velocity",
+    "CatalanVelocity.linearIndependent_one_pi_sq_catalan_series_of_velocity"
+  ],
+  "definition_names": [],
+  "enable_nanoda": false,
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

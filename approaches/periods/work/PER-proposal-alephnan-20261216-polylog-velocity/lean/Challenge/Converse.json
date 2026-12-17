@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenge.Converse",
+  "solution_module": "CatalanVelocityOAI.Converse",
+  "theorem_names": [
+    "CatalanVelocity.velocity_iff_transcendental_catalan_series_over_adjoin_pi"
+  ],
+  "definition_names": [],
+  "enable_nanoda": false,
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

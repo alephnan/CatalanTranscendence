@@ -1,0 +1,67 @@
+Partial replay of the import cone of OAI.NumberTheory.Transcendence.Proofs.CommonPeriodFields (openai/math d8a83e95f2784780115951f4e26343f0de305676),
+sessions of 2026-12-16 and 2026-12-17 (UTC). Targets: the 3,537 modules of the cone that do not import Geo.Deligne.AlgHodge.
+Pass P1: LEAN_NUM_THREADS=3 lake build <targets>. Pass P2: LEAN_NUM_THREADS=1 lake build <targets>, which retries what P1 left.
+A watchdog of this session stopped the largest compiler process of the build whenever the memory in use came within
+1,100,000,000 bytes of the session's limit. Paths are relative to lean/OAI/NumberTheory/Transcendence of the checkout.
+
+1. Stage log
+stage P1 (3537 targets, LEAN_NUM_THREADS=3) start: 2026-12-16T10:35:32Z
+machine restarted; stage P1 resumed (3537 targets, LEAN_NUM_THREADS=3): 2026-12-17T03:10:43Z
+stage P1 (resumed) exit=1 : 2026-12-17T04:13:26Z
+stage P2 (retry, one job) exit=1 : 2026-12-17T04:41:20Z
+
+2. Watchdog log (rss_kb is the resident size of the stopped process)
+2026-12-16T10:51:45Z watchdog2 start limit=14338232320 margin=1100000000
+2026-12-17T03:10:43Z watchdog2 start limit=14338224128 margin=1100000000
+2026-12-17T03:19:36Z killed pid=3965 rss_kb=12654768 Deep/Absolute/WeaveEt.lean
+2026-12-17T03:21:35Z killed pid=4850 rss_kb=10473744 Deep/Artin/Cross.lean
+2026-12-17T03:26:59Z killed pid=6737 rss_kb=8176476 Deep/Frob/Special.lean
+2026-12-17T03:35:33Z killed pid=2731 rss_kb=12150256 Deep/Relative/ChartModel.lean
+2026-12-17T03:47:29Z killed pid=2413 rss_kb=11324004 Geo/Deligne/MixedLog.lean
+2026-12-17T03:49:31Z killed pid=21718 rss_kb=12240336 Geo/Katz/Fiber.lean
+2026-12-17T04:10:18Z killed pid=29538 rss_kb=12420852 MumfordTate/M/MarkMarkerSpread.lean
+2026-12-17T04:15:22Z killed pid=32023 rss_kb=13046504 Deep/Absolute/WeaveEt.lean
+2026-12-17T04:25:22Z killed pid=32052 rss_kb=13328100 Deep/Frob/Evaluation.lean
+2026-12-17T04:30:01Z killed pid=32084 rss_kb=13306712 Deep/Relative/ChartModel.lean
+2026-12-17T04:37:19Z killed pid=32095 rss_kb=13250688 Geo/Deligne/MixedLog.lean
+2026-12-17T04:39:15Z killed pid=32107 rss_kb=13310320 Geo/Katz/Fiber.lean
+2026-12-17T04:41:01Z killed pid=32146 rss_kb=13239340 MumfordTate/M/MarkMarkerSpread.lean
+
+3. Failures in the logs of the passes (every one is followed by 'error: Lean exited with code 137')
+P1 before the restart: none logged
+P1 after the restart:
+- OAI.NumberTheory.Transcendence.Deep.Absolute.WeaveEt (112s)
+- OAI.NumberTheory.Transcendence.Deep.Artin.Cross (92s)
+- OAI.NumberTheory.Transcendence.Deep.Frob.Special (166s)
+- OAI.NumberTheory.Transcendence.Deep.Relative.ChartModel (223s)
+- OAI.NumberTheory.Transcendence.Geo.Deligne.MixedLog (153s)
+- OAI.NumberTheory.Transcendence.Geo.Katz.Fiber (134s)
+- OAI.NumberTheory.Transcendence.MumfordTate.M.MarkMarkerSpread (102s)
+P2:
+Some required targets logged failures:
+- OAI.NumberTheory.Transcendence.Deep.Absolute.WeaveEt
+- OAI.NumberTheory.Transcendence.Deep.Frob.Evaluation
+- OAI.NumberTheory.Transcendence.Deep.Relative.ChartModel
+- OAI.NumberTheory.Transcendence.Geo.Deligne.MixedLog
+- OAI.NumberTheory.Transcendence.Geo.Katz.Fiber
+- OAI.NumberTheory.Transcendence.MumfordTate.M.MarkMarkerSpread
+error: build failed
+
+4. Tally after pass P2: python3 -B -I oai_audit.py <checkout> --built <build>/.lake/build/lib/lean --tally-only
+modules with a compiled .olean file (compiled / in the cone):
+  imports of this package's Statement.lean, Bounds.lean, Dirichlet.lean and Converse.lean: 127 / 127 modules, 33293 source lines compiled
+  MixedTate.Dirichlet.Velocity: 424 / 434 modules, 127062 source lines compiled
+    not compiled: 10, of which 10 import Geo.Deligne.AlgHodge (itself included) and 0 do not
+    Curves.Cobar.ArchSpec, Geo.Deligne.AlgHodge, Geo.Deligne.Hodge, MixedTate.ArchVelocity, MixedTate.Dirichlet.Velocity, MixedTate.MZVPaths, MixedTate.OneGeometric, MumfordTate.G.ArchTheorem, MumfordTate.Realization.Arch, MumfordTate.Realization.HConjugate
+  MixedTate.Dirichlet.Li: 86 / 86 modules, 24786 source lines compiled
+  MixedTate.Dirichlet.ExamplesSpec: 2 / 2 modules, 187 source lines compiled
+  MixedTate.Dirichlet.Proof: 445 / 456 modules, 133772 source lines compiled
+    not compiled: 11, of which 11 import Geo.Deligne.AlgHodge (itself included) and 0 do not
+    Curves.Cobar.ArchSpec, Geo.Deligne.AlgHodge, Geo.Deligne.Hodge, MixedTate.ArchVelocity, MixedTate.Dirichlet.Proof, MixedTate.Dirichlet.Velocity, MixedTate.MZVPaths, MixedTate.OneGeometric, MumfordTate.G.ArchTheorem, MumfordTate.Realization.Arch, MumfordTate.Realization.HConjugate
+  Proofs.CommonPeriodFields: 3517 / 3665 modules, 888414 source lines compiled
+    not compiled: 148, of which 128 import Geo.Deligne.AlgHodge (itself included) and 20 do not
+    not compiled and not behind it: Deep.Absolute.PPBatch, Deep.Absolute.PPRight, Deep.Absolute.PPRightStep, Deep.Absolute.WeaveEt, Deep.Frob.Evaluation, Deep.Frob.Relay, Deep.Relative.ChartModel, Deep.Relative.Lens, Deep.Relative.Match, Deep.Relative.Reader, Deep.Relative.Scan, Deep.Relative.Witness, Geo.Deligne.MixedLog, Geo.Katz.Center, Geo.Katz.Conclusion, Geo.Katz.Fiber, Geo.Katz.GAGA, MumfordTate.M.MarkMarkerSpread, MumfordTate.M.MarkModelApprox, MumfordTate.M.MarkReaderProof
+  Proofs.JointPeriods: 3518 / 4806 modules, 888442 source lines compiled
+    not compiled: 1288, of which 184 import Geo.Deligne.AlgHodge (itself included) and 1104 do not
+  Shared.FieldDerivation: 1 / 1 modules, 254 source lines compiled
+  MixedTate.OverOne: 51 / 51 modules, 11001 source lines compiled

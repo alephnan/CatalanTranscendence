@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge.Closed",
+  "solution_module": "CatalanVelocityOAI.Closed",
+  "theorem_names": [
+    "CatalanVelocity.catalan_transcendental",
+    "CatalanVelocity.catalan_transcendental_over_qbar_pi",
+    "CatalanVelocity.catalan_sub_rat_mul_pi_sq_irrational",
+    "CatalanVelocity.one_pi_sq_catalan_linearIndependent"
+  ],
+  "definition_names": [],
+  "enable_nanoda": false,
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,52 @@
+Lemma 3: 8/9 <= G <= 209/225 contains the ENC-0001 enclosure with 60 terms: PASS
+  ENC-0001(60) = [0.9159655941772190, 0.9159655941772191]
+Lemma 2.2: Im Li_2(i) in [0.915965398864, 0.915965789003] contains ENC-0001: PASS
+Lemma 2.3: Re Li_2(i) in [-0.205616952938, -0.205616563287] contains -pi^2/48 in [-0.205616758357, -0.205616758356]: PASS
+Theorem A: formal RHS difference 16 i g, sum 0, coefficient 8 g on 3 samples: PASS
+  margin 8 G >= 64/9 > 0
+Statement.lean repeats the 7 lines of fields of OpenAI's PolylogVelocity and the body of PolylogVelocityTheorem verbatim: PASS
+proof.md Section 4.1 quotes the same text: PASS
+Closed.json: CatalanVelocity.catalan_transcendental has the same statement in challenge and solution: PASS
+Closed.json: CatalanVelocity.catalan_transcendental_over_qbar_pi has the same statement in challenge and solution: PASS
+Closed.json: CatalanVelocity.catalan_sub_rat_mul_pi_sq_irrational has the same statement in challenge and solution: PASS
+Closed.json: CatalanVelocity.one_pi_sq_catalan_linearIndependent has the same statement in challenge and solution: PASS
+Converse.json: CatalanVelocity.velocity_iff_transcendental_catalan_series_over_adjoin_pi has the same statement in challenge and solution: PASS
+Reduction.json: CatalanVelocity.derivation_catalan_series_and_pi_of_velocity has the same statement in challenge and solution: PASS
+Reduction.json: CatalanVelocity.transcendental_catalan_series_of_velocity has the same statement in challenge and solution: PASS
+Reduction.json: CatalanVelocity.transcendental_catalan_series_over_qbar_pi_of_velocity has the same statement in challenge and solution: PASS
+Reduction.json: CatalanVelocity.irrational_catalan_series_sub_of_velocity has the same statement in challenge and solution: PASS
+Reduction.json: CatalanVelocity.linearIndependent_one_pi_sq_catalan_series_of_velocity has the same statement in challenge and solution: PASS
+Text scan: 10 challenge placeholders, none in solution files: PASS
+Saved logs: 33 standard axiom lists, 4 stub lists with the extra velocity axiom: PASS
+No Lean or Comparator run by this script. The closed proof remains unverified.
+README.md: 379 words (limit 400): PASS
+Files under lean/ (SHA-256):
+  d8aaf8d89245aeecea2e2d61c1471f49e762525e5dcf50e3db021e02d8a93047  lean/.gitignore
+  3d5a967db31453da20323ee5964ee94c7d97f976426aaa24ea7912969fa095a6  lean/Audit.lean
+  adfdedc6fb388912a1446d4da9dce8df8d80d2d62ccfee14827a494a0b2b2a9b  lean/AuditOAI.lean
+  c36b35536e31f22a007022ee675fb695181d44d35dab843d027239d066ddccd7  lean/CatalanVelocity/Derivation.lean
+  c3e39ae5bc4133ea74cdf8fb23fefc156ccb9398747f544b3e39bc4fd7af9e7a  lean/CatalanVelocity/Dilogarithm.lean
+  960dfd289808179925d80f19c6cd05de49531ec7d90fdb4a116ef5fdccb242b6  lean/CatalanVelocity/Main.lean
+  dcd10e745594bb783119026cf736fe888d74c02fab8f1cf1549f54fca1c5385d  lean/CatalanVelocity.lean
+  0caf17143fe990db08d27e80f9dd2a4ffb2ee1627a09da833f057e75a9a7f8c6  lean/CatalanVelocityOAI/Bounds.lean
+  3b88ab788de9ae7cd2f1149f171071f5ba99a01926eb12d9eadb09438816b1eb  lean/CatalanVelocityOAI/Closed.lean
+  c852b63a556e4de340858c52921ea63737faa1d082ac477dd0ff787dc6685a70  lean/CatalanVelocityOAI/Converse.lean
+  08fca9fe9e62286a217106422388da88260daeb942deca057f899bdf790987f0  lean/CatalanVelocityOAI/Dirichlet.lean
+  9eac7684611cd570a9b0f8207efc02d4d90a986ddc446327edc5dbf54a04760f  lean/CatalanVelocityOAI/Statement.lean
+  28dc12f441658aec83e2ffd6f883d95647d85a1471ff72c97118a27f9be3b9b2  lean/CatalanVelocityOAI/Velocity.lean
+  b423d11c7657dfc55bf406ea2412a1e9303f636e949800437f117703d39a0922  lean/CatalanVelocityOAI.lean
+  164cd37db6822e44be8d41bded07d34738e1beae80f6bd55d2dce84e23196448  lean/Challenge/Closed.json
+  69f3874e4fb681449290f89f423781dc1cee1e99a82031b4789d71fe6ab5642b  lean/Challenge/Closed.lean
+  b74d6bc5e87db3e747475af26e862657425aa2bcb436112b6dd9c8f2a8176a23  lean/Challenge/Converse.json
+  cc6b0a90db56ef877ec1ad226061428733a42c2b2c4d2babfe49ed4a114d2d7a  lean/Challenge/Converse.lean
+  915f8ee60125bf638de6e09b706437d88cd75322d564d2099bd66f6d80a46901  lean/Challenge/Reduction.json
+  82e8c8d4bb96e0701f6fe1059205ea96d68bc5c66f9a294b34c0fc8cc8483e42  lean/Challenge/Reduction.lean
+  cf4e98f7604779383d057687bf6702a816f1cab95ce4ecc1f28d32cfa1c604fe  lean/lake-manifest.json
+  d761954ace62977be26b84a74b81868b6d9553e49db2415e3734776f90d868c1  lean/lakefile.toml
+  d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b  lean/lean-toolchain
+  5d3d8911115d238baa1bd6cf230aa78180154fc77243e4cdfc92836008fa7faa  lean/logs/Audit.out
+  8a429504bb74f58fac7e9dadec23a8bda5750e71eb22a554eea2dc53a8a8b173  lean/logs/AuditOAI.out
+  8cfd06458958c27bc5a907b5327620ebc50ace0608459519fb667b54a130ab0f  lean/logs/alghodge-memory.txt
+  2a65e5507ac948a235cb7ecfe8dd58c2d507b09da663d2fc8a6ec26eef547da2  lean/logs/dryrun.out
+  04751c1f24bf3d8a834148f053223bd5e5584e155e599c1ee3b90de800ba60c3  lean/logs/partial-replay.txt
+  f51491433e38b14dee48e1b09b27c92dbc02aa27924088a51cdcb9c537a6f2c4  lean/replay.sh

@@ -1,0 +1,19 @@
+Compilation of OAI.NumberTheory.Transcendence.Geo.Deligne.AlgHodge (309 lines) in the session of 2026-12-16.
+Memory limit of the session's commands (cgroup memory.limit_in_bytes): 14338232320 bytes.
+
+1. Inside 'lake build CatalanVelocityOAI' (which then still included the target Velocity), default threads:
+✖ [4904/4916] Building OAI.NumberTheory.Transcendence.Geo.Deligne.AlgHodge (117s)
+error: Lean exited with code 137
+Some required targets logged failures:
+- OAI.NumberTheory.Transcendence.Geo.Deligne.AlgHodge
+error: build failed
+
+2. The module alone, same command line as Lake's, plus -DElab.async=false:
+module=OAI.NumberTheory.Transcendence.Geo.Deligne.AlgHodge flags=['-DElab.async=false'] exit=-9 wall=124s peak_rss_kb=13824116
+
+3. Kernel log lines (dmesg) for the three compiler processes killed at the limit. The second is run 1 and
+   the third is run 2. The first ended the earlier parallel build of the statement cone, whose log does
+   not name the module; this module was among those it had not finished.
+Memory cgroup out of memory: Killed process 9395 (lean) total-vm:24801828kB, anon-rss:13383256kB, file-rss:2304kB, shmem-rss:0kB, UID:0 pgtables:85832kB oom_score_adj:0
+Memory cgroup out of memory: Killed process 9867 (lean) total-vm:24802020kB, anon-rss:13638724kB, file-rss:2424kB, shmem-rss:0kB, UID:0 pgtables:86352kB oom_score_adj:0
+Memory cgroup out of memory: Killed process 11084 (lean) total-vm:23687776kB, anon-rss:13821064kB, file-rss:2328kB, shmem-rss:0kB, UID:0 pgtables:86688kB oom_score_adj:0
