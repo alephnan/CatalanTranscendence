@@ -1,0 +1,37 @@
+Lemma 3: 8/9 <= G <= 209/225 contains the ENC-0001 enclosure with 60 terms: PASS
+  ENC-0001(60) = [0.9159655941772190, 0.9159655941772190]
+Lemma 2.2: Im Li_2(i) in [0.915965398864, 0.915965789002] contains ENC-0001: PASS
+Lemma 2.3: Re Li_2(i) in [-0.205616952938, -0.205616563288] contains -pi^2/48 = -0.205616758357...: PASS
+Theorem A: D(a-b) = 16 i g, D(a+b) = 0, hence D(G) = 8 G, on 3 exact samples: PASS
+  margin 8 G >= 64/9 > 0
+Statement.lean repeats the 7 lines of fields of OpenAI's PolylogVelocity and the body of PolylogVelocityTheorem verbatim: PASS
+proof.md Section 4.1 quotes the same text: PASS
+Closed.json: CatalanVelocity.catalan_transcendental has the same statement in challenge and solution: PASS
+Closed.json: CatalanVelocity.catalan_sub_rat_mul_pi_sq_irrational has the same statement in challenge and solution: PASS
+Reduction.json: CatalanVelocity.transcendental_catalan_series_of_velocity has the same statement in challenge and solution: PASS
+Reduction.json: CatalanVelocity.irrational_catalan_series_sub_of_velocity has the same statement in challenge and solution: PASS
+README.md: 400 words (limit 400): PASS
+Files under lean/ (SHA-256):
+  d8aaf8d89245aeecea2e2d61c1471f49e762525e5dcf50e3db021e02d8a93047  lean/.gitignore
+  e1df426f9fdeb35ae6b9dc170276494c574654d4ec98f35938507ac4734e600e  lean/Audit.lean
+  954e820abd98d9b79f1255e269de4453e035de796eff855e1b1da5b6fb04d871  lean/AuditOAI.lean
+  c36b35536e31f22a007022ee675fb695181d44d35dab843d027239d066ddccd7  lean/CatalanVelocity/Derivation.lean
+  c3e39ae5bc4133ea74cdf8fb23fefc156ccb9398747f544b3e39bc4fd7af9e7a  lean/CatalanVelocity/Dilogarithm.lean
+  d38ed121522ee1faa1ff706ae7cfcfdd06e26dc4dab79b681c2b868d34703bb2  lean/CatalanVelocity/Main.lean
+  dcd10e745594bb783119026cf736fe888d74c02fab8f1cf1549f54fca1c5385d  lean/CatalanVelocity.lean
+  0caf17143fe990db08d27e80f9dd2a4ffb2ee1627a09da833f057e75a9a7f8c6  lean/CatalanVelocityOAI/Bounds.lean
+  8619e7ad8f614a907cb86efc3836792ba4980a71ee770d512b8a08e5106622b0  lean/CatalanVelocityOAI/Closed.lean
+  b12defba64219ddc6ad6753a39706870e20a1304b5204299323f844b4ab0a91b  lean/CatalanVelocityOAI/Statement.lean
+  861eb69ba803dc39ada2421c3a50e729b4e7047779e093ea80befa96ad3e4f50  lean/CatalanVelocityOAI/Velocity.lean
+  63bd9972072176808aa3431cd2cfede28598a032e3340c63d25b1cc1e65730d3  lean/CatalanVelocityOAI.lean
+  e62438a948240a054c9530741def7342e47818100d140fa8f3b952c7c29640f2  lean/Challenge/Closed.json
+  24f8b7a89544a0b88d93b91b1cf9581d5aff32826d61314d48e4cc38510687e9  lean/Challenge/Closed.lean
+  1338072ed0b6580a8f9a19318ac9fd1addf186d40321e35ac91d2f8d3da4dc79  lean/Challenge/Reduction.json
+  5c612615d6ca0c1d2b06398cbbfcd5ce90ed0ebd5a8f149d5838db6b4e0d91d9  lean/Challenge/Reduction.lean
+  cf4e98f7604779383d057687bf6702a816f1cab95ce4ecc1f28d32cfa1c604fe  lean/lake-manifest.json
+  d761954ace62977be26b84a74b81868b6d9553e49db2415e3734776f90d868c1  lean/lakefile.toml
+  d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b  lean/lean-toolchain
+  5bda70843ea307c98904a3fb7d52ce91e9d390f4cf1fb6e5c70e981637e04779  lean/logs/Audit.out
+  84f049fd6b393a61f73b0bda18ff814329f8f1fb3a37c3f71a1916cbba8f8bf1  lean/logs/AuditOAI.out
+  8cfd06458958c27bc5a907b5327620ebc50ace0608459519fb667b54a130ab0f  lean/logs/alghodge-memory.txt
+  b60f521f842721d38073f466291106c9413d044919348d3e8de0b4312ea2f94b  lean/replay.sh

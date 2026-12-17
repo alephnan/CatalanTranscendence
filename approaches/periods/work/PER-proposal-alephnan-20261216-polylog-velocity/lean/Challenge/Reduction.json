@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge.Reduction",
+  "solution_module": "CatalanVelocity.Main",
+  "theorem_names": [
+    "CatalanVelocity.transcendental_catalan_series_of_velocity",
+    "CatalanVelocity.irrational_catalan_series_sub_of_velocity"
+  ],
+  "definition_names": [],
+  "enable_nanoda": false,
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

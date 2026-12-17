@@ -1,0 +1,104 @@
+[
+  {
+    "id": "PER-20261216.velocity-reduction",
+    "family": "Derivations of C and dilogarithm values at fourth roots of unity",
+    "target": "M5",
+    "rung": "none",
+    "depends_on": [],
+    "supersedes": [],
+    "evidence": "proved here",
+    "statement": "Let Li_2(xi) = sum_{k>=1} xi^k/k^2 for |xi| <= 1 and G = L(2,chi_-4) = sum_{j>=0} (-1)^j/(2j+1)^2. If D is a Q-linear derivation of C with D(Li_2(xi)) = 4(Li_2(xi) - conj Li_2(xi)) for xi = i and for xi = -i, then D(G) = 8G and D(pi) = 0, G is transcendental over Q and over the field of constants of D, which contains every algebraic number and pi, and G - c pi^2 is irrational for every rational c; if moreover pi^2 is irrational then 1, pi^2, G are linearly independent over Q. Conversely such a D exists whenever G is transcendental over Q(pi). No such D is constructed here, and the converse is proved in prose only.",
+    "delta": "The closest predecessors are the conditional criteria of the gated route, such as the all-index criterion of the endpoint-characters package, which ask for an unbounded sequence of short forms. This criterion asks for one derivation with two prescribed values and has no heights, denominators or rates. It is equivalent to algebraic independence of pi and G, so it removes no difficulty.",
+    "decision": "Read any claimed derivation, motivic Galois or period-torsor statement at Li_2(i) and Li_2(-i) as a transcendence claim for G and test it against the two equations. Do not count the reduction as progress on a rung.",
+    "next": "Independent review of Sections 2 and 3 of proof.md and of the statements in lean/CatalanVelocity/Main.lean, and a Comparator run of lean/Challenge/Reduction.json.",
+    "sources": [
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261216-polylog-velocity/proof.md",
+        "locator": "Sections 1-3, Hypothesis V_2, Theorem A, Proposition B, Lemmas 1-3"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261216-polylog-velocity/lean/CatalanVelocity/Derivation.lean",
+        "locator": "transcendental_of_derivation_ne_zero, constants, transcendental_of_le_constants (Lemmas 1 and 1')"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261216-polylog-velocity/lean/CatalanVelocity/Dilogarithm.lean",
+        "locator": "conj_li2, li2_I_sub_li2_neg_I, li2_I_add_li2_neg_I, catalan_lower, catalan_upper (Lemmas 2 and 3)"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261216-polylog-velocity/lean/CatalanVelocity/Main.lean",
+        "locator": "IsWeightTwoVelocityAtI, map_catalan, map_pi, transcendental_catalan_series_of_velocity, irrational_catalan_series_sub_of_velocity, linearIndependent_one_pi_sq_catalan (Theorem A)"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261216-polylog-velocity/lean/CatalanVelocity.lean",
+        "locator": "Root module of the Mathlib-only library"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261216-polylog-velocity/lean/Audit.lean",
+        "locator": "Statement and axiom report for the Mathlib-only library; output in lean/logs/Audit.out"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261216-polylog-velocity/lean/Challenge/Reduction.lean",
+        "locator": "Comparator challenge statement for Theorem A (not run)"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261216-polylog-velocity/replay.md",
+        "locator": "Sections 2-3, kernel build and axiom audit of the Mathlib-only library"
+      }
+    ]
+  },
+  {
+    "id": "PER-20261216.oai-velocity-statement",
+    "family": "OpenAI polylogarithm velocity theorem, December 2026 Lean release",
+    "target": "M5",
+    "rung": "none",
+    "depends_on": [],
+    "supersedes": [],
+    "evidence": "source statement checked",
+    "statement": "The Lean library of openai/math at commit d8a83e95f2784780115951f4e26343f0de305676 contains the proposition PolylogVelocityTheorem: for every k >= 2 there is a family V of Q-derivations of C indexed by the field automorphisms sigma of C such that, for every root of unity xi and every d >= 0, V_sigma(pathLi d xi) = 2(d+1)(pathLi d (sigma xi) - (-1)^(d+1) conj(pathLi d (sigma xi))) if d+1 = k and 0 otherwise, where OpenAI's theorem hasSum_pathLi identifies pathLi d xi with sum_{n>=1} xi^n/n^(d+1) for d >= 1 and |xi| <= 1. It also contains a closed declaration PolylogVelocityTheorem.assembled of that type, whose file has an import cone of 3665 modules and which refers to 289 further assembled propositions. The weight k = 2 at sigma = id and xi = i, -i is the hypothesis of PER-20261216.velocity-reduction. The statement was read and pinned, and its specialization was kernel-checked on a verbatim copy over OpenAI's definitions. Its proof was not reviewed and not compiled here, and the result is absent from OpenAI's manuscripts, release notes, catalogue and Comparator challenges.",
+    "delta": "The bibliography at d1de315fc0a75cb6862ac40a2e39c02a0685a940 records OpenAI's September 2026 formal proof of irrationality and no proof of transcendence. The 12 December 2026 release adds, without documentation, a Lean declaration whose weight-two case implies the transcendence of G, and a field DirichletBounds.catalan asserting a transcendence measure.",
+    "decision": "Decide whether to commission an independent kernel replay and axiom audit of this declaration before assigning further M2-M5 sessions, and update the bibliography entry for the OpenAI library.",
+    "next": "Kernel replay of OAI.NumberTheory.Transcendence.Proofs.CommonPeriodFields at the pinned commit on a machine with more than 14.3 GB of memory for one compiler process, with an axiom report for lean/CatalanVelocityOAI/Closed.lean, then an audit of the definitions behind MumfordTate.ArchTheorem and a search for external review of the release.",
+    "sources": [
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261216-polylog-velocity/source-audit.md",
+        "locator": "Sections 1-7, pin, statements, identifiers, closure, scans, documentation coverage"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261216-polylog-velocity/proof.md",
+        "locator": "Sections 4 and 6, the imported statement, Lemma C and the Lean certificate"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261216-polylog-velocity/lean/CatalanVelocityOAI/Statement.lean",
+        "locator": "PolylogVelocityStatement (verbatim copy of the statement), pathLi_one_eq_li2, pathLi_one_unitI, isWeightTwoVelocityAtI_of_statement, transcendental_catalan_of_statement (Lemma C for the copy, compiled)"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261216-polylog-velocity/lean/CatalanVelocityOAI/Velocity.lean",
+        "locator": "statement_of_polylogVelocity, transcendental_catalan_of_polylogVelocityTheorem (copy to OpenAI's structure, not compiled)"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261216-polylog-velocity/lean/CatalanVelocityOAI/Bounds.lean",
+        "locator": "transcendental_catalan_of_dirichletBounds (cross-check with DirichletBounds.catalan, compiled)"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261216-polylog-velocity/lean/CatalanVelocityOAI/Closed.lean",
+        "locator": "catalan_transcendental, catalan_sub_rat_mul_pi_sq_irrational (closing file over OpenAI's proof cone, not compiled)"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261216-polylog-velocity/lean/CatalanVelocityOAI.lean",
+        "locator": "Root module of the compiled bridges"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261216-polylog-velocity/lean/AuditOAI.lean",
+        "locator": "Statement and axiom report for the compiled bridges; output in lean/logs/AuditOAI.out"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261216-polylog-velocity/lean/Challenge/Closed.lean",
+        "locator": "Comparator challenge statement for the closing file (not run)"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261216-polylog-velocity/replay.md",
+        "locator": "Sections 2-6, status of the bridges, the module that did not fit in memory, partial replay"
+      }
+    ]
+  }
+]

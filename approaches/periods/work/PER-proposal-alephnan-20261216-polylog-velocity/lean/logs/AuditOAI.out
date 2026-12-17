@@ -1,0 +1,67 @@
+structure CatalanVelocity.PolylogVelocityStatement (k : ℕ)
+  (V : OAI.NumberTheory.Transcendence.Groups.GalC → OAI.NumberTheory.Transcendence.CDer) : Prop
+number of parameters: 2
+fields:
+  CatalanVelocity.PolylogVelocityStatement.one : ∀ (σ : OAI.NumberTheory.Transcendence.Groups.GalC),
+      OAI.NumberTheory.Transcendence.MixedTate.F1 ≤ (V σ).constField
+  CatalanVelocity.PolylogVelocityStatement.mzv : ∀ (σ τ : OAI.NumberTheory.Transcendence.Groups.GalC),
+      OAI.NumberTheory.Transcendence.MixedTate.mzvField ≤ (V σ - V τ).constField
+  CatalanVelocity.PolylogVelocityStatement.formula : ∀ (σ : OAI.NumberTheory.Transcendence.Groups.GalC) (d : ℕ)
+      {ξ η : ℂˣ},
+      σ ↑ξ = ↑η →
+        ↑ξ ∈ OAI.NumberTheory.Transcendence.qbar →
+          IsOfFinOrder ξ →
+            (V σ) (OAI.NumberTheory.Transcendence.Curves.pathLi d ξ) =
+              if d + 1 = k then
+                2 * (↑d + 1) *
+                  (OAI.NumberTheory.Transcendence.Curves.pathLi d η -
+                    (-1) ^ (d + 1) * (starRingEnd ℂ) (OAI.NumberTheory.Transcendence.Curves.pathLi d η))
+              else 0
+constructor:
+  CatalanVelocity.PolylogVelocityStatement.mk {k : ℕ}
+    {V : OAI.NumberTheory.Transcendence.Groups.GalC → OAI.NumberTheory.Transcendence.CDer}
+    (one :
+      ∀ (σ : OAI.NumberTheory.Transcendence.Groups.GalC),
+        OAI.NumberTheory.Transcendence.MixedTate.F1 ≤ (V σ).constField)
+    (mzv :
+      ∀ (σ τ : OAI.NumberTheory.Transcendence.Groups.GalC),
+        OAI.NumberTheory.Transcendence.MixedTate.mzvField ≤ (V σ - V τ).constField)
+    (formula :
+      ∀ (σ : OAI.NumberTheory.Transcendence.Groups.GalC) (d : ℕ) {ξ η : ℂˣ},
+        σ ↑ξ = ↑η →
+          ↑ξ ∈ OAI.NumberTheory.Transcendence.qbar →
+            IsOfFinOrder ξ →
+              (V σ) (OAI.NumberTheory.Transcendence.Curves.pathLi d ξ) =
+                if d + 1 = k then
+                  2 * (↑d + 1) *
+                    (OAI.NumberTheory.Transcendence.Curves.pathLi d η -
+                      (-1) ^ (d + 1) * (starRingEnd ℂ) (OAI.NumberTheory.Transcendence.Curves.pathLi d η))
+                else 0) :
+    PolylogVelocityStatement k V
+def CatalanVelocity.PolylogVelocityStatementTheorem : Prop :=
+∀ (k : ℕ), 2 ≤ k → ∃ V, PolylogVelocityStatement k V
+@OAI.NumberTheory.Transcendence.Curves.hasSum_pathLi : ∀ {ξ : ℂˣ},
+  ‖↑ξ‖ ≤ 1 →
+    ∀ (d : ℕ), 0 < d → HasSum (fun k => ↑ξ ^ k / ↑k ^ (d + 1)) (OAI.NumberTheory.Transcendence.Curves.pathLi d ξ)
+@pathLi_one_eq_li2 : ∀ {ξ : ℂˣ}, ‖↑ξ‖ ≤ 1 → OAI.NumberTheory.Transcendence.Curves.pathLi 1 ξ = li2 ↑ξ
+pathLi_one_unitI : OAI.NumberTheory.Transcendence.Curves.pathLi 1 unitI = -↑Real.pi ^ 2 / 48 + Complex.I * ↑catalan
+pathLi_one_unitNegI : OAI.NumberTheory.Transcendence.Curves.pathLi 1 unitNegI =
+  -↑Real.pi ^ 2 / 48 - Complex.I * ↑catalan
+@isWeightTwoVelocityAtI_of_statement : ∀
+  {V : OAI.NumberTheory.Transcendence.Groups.GalC → OAI.NumberTheory.Transcendence.CDer},
+  PolylogVelocityStatement 2 V → IsWeightTwoVelocityAtI (V (RingEquiv.refl ℂ))
+weightTwoVelocity_of_statement : PolylogVelocityStatementTheorem → WeightTwoVelocity
+transcendental_catalan_of_statement : PolylogVelocityStatementTheorem →
+  Transcendental ℚ (∑' (j : ℕ), (-1) ^ j / ↑(2 * j + 1) ^ 2)
+irrational_catalan_sub_of_statement : PolylogVelocityStatementTheorem →
+  ∀ (c : ℚ), Irrational (∑' (j : ℕ), (-1) ^ j / ↑(2 * j + 1) ^ 2 - ↑c * Real.pi ^ 2)
+oai_catalan_series_eq : ∑' (m : ℕ), (-1) ^ m / (2 * ↑m + 1) ^ 2 = ↑catalan
+transcendental_catalan_of_dirichletBounds : OAI.NumberTheory.Transcendence.MixedTate.DirichletBounds →
+  Transcendental ℚ catalan
+'OAI.NumberTheory.Transcendence.Curves.hasSum_pathLi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatalanVelocity.pathLi_one_eq_li2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatalanVelocity.pathLi_one_unitI' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatalanVelocity.isWeightTwoVelocityAtI_of_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatalanVelocity.transcendental_catalan_of_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatalanVelocity.irrational_catalan_sub_of_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatalanVelocity.transcendental_catalan_of_dirichletBounds' depends on axioms: [propext, Classical.choice, Quot.sound]

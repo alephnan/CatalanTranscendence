@@ -1,0 +1,57 @@
+@transcendental_of_derivation_ne_zero : ∀ {K : Type u_1} {L : Type u_2} [inst : Field K] [inst_1 : Field L]
+  [inst_2 : Algebra K L] [CharZero K] (D : Derivation K L L) {z : L}, D z ≠ 0 → Transcendental K z
+@transcendental_of_le_constants : ∀ {K : Type u_1} {L : Type u_2} [inst : Field K] [inst_1 : Field L]
+  [inst_2 : Algebra K L] [CharZero K] (D : Derivation K L L) {F : IntermediateField K L},
+  F ≤ constants D → ∀ {z : L}, D z ≠ 0 → Transcendental (↥F) z
+li2_I_sub_li2_neg_I : li2 Complex.I - li2 (-Complex.I) = 2 * Complex.I * ↑catalan
+li2_I_add_li2_neg_I : li2 Complex.I + li2 (-Complex.I) = -↑Real.pi ^ 2 / 24
+li2_I : li2 Complex.I = -↑Real.pi ^ 2 / 48 + Complex.I * ↑catalan
+catalan_lower : 8 / 9 ≤ catalan
+catalan_upper : catalan ≤ 209 / 225
+@IsWeightTwoVelocityAtI.map_catalan : ∀ {D : Derivation ℚ ℂ ℂ}, IsWeightTwoVelocityAtI D → D ↑catalan = 8 * ↑catalan
+@IsWeightTwoVelocityAtI.map_pi : ∀ {D : Derivation ℚ ℂ ℂ}, IsWeightTwoVelocityAtI D → D ↑Real.pi = 0
+@IsWeightTwoVelocityAtI.transcendental_catalan : ∀ {D : Derivation ℚ ℂ ℂ},
+  IsWeightTwoVelocityAtI D → Transcendental ℚ catalan
+@IsWeightTwoVelocityAtI.transcendental_catalan_over_constants : ∀ {D : Derivation ℚ ℂ ℂ},
+  IsWeightTwoVelocityAtI D → Transcendental ↥(constants D) ↑catalan
+@IsWeightTwoVelocityAtI.transcendental_catalan_over_algebraicClosure_adjoin_pi : ∀ {D : Derivation ℚ ℂ ℂ},
+  IsWeightTwoVelocityAtI D →
+    Transcendental ↥(IntermediateField.adjoin ℚ (↑(algebraicClosure ℚ ℂ) ∪ {↑Real.pi})) ↑catalan
+@IsWeightTwoVelocityAtI.irrational_catalan_sub : ∀ {D : Derivation ℚ ℂ ℂ},
+  IsWeightTwoVelocityAtI D → ∀ (c : ℚ), Irrational (catalan - ↑c * Real.pi ^ 2)
+@IsWeightTwoVelocityAtI.linearIndependent_one_pi_sq_catalan : ∀ {D : Derivation ℚ ℂ ℂ},
+  IsWeightTwoVelocityAtI D → Irrational (Real.pi ^ 2) → LinearIndependent ℚ ![1, Real.pi ^ 2, catalan]
+transcendental_catalan_of_weightTwoVelocity : WeightTwoVelocity → Transcendental ℚ catalan
+transcendental_catalan_series_of_velocity : (∃ D,
+    D (∑' (k : ℕ), Complex.I ^ k / ↑k ^ 2) =
+        4 * (∑' (k : ℕ), Complex.I ^ k / ↑k ^ 2 - (starRingEnd ℂ) (∑' (k : ℕ), Complex.I ^ k / ↑k ^ 2)) ∧
+      D (∑' (k : ℕ), (-Complex.I) ^ k / ↑k ^ 2) =
+        4 * (∑' (k : ℕ), (-Complex.I) ^ k / ↑k ^ 2 - (starRingEnd ℂ) (∑' (k : ℕ), (-Complex.I) ^ k / ↑k ^ 2))) →
+  Transcendental ℚ (∑' (j : ℕ), (-1) ^ j / ↑(2 * j + 1) ^ 2)
+irrational_catalan_sub_of_weightTwoVelocity : WeightTwoVelocity → ∀ (c : ℚ), Irrational (catalan - ↑c * Real.pi ^ 2)
+irrational_catalan_series_sub_of_velocity : (∃ D,
+    D (∑' (k : ℕ), Complex.I ^ k / ↑k ^ 2) =
+        4 * (∑' (k : ℕ), Complex.I ^ k / ↑k ^ 2 - (starRingEnd ℂ) (∑' (k : ℕ), Complex.I ^ k / ↑k ^ 2)) ∧
+      D (∑' (k : ℕ), (-Complex.I) ^ k / ↑k ^ 2) =
+        4 * (∑' (k : ℕ), (-Complex.I) ^ k / ↑k ^ 2 - (starRingEnd ℂ) (∑' (k : ℕ), (-Complex.I) ^ k / ↑k ^ 2))) →
+  ∀ (c : ℚ), Irrational (∑' (j : ℕ), (-1) ^ j / ↑(2 * j + 1) ^ 2 - ↑c * Real.pi ^ 2)
+linearIndependent_one_pi_sq_catalan_of_weightTwoVelocity : WeightTwoVelocity →
+  Irrational (Real.pi ^ 2) → LinearIndependent ℚ ![1, Real.pi ^ 2, catalan]
+'CatalanVelocity.transcendental_of_derivation_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatalanVelocity.transcendental_of_le_constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatalanVelocity.li2_I_sub_li2_neg_I' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatalanVelocity.li2_I_add_li2_neg_I' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatalanVelocity.catalan_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatalanVelocity.catalan_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatalanVelocity.IsWeightTwoVelocityAtI.map_catalan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatalanVelocity.IsWeightTwoVelocityAtI.map_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatalanVelocity.IsWeightTwoVelocityAtI.transcendental_catalan_over_algebraicClosure_adjoin_pi' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CatalanVelocity.transcendental_catalan_of_weightTwoVelocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatalanVelocity.transcendental_catalan_series_of_velocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatalanVelocity.irrational_catalan_sub_of_weightTwoVelocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatalanVelocity.irrational_catalan_series_sub_of_velocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatalanVelocity.linearIndependent_one_pi_sq_catalan_of_weightTwoVelocity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
