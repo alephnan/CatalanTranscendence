@@ -10,7 +10,9 @@ exists, is recorded in replay.md.
 """
 import argparse
 from collections import Counter
+import functools
 import hashlib
+import json
 from pathlib import Path
 import re
 import subprocess
@@ -32,6 +34,26 @@ PINNED = (
     "Shared/CDer.lean",
     "Proofs/CommonPeriodFields.lean",
     "Proofs/JointPeriods.lean",
+    # Files behind the paraphrase in proof.md Section 5.
+    "MixedTate/ArchVelocity.lean",
+    "MixedTate/MZVPaths.lean",
+    "MixedTate/OneGeometric.lean",
+    "MixedTate/TMatrix/Defs.lean",
+    "MixedTate/TMatrix/Sys.lean",
+    "Curves/Cobar/ArchSpec.lean",
+    "MumfordTate/G/ArchDefs.lean",
+    "MumfordTate/G/ArchTheorem.lean",
+    "Groups/Affine/Defs.lean",
+    "Groups/RSys/Defs.lean",
+    "Groups/Velocity/Defs.lean",
+    "Groups/Velocity/Lie.lean",
+    "Groups/Velocity/Weight.lean",
+    "Shared/TatePeriod.lean",
+    # Used by the Lean check of Proposition B (lean/CatalanVelocityOAI/Converse.lean).
+    "Shared/FieldDerivation.lean",
+    # OpenAI's own statement about Dirichlet L-values (source-audit.md Section 2).
+    "MixedTate/Dirichlet/Over.lean",
+    "MixedTate/OverOne.lean",
 )
 
 # Statements quoted in proof.md and source-audit.md: (file, text that must occur verbatim).
@@ -68,6 +90,102 @@ QUOTES = (
      f"    (@{NS}.MixedTate.ShortF1.assembled)\n"
      f"    (@{NS}.Curves.PathConjugates.assembled)\n"
      f"    (@{NS}.MixedTate.Hoffman.Realization.assembled)\n"),
+    # Definitions and statements paraphrased in proof.md Section 5 and source-audit.md Section 3.
+    ("MumfordTate/G/ArchTheorem.lean",
+     "class ArchTheorem : Prop where\n"
+     "  comparison {K : IntermediateField ℚ ℂ} (hk : K ≤ qbar)\n"
+     "    {n : Type} [DecidableEq n] [Fintype n]\n"
+     "    {X : RSys K HT n} (hx : ArchGeometric K X) :\n"
+     "    X.ArchComparison\n"),
+    ("MumfordTate/G/ArchDefs.lean",
+     "structure ArchComparison (X : RSys K HT n) : Prop where\n"),
+    ("MumfordTate/G/ArchDefs.lean",
+     "  generic : X.Generic\n"),
+    ("MixedTate/OneGeometric.lean",
+     "class GeometricGeneric : Prop where\n"
+     "  over {K : IntermediateField ℚ ℂ} (h : K ≤ qbar) :\n"
+     "    (ArchGeometric K).IsHGeneric id\n"),
+    ("Curves/Cobar/ArchSpec.lean",
+     "def PathConjugates : Prop :=\n"
+     "  ∀ σ : GalC,\n"
+     "    OrdinaryPairs qbar\n"
+     "      (fun _ _ _ X Y => HConjugate σ X.toSys Y.toSys) σ.toRingHom\n"),
+    ("MixedTate/MZVPaths.lean",
+     "theorem pathLi_match (hp : PathConjugates) {σ : GalC} {ξ η : ℂˣ}\n"
+     "    (he : σ ξ = η) (hq : ξ.val ∈ qbar) (ho : IsOfFinOrder ξ) (d) :\n"
+     "    HConjugate σ (TMatrix.step d (pathLi d ξ)).toSys (TMatrix.step d (pathLi d η)).toSys :=\n"),
+    ("Groups/RSys/Defs.lean",
+     "def jump (σ : GalC) : GL n ℂ :=\n  X.P⁻¹ * twist σ X.P\n"),
+    ("Groups/RSys/Defs.lean",
+     "def «group» : Subgroup (GL n ℂ) :=\n  zSubgroupClosureOver ℚ (Set.range X.gen)\n"),
+    ("Groups/RSys/Defs.lean",
+     "def torsor : Set (GL n ℂ) :=\n  {q | X.P⁻¹ * q ∈ X.group}\n"),
+    ("Groups/RSys/Defs.lean",
+     "def Generic : Prop :=\n  zClosureOver K {X.P} = X.torsor\n"),
+    ("Groups/Affine/Defs.lean",
+     "def DefinedOver (s : Set X) : Prop :=\n  ∀ σ : GalC, Fixes σ K → MapsTo (twist σ) s s\n"),
+    ("Groups/Affine/Defs.lean",
+     "def zClosureOver (s : Set X) : Set X :=\n"
+     "  zClosure (⋃ σ : GalC, ⋃ (_ : Fixes σ K), twist σ '' s)\n"),
+    ("Groups/Velocity/Defs.lean",
+     "def velocity : CDer →ₗ[ℂ] Matrix n n ℂ where\n  toFun D := (X.P⁻¹).val * X.P.val.map D\n"),
+    ("Groups/Velocity/Lie.lean",
+     "theorem Generic.exists_velocity (h : X.Generic) {a : Matrix n n ℂ} (ha : a ∈ lieOf X.group) :\n"
+     "    ∃ D : CDer, X.velocity D = a := by\n"),
+    ("Groups/Velocity/Weight.lean",
+     "theorem Pred.IsHGeneric.velocity_map_weight (hp : p.IsHGeneric h) (φ : ℂ →ₗ[ℚ] ℂ) :\n"
+     "    ∃ D : CDer, ∀ {n : Type} [DecidableEq n] [Fintype n] {X : RSys K I n},\n"
+     "      p X → X.velocity D = (X.wtInf h).map φ := by\n"),
+    ("MixedTate/ArchVelocity.lean",
+     "theorem velocity_bridge_tate [GeometricGeneric] [HComparisonTheorem]\n"
+     "    (σ : GalC) {k : ℤ} (hk : k ≥ 2) (D : CDer) :\n"
+     "    ∃ E : CDer, shortField HGeometric ≤ E.constField ∧\n"
+     "      ∀ {n : Type} [DecidableEq n] [Fintype n] {p q : TMatrix n},\n"
+     "        p.deg = q.deg → HConjugate σ p.toSys q.toSys →\n"
+     "        p.toSys.velocityR E = shiftPart q.deg q.deg k (q.toSys.velocityR D) := by\n"),
+    ("MixedTate/TMatrix/Sys.lean",
+     "def TMatrix.toSys (p : TMatrix n) : HSys n where\n"
+     "  P := p.P\n"
+     "  T t := p.P⁻¹ * gradeUnit p.deg ((t.1 * t.2)⁻¹) * p.P\n"),
+    ("MixedTate/TMatrix/Defs.lean",
+     "def step (d : ℕ) (z : ℂ) : TMatrix (Fin 2) :=\n"
+     "  ofMatrix ![(d:ℤ)+1, 0] !![tatePeriod ^ (d+1), z; 0, 1] <| by\n"),
+    ("Shared/TatePeriod.lean",
+     "def tatePeriod : ℂ := 2 * (Real.pi : ℂ) * Complex.I\n"),
+    ("Shared/FieldDerivation.lean",
+     "theorem derivation_of_independent {ι : Type*} {x : ι → E}\n"
+     "    (hx : AlgebraicIndependent K x) (v : ι → E) :\n"
+     "    ∃ D : Derivation K E E, ∀ i, D (x i) = v i := by\n"),
+    # OpenAI's own Catalan index and its theorem on Dirichlet L-values (source-audit.md Section 2).
+    ("MixedTate/Dirichlet/Index.lean",
+     "def val : ℂ := LSeries (fun m => i.χ m) i.n\n"),
+    ("MixedTate/Dirichlet/Index.lean",
+     "def four : DirichletCharacter ℂ 4 := ZMod.χ₄.ringHomComp (Int.castRingHom ℂ)\n"),
+    ("MixedTate/Dirichlet/Index.lean",
+     "/-- Index for Catalan's constant. -/\n"
+     "def catalan : Nontriv :=\n"
+     "  ⟨⟨2, 4, four, le_rfl, by decide, four_isPrimitive,\n"
+     "    by simpa using four_neg_one⟩, four_ne_one⟩\n"),
+    ("MixedTate/Dirichlet/Index.lean",
+     "theorem catalan_hasSum :\n"
+     "    HasSum (fun m : ℕ => (-1 : ℂ)^m / (2*m+1)^2) catalan.1.val := by\n"),
+    ("MixedTate/Dirichlet/Index.lean",
+     "theorem catalan_val_eq :\n"
+     "    catalan.1.val = ((∑' m : ℕ, (-1 : ℝ)^m / (2*m+1)^2 : ℝ) : ℂ) := by\n"),
+    ("MixedTate/Dirichlet/Over.lean",
+     "structure DirichletOver (F : IntermediateField qbar ℂ) : Prop where\n"
+     "  all : AlgebraicIndependent F DLIndex.val\n"
+     "  nontriv : AlgebraicIndependent ↥(F ⊔ mzvField) (fun i : DLIndex.Nontriv => i.1.val)\n"),
+    ("MixedTate/OverOne.lean",
+     "def DirichletOverOne : Prop := DirichletOver F1\n"),
+    ("MixedTate/Dirichlet/Proof.lean",
+     "public theorem DirichletOverOne.assemblyStep (h : PolylogVelocityTheorem) :\n"
+     "    DirichletOverOne := by\n"),
+    ("Proofs/CommonPeriodFields.lean",
+     "theorem OAI.NumberTheory.Transcendence.MixedTate.DirichletOverOne.assembled :\n"
+     "    OAI.NumberTheory.Transcendence.MixedTate.DirichletOverOne :=\n"
+     "  @OAI.NumberTheory.Transcendence.MixedTate.DirichletOverOne.assemblyStep\n"
+     "    (@OAI.NumberTheory.Transcendence.MixedTate.PolylogVelocityTheorem.assembled)\n"),
 )
 
 # Whole-word scans of the raw text, comments included.
@@ -83,15 +201,20 @@ STATEMENT_NAMES = {"GalC": "Groups.Affine.Defs", "CDer": "Shared.CDer", "constFi
                    "F1": "MixedTate.OneField", "mzvField": "MixedTate.MZVField", "qbar": "Basic",
                    "pathLi": "Curves.Integrals.LiStep"}
 HEAVY = "Geo.Deligne.AlgHodge"
+# A module of the proof cone for which outside builds report very large memory use; never attempted here.
+REPORTED_HEAVY = "Deep.Absolute.PPOmegaAction"
 CONES = (("statement of the velocity theorem", "MixedTate.Dirichlet.Velocity"),
          ("series identification hasSum_pathLi", "MixedTate.Dirichlet.Li"),
          ("DirichletBounds statement", "MixedTate.Dirichlet.ExamplesSpec"),
          ("OpenAI's own conditional step", "MixedTate.Dirichlet.Proof"),
          ("closed velocity theorem", "Proofs.CommonPeriodFields"),
-         ("closed DirichletBounds", "Proofs.JointPeriods"))
-# Light modules imported by this package's lean/CatalanVelocityOAI/{Statement,Bounds}.lean.
+         ("closed DirichletBounds", "Proofs.JointPeriods"),
+         ("derivation extension lemma used for Proposition B", "Shared.FieldDerivation"),
+         ("statement of OpenAI's theorem on Dirichlet L-values", "MixedTate.OverOne"))
+# Light modules imported by this package's lean/CatalanVelocityOAI/{Statement,Bounds,Dirichlet,Converse}.lean.
 BRIDGE_IMPORTS = ("MixedTate.Dirichlet.Li", "MixedTate.OneField", "MixedTate.MZVField", "Shared.CDer",
-                  "Groups.Affine.Defs", "MixedTate.Dirichlet.ExamplesSpec")
+                  "Groups.Affine.Defs", "MixedTate.Dirichlet.ExamplesSpec", "Shared.FieldDerivation",
+                  "MixedTate.OverOne")
 
 
 def git(repo: Path, *arguments: str) -> str:
@@ -142,6 +265,16 @@ def header_imports(text: str) -> list[str]:
     return imports
 
 
+@functools.lru_cache(maxsize=None)
+def module_facts(lean_root: Path, module: str):
+    """The import lines and the line count of a local module; None when `lean_root` has no such file."""
+    path = lean_root.joinpath(*module.split(".")).with_suffix(".lean")
+    if not path.is_file():
+        return None
+    text = path.read_text(encoding="utf-8")
+    return tuple(header_imports(text)), text.count("\n")
+
+
 def import_cone(lean_root: Path, start: str) -> tuple[dict[str, int], Counter]:
     """Local modules reachable from `start` through import lines, with line counts; external roots."""
     local, external, stack = {}, Counter(), [start]
@@ -151,13 +284,12 @@ def import_cone(lean_root: Path, start: str) -> tuple[dict[str, int], Counter]:
         if module in seen:
             continue
         seen.add(module)
-        path = lean_root.joinpath(*module.split(".")).with_suffix(".lean")
-        if not path.is_file():
+        facts = module_facts(lean_root, module)
+        if facts is None:
             external[module.split(".")[0]] += 1
             continue
-        text = path.read_text(encoding="utf-8")
-        local[module] = text.count("\n")
-        stack.extend(header_imports(text))
+        local[module] = facts[1]
+        stack.extend(facts[0])
     return local, external
 
 
@@ -168,17 +300,16 @@ def import_graph(lean_root: Path, starts) -> dict[str, list[str]]:
         module = stack.pop()
         if module in graph:
             continue
-        path = lean_root.joinpath(*module.split(".")).with_suffix(".lean")
-        if not path.is_file():
+        facts = module_facts(lean_root, module)
+        if facts is None:
             continue
-        imports = header_imports(path.read_text(encoding="utf-8"))
-        graph[module] = [m for m in imports if lean_root.joinpath(*m.split(".")).with_suffix(".lean").is_file()]
+        graph[module] = [m for m in facts[0] if module_facts(lean_root, m) is not None]
         stack.extend(graph[module])
     return graph
 
 
 def line_count(lean_root: Path, module: str) -> int:
-    return lean_root.joinpath(*module.split(".")).with_suffix(".lean").read_text(encoding="utf-8").count("\n")
+    return module_facts(lean_root, module)[1]
 
 
 def dependents(graph: dict[str, list[str]], target: str) -> set[str]:
@@ -209,8 +340,8 @@ def namespace_at(text: str, position: int) -> str:
 
 def assembled_index(tree: Path) -> dict[str, dict]:
     """Every declaration `<Name>.assembled` under the tree, with the `.assembled` names in its body."""
-    declaration = re.compile(r"^(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|public)\s+)*"
-                             r"(?:theorem|lemma|def|instance)\s+(" + IDENT + r")\.assembled"
+    declaration = re.compile(r"^(?P<attributes>(?:@\[[^\]]*\]\s*)*)(?:(?:private|protected|public)\s+)*"
+                             r"(?P<kind>theorem|lemma|def|instance)\s+(?P<name>" + IDENT + r")\.assembled"
                              r"(?:\.\{[^}]*\})?(?![\w.])", re.M)
     boundary = re.compile(r"\n(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|public)\s+)*"
                           r"(?:theorem|lemma|def|instance|structure|class|abbrev|end|namespace|section)\b")
@@ -232,23 +363,26 @@ def assembled_index(tree: Path) -> dict[str, dict]:
                     scope.append(line.group(2))
                 elif scope and scope[-1].split(".")[-1] == line.group(2).split(".")[-1]:
                     scope.pop()
-            name = ".".join(scope + [match.group(1)])
+            name = ".".join(scope + [match.group("name")])
             if name in index:
                 raise SystemExit(f"duplicate assembled declaration {name}")
             index[name] = {"file": path.relative_to(tree).as_posix(), "scope": scope,
+                           "kind": match.group("kind"), "attributes": " ".join(match.group("attributes").split()),
+                           "line": text[:match.start("kind")].count("\n") + 1,
                            "inputs": [d.lstrip("@") for d in
                                       re.findall("(" + IDENT + r")\.assembled(?![\w])", body)]}
     return index
 
 
-def closure(index: dict[str, dict], target: str) -> tuple[dict[str, dict], list]:
-    def resolve(name: str, scope: list[str]):
-        for depth in range(len(scope), -1, -1):
-            candidate = ".".join(scope[:depth] + [name])
-            if candidate in index:
-                return candidate
-        return None
+def resolve(index: dict[str, dict], name: str, scope: list[str]):
+    for depth in range(len(scope), -1, -1):
+        candidate = ".".join(scope[:depth] + [name])
+        if candidate in index:
+            return candidate
+    return None
 
+
+def closure(index: dict[str, dict], target: str) -> tuple[dict[str, dict], list]:
     seen, unresolved, stack = {}, [], [target]
     while stack:
         name = stack.pop()
@@ -256,12 +390,29 @@ def closure(index: dict[str, dict], target: str) -> tuple[dict[str, dict], list]
             continue
         seen[name] = index[name]
         for raw in index[name]["inputs"]:
-            found = resolve(raw, index[name]["scope"])
+            found = resolve(index, raw, index[name]["scope"])
             if found is None:
                 unresolved.append((name, raw))
             elif found not in seen:
                 stack.append(found)
     return seen, unresolved
+
+
+def consumers(index: dict[str, dict], target: str) -> set[str]:
+    """Declarations of the index whose closure contains `target`; `target` itself is left out."""
+    users = {}
+    for name, entry in index.items():
+        for raw in entry["inputs"]:
+            found = resolve(index, raw, entry["scope"])
+            if found is not None:
+                users.setdefault(found, set()).add(name)
+    seen, stack = set(), [target]
+    while stack:
+        for user in users.get(stack.pop(), ()):
+            if user not in seen:
+                seen.add(user)
+                stack.append(user)
+    return seen - {target}
 
 
 def report(repo: Path) -> str:
@@ -307,7 +458,7 @@ def report(repo: Path) -> str:
     for module in sorted(statement_cone):
         text = code_only(lean_root.joinpath(*module.split(".")).with_suffix(".lean").read_text(encoding="utf-8"))
         for match in declaration.finditer(text):
-            found[match.group(3)].append((module.removeprefix(NS + "."), text[:match.start()].count("\n") + 1,
+            found[match.group(3)].append((module.removeprefix(NS + "."), text[:match.start(1)].count("\n") + 1,
                                           match.group(1), match.group(2), namespace_at(text, match.start())))
     for name, expected in STATEMENT_NAMES.items():
         bare = [hit for hit in found[name] if hit[3] == name]
@@ -339,6 +490,15 @@ def report(repo: Path) -> str:
                " (not inspected by this script)")
 
     out.append("")
+    mentions = [(path.relative_to(tree).as_posix(), number, line.strip())
+                for path, text in sorted(texts.items()) if "catalan" in text.casefold()
+                for number, line in enumerate(text.split("\n"), 1) if "catalan" in line.casefold()]
+    out.append(f"every line of the tree with the substring 'catalan' (any case): {len(mentions)} lines in "
+               f"{len({name for name, _, _ in mentions})} files")
+    for name, number, line in mentions:
+        out.append(f"  {name}:{number}  {line[:110]}")
+
+    out.append("")
     out.append("import cones (local modules / source lines / external roots):")
     cones = {}
     for label, short in CONES:
@@ -361,7 +521,8 @@ def report(repo: Path) -> str:
                            ("sorry", "native_decide", "implemented_by", "unsafe", "extern", "axiom declarations")))
 
     bridge = import_graph(lean_root, [f"{NS}.{short}" for short in BRIDGE_IMPORTS])
-    out.append(f"  modules imported by this package's Statement.lean and Bounds.lean, with their cones: "
+    out.append(f"  modules imported by this package's Statement.lean, Bounds.lean, Dirichlet.lean and Converse.lean, "
+               f"with their cones: "
                f"{len(bridge)} modules, {sum(line_count(lean_root, m) for m in bridge)} lines; "
                f"of these in the cone of Velocity: {len(set(bridge) & set(statement_cone))}")
     heavy = f"{NS}.{HEAVY}"
@@ -373,6 +534,12 @@ def report(repo: Path) -> str:
                + ", ".join(sorted(m.removeprefix(NS + '.') for m in behind_statement)))
     out.append(f"    in the cone of Proofs.CommonPeriodFields: {len(behind_proof)} of {len(proof_graph)}"
                f" (bridge modules among them: {len(set(bridge) & behind_proof)})")
+    named = f"{NS}.{REPORTED_HEAVY}"
+    out.append(f"  {REPORTED_HEAVY} ({line_count(lean_root, named)} lines; outside reports of its memory use are "
+               f"in source-audit.md Section 7): in the cone of Proofs.CommonPeriodFields: "
+               f"{'yes' if named in proof_graph else 'no'}; in the cone of MixedTate.Dirichlet.Velocity: "
+               f"{'yes' if named in statement_cone else 'no'}; imports {HEAVY}: "
+               f"{'yes' if named in behind_proof else 'no'}")
 
     out.append("")
     index = assembled_index(tree)
@@ -394,6 +561,54 @@ def report(repo: Path) -> str:
             out.append(f"    direct inputs: {', '.join(direct)}")
             arch, _ = closure(index, f"{NS}.MumfordTate.ArchTheorem")
             out.append(f"    of which below MumfordTate.ArchTheorem: {len(set(nodes) & set(arch))}")
+
+    out.append("")
+    velocity = f"{NS}.MixedTate.PolylogVelocityTheorem"
+    family = [velocity] + sorted(consumers(index, velocity))
+    out.append(f"`.assembled` declarations whose closure contains PolylogVelocityTheorem.assembled: "
+               f"{len(family) - 1}; with the theorem itself:")
+    for name in family:
+        entry = index[name]
+        out.append(f"  {entry['kind']} {name.removeprefix(NS + '.')}.assembled  {entry['file']}:{entry['line']}"
+                   f"  attributes: {entry['attributes'] or 'none'}")
+    declaring = sorted({index[name]["file"] for name in family})
+    command = re.compile(r"^(?:@\[[^\]]*\]\s*)*((?:(?:public|private|protected|meta|noncomputable|scoped|local)\s+)*"
+                         r"[A-Za-z_#]\w*)", re.M)
+    for name in declaring:
+        words = Counter(" ".join(word.split()) for word in command.findall(stripped[tree / name]))
+        indexed = sum(1 for entry in index.values() if entry["file"] == name)
+        complete = set(words) <= {"module", "import", "public import", "public section", "theorem"} \
+            and words["theorem"] == indexed
+        out.append(f"  {'PASS' if complete else 'FAIL'}  {name}: every command at column 0 is an import, "
+                   f"`public section` or an indexed theorem: {dict(sorted(words.items()))}, indexed {indexed}")
+    bare = re.compile(r"(?<![\w.«])assembled(?![\w])")
+    loose = sorted(path.relative_to(tree).as_posix() for path, text in stripped.items() if bare.search(text))
+    out.append(f"  files of the tree with the bare word `assembled` in code (no `<Name>.` before it): {loose}")
+    names = "|".join(sorted({name.split(".")[-1] for name in family}))
+    hits = git(repo, "grep", "-c", "-E", f"(^|[^A-Za-z0-9_])({names})\\.assembled", PIN, "--", "lean")
+    found = dict(line.removeprefix(PIN + ":").rsplit(":", 1) for line in hits.split("\n") if line)
+    expected = {f"{TREE}/{name}" for name in declaring}
+    out.append(f"  {'PASS' if set(found) == expected else 'FAIL'}  files under lean/ at the pin with a line naming "
+               f"`({names}).assembled`: " + ", ".join(f"{path.removeprefix(TREE + '/')} ({count} lines)"
+                                                      for path, count in sorted(found.items())))
+    configs = []
+    for path in sorted((lean_root / "ComparatorChallenges").glob("*.json")):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        solution = data.get("solution_module", "")
+        if solution == NS or solution.startswith(NS + "."):
+            configs.append((path.name, solution, data.get("theorem_names", [])))
+    out.append(f"  Comparator configurations whose solution module lies in the tree: {len(configs)}; "
+               f"solution cone (modules), and whether it holds Proofs.CommonPeriodFields / Proofs.JointPeriods / "
+               f"{HEAVY}:")
+    closed_names = {name + ".assembled" for name in family}
+    for name, solution, theorems in configs:
+        cone = import_graph(lean_root, [solution])
+        flags = " / ".join("yes" if f"{NS}.{short}" in cone else "no"
+                           for short in ("Proofs.CommonPeriodFields", "Proofs.JointPeriods", HEAVY))
+        named = sorted(set(theorems) & closed_names)
+        out.append(f"    {name}: {solution.removeprefix(NS + '.') or '(tree root)'} ({len(cone)})  {flags}"
+                   f"  theorems: {', '.join(t.removeprefix(NS + '.') for t in theorems)}"
+                   + (f"  AMONG THE DECLARATIONS ABOVE: {named}" if named else ""))
 
     out.append("")
     out.append("documentation coverage (case-insensitive substring hits):")
@@ -433,7 +648,7 @@ def built_report(repo: Path, built: Path) -> str:
 
     out = ["modules with a compiled .olean file (compiled / in the cone):"]
     groups = [(short, import_graph(lean_root, [f"{NS}.{short}"])) for _, short in CONES]
-    groups.insert(0, ("imports of this package's Statement.lean and Bounds.lean",
+    groups.insert(0, ("imports of this package's Statement.lean, Bounds.lean, Dirichlet.lean and Converse.lean",
                       import_graph(lean_root, [f"{NS}.{short}" for short in BRIDGE_IMPORTS])))
     for short, graph in groups:
         done = sorted(m for m in graph if compiled(m))

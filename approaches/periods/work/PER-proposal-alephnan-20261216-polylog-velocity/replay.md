@@ -2,14 +2,14 @@
 
 This file lists the formal checks made for `PER-20261216` on 16 and 17 December 2026 (UTC), and only those. A Lake build compiles each module, and compiling a module sends each of its declarations through the Lean kernel. No independent checker (`lean4checker`, Comparator, an external kernel) was run. All checks are author self-checks.
 
-**Bottom line.** The reduction (Theorem A) and the bridge from a verbatim copy of OpenAI's statement (Lemma C) are kernel-checked, with axioms `propext`, `Classical.choice`, `Quot.sound`. OpenAI's proof of the velocity theorem was **not** replayed: one of its modules does not fit in the memory of this session, so the unconditional statement about $G$ (Theorem D, `Closed.lean`) was **not compiled**.
+**Bottom line.** The reduction (Theorem A), its converse (Proposition B) and the bridge from a verbatim copy of OpenAI's statement (Lemma C) are kernel-checked, with axioms `propext`, `Classical.choice`, `Quot.sound`. OpenAI's proof of the velocity theorem was **not** replayed: 3,517 of the 3,665 modules of its import cone compiled, and seven modules did not fit in the memory of this session (Sections 4 and 5). So the closed statements about $G$ (Theorem D, `Closed.lean`) were **not compiled** against OpenAI's modules. The two files that could not be compiled pass a dry run against stubs (Section 3), which is not a replay.
 
 ## 1. Environment
 
 | Item | Value |
 | --- | --- |
 | Machine | Cloud session, 4 cores, 16,473,156 kB RAM, no swap, Linux 6.18.44 x86_64 |
-| Memory limit of the session's commands | 14,338,232,320 bytes (memory cgroup), read when the module of Section 4 was tried |
+| Memory limit of the session's commands | 14,338,232,320 bytes (memory cgroup), read when the module of Section 4 was tried; 14,338,224,128 bytes after the restart of 17 December |
 | Lean | 4.34.1, commit `5045d0056413266e57c625dcd7c365b10e377c52` |
 | Lake | 5.0.0-src+5045d00 |
 | Mathlib | `d13f23b723b8a846827a245b89c10fc7d3f11612`, compiled from source in the session (the compiled-file cache was not reachable) |
@@ -22,11 +22,13 @@ The Lake project is [lean/](lean/lakefile.toml). Its toolchain and Mathlib revis
 
 | Object | Statement | Proof declaration | Kernel build | Axiom audit | Comparator |
 | --- | --- | --- | --- | --- | --- |
-| Theorem A, Mathlib only | `lean/Challenge/Reduction.lean` | `transcendental_catalan_series_of_velocity`, `irrational_catalan_series_sub_of_velocity` in `lean/CatalanVelocity/Main.lean` | **done** | **done** | not run |
-| Lemma C for the copy of OpenAI's statement | `PolylogVelocityStatement` in `lean/CatalanVelocityOAI/Statement.lean` | `transcendental_catalan_of_statement`, `irrational_catalan_sub_of_statement`, same file | **done** | **done** | none written |
-| Copy equals OpenAI's `PolylogVelocity` | OpenAI `MixedTate/Dirichlet/Velocity.lean` | `statement_of_polylogVelocity` in `lean/CatalanVelocityOAI/Velocity.lean` | **not done** (memory) | not done | none written |
+| Theorem A, Mathlib only | `lean/Challenge/Reduction.lean`, five statements | `derivation_catalan_series_and_pi_of_velocity`, `transcendental_catalan_series_of_velocity`, `transcendental_catalan_series_over_qbar_pi_of_velocity`, `irrational_catalan_series_sub_of_velocity`, `linearIndependent_one_pi_sq_catalan_series_of_velocity` in `lean/CatalanVelocity/Main.lean` | **done** | **done** | not run |
+| Proposition B, over one OpenAI lemma | `lean/Challenge/Converse.lean` | `velocity_iff_transcendental_catalan_series_over_adjoin_pi` in `lean/CatalanVelocityOAI/Converse.lean`, using OpenAI's `FieldDerivation.derivation_of_independent` | **done** | **done** | not run |
+| Lemma C for the copy of OpenAI's statement | `PolylogVelocityStatement` in `lean/CatalanVelocityOAI/Statement.lean` | `transcendental_catalan_of_statement`, `transcendental_catalan_over_qbar_pi_of_statement`, `irrational_catalan_sub_of_statement`, `linearIndependent_one_pi_sq_catalan_of_statement`, same file | **done** | **done** | none written |
+| Copy equals OpenAI's `PolylogVelocity` | OpenAI `MixedTate/Dirichlet/Velocity.lean` | `statement_of_polylogVelocity` in `lean/CatalanVelocityOAI/Velocity.lean` | **not done** (memory). Dry run against a stub passed | not done | none written |
 | Cross-check with `DirichletBounds.catalan` | OpenAI `MixedTate/Dirichlet/ExamplesSpec.lean` | `transcendental_catalan_of_dirichletBounds` in `lean/CatalanVelocityOAI/Bounds.lean` | **done** | **done** | none written |
-| Theorem D, unconditional | `lean/Challenge/Closed.lean` | `catalan_transcendental`, `catalan_sub_rat_mul_pi_sq_irrational` in `lean/CatalanVelocityOAI/Closed.lean` | **not done** (memory) | not done | not run |
+| Cross-check with `DirichletOverOne` and OpenAI's Catalan index | OpenAI `MixedTate/OverOne.lean`, `MixedTate/Dirichlet/Over.lean`, `MixedTate/Dirichlet/Index.lean` | `transcendental_catalan_over_F1_of_dirichletOverOne`, `transcendental_catalan_of_dirichletOverOne` in `lean/CatalanVelocityOAI/Dirichlet.lean` | **done** | **done** | none written |
+| Closed statements: the conclusions of Theorem D, with OpenAI's declaration in place of the hypothesis | `lean/Challenge/Closed.lean`, four statements | `catalan_transcendental`, `catalan_transcendental_over_qbar_pi`, `catalan_sub_rat_mul_pi_sq_irrational`, `one_pi_sq_catalan_linearIndependent` in `lean/CatalanVelocityOAI/Closed.lean` | **not done** (memory). Dry run against stubs passed | dry run only | not run |
 | OpenAI `PolylogVelocityTheorem.assembled` | OpenAI `Velocity.lean` | OpenAI `Proofs/CommonPeriodFields.lean` | **not done**; partial, Section 5 | not done | no OpenAI challenge covers it |
 
 ## 3. Builds and audits that passed
@@ -36,15 +38,25 @@ Commands run in `lean/`. The job counts include the Mathlib modules each target 
 | Command | Result |
 | --- | --- |
 | `lake build CatalanVelocity` | `Build completed successfully (3627 jobs).` |
-| `lake env lean Audit.lean` | exit 0. 19 statements printed and 14 axiom reports, each `[propext, Classical.choice, Quot.sound]`. Output: [lean/logs/Audit.out](lean/logs/Audit.out) |
-| `lake build CatalanVelocityOAI` (targets `Statement`, `Bounds`) | `Build completed successfully (4465 jobs).` This compiles 124 OpenAI modules, 33,243 lines. |
-| `lake env lean AuditOAI.lean` | exit 0. Prints `PolylogVelocityStatement` with fully qualified names, 10 statements and 7 axiom reports, each `[propext, Classical.choice, Quot.sound]`. Output: [lean/logs/AuditOAI.out](lean/logs/AuditOAI.out) |
-| `lake build Challenge` | `Build completed successfully (2110 jobs).` Four `declaration uses sorry` warnings, as intended: a Comparator challenge file states its theorems with `sorry`. |
+| `lake env lean Audit.lean` | exit 0. 23 statements printed and 17 axiom reports, each `[propext, Classical.choice, Quot.sound]`. Output: [lean/logs/Audit.out](lean/logs/Audit.out) |
+| `lake build CatalanVelocityOAI` (targets `Statement`, `Bounds`, `Dirichlet`, `Converse`) | `Build completed successfully (4470 jobs).` This compiles 127 OpenAI modules, 33,293 lines. |
+| `lake env lean AuditOAI.lean` | exit 0. Prints `PolylogVelocityStatement` and OpenAI's `DirichletOver` and `DirichletOverOne` with fully qualified names, 20 statements and 16 axiom reports, each `[propext, Classical.choice, Quot.sound]`. Output: [lean/logs/AuditOAI.out](lean/logs/AuditOAI.out) |
+| `lake build Challenge` | `Build completed successfully (2375 jobs).` Ten `declaration uses sorry` warnings, as intended: a Comparator challenge file states its theorems with `sorry`. |
 | `sh replay.sh reduction challenge` and `OPENAI_MATH=… sh replay.sh bridge` on a copy of `lean/` | `PASS` for each stage. The script rebuilds and compares the audit output with the saved logs. |
+| `OPENAI_MATH=… sh replay.sh dryrun` on the same copy | `PASS`. Output: [lean/logs/dryrun.out](lean/logs/dryrun.out). Scope below. |
 
-What the axiom reports cover. `#print axioms` follows every dependency, so the report for `transcendental_catalan_of_statement` covers OpenAI's `hasSum_pathLi` and the definitions of `pathLi`, `F1`, `mzvField`, `CDer` and `GalC`. `hasSum_pathLi` is also reported on its own. No `sorryAx` and no further axiom appears.
+What the axiom reports cover. `#print axioms` follows every dependency, so the report for `transcendental_catalan_of_statement` covers OpenAI's `hasSum_pathLi` and the definitions of `pathLi`, `F1`, `mzvField`, `CDer` and `GalC`, the report for Proposition B covers OpenAI's `FieldDerivation.derivation_of_independent`, and the report for `transcendental_catalan_of_dirichletOverOne` covers OpenAI's `DLIndex.catalan_val_eq`. The three OpenAI theorems are also reported on their own. No `sorryAx` and no further axiom appears.
 
-Texts compared by `replay.py` (no Lean involved): the fields of `PolylogVelocityStatement` equal those of OpenAI's `PolylogVelocity` character for character, and each Comparator challenge statement equals the statement in its solution module. Checked by `oai_audit.py`: in the 434 modules of the cone of OpenAI's `Velocity.lean`, each of `GalC`, `CDer`, `constField`, `F1`, `mzvField`, `qbar`, `pathLi` has exactly one declaration of that name, in the module from which `Statement.lean` takes it, and OpenAI's file has no `variable`, `local` or `notation` command before the structure. These are textual checks. The kernel check that the copy and the original agree is the one-line proof in `Velocity.lean`, which was not compiled.
+Texts compared by `replay.py` (no Lean involved): the fields of `PolylogVelocityStatement` equal those of OpenAI's `PolylogVelocity` character for character, and each Comparator challenge statement equals the statement in its solution module. Checked by `oai_audit.py`: in the 434 modules of the cone of OpenAI's `Velocity.lean`, each of `GalC`, `CDer`, `constField`, `F1`, `mzvField`, `qbar`, `pathLi` has exactly one declaration of that name, in the module from which `Statement.lean` takes it, and OpenAI's file has no `variable`, `local` or `notation` command before the structure. These are textual checks. The kernel check that the copy and the original agree is the one-line proof in `Velocity.lean`, which was compiled in the dry run only.
+
+**Dry run against stubs.** The stage `dryrun` compiles `CatalanVelocityOAI/Velocity.lean` and `CatalanVelocityOAI/Closed.lean`, unmodified and with the options of the Lake project, against two stand-in modules that it writes to a temporary directory.
+
+- The stand-in for `OAI.NumberTheory.Transcendence.MixedTate.Dirichlet.Velocity` consists of lines 18 to 23 of OpenAI's file (section header, namespace, `open` commands) and lines 81 to 92 (`PolylogVelocity` and `PolylogVelocityTheorem`), read from the checkout. It imports five modules of OpenAI's own cone: `Curves.Integrals.LiStep`, `MixedTate.OneField`, `MixedTate.MZVField`, `Shared.CDer` and `Groups.Affine.Defs`. Two namespaces that OpenAI's `open` line names, and that these modules do not create, are declared empty.
+- The stand-in for `OAI.NumberTheory.Transcendence.Proofs.CommonPeriodFields` declares `PolylogVelocityTheorem.assembled` as an **axiom**.
+
+All four files compiled. `Closed.lean` reported, for each of its four theorems, the axioms `propext`, `Classical.choice`, `Quot.sound` and `OAI.NumberTheory.Transcendence.MixedTate.PolylogVelocityTheorem.assembled`. A deliberately wrong bridge, with `h.one` in place of `h.formula`, made the stage fail, as it should.
+
+What this shows: the two files are well formed, OpenAI's statement text elaborated in its own namespace over 121 of the 434 modules of its cone has the field types of the copy, and the closed theorems use nothing beyond the three standard axioms and OpenAI's closed declaration. What it does not show: that OpenAI's real file elaborates in the same way over its full cone, or anything about OpenAI's proof. In a real build the fourth entry of the axiom list must be absent.
 
 ## 4. The module that did not fit
 
@@ -55,21 +67,33 @@ Texts compared by `replay.py` (no Lean involved): the fields of `PolylogVelocity
 
 Kernel log lines are in [lean/logs/alghodge-memory.txt](lean/logs/alghodge-memory.txt). How much memory the module needs was not determined. No workaround was applied: the limit belongs to the session, and the source was not modified. This is a limit of the machine. It is **not** evidence of a defect in the OpenAI file, and it is not evidence that the file compiles.
 
-Consequences, from the import graph: 10 of the 434 modules of the statement cone depend on this module (itself, `Geo.Deligne.Hodge`, `Curves.Cobar.ArchSpec`, `MumfordTate.Realization.Arch`, `MumfordTate.Realization.HConjugate`, `MumfordTate.G.ArchTheorem`, `MixedTate.OneGeometric`, `MixedTate.ArchVelocity`, `MixedTate.MZVPaths`, `MixedTate.Dirichlet.Velocity`), and 128 of the 3,665 modules of the proof cone do, among them `Proofs.CommonPeriodFields`. So neither OpenAI's `Velocity.lean`, nor this package's `Velocity.lean`, nor `Closed.lean` could be compiled here.
+Consequences, from the import graph: 10 of the 434 modules of the statement cone depend on this module (itself, `Geo.Deligne.Hodge`, `Curves.Cobar.ArchSpec`, `MumfordTate.Realization.Arch`, `MumfordTate.Realization.HConjugate`, `MumfordTate.G.ArchTheorem`, `MixedTate.OneGeometric`, `MixedTate.ArchVelocity`, `MixedTate.MZVPaths`, `MixedTate.Dirichlet.Velocity`), and 128 of the 3,665 modules of the proof cone do, among them `Proofs.CommonPeriodFields`. So neither OpenAI's `Velocity.lean`, nor this package's `Velocity.lean`, nor `Closed.lean` could be compiled here. The modules that import it were never attempted. One of them is `Deep.Absolute.PPOmegaAction` (105 lines), for which two outside builds report peaks of 147.7 GiB and 177 GB ([source-audit.md](source-audit.md) §7, not verified here).
 
 ## 5. Partial replay of OpenAI's modules
 
-The other 424 modules of the statement cone compiled without error. A build of the 3,537 modules of the proof cone that do not depend on `AlgHodge` was started with three parallel jobs (`LEAN_NUM_THREADS=3 lake build <3,537 module names>`). It also compiles the further Mathlib modules those need. The machine was restarted during the build, and the build was resumed afterwards. At 03:13 UTC on 17 December it was still running: 1,218 of the 3,665 modules of the proof cone (335,612 of 909,244 lines) had compiled, with no failure logged. The count is the number of `.olean` files, from `oai_audit.py --built DIR --tally-only`.
+The other 424 modules of the statement cone compiled without error. The 3,537 modules of the proof cone that do not import `AlgHodge` were then built in two passes: first with three parallel jobs (`LEAN_NUM_THREADS=3 lake build <3,537 module names>`), then once more with one job, which retries what the first pass left. The build also compiles the further Mathlib modules those need. A watchdog of this session stopped the largest compiler process of the build whenever the memory in use came within 1.1 GB of the session's limit, so that the limit would not end the whole build. The machine was restarted once during the first pass, and the build was resumed. It ended at 04:41 UTC on 17 December.
 
-A partial replay establishes nothing about `PolylogVelocityTheorem.assembled`. It is recorded so that a later full replay knows what to expect.
+| Modules of the cone of `Proofs.CommonPeriodFields` | Count | Lines |
+| --- | --- | --- |
+| In the cone | 3,665 | 909,244 |
+| Compiled | 3,517 | 888,414 |
+| Not compiled: `Geo.Deligne.AlgHodge` and the modules that import it | 128 | |
+| Not compiled: six modules stopped at the memory limit when compiled alone | 6 | |
+| Not compiled: modules that import one of those six and not `AlgHodge` | 14 | |
+
+The six are `Deep.Absolute.WeaveEt`, `Deep.Frob.Evaluation`, `Deep.Relative.ChartModel`, `Geo.Deligne.MixedLog`, `Geo.Katz.Fiber` and `MumfordTate.M.MarkMarkerSpread`. In the one-job pass each was stopped at a resident size between 13.0 and 13.3 GB. How much memory they need was not determined, and as in Section 4 this says nothing about whether they compile. Every failure in the logs of both passes is a compiler process ended with code 137, which is the watchdog's stop signal or the kernel's. No module failed with an error message of Lean. The stage log, the watchdog log and the tally are in [lean/logs/partial-replay.txt](lean/logs/partial-replay.txt). The counts are numbers of `.olean` files, from `oai_audit.py --built DIR --tally-only`.
+
+A partial replay establishes nothing about `PolylogVelocityTheorem.assembled`. It is recorded so that a later full replay knows what to expect: at least seven modules did not fit in the 14.3 GB of this session, each with one compiler process, and by outside reports one module that was not attempted needs more than ten times that.
 
 ## 6. To finish on a larger machine
 
 ```sh
 cd approaches/periods/work/PER-proposal-alephnan-20261216-polylog-velocity/lean
 OPENAI_MATH=/path/to/openai/math sh replay.sh velocity closed
-lake env lean CatalanVelocityOAI/Closed.lean        # prints the axioms of the two closed theorems
+lake env lean CatalanVelocityOAI/Closed.lean        # prints the axioms of the four closed theorems
 lake env comparator Challenge/Closed.json            # needs comparator, landrun, lean4export
 ```
 
-`CatalanVelocityOAI/Closed.lean` ends with `#print axioms` for both theorems. The expected report is `[propext, Classical.choice, Quot.sound]`. Any other axiom, or a failure of the build, refutes the hypothesis of Theorem D as stated. A clean build with that report would mean that the Lean kernel accepts a proof of `Transcendental ℚ G`, a statement in Mathlib vocabulary only. The doubts left would be those of any Lean development: code that adds declarations without the kernel, which `lean4checker` or Comparator rule out by re-checking the exported proof, and the correctness of the kernel and of Mathlib's definitions.
+The commands are for OpenAI's sources as released. By outside reports that build needs a machine with more than 128 GiB of memory, and two third-party projects report builds of the same OpenAI file on less after reorganizing ten upstream modules ([source-audit.md](source-audit.md) §7). Neither report was verified here, and the modified modules were not fetched.
+
+`CatalanVelocityOAI/Closed.lean` ends with `#print axioms` for its four theorems. The expected report is `[propext, Classical.choice, Quot.sound]`. Any other axiom, or a failure of the build, refutes the hypothesis of Theorem D as stated. A clean build with that report would mean that the Lean kernel accepts a proof of `Transcendental ℚ G`, a statement in Mathlib vocabulary only. The doubts left would be those of any Lean development: code that adds declarations without the kernel, which `lean4checker` or Comparator rule out by re-checking the exported proof, and the correctness of the kernel and of Mathlib's definitions.

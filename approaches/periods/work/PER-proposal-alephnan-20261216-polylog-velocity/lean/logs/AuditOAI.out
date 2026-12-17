@@ -55,13 +55,75 @@ transcendental_catalan_of_statement : PolylogVelocityStatementTheorem →
   Transcendental ℚ (∑' (j : ℕ), (-1) ^ j / ↑(2 * j + 1) ^ 2)
 irrational_catalan_sub_of_statement : PolylogVelocityStatementTheorem →
   ∀ (c : ℚ), Irrational (∑' (j : ℕ), (-1) ^ j / ↑(2 * j + 1) ^ 2 - ↑c * Real.pi ^ 2)
+transcendental_catalan_over_qbar_pi_of_statement : PolylogVelocityStatementTheorem →
+  Transcendental ↥(IntermediateField.adjoin ℚ (↑(algebraicClosure ℚ ℂ) ∪ {↑Real.pi}))
+    ↑(∑' (j : ℕ), (-1) ^ j / ↑(2 * j + 1) ^ 2)
+linearIndependent_one_pi_sq_catalan_of_statement : PolylogVelocityStatementTheorem →
+  Irrational (Real.pi ^ 2) → LinearIndependent ℚ ![1, Real.pi ^ 2, ∑' (j : ℕ), (-1) ^ j / ↑(2 * j + 1) ^ 2]
 oai_catalan_series_eq : ∑' (m : ℕ), (-1) ^ m / (2 * ↑m + 1) ^ 2 = ↑catalan
 transcendental_catalan_of_dirichletBounds : OAI.NumberTheory.Transcendence.MixedTate.DirichletBounds →
   Transcendental ℚ catalan
+structure OAI.NumberTheory.Transcendence.MixedTate.DirichletOver
+  (F : IntermediateField ↥OAI.NumberTheory.Transcendence.qbar ℂ) : Prop
+number of parameters: 1
+fields:
+  OAI.NumberTheory.Transcendence.MixedTate.DirichletOver.all : AlgebraicIndependent (↥F)
+      OAI.NumberTheory.Transcendence.MixedTate.DLIndex.val
+  OAI.NumberTheory.Transcendence.MixedTate.DirichletOver.nontriv : AlgebraicIndependent
+      ↥(F ⊔ OAI.NumberTheory.Transcendence.MixedTate.mzvField) fun i => (↑i).val
+constructor:
+  OAI.NumberTheory.Transcendence.MixedTate.DirichletOver.mk
+    {F : IntermediateField ↥OAI.NumberTheory.Transcendence.qbar ℂ}
+    (all : AlgebraicIndependent (↥F) OAI.NumberTheory.Transcendence.MixedTate.DLIndex.val)
+    (nontriv : AlgebraicIndependent ↥(F ⊔ OAI.NumberTheory.Transcendence.MixedTate.mzvField) fun i => (↑i).val) :
+    OAI.NumberTheory.Transcendence.MixedTate.DirichletOver F
+def OAI.NumberTheory.Transcendence.MixedTate.DirichletOverOne : Prop :=
+OAI.NumberTheory.Transcendence.MixedTate.DirichletOver OAI.NumberTheory.Transcendence.MixedTate.F1
+OAI.NumberTheory.Transcendence.MixedTate.DLIndex.catalan_val_eq : (↑OAI.NumberTheory.Transcendence.MixedTate.DLIndex.catalan).val =
+  ↑(∑' (m : ℕ), (-1) ^ m / (2 * ↑m + 1) ^ 2)
+oai_catalan_index_val_eq : (↑OAI.NumberTheory.Transcendence.MixedTate.DLIndex.catalan).val = ↑catalan
+transcendental_catalan_over_F1_of_dirichletOverOne : OAI.NumberTheory.Transcendence.MixedTate.DirichletOverOne →
+  Transcendental ↥OAI.NumberTheory.Transcendence.MixedTate.F1 ↑catalan
+transcendental_catalan_of_dirichletOverOne : OAI.NumberTheory.Transcendence.MixedTate.DirichletOverOne →
+  Transcendental ℚ catalan
+@OAI.NumberTheory.Transcendence.FieldDerivation.derivation_of_independent : ∀ {K : Type u_1} {E : Type u_2}
+  [inst : Field K] [inst_1 : Field E] [inst_2 : Algebra K E] [CharZero E] {ι : Type u_3} {x : ι → E},
+  AlgebraicIndependent K x → ∀ (v : ι → E), ∃ D, ∀ (i : ι), D (x i) = v i
+weightTwoVelocity_of_transcendental_over_adjoin_pi : Transcendental ↥ℚ⟮↑Real.pi⟯ ↑catalan → WeightTwoVelocity
+weightTwoVelocity_iff_transcendental_over_adjoin_pi : WeightTwoVelocity ↔ Transcendental ↥ℚ⟮↑Real.pi⟯ ↑catalan
+velocity_iff_transcendental_catalan_series_over_adjoin_pi : (∃ D,
+    D (∑' (k : ℕ), Complex.I ^ k / ↑k ^ 2) =
+        4 * (∑' (k : ℕ), Complex.I ^ k / ↑k ^ 2 - (starRingEnd ℂ) (∑' (k : ℕ), Complex.I ^ k / ↑k ^ 2)) ∧
+      D (∑' (k : ℕ), (-Complex.I) ^ k / ↑k ^ 2) =
+        4 * (∑' (k : ℕ), (-Complex.I) ^ k / ↑k ^ 2 - (starRingEnd ℂ) (∑' (k : ℕ), (-Complex.I) ^ k / ↑k ^ 2))) ↔
+  Transcendental ↥ℚ⟮↑Real.pi⟯ ↑(∑' (j : ℕ), (-1) ^ j / ↑(2 * j + 1) ^ 2)
 'OAI.NumberTheory.Transcendence.Curves.hasSum_pathLi' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CatalanVelocity.pathLi_one_eq_li2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CatalanVelocity.pathLi_one_unitI' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CatalanVelocity.isWeightTwoVelocityAtI_of_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CatalanVelocity.transcendental_catalan_of_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CatalanVelocity.irrational_catalan_sub_of_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatalanVelocity.transcendental_catalan_over_qbar_pi_of_statement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CatalanVelocity.linearIndependent_one_pi_sq_catalan_of_statement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'CatalanVelocity.transcendental_catalan_of_dirichletBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.Transcendence.MixedTate.DLIndex.catalan_val_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CatalanVelocity.oai_catalan_index_val_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CatalanVelocity.transcendental_catalan_over_F1_of_dirichletOverOne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CatalanVelocity.transcendental_catalan_of_dirichletOverOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.Transcendence.FieldDerivation.derivation_of_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CatalanVelocity.weightTwoVelocity_iff_transcendental_over_adjoin_pi' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CatalanVelocity.velocity_iff_transcendental_catalan_series_over_adjoin_pi' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

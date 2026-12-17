@@ -38,4 +38,21 @@ theorem irrational_catalan_sub_of_polylogVelocityTheorem (h : PolylogVelocityThe
     Irrational ((∑' j : ℕ, (-1 : ℝ) ^ j / ((2 * j + 1 : ℕ) : ℝ) ^ 2) - c * Real.pi ^ 2) :=
   irrational_catalan_sub_of_statement (statementTheorem_of_polylogVelocityTheorem h) c
 
+/-- Transcendence over `ℚ̄(π)`, given OpenAI's `PolylogVelocityTheorem`. -/
+theorem transcendental_catalan_over_qbar_pi_of_polylogVelocityTheorem
+    (h : PolylogVelocityTheorem) :
+    Transcendental
+      (IntermediateField.adjoin ℚ ((algebraicClosure ℚ ℂ : Set ℂ) ∪ {((Real.pi : ℝ) : ℂ)}))
+      ((∑' j : ℕ, (-1 : ℝ) ^ j / ((2 * j + 1 : ℕ) : ℝ) ^ 2 : ℝ) : ℂ) :=
+  transcendental_catalan_over_qbar_pi_of_statement (statementTheorem_of_polylogVelocityTheorem h)
+
+/-- `1, π², G` are linearly independent over `ℚ`, given OpenAI's `PolylogVelocityTheorem` and the
+classical irrationality of `π²`. -/
+theorem linearIndependent_one_pi_sq_catalan_of_polylogVelocityTheorem
+    (h : PolylogVelocityTheorem) (hπ : Irrational (Real.pi ^ 2)) :
+    LinearIndependent ℚ
+      ![(1 : ℝ), Real.pi ^ 2, ∑' j : ℕ, (-1 : ℝ) ^ j / ((2 * j + 1 : ℕ) : ℝ) ^ 2] :=
+  linearIndependent_one_pi_sq_catalan_of_statement
+    (statementTheorem_of_polylogVelocityTheorem h) hπ
+
 end CatalanVelocity

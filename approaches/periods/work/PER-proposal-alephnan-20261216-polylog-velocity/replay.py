@@ -58,12 +58,15 @@ def decimal(value: Fraction, digits: int = 12) -> str:
 
 
 def lean_manifest() -> list[str]:
-    """SHA-256 of every file under lean/, except Lake's build directory and the link to openai/math."""
+    """SHA-256 of every file under lean/, except Lake's build directory and the link to openai/math.
+
+    Line endings are normalized to LF first, so a checkout that converts them gives the same digests."""
     paths = []
     for directory, subdirectories, files in os.walk(HERE / "lean"):
         subdirectories[:] = sorted(name for name in subdirectories if name not in {".lake", "OAI"})
         paths.extend(Path(directory) / name for name in files if name != "OAI")
-    return [f"{hashlib.sha256(path.read_bytes()).hexdigest()}  {path.relative_to(HERE).as_posix()}"
+    crlf, lf = b"\r\n", b"\n"
+    return [f"{hashlib.sha256(path.read_bytes().replace(crlf, lf)).hexdigest()}  {path.relative_to(HERE).as_posix()}"
             for path in sorted(paths)]
 
 

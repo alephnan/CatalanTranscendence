@@ -255,4 +255,57 @@ theorem irrational_catalan_series_sub_of_velocity
   obtain ⟨D, h1, h2⟩ := h
   exact irrational_catalan_sub_of_weightTwoVelocity ⟨D, ⟨h1, h2⟩⟩ c
 
+/-- A weight-two velocity at `±i` makes Catalan's constant transcendental over `ℚ̄(π)`, the field
+generated over `ℚ` by all algebraic numbers and `π`. -/
+theorem transcendental_catalan_over_qbar_pi_of_weightTwoVelocity (h : WeightTwoVelocity) :
+    Transcendental
+      (IntermediateField.adjoin ℚ ((algebraicClosure ℚ ℂ : Set ℂ) ∪ {(π : ℂ)})) (catalan : ℂ) := by
+  obtain ⟨D, hD⟩ := h
+  exact hD.transcendental_catalan_over_algebraicClosure_adjoin_pi
+
+/-! ### The remaining conclusions with every definition unfolded -/
+
+/-- The two derivative values with every definition unfolded: a `ℚ`-derivation of `ℂ` that
+satisfies the two velocity equations has `D G = 8 G` and `D π = 0`. -/
+theorem derivation_catalan_series_and_pi_of_velocity (D : Derivation ℚ ℂ ℂ)
+    (h1 : D (∑' k : ℕ, I ^ k / (k : ℂ) ^ 2)
+        = 4 * ((∑' k : ℕ, I ^ k / (k : ℂ) ^ 2) - conj (∑' k : ℕ, I ^ k / (k : ℂ) ^ 2)))
+    (h2 : D (∑' k : ℕ, (-I) ^ k / (k : ℂ) ^ 2)
+        = 4 * ((∑' k : ℕ, (-I) ^ k / (k : ℂ) ^ 2)
+            - conj (∑' k : ℕ, (-I) ^ k / (k : ℂ) ^ 2))) :
+    D ((∑' j : ℕ, (-1 : ℝ) ^ j / ((2 * j + 1 : ℕ) : ℝ) ^ 2 : ℝ) : ℂ)
+        = 8 * ((∑' j : ℕ, (-1 : ℝ) ^ j / ((2 * j + 1 : ℕ) : ℝ) ^ 2 : ℝ) : ℂ) ∧
+      D ((π : ℝ) : ℂ) = 0 :=
+  have h : IsWeightTwoVelocityAtI D := ⟨h1, h2⟩
+  ⟨h.map_catalan, h.map_pi⟩
+
+/-- Transcendence over `ℚ̄(π)` with every definition unfolded. -/
+theorem transcendental_catalan_series_over_qbar_pi_of_velocity
+    (h : ∃ D : Derivation ℚ ℂ ℂ,
+      D (∑' k : ℕ, I ^ k / (k : ℂ) ^ 2)
+          = 4 * ((∑' k : ℕ, I ^ k / (k : ℂ) ^ 2) - conj (∑' k : ℕ, I ^ k / (k : ℂ) ^ 2)) ∧
+      D (∑' k : ℕ, (-I) ^ k / (k : ℂ) ^ 2)
+          = 4 * ((∑' k : ℕ, (-I) ^ k / (k : ℂ) ^ 2)
+              - conj (∑' k : ℕ, (-I) ^ k / (k : ℂ) ^ 2))) :
+    Transcendental
+      (IntermediateField.adjoin ℚ ((algebraicClosure ℚ ℂ : Set ℂ) ∪ {((π : ℝ) : ℂ)}))
+      ((∑' j : ℕ, (-1 : ℝ) ^ j / ((2 * j + 1 : ℕ) : ℝ) ^ 2 : ℝ) : ℂ) := by
+  obtain ⟨D, h1, h2⟩ := h
+  exact transcendental_catalan_over_qbar_pi_of_weightTwoVelocity ⟨D, ⟨h1, h2⟩⟩
+
+/-- Linear independence of `1, π², G` over `ℚ` with every definition unfolded, given the
+irrationality of `π²`. -/
+theorem linearIndependent_one_pi_sq_catalan_series_of_velocity
+    (h : ∃ D : Derivation ℚ ℂ ℂ,
+      D (∑' k : ℕ, I ^ k / (k : ℂ) ^ 2)
+          = 4 * ((∑' k : ℕ, I ^ k / (k : ℂ) ^ 2) - conj (∑' k : ℕ, I ^ k / (k : ℂ) ^ 2)) ∧
+      D (∑' k : ℕ, (-I) ^ k / (k : ℂ) ^ 2)
+          = 4 * ((∑' k : ℕ, (-I) ^ k / (k : ℂ) ^ 2)
+              - conj (∑' k : ℕ, (-I) ^ k / (k : ℂ) ^ 2)))
+    (hπ : Irrational (π ^ 2)) :
+    LinearIndependent ℚ
+      ![(1 : ℝ), π ^ 2, ∑' j : ℕ, (-1 : ℝ) ^ j / ((2 * j + 1 : ℕ) : ℝ) ^ 2] := by
+  obtain ⟨D, h1, h2⟩ := h
+  exact linearIndependent_one_pi_sq_catalan_of_weightTwoVelocity ⟨D, ⟨h1, h2⟩⟩ hπ
+
 end CatalanVelocity

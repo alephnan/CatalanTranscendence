@@ -46,6 +46,74 @@ pinned files (SHA-256, Git blob, commits that touched the file up to the pin):
     sha256 e4c1761d0f89c8b81c968e3f73d08b7878b04455ffa1202c8eb9b2532f988db2
     blob   723a7bec37a85ffd63b1d95b9ae62a80581d2da6
     commits 2c4c41bc28c6b9ea621a8ca587988cfff55c269c
+  MixedTate/ArchVelocity.lean
+    sha256 4cf1ad524ef702e5a88e421e4e5bc434b0c4497221d0c54fd245c5109a73f831
+    blob   30d7782a29232b72fe92af2740afe6291bbdc51b
+    commits 2c4c41bc28c6b9ea621a8ca587988cfff55c269c
+  MixedTate/MZVPaths.lean
+    sha256 f898f535879043655456b8a13625a4a64808d445a0b57f71f8044a8ec4689cdc
+    blob   80482efc067f2a0e4d2a2d472192cd4d8db28b09
+    commits 2c4c41bc28c6b9ea621a8ca587988cfff55c269c
+  MixedTate/OneGeometric.lean
+    sha256 bd7c5316f422bff188d314b0699ce29ced460e1fc79f939f9e67411c99a916b0
+    blob   1934c30c77f97babf2f64afbe8b007367b7bd00b
+    commits 2c4c41bc28c6b9ea621a8ca587988cfff55c269c
+  MixedTate/TMatrix/Defs.lean
+    sha256 b02d7212882744cfc7aa6992f926eef789ed4833ed35e939de1e5f38d14db921
+    blob   bf69c2883a8e78a737b4499111f0d4f4fce0d576
+    commits 2c4c41bc28c6b9ea621a8ca587988cfff55c269c
+  MixedTate/TMatrix/Sys.lean
+    sha256 61e988a46727220f7d289b84d4ce4de5820d52521dd375d632c4b49d99898239
+    blob   a6a393a741462a4f5abca31fcdcd9caef87c9798
+    commits 2c4c41bc28c6b9ea621a8ca587988cfff55c269c
+  Curves/Cobar/ArchSpec.lean
+    sha256 5b2dfdb749bf51fa484f768c8b3449b73dce343357f5db23d4df8c90171332ed
+    blob   f14016fffbae06348fb623e4f03f14e6516d5af7
+    commits 2c4c41bc28c6b9ea621a8ca587988cfff55c269c
+  MumfordTate/G/ArchDefs.lean
+    sha256 ae1f88677dd6ea88a02880db508ca29ef36ebd70f16e40fe95c6d90cbd7c20dd
+    blob   041d2ebbab9785d7369957243cc3fefe61bb3472
+    commits 2c4c41bc28c6b9ea621a8ca587988cfff55c269c
+  MumfordTate/G/ArchTheorem.lean
+    sha256 f824de667823a481996b944f016fa658a06e5322ac3def3e5cf2ada317e86b75
+    blob   e67fd07bede354be5423b325cf613d9179af9d2e
+    commits 2c4c41bc28c6b9ea621a8ca587988cfff55c269c
+  Groups/Affine/Defs.lean
+    sha256 647c3126f21682c447e5d3f6779492c813fc080f9abd2aa6a5fb62227133e2d2
+    blob   1b705a40b6de5b825989059767132fd43bb52cd4
+    commits 2c4c41bc28c6b9ea621a8ca587988cfff55c269c
+  Groups/RSys/Defs.lean
+    sha256 1547f58a50e5e2c284ba72cd0e72d846f11c927db15374450aeac3dbb343353b
+    blob   8298c0810dc8356fe1f499502816bb2083fbe698
+    commits 2c4c41bc28c6b9ea621a8ca587988cfff55c269c
+  Groups/Velocity/Defs.lean
+    sha256 3697b5d620dae8685f583c8378de1dc2a37f3eef8fdb88f22b828885556128b7
+    blob   029ddd631a793daaecf37c247487db599719e860
+    commits 2c4c41bc28c6b9ea621a8ca587988cfff55c269c
+  Groups/Velocity/Lie.lean
+    sha256 e55acd6be44165b10aef50b685eb97c2953f7db20d97b7c2bbff256d1d37a2ad
+    blob   23d7914ee0cbf1a850e3594c7fa88b8699f8ee52
+    commits 2c4c41bc28c6b9ea621a8ca587988cfff55c269c
+  Groups/Velocity/Weight.lean
+    sha256 a829b2e4e5dc0fae23ac5cc3e5af62d25359cfa834e37353673843b869358ca7
+    blob   2ba6a3c957eaed2fd8a64cf602156f27c11f020c
+    commits 2c4c41bc28c6b9ea621a8ca587988cfff55c269c
+  Shared/TatePeriod.lean
+    sha256 f36dcdadb3ef9d2194dad39fced65b8ac14d3464097dc5b9f34b867c826a404d
+    blob   9a27d280b865794d93b8036b3ce24507891c88c8
+    commits 2c4c41bc28c6b9ea621a8ca587988cfff55c269c
+  Shared/FieldDerivation.lean
+    sha256 664d512c5c1ef08dc1a915c82087e67bd4bf3c301a6cd8b655bffb9b52a51f09
+    blob   c70dceab763c4452a4f188e3018f026b881a758f
+    commits 2c4c41bc28c6b9ea621a8ca587988cfff55c269c
+  MixedTate/Dirichlet/Over.lean
+    sha256 ba4ea33d21c630fead00f5a3f0aebe7232c6d8b09b7e14e2df3034318c34de02
+    blob   dc9c4b2c5a7fe5c6fb97a4e8dc8cebe3d66b2c36
+    commits 2c4c41bc28c6b9ea621a8ca587988cfff55c269c
+  MixedTate/OverOne.lean
+    sha256 253d93ec331278095cd018ac9cccc3f6bd83cedcb01eadebc0f974be1a74da22
+    blob   a251c112762329c397df47893d944b3cc1616ba8
+    commits 2c4c41bc28c6b9ea621a8ca587988cfff55c269c
 
 verbatim statements:
   PASS  MixedTate/Dirichlet/Velocity.lean:82  structure PolylogVelocity (k : ℕ) (V : GalC → CDer) : Prop where
@@ -55,15 +123,44 @@ verbatim statements:
   PASS  Curves/Integrals/LiStep.lean:33  def pathLi (d : ℕ) (ξ : ℂˣ) : ℂ :=
   PASS  MixedTate/Dirichlet/ExamplesSpec.lean:26  catalan : IntegerBound (∑' m : ℕ, (-1 : ℂ)^m / (2*m+1)^2)
   PASS  Proofs/CommonPeriodFields.lean:403  theorem OAI.NumberTheory.Transcendence.MixedTate.PolylogVelocityTheore
+  PASS  MumfordTate/G/ArchTheorem.lean:14  class ArchTheorem : Prop where
+  PASS  MumfordTate/G/ArchDefs.lean:21  structure ArchComparison (X : RSys K HT n) : Prop where
+  PASS  MumfordTate/G/ArchDefs.lean:26  generic : X.Generic
+  PASS  MixedTate/OneGeometric.lean:16  class GeometricGeneric : Prop where
+  PASS  Curves/Cobar/ArchSpec.lean:17  def PathConjugates : Prop :=
+  PASS  MixedTate/MZVPaths.lean:34  theorem pathLi_match (hp : PathConjugates) {σ : GalC} {ξ η : ℂˣ}
+  PASS  Groups/RSys/Defs.lean:235  def jump (σ : GalC) : GL n ℂ :=
+  PASS  Groups/RSys/Defs.lean:254  def «group» : Subgroup (GL n ℂ) :=
+  PASS  Groups/RSys/Defs.lean:258  def torsor : Set (GL n ℂ) :=
+  PASS  Groups/RSys/Defs.lean:263  def Generic : Prop :=
+  PASS  Groups/Affine/Defs.lean:204  def DefinedOver (s : Set X) : Prop :=
+  PASS  Groups/Affine/Defs.lean:219  def zClosureOver (s : Set X) : Set X :=
+  PASS  Groups/Velocity/Defs.lean:26  def velocity : CDer →ₗ[ℂ] Matrix n n ℂ where
+  PASS  Groups/Velocity/Lie.lean:47  theorem Generic.exists_velocity (h : X.Generic) {a : Matrix n n ℂ} (ha
+  PASS  Groups/Velocity/Weight.lean:100  theorem Pred.IsHGeneric.velocity_map_weight (hp : p.IsHGeneric h) (φ :
+  PASS  MixedTate/ArchVelocity.lean:70  theorem velocity_bridge_tate [GeometricGeneric] [HComparisonTheorem]
+  PASS  MixedTate/TMatrix/Sys.lean:28  def TMatrix.toSys (p : TMatrix n) : HSys n where
+  PASS  MixedTate/TMatrix/Defs.lean:144  def step (d : ℕ) (z : ℂ) : TMatrix (Fin 2) :=
+  PASS  Shared/TatePeriod.lean:15  def tatePeriod : ℂ := 2 * (Real.pi : ℂ) * Complex.I
+  PASS  Shared/FieldDerivation.lean:154  theorem derivation_of_independent {ι : Type*} {x : ι → E}
+  PASS  MixedTate/Dirichlet/Index.lean:41  def val : ℂ := LSeries (fun m => i.χ m) i.n
+  PASS  MixedTate/Dirichlet/Index.lean:97  def four : DirichletCharacter ℂ 4 := ZMod.χ₄.ringHomComp (Int.castRing
+  PASS  MixedTate/Dirichlet/Index.lean:127  /-- Index for Catalan's constant. -/
+  PASS  MixedTate/Dirichlet/Index.lean:132  theorem catalan_hasSum :
+  PASS  MixedTate/Dirichlet/Index.lean:152  theorem catalan_val_eq :
+  PASS  MixedTate/Dirichlet/Over.lean:13  structure DirichletOver (F : IntermediateField qbar ℂ) : Prop where
+  PASS  MixedTate/OverOne.lean:15  def DirichletOverOne : Prop := DirichletOver F1
+  PASS  MixedTate/Dirichlet/Proof.lean:231  public theorem DirichletOverOne.assemblyStep (h : PolylogVelocityTheor
+  PASS  Proofs/CommonPeriodFields.lean:413  theorem OAI.NumberTheory.Transcendence.MixedTate.DirichletOverOne.asse
 
 identifiers of the PolylogVelocity statement: declarations with that final name component in the 434 modules of the cone of MixedTate.Dirichlet.Velocity (comments removed):
-  PASS  GalC: Groups.Affine.Defs:147 abbrev GalC in namespace Groups
-  PASS  CDer: Shared.CDer:17 abbrev CDer in namespace (tree root)
-  PASS  constField: Shared.CDer:25 def constField in namespace CDer
-  PASS  F1: MixedTate.OneField:19 abbrev F1 in namespace MixedTate
-  PASS  mzvField: MixedTate.MZVField:15 def mzvField in namespace MixedTate
-  PASS  qbar: Basic:9 abbrev qbar in namespace (tree root)
-  PASS  pathLi: Curves.Integrals.LiStep:31 def pathLi in namespace Curves; Curves.Integrals.LiStep:362 lemma OrdinaryPairs.pathLi in namespace Curves
+  PASS  GalC: Groups.Affine.Defs:151 abbrev GalC in namespace Groups
+  PASS  CDer: Shared.CDer:19 abbrev CDer in namespace (tree root)
+  PASS  constField: Shared.CDer:27 def constField in namespace CDer
+  PASS  F1: MixedTate.OneField:20 abbrev F1 in namespace MixedTate
+  PASS  mzvField: MixedTate.MZVField:17 def mzvField in namespace MixedTate
+  PASS  qbar: Basic:11 abbrev qbar in namespace (tree root)
+  PASS  pathLi: Curves.Integrals.LiStep:33 def pathLi in namespace Curves; Curves.Integrals.LiStep:363 lemma OrdinaryPairs.pathLi in namespace Curves
   namespace and open commands of Velocity.lean before the structure: namespace OAI.NumberTheory.Transcendence.MixedTate | open Matrix Curves Groups MumfordTate Hoffman | open scoped ComplexConjugate | namespace Paths | end Paths
 
 tree lean/OAI/NumberTheory/Transcendence: 11725 .lean files, 2418707 lines
@@ -92,6 +189,20 @@ whole-word scans over the tree (raw text / with comments and strings removed), h
   axiom declarations in code: 0
   opaque declarations in code: 12 (not inspected by this script)
 
+every line of the tree with the substring 'catalan' (any case): 12 lines in 3 files
+  MixedTate/Dirichlet/Examples.lean:47  · rw [DLIndex.catalan_hasSum.tsum_eq]
+  MixedTate/Dirichlet/ExamplesSpec.lean:26  catalan : IntegerBound (∑' m : ℕ, (-1 : ℂ)^m / (2*m+1)^2)
+  MixedTate/Dirichlet/Index.lean:94  /-! ## Catalan's constant -/
+  MixedTate/Dirichlet/Index.lean:127  /-- Index for Catalan's constant. -/
+  MixedTate/Dirichlet/Index.lean:128  def catalan : Nontriv :=
+  MixedTate/Dirichlet/Index.lean:132  theorem catalan_hasSum :
+  MixedTate/Dirichlet/Index.lean:133  HasSum (fun m : ℕ => (-1 : ℂ)^m / (2*m+1)^2) catalan.1.val := by
+  MixedTate/Dirichlet/Index.lean:138  have h : HasSum (fun m : ℕ => ((ZMod.χ₄ m : ℤ) : ℂ) / (m:ℂ)^2) catalan.1.val :=
+  MixedTate/Dirichlet/Index.lean:139  catalan.1.hasSum
+  MixedTate/Dirichlet/Index.lean:152  theorem catalan_val_eq :
+  MixedTate/Dirichlet/Index.lean:153  catalan.1.val = ((∑' m : ℕ, (-1 : ℝ)^m / (2*m+1)^2 : ℝ) : ℂ) := by
+  MixedTate/Dirichlet/Index.lean:154  rw [← catalan_hasSum.tsum_eq, Complex.ofReal_tsum]
+
 import cones (local modules / source lines / external roots):
   statement of the velocity theorem: MixedTate.Dirichlet.Velocity
     434 modules, 128042 lines, external {'Mathlib': 289}, local modules outside the tree: []
@@ -105,11 +216,16 @@ import cones (local modules / source lines / external roots):
     3665 modules, 909244 lines, external {'Lean': 14, 'Mathlib': 1167}, local modules outside the tree: ['OAI.NumberTheory.Approximation.Weak']
   closed DirichletBounds: Proofs.JointPeriods
     4806 modules, 1161903 lines, external {'Lean': 14, 'Mathlib': 1321}, local modules outside the tree: ['OAI.NumberTheory.Approximation.Weak']
+  derivation extension lemma used for Proposition B: Shared.FieldDerivation
+    1 modules, 254 lines, external {'Mathlib': 6}, local modules outside the tree: []
+  statement of OpenAI's theorem on Dirichlet L-values: MixedTate.OverOne
+    51 modules, 11001 lines, external {'Mathlib': 61}, local modules outside the tree: []
   code-only scan restricted to the cone of Proofs.CommonPeriodFields: sorry 0, native_decide 0, implemented_by 0, unsafe 0, extern 0, axiom declarations 0
-  modules imported by this package's Statement.lean and Bounds.lean, with their cones: 124 modules, 33243 lines; of these in the cone of Velocity: 122
+  modules imported by this package's Statement.lean, Bounds.lean, Dirichlet.lean and Converse.lean, with their cones: 127 modules, 33293 lines; of these in the cone of Velocity: 125
   modules that import Geo.Deligne.AlgHodge directly or transitively, itself included:
     in the cone of MixedTate.Dirichlet.Velocity: 10: Curves.Cobar.ArchSpec, Geo.Deligne.AlgHodge, Geo.Deligne.Hodge, MixedTate.ArchVelocity, MixedTate.Dirichlet.Velocity, MixedTate.MZVPaths, MixedTate.OneGeometric, MumfordTate.G.ArchTheorem, MumfordTate.Realization.Arch, MumfordTate.Realization.HConjugate
     in the cone of Proofs.CommonPeriodFields: 128 of 3665 (bridge modules among them: 0)
+  Deep.Absolute.PPOmegaAction (105 lines; outside reports of its memory use are in source-audit.md Section 7): in the cone of Proofs.CommonPeriodFields: yes; in the cone of MixedTate.Dirichlet.Velocity: no; imports Geo.Deligne.AlgHodge: yes
 
 `.assembled` declarations under the tree: 1137 in 31 files
   closure of PolylogVelocityTheorem.assembled: 290 declarations (target included), 79 without inputs, 0 unresolved, 9 files
@@ -127,6 +243,36 @@ import cones (local modules / source lines / external roots):
   closure of ArchTheorem.assembled: 265 declarations (target included), 74 without inputs, 0 unresolved, 7 files
   closure of DirichletOverOne.assembled: 291 declarations (target included), 79 without inputs, 0 unresolved, 9 files
   closure of DirichletBounds.assembled: 343 declarations (target included), 90 without inputs, 0 unresolved, 13 files
+
+`.assembled` declarations whose closure contains PolylogVelocityTheorem.assembled: 5; with the theorem itself:
+  theorem MixedTate.PolylogVelocityTheorem.assembled  Proofs/CommonPeriodFields.lean:403  attributes: none
+  theorem MixedTate.DirichletBounds.assembled  Proofs/JointPeriods.lean:273  attributes: none
+  theorem MixedTate.DirichletOverOne.assembled  Proofs/CommonPeriodFields.lean:413  attributes: none
+  theorem MixedTate.EDS.OverDirichlet.assembled  Proofs/JointPeriods.lean:288  attributes: none
+  theorem MixedTate.HurwitzValues.assembled  Proofs/JointPeriods.lean:383  attributes: none
+  theorem MixedTate.WithDirichlet.assembled  Proofs/JointPeriods.lean:656  attributes: none
+  PASS  Proofs/CommonPeriodFields.lean: every command at column 0 is an import, `public section` or an indexed theorem: {'import': 48, 'module': 1, 'public import': 46, 'public section': 1, 'theorem': 57}, indexed 57
+  PASS  Proofs/JointPeriods.lean: every command at column 0 is an import, `public section` or an indexed theorem: {'import': 71, 'module': 1, 'public import': 56, 'public section': 1, 'theorem': 73}, indexed 73
+  files of the tree with the bare word `assembled` in code (no `<Name>.` before it): []
+  PASS  files under lean/ at the pin with a line naming `(DirichletBounds|DirichletOverOne|HurwitzValues|OverDirichlet|PolylogVelocityTheorem|WithDirichlet).assembled`: Proofs/CommonPeriodFields.lean (3 lines), Proofs/JointPeriods.lean (8 lines)
+  Comparator configurations whose solution module lies in the tree: 17; solution cone (modules), and whether it holds Proofs.CommonPeriodFields / Proofs.JointPeriods / Geo.Deligne.AlgHodge:
+    AlgebraicIndependenceEPi.json: Exponential.EulerPi (804)  no / no / no  theorems: Exponential.algebraicIndependent_e_pi
+    AlgebraicIndependenceExpPi.json: Exponential.EulerPi (804)  no / no / no  theorems: Exponential.algebraicIndependent_exp_pi, Exponential.algebraicIndependent_e_add_pi_e_mul_pi
+    ComplexFourExponentials.json: Exponential.FourExponentials (4807)  yes / yes / yes  theorems: Exponential.four_exponentials_logarithm
+    ComplexLogarithms.json: MixedTate.NumericalPeriods (857)  no / no / no  theorems: MixedTate.algebraicIndependent_logarithms, MixedTate.algebraicIndependent_pi_primeLogs
+    CurvePeriodApproximation.json: CurvePeriods.ApproximationAndSubspace (951)  no / no / no  theorems: CurvePeriods.irrationality_exponent, CurvePeriods.polynomial_approximation, CurvePeriods.simultaneous_approximation
+    CurvePeriodSubspace.json: CurvePeriods.ApproximationAndSubspace (951)  no / no / no  theorems: CurvePeriods.projective_subspace, CurvePeriods.integer_subspace
+    ExponentialPowers.json: Exponential.Powers (807)  no / no / no  theorems: Exponential.transcendental_two_pow_e, Exponential.transcendental_e_pow_e_mul_two_pow_e
+    FourExponentials.json: Exponential.FourExponentials (4807)  yes / yes / yes  theorems: Exponential.four_exponentials_conjecture, Exponential.two_pow_three_pow_transcendental
+    HoffmanBasis.json: MixedTate.HoffmanBasis (705)  no / no / no  theorems: MixedTate.Hoffman.algebraicIndependent_pi_oddZeta, MixedTate.Hoffman.hoffman_basis_rat, MixedTate.Hoffman.hoffman_basis_alg
+    PadicLogarithms.json: PadicLogarithms.AlgebraicIndependence (293)  no / no / no  theorems: PadicLogarithms.algebraicIndependent_logarithms, PadicLogarithms.logarithmRelationIdeal, PadicLogarithms.logarithmMeasure, PadicLogarithms.fourExponentials, PadicLogarithms.leopoldt, PadicLogarithms.grossKuzmin_localNormLog
+    PadicSchanuel.json: PadicSchanuel.Theorem (6305)  yes / yes / yes  theorems: PadicSchanuel.trdeg_ge_rationalRank, PadicSchanuel.finrank_span_discrepancy
+    PiPolynomialApproximation.json: CurvePeriods.PiApproximation (951)  no / no / no  theorems: CurvePeriods.PiApproximation.polynomial_approximation, CurvePeriods.PiApproximation.simultaneous_approximation
+    RiemannZetaValues.json: MixedTate.RiemannZetaValues (706)  no / no / no  theorems: MixedTate.RiemannZetaValues.irrational_seven, MixedTate.RiemannZetaValues.irrational_nine, MixedTate.RiemannZetaValues.irrational_eleven, MixedTate.RiemannZetaValues.irrational_odd, MixedTate.RiemannZetaValues.transcendental_three
+    Schanuel.json: Schanuel (5984)  yes / yes / yes  theorems: schanuel
+    SchanuelDiscrepancies.json: Schanuel.Discrepancy (5984)  yes / yes / yes  theorems: Schanuel.finrank_span_discrepancy, Schanuel.exists_derivation_discrepancy_eq
+    TranscendentalExpExp.json: Exponential.Powers (807)  no / no / no  theorems: Exponential.exp_exp_transcendental
+    ZagierMZV.json: MixedTate.ZagierMZV (706)  no / no / no  theorems: MixedTate.ZagierMZV.zagier_conjecture
 
 documentation coverage (case-insensitive substring hits):
   lean/docs/382.md: catalan 0, dirichlet 0, polylogvelocity 0, velocity 0

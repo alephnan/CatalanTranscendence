@@ -29,6 +29,10 @@ open CatalanVelocity
 #check @irrational_catalan_sub_of_weightTwoVelocity
 #check @irrational_catalan_series_sub_of_velocity
 #check @linearIndependent_one_pi_sq_catalan_of_weightTwoVelocity
+#check @transcendental_catalan_over_qbar_pi_of_weightTwoVelocity
+#check @derivation_catalan_series_and_pi_of_velocity
+#check @transcendental_catalan_series_over_qbar_pi_of_velocity
+#check @linearIndependent_one_pi_sq_catalan_series_of_velocity
 
 #print axioms transcendental_of_derivation_ne_zero
 #print axioms transcendental_of_le_constants
@@ -44,3 +48,6 @@ open CatalanVelocity
 #print axioms irrational_catalan_sub_of_weightTwoVelocity
 #print axioms irrational_catalan_series_sub_of_velocity
 #print axioms linearIndependent_one_pi_sq_catalan_of_weightTwoVelocity
+#print axioms derivation_catalan_series_and_pi_of_velocity
+#print axioms transcendental_catalan_series_over_qbar_pi_of_velocity
+#print axioms linearIndependent_one_pi_sq_catalan_series_of_velocity

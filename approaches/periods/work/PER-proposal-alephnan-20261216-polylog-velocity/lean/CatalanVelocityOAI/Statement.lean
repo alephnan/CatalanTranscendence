@@ -141,4 +141,20 @@ theorem irrational_catalan_sub_of_statement (h : PolylogVelocityStatementTheorem
     Irrational ((∑' j : ℕ, (-1 : ℝ) ^ j / ((2 * j + 1 : ℕ) : ℝ) ^ 2) - c * Real.pi ^ 2) :=
   irrational_catalan_sub_of_weightTwoVelocity (weightTwoVelocity_of_statement h) c
 
+/-- Transcendence over `ℚ̄(π)`, the field generated over `ℚ` by all algebraic numbers and `π`,
+given the velocity statement.  The conclusion is stated with Mathlib definitions only. -/
+theorem transcendental_catalan_over_qbar_pi_of_statement (h : PolylogVelocityStatementTheorem) :
+    Transcendental
+      (IntermediateField.adjoin ℚ ((algebraicClosure ℚ ℂ : Set ℂ) ∪ {((Real.pi : ℝ) : ℂ)}))
+      ((∑' j : ℕ, (-1 : ℝ) ^ j / ((2 * j + 1 : ℕ) : ℝ) ^ 2 : ℝ) : ℂ) :=
+  transcendental_catalan_over_qbar_pi_of_weightTwoVelocity (weightTwoVelocity_of_statement h)
+
+/-- `1, π², G` are linearly independent over `ℚ`, given the velocity statement and the classical
+irrationality of `π²`. -/
+theorem linearIndependent_one_pi_sq_catalan_of_statement (h : PolylogVelocityStatementTheorem)
+    (hπ : Irrational (Real.pi ^ 2)) :
+    LinearIndependent ℚ
+      ![(1 : ℝ), Real.pi ^ 2, ∑' j : ℕ, (-1 : ℝ) ^ j / ((2 * j + 1 : ℕ) : ℝ) ^ 2] :=
+  linearIndependent_one_pi_sq_catalan_of_weightTwoVelocity (weightTwoVelocity_of_statement h) hπ
+
 end CatalanVelocity
