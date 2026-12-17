@@ -1,9 +1,10 @@
 """Exact finite controls for the weight-two velocity reduction. Python 3.10+, standard library.
 
-The Lean files in lean/ are the proof. This script runs no Lean. It is a cheap independent control
+The Lean sources distinguish conditional proofs from an unverified closing file. This script
+runs no Lean. It is a finite control
 of the elementary identities they formalize, it compares the statement texts that must agree
 (OpenAI's structure and its copy, each Comparator challenge and its solution), and it binds the
-recorded logs to the exact Lean sources by their SHA-256 digests.
+recorded logs and Lean sources in one SHA-256 manifest. A manifest cannot authenticate a build.
 
   python -B approaches/periods/work/PER-proposal-alephnan-20261216-polylog-velocity/replay.py --check
 """
@@ -20,7 +21,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
 sys.path[:0] = [str(ROOT), str(HERE)]
 from shared.catalan import enclosure  # noqa: E402  (ENC-0001 rational enclosure of G)
-from oai_audit import QUOTES  # noqa: E402  (statements of openai/math, checked there against the source)
+from oai_audit import QUOTES, code_only  # noqa: E402  (statements of openai/math, checked there against the source)
 
 
 def arctan_inverse(n: int, terms: int) -> tuple[Fraction, Fraction]:
@@ -49,9 +50,12 @@ def even_partial(terms: int) -> Fraction:
     return sum((Fraction((-1) ** j, (2 * j) ** 2) for j in range(1, terms + 1)), Fraction(0))
 
 
-def decimal(value: Fraction, digits: int = 12) -> str:
+def decimal(value: Fraction, digits: int = 12, *, upper: bool = False) -> str:
+    """Round bounds outwards, including for negative endpoints."""
     scaled = value * 10 ** digits
-    whole = scaled.numerator // scaled.denominator
+    whole, remainder = divmod(scaled.numerator, scaled.denominator)
+    if upper and remainder:
+        whole += 1
     sign = "-" if whole < 0 else ""
     text = str(abs(whole)).rjust(digits + 1, "0")
     return f"{sign}{text[:-digits]}.{text[-digits:]}"
@@ -110,7 +114,43 @@ def challenge_statements() -> list[str]:
     return out
 
 
+def proof_controls() -> list[str]:
+    """Textual checks only. Challenge placeholders and the dry-run axiom are intentional."""
+    root = HERE / "lean"
+    challenges = {"Reduction": 5, "Converse": 1, "Closed": 4}
+    assert {p.stem for p in (root / "Challenge").glob("*.json")} == set(challenges)
+    for name, count in challenges.items():
+        config = json.loads((root / "Challenge" / (name + ".json")).read_text(encoding="utf-8"))
+        assert len(set(config["theorem_names"])) == len(config["theorem_names"]) == count
+    for path in [*root.glob("*.lean"), *root.glob("*/*.lean")]:
+        if path.parent.name in {".lake", "OAI"}:
+            continue
+        code = code_only(path.read_text(encoding="utf-8"))
+        markers = re.findall(r"\b(?:sorry|sorryAx|admit|axiom|native_decide|skipKernelTC|addDecl)\b", code)
+        if path.parent == root / "Challenge":
+            assert markers == ["sorry"] * challenges[path.stem], path
+        else:
+            assert not markers and not re.search(r"(?m)^\s*import\s+Challenge\b", code), path
+    standard = {"propext", "Classical.choice", "Quot.sound"}
+    velocity = "OAI.NumberTheory.Transcendence.MixedTate.PolylogVelocityTheorem.assembled"
+    for filename, count in (("Audit.out", 17), ("AuditOAI.out", 16), ("dryrun.out", 4)):
+        log = (root / "logs" / filename).read_text(encoding="utf-8")
+        reports = re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]", log)
+        assert len(reports) == len({name for name, _ in reports}) == count, filename
+        expected = standard | {velocity} if filename == "dryrun.out" else standard
+        for name, axioms in reports:
+            assert set(map(str.strip, axioms.split(","))) == expected, name
+        if filename == "dryrun.out":
+            config = json.loads((root / "Challenge/Closed.json").read_text(encoding="utf-8"))
+            assert {name for name, _ in reports} == set(config["theorem_names"])
+    return ["Text scan: 10 challenge placeholders, none in solution files: PASS",
+            "Saved logs: 33 standard axiom lists, 4 stub lists with the extra velocity axiom: PASS",
+            "No Lean or Comparator run by this script. The closed proof remains unverified."]
+
+
 def report() -> str:
+    if not __debug__:
+        raise SystemExit("replay requires Python assertions enabled")
     out = []
 
     # Lemma 3: two and three terms of the alternating series, against ENC-0001.
@@ -120,13 +160,13 @@ def report() -> str:
     g_low, g_high = enclosure(60)
     assert lower <= g_low <= g_high <= upper
     out.append("Lemma 3: 8/9 <= G <= 209/225 contains the ENC-0001 enclosure with 60 terms: PASS")
-    out.append(f"  ENC-0001(60) = [{decimal(g_low, 16)}, {decimal(g_high, 16)}]")
+    out.append(f"  ENC-0001(60) = [{decimal(g_low, 16)}, {decimal(g_high, 16, upper=True)}]")
 
     # Lemma 2.2: Im Li_2(i) = G. Consecutive odd partial sums bracket the limit.
     m = 400
     im_low, im_high = odd_partial(2 * m), odd_partial(2 * m + 1)
     assert im_low <= g_low <= g_high <= im_high
-    out.append(f"Lemma 2.2: Im Li_2(i) in [{decimal(im_low)}, {decimal(im_high)}] contains ENC-0001: PASS")
+    out.append(f"Lemma 2.2: Im Li_2(i) in [{decimal(im_low)}, {decimal(im_high, upper=True)}] contains ENC-0001: PASS")
 
     # Lemma 2.3: Re Li_2(i) = -pi^2/48, so Li_2(i) + Li_2(-i) = -pi^2/24.
     re_low, re_high = even_partial(2 * m + 1), even_partial(2 * m)
@@ -134,10 +174,10 @@ def report() -> str:
     assert pi_high - pi_low < Fraction(1, 10 ** 30)
     target_low, target_high = -pi_high ** 2 / 48, -pi_low ** 2 / 48
     assert re_low <= target_low <= target_high <= re_high
-    out.append(f"Lemma 2.3: Re Li_2(i) in [{decimal(re_low)}, {decimal(re_high)}] contains -pi^2/48 = "
-               f"{decimal(target_low)}...: PASS")
+    out.append(f"Lemma 2.3: Re Li_2(i) in [{decimal(re_low)}, {decimal(re_high, upper=True)}] contains -pi^2/48 in "
+               f"[{decimal(target_low)}, {decimal(target_high, upper=True)}]: PASS")
 
-    # Theorem A: the linear algebra of (V) on exact samples a = p + i g, b = p - i g.
+    # Check the right-hand sides on formal coordinates. A derivation kills rational samples.
     for p, g in ((Fraction(-1, 5), Fraction(9, 10)), (Fraction(3, 7), Fraction(-2, 11)), (target_low, g_low)):
         a, b = (p, g), (p, -g)                               # (real, imaginary)
         d_a = (4 * (a[0] - b[0]), 4 * (a[1] - b[1]))         # D(a) = 4(a - conj a)
@@ -145,12 +185,13 @@ def report() -> str:
         diff, total = (d_a[0] - d_b[0], d_a[1] - d_b[1]), (d_a[0] + d_b[0], d_a[1] + d_b[1])
         assert diff == (0, 16 * g) and total == (0, 0)       # D(2iG) = 16iG and D(-pi^2/24) = 0
         assert diff[1] / 2 == 8 * g                          # D(G) = 8G after dividing by 2i
-    out.append("Theorem A: D(a-b) = 16 i g, D(a+b) = 0, hence D(G) = 8 G, on 3 exact samples: PASS")
+    out.append("Theorem A: formal RHS difference 16 i g, sum 0, coefficient 8 g on 3 samples: PASS")
     out.append(f"  margin 8 G >= {8 * lower} > 0")
 
     # Statement texts that must agree.
     out.extend(statement_copy())
     out.extend(challenge_statements())
+    out.extend(proof_controls())
 
     # Package policy and source binding.
     words = len(re.findall(r"\S+", (HERE / "README.md").read_text(encoding="utf-8")))

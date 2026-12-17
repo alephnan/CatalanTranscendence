@@ -1,6 +1,6 @@
 # Replay log: what was compiled, and what was not
 
-This file lists the formal checks made for `PER-20261216` on 16 and 17 December 2026 (UTC), and only those. A Lake build compiles each module, and compiling a module sends each of its declarations through the Lean kernel. The compiled modules of this package were then replayed with `leanchecker`, the checker shipped with the toolchain, also from scratch (Section 3). It uses the same kernel implementation as the compiler. No Comparator and no second kernel implementation was run. All checks are author self-checks.
+Sections 1–5 record the author’s checks on 16 and 17 December 2026 (UTC). Section 6 gives the remaining procedure. Lean normally checks declarations in its kernel during compilation. Section 3 explains why a build and an axiom report alone do not certify that check. The compiled modules of this package were then replayed with `leanchecker`, the checker shipped with the toolchain, also from scratch (Section 3). It uses the same kernel implementation as the compiler. No Comparator and no second kernel implementation was run. All checks are author self-checks.
 
 **Bottom line.** The reduction (Theorem A), its converse (Proposition B) and the bridge from a verbatim copy of OpenAI's statement (Lemma C) are kernel-checked, with axioms `propext`, `Classical.choice`, `Quot.sound`, and their whole dependency closure replays from scratch in `leanchecker`. OpenAI's proof of the velocity theorem was **not** replayed: 3,517 of the 3,665 modules of its import cone compiled, and seven modules did not fit in the memory of this session (Sections 4 and 5). So the closed statements about $G$ (Theorem D, `Closed.lean`) were **not compiled** against OpenAI's modules. The two files that could not be compiled pass a dry run against stubs (Section 3), which is not a replay.
 
@@ -16,7 +16,7 @@ This file lists the formal checks made for `PER-20261216` on 16 and 17 December 
 | openai/math | `d8a83e95f2784780115951f4e26343f0de305676`, unmodified, linked as `lean/OAI` |
 | Lake options | `autoImplicit = false`, as in OpenAI's own package configuration |
 
-The Lake project is [lean/](lean/lakefile.toml). Its toolchain and Mathlib revision are those of the OpenAI repository. [lean/replay.sh](lean/replay.sh) holds the commands.
+The Lake project is [lean/](lean/lakefile.toml). Its toolchain and Mathlib revision are those of the OpenAI repository. The original runs used `lean/replay.sh` at `ce5355748ab4b6ae5d43f7f5b0a51bb11edf9f69`. The current [script](lean/replay.sh) also checks the checkout and link, propagates failed audit commands and checks the expected axiom sets at the `closed` stage. These guard changes are outside the author’s recorded Lean run. Use a clean build directory, an unmodified checkout and an isolated environment for Lean elaboration.
 
 ## 2. Status by object
 
@@ -94,6 +94,8 @@ A partial replay establishes nothing about `PolylogVelocityTheorem.assembled`. I
 
 ## 6. To finish on a larger machine
 
+Run `sh replay.sh reduction challenge` first if preparing the Comparator challenge modules. The `velocity` stage imports the real structure and still assumes its proposition. The `closed` stage imports the upstream proof, builds the existing real-series wrapper and checks axiom reports. The fresh replay and Comparator commands remain separate. A successful dry run cannot substitute for any of these steps.
+
 ```sh
 cd approaches/periods/work/PER-proposal-alephnan-20261216-polylog-velocity/lean
 OPENAI_MATH=/path/to/openai/math sh replay.sh velocity closed
@@ -104,4 +106,6 @@ lake env comparator Challenge/Closed.json            # needs comparator, landrun
 
 The commands are for OpenAI's sources as released. By outside reports that build needs a machine with more than 128 GiB of memory, and two third-party projects report builds of the same OpenAI file on less after reorganizing ten upstream modules ([source-audit.md](source-audit.md) §7). Neither report was verified here, and the modified modules were not fetched.
 
-`CatalanVelocityOAI/Closed.lean` ends with `#print axioms` for its four theorems. The expected report is `[propext, Classical.choice, Quot.sound]`. Any other axiom, or a failure of the build, refutes the hypothesis of Theorem D as stated. A clean build with that report would mean that the Lean kernel accepts a proof of `Transcendental ℚ G`, a statement in Mathlib vocabulary only. The doubts left would be those of any Lean development: code that adds declarations without the kernel, which the `leanchecker` line above or Comparator rule out by replaying the stored proofs, and the correctness of the kernel and of Mathlib's definitions.
+`CatalanVelocityOAI/Closed.lean` ends with `#print axioms` for its four theorems. The `closed` stage also asks for the report on `PolylogVelocityTheorem.assembled` itself. The expected set for each is `propext`, `Classical.choice`, `Quot.sound`. An additional axiom fails this check. A missing tool, timeout, memory limit or failed compilation leaves the check incomplete. Neither outcome disproves the mathematical proposition. Investigate any rejection of a specific proof term separately.
+
+The target `CatalanVelocity.catalan_transcendental` states transcendence over $\mathbb Q$ of the actual real series. Check that statement against the challenge, replay the stored proofs from scratch and inspect the five axiom reports. The input definitions and the checker still require scrutiny. A successful replay is evidence about this formal statement at this revision. The project records mathematical admission separately.

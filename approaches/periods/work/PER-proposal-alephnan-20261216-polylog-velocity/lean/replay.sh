@@ -17,6 +17,11 @@
 # revision on the first run. `lake exe cache get` downloads compiled Mathlib files instead of
 # building them. Which stages were run for this package, and with which result, is in ../replay.md.
 set -eu
+# Resolve a relative checkout from the caller's directory before changing directory.
+case "${OPENAI_MATH:-}" in
+  ""|/*) ;;
+  *) OPENAI_MATH="$PWD/$OPENAI_MATH" ;;
+esac
 cd "$(dirname "$0")"
 PIN=d8a83e95f2784780115951f4e26343f0de305676
 
@@ -30,7 +35,15 @@ link_openai() {
   : "${OPENAI_MATH:?set OPENAI_MATH to a checkout of openai/math}"
   head=$(git -C "$OPENAI_MATH" rev-parse HEAD)
   [ "$head" = "$PIN" ] || { echo "openai/math is at $head, expected $PIN" >&2; exit 1; }
-  [ -e OAI ] || ln -s "$OPENAI_MATH/lean/OAI" OAI
+  dirty=$(git -C "$OPENAI_MATH" status --porcelain --untracked-files=all --ignored -- lean/OAI)
+  [ -z "$dirty" ] || { echo "openai/math has local changes under lean/OAI" >&2; exit 1; }
+  source_dir=$(CDPATH= cd -P "$OPENAI_MATH/lean/OAI" && pwd -P)
+  if [ -e OAI ] || [ -L OAI ]; then
+    [ -L OAI ] && [ -d OAI ] && [ "$(CDPATH= cd -P OAI && pwd -P)" = "$source_dir" ] ||
+      { echo "existing OAI link or directory does not match the pinned checkout" >&2; exit 1; }
+  else
+    ln -s "$source_dir" OAI
+  fi
 }
 
 # Dry run. Compile CatalanVelocityOAI/Velocity.lean and CatalanVelocityOAI/Closed.lean, unmodified,
@@ -156,7 +169,9 @@ for stage in "$@"; do
   case "$stage" in
     reduction)
       lake build CatalanVelocity
-      lake env lean Audit.lean | diff - logs/Audit.out
+      scratch
+      lake env lean Audit.lean > "$tmp/Audit.out"
+      diff "$tmp/Audit.out" logs/Audit.out
       ;;
     challenge)
       lake build Challenge
@@ -175,7 +190,9 @@ for stage in "$@"; do
     bridge)
       link_openai
       lake build CatalanVelocityOAI
-      lake env lean AuditOAI.lean | diff - logs/AuditOAI.out
+      scratch
+      lake env lean AuditOAI.lean > "$tmp/AuditOAI.out"
+      diff "$tmp/AuditOAI.out" logs/AuditOAI.out
       ;;
     recheck-bridge)
       link_openai
@@ -199,11 +216,44 @@ for stage in "$@"; do
     closed)
       link_openai
       lake build CatalanVelocityOAI.Closed
+      # Require the real declaration and the four wrappers to report only standard axioms.
+      # This audit does not replace fresh kernel replay or statement comparison.
+      scratch
+      cat > "$tmp/AuditClosed.lean" <<'EOF'
+import CatalanVelocityOAI.Closed
+#print axioms OAI.NumberTheory.Transcendence.MixedTate.PolylogVelocityTheorem.assembled
+#print axioms CatalanVelocity.catalan_transcendental
+#print axioms CatalanVelocity.catalan_transcendental_over_qbar_pi
+#print axioms CatalanVelocity.catalan_sub_rat_mul_pi_sq_irrational
+#print axioms CatalanVelocity.one_pi_sq_catalan_linearIndependent
+EOF
+      lake env lean --root="$tmp" "$tmp/AuditClosed.lean" > "$tmp/AuditClosed.out"
+      cat "$tmp/AuditClosed.out"
+      python3 -B -I - "$tmp/AuditClosed.out" <<'PY'
+from pathlib import Path
+import json
+import re
+import sys
+
+expected = set(json.loads(Path("Challenge/Closed.json").read_text(encoding="utf-8"))["theorem_names"])
+expected.add("OAI.NumberTheory.Transcendence.MixedTate.PolylogVelocityTheorem.assembled")
+out = Path(sys.argv[1]).read_text(encoding="utf-8")
+reports = re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]", out)
+if len(reports) != 5 or {name for name, _ in reports} != expected:
+    raise SystemExit("missing or unexpected closed axiom report")
+for name, axioms in reports:
+    if set(map(str.strip, axioms.split(","))) != {"propext", "Classical.choice", "Quot.sound"}:
+        raise SystemExit(f"unexpected axioms for {name}")
+PY
       ;;
     *)
       echo "unknown stage: $stage" >&2
       exit 2
       ;;
   esac
-  echo "PASS: $stage"
+  if [ "$stage" = dryrun ]; then
+    echo "PASS: dryrun against stubs only (velocity is an axiom)"
+  else
+    echo "PASS: $stage"
+  fi
 done

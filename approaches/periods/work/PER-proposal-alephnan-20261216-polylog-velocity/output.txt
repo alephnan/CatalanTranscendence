@@ -1,8 +1,8 @@
 Lemma 3: 8/9 <= G <= 209/225 contains the ENC-0001 enclosure with 60 terms: PASS
-  ENC-0001(60) = [0.9159655941772190, 0.9159655941772190]
-Lemma 2.2: Im Li_2(i) in [0.915965398864, 0.915965789002] contains ENC-0001: PASS
-Lemma 2.3: Re Li_2(i) in [-0.205616952938, -0.205616563288] contains -pi^2/48 = -0.205616758357...: PASS
-Theorem A: D(a-b) = 16 i g, D(a+b) = 0, hence D(G) = 8 G, on 3 exact samples: PASS
+  ENC-0001(60) = [0.9159655941772190, 0.9159655941772191]
+Lemma 2.2: Im Li_2(i) in [0.915965398864, 0.915965789003] contains ENC-0001: PASS
+Lemma 2.3: Re Li_2(i) in [-0.205616952938, -0.205616563287] contains -pi^2/48 in [-0.205616758357, -0.205616758356]: PASS
+Theorem A: formal RHS difference 16 i g, sum 0, coefficient 8 g on 3 samples: PASS
   margin 8 G >= 64/9 > 0
 Statement.lean repeats the 7 lines of fields of OpenAI's PolylogVelocity and the body of PolylogVelocityTheorem verbatim: PASS
 proof.md Section 4.1 quotes the same text: PASS
@@ -16,7 +16,10 @@ Reduction.json: CatalanVelocity.transcendental_catalan_series_of_velocity has th
 Reduction.json: CatalanVelocity.transcendental_catalan_series_over_qbar_pi_of_velocity has the same statement in challenge and solution: PASS
 Reduction.json: CatalanVelocity.irrational_catalan_series_sub_of_velocity has the same statement in challenge and solution: PASS
 Reduction.json: CatalanVelocity.linearIndependent_one_pi_sq_catalan_series_of_velocity has the same statement in challenge and solution: PASS
-README.md: 399 words (limit 400): PASS
+Text scan: 10 challenge placeholders, none in solution files: PASS
+Saved logs: 33 standard axiom lists, 4 stub lists with the extra velocity axiom: PASS
+No Lean or Comparator run by this script. The closed proof remains unverified.
+README.md: 379 words (limit 400): PASS
 Files under lean/ (SHA-256):
   d8aaf8d89245aeecea2e2d61c1471f49e762525e5dcf50e3db021e02d8a93047  lean/.gitignore
   3d5a967db31453da20323ee5964ee94c7d97f976426aaa24ea7912969fa095a6  lean/Audit.lean
@@ -46,4 +49,4 @@ Files under lean/ (SHA-256):
   8cfd06458958c27bc5a907b5327620ebc50ace0608459519fb667b54a130ab0f  lean/logs/alghodge-memory.txt
   2a65e5507ac948a235cb7ecfe8dd58c2d507b09da663d2fc8a6ec26eef547da2  lean/logs/dryrun.out
   04751c1f24bf3d8a834148f053223bd5e5584e155e599c1ee3b90de800ba60c3  lean/logs/partial-replay.txt
-  1fd89c8821360f87b03307c4a49a88ce3f3d9d1b453a4bab4206be58ea13cd8d  lean/replay.sh
+  f51491433e38b14dee48e1b09b27c92dbc02aa27924088a51cdcb9c537a6f2c4  lean/replay.sh
