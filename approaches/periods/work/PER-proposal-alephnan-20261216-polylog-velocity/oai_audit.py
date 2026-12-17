@@ -218,8 +218,13 @@ BRIDGE_IMPORTS = ("MixedTate.Dirichlet.Li", "MixedTate.OneField", "MixedTate.MZV
 
 
 def git(repo: Path, *arguments: str) -> str:
-    return subprocess.run(("git", "-C", str(repo), *arguments), check=True, capture_output=True,
-                          text=True).stdout.strip()
+    result = subprocess.run(("git", "-C", str(repo), *arguments), check=True, capture_output=True,
+                            text=True)
+    # Some Git versions exit zero if any line matched even when other blobs were unreadable.
+    # A partial scan cannot support the claim that no other file names these declarations.
+    if arguments[0] == "grep" and result.stderr.strip():
+        raise SystemExit("incomplete git grep at the pinned checkout: " + result.stderr.splitlines()[0])
+    return result.stdout.strip()
 
 
 def code_only(text: str) -> str:
