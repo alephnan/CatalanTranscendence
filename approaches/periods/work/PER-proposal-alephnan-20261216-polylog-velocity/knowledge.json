@@ -121,13 +121,13 @@
     "depends_on": [
       {
         "id": "PER-20261216.velocity-reduction",
-        "revision": "8b5b359e14b5c434938e2d1f21680b2ac185fef0",
+        "revision": "85184502865739a88eab2305b4b2f5940af74eb7",
         "path": "approaches/periods/work/PER-proposal-alephnan-20261216-polylog-velocity/proof.md",
         "use": "Theorem A: a Q-linear derivation D of C with D(Li_2(xi)) = 4(Li_2(xi) - conj Li_2(xi)) at xi = i and xi = -i has D(G) = 8G and D(pi) = 0, which gives the four conclusions. Author self-checked and kernel-checked, not independently reviewed."
       },
       {
         "id": "PER-20261216.oai-velocity-statement",
-        "revision": "8b5b359e14b5c434938e2d1f21680b2ac185fef0",
+        "revision": "85184502865739a88eab2305b4b2f5940af74eb7",
         "path": "approaches/periods/work/PER-proposal-alephnan-20261216-polylog-velocity/proof.md",
         "use": "Source statement S and Lemma C: the pinned text of PolylogVelocityTheorem, whose case k = 2, sigma = id, d = 1, xi = i and -i is the hypothesis of Theorem A. Unreviewed, and used only as the explicit hypothesis of this row."
       }
