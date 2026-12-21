@@ -1,0 +1,77 @@
+{
+  "lean": {
+    "version": "4.34.1",
+    "commit": "5045d0056413266e57c625dcd7c365b10e377c52",
+    "url": "https://github.com/leanprover/lean4/releases/download/v4.34.1/lean-4.34.1-linux.tar.zst",
+    "sha256": "47bf4bbd78f70c2e9670598ab7124d92b6efb7330ff33e5fbb4030f6fd72e4e4"
+  },
+  "repositories": {
+    "ak": {
+      "repo": "aravindkarthigeyan/catalan-transcendence",
+      "commit": "875dbf5d0a8af928acdc4b7a1ef16be962d6f356",
+      "tree": "f96b8de9522b1127f97dfd6865abc872ccf9afd5"
+    },
+    "oai-old": {
+      "repo": "openai/math",
+      "commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+      "tree": "af2469e86b22f8630945633eb306d60c2b5c0575"
+    },
+    "checker": {
+      "repo": "digama0/lean4lean",
+      "commit": "0985461090fdbfc0d69aaf3454bbf9fc25679431",
+      "tree": "50f6880a8811ecadb5b50eb0ff9cfd7ddd883e2b"
+    },
+    "ak/.lake/packages/mathlib": {
+      "repo": "leanprover-community/mathlib4",
+      "commit": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+      "tree": "efa132418a56d0e38c56cc412a06df22178dac5c"
+    },
+    "ak/.lake/packages/plausible": {
+      "repo": "leanprover-community/plausible",
+      "commit": "118aa17ee84656b8bd727fef7c458ee8c833385c",
+      "tree": "65aa28b2b3ba59d49736535935e4190f835b6ebc"
+    },
+    "ak/.lake/packages/LeanSearchClient": {
+      "repo": "leanprover-community/LeanSearchClient",
+      "commit": "ddf04cf3949fa556442341e87d47f9f6e6074707",
+      "tree": "04caafd1f6cc74938c7ad7d67a718c5104d5c95a"
+    },
+    "ak/.lake/packages/importGraph": {
+      "repo": "leanprover-community/import-graph",
+      "commit": "e928b72544873815af278d38681b31c0293588e3",
+      "tree": "92d47162cff41653a118b5fe376ab1428bd2e623"
+    },
+    "ak/.lake/packages/proofwidgets": {
+      "repo": "leanprover-community/ProofWidgets4",
+      "commit": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5",
+      "tree": "1a37533eb21ffa2595b3b782cd3a4909110a872c"
+    },
+    "ak/.lake/packages/aesop": {
+      "repo": "leanprover-community/aesop",
+      "commit": "355695d523e41d0554926416cba2a2b3544fbbc9",
+      "tree": "141698829a678f60c8a7fd0e54f9493ad05b986c"
+    },
+    "ak/.lake/packages/Qq": {
+      "repo": "leanprover-community/quote4",
+      "commit": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259",
+      "tree": "c43f2cecf2a68cb6ef836660ec4d276ab5f9dcb4"
+    },
+    "ak/.lake/packages/batteries": {
+      "repo": "leanprover-community/batteries",
+      "commit": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2",
+      "tree": "d6c196fbbaafd91f64547af4d95a36bd17d50c38"
+    },
+    "ak/.lake/packages/Cli": {
+      "repo": "leanprover/lean4-cli",
+      "commit": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204",
+      "tree": "6357519cce94feba4126121f34ea73cfdefc9b72"
+    }
+  },
+  "challenge": "69f3874e4fb681449290f89f423781dc1cee1e99a82031b4789d71fe6ab5642b",
+  "graph": "e49a5a6917c4dc398371c322e03f505441003368d91a7456e912e14e592e468d",
+  "openai": "e1de274623519a72dac86b860ca4782546beb6a229708b4ff774e3e5d3875d7f",
+  "cache": "b192c615a2fd84bc6ebf4f4967cb707b8bdf5e44c1ebe073df741874da1ff31c",
+  "lean4lean_modules": "5f9a2d23f7e543bd70204fa2ceffc0e0d57713a157b817e0ebdb3fc93e22d6bd",
+  "runtime": "54c77be08ed4d6ccad151a4d5a3d3d941335a13ad97b3b89baa015a4a9dd26ee",
+  "objects": "e7e6296e1ef8555e86621b9c9e96bbbb79f7563626c628a8f7256092ae3571ab"
+}
