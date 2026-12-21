@@ -1,0 +1,74 @@
+[
+  {
+    "id": "PER-20261221.residue-separation",
+    "family": "Shifted polynomial separation by simultaneous power residues",
+    "target": "M5",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "Let x, b, E be real, d, q natural and k_i integers. If |q k_i + [i=d] - b x^i| ≤ E for 0 ≤ i ≤ d, every P ∈ ℤ[X] of degree t ≤ d with q not dividing the leading coefficient satisfies 1 ≤ |b x^(d-t) P(x)| + E ‖P‖₁. If such rows exist at x for every prescribed minimum degree, strict lower bound on q and positive error tolerance simultaneously, x is transcendental over ℚ. This implication is specialized to the expanded real Catalan series. Existence is not asserted.",
+    "delta": "PER-20261212.power-residues at f205c69000e9ea5cd27875541df472432097297a, proof.md §2, uses the shifted polynomial in a contradiction. This Mathlib proof isolates the actual scalar, the shift factor, arbitrary signed data and the endpoint test. It proves a counterexample to dropping the modulus condition.",
+    "decision": "Use the inequality as the test on candidate integer rows before attempting any all-index construction. It applies to both the degree-specific and growing-degree controls.",
+    "next": "Produce rows of unbounded degree and modulus with errors tending to zero by a construction independent of any transcendence input.",
+    "sources": [
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261221-residue-separation/Residues.lean",
+        "locator": "PowerResidues.row_of_endpoints, separation, exclude_zero, modulus_control, transcendental_of_rows and catalan_of_rows"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261221-residue-separation/proof.md",
+        "locator": "Separation and quantifiers, with scoped comparison to the current arithmetic routes"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261221-residue-separation/receipt.txt",
+        "locator": "Lean compilation and module replay"
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  },
+  {
+    "id": "PER-20261221.residue-separation-controls",
+    "family": "Exact rational endpoint certificates for archived power rows",
+    "target": "M5",
+    "rung": "none",
+    "evidence": "finite certificate",
+    "statement": "For the nine #177 scalar rows d=h=2,…,10, N=2h² and the four d=2 rows h=8,16,32,64, N=ceil((5+√5)h/2), q=h+1, the integers a_i are congruent to [i=d] modulo q and |a_i-a_0 G^i| ≤ 2^(-k) at every coordinate 0 ≤ i ≤ d for the k in output.txt. Both rational endpoints from ENC-0001 at offset zero and 1536 terms satisfy the bounds and the original ε/2 threshold.",
+    "delta": "The controls of PER-20261212.power-residues test the WZ approximation R_N. This calculation checks the same integers directly against a positive-moment interval for the actual series. No additional coefficient box is searched.",
+    "decision": "These 13 rows exercise the sign, modulus and interval hypotheses of the separation theorem independently of the proof of the WZ approximation rates.",
+    "next": "The finite rows do not verify the unbounded hypothesis. A proof for a cofinal sequence remains necessary.",
+    "sources": [
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261221-residue-separation/replay.py",
+        "locator": "interval, check and run"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261221-residue-separation/output.txt",
+        "locator": "All 13 rows and 26 negative controls"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261221-residue-separation/proof.md",
+        "locator": "The finite check and how to reproduce it"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-power-residues/replay.py",
+        "locator": "Integer vectors a emitted by --details, data only",
+        "revision": "f205c69000e9ea5cd27875541df472432097297a"
+      }
+    ],
+    "depends_on": [
+      {
+        "id": "ENC-0001.enclosure",
+        "revision": "f205c69000e9ea5cd27875541df472432097297a",
+        "path": "approaches/enclosures/README.md",
+        "use": "Strict enclosure at offset zero with N=1536. The product formula for the logarithmic moment follows from its two recurrences."
+      },
+      {
+        "id": "PER-20261212.power-residues",
+        "revision": "f205c69000e9ea5cd27875541df472432097297a",
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-power-residues/controls.md",
+        "use": "Only the 13 prescribed cutoffs, residue convention and archived inputs. No converse, vanishing estimate or unbounded success is assumed."
+      }
+    ],
+    "supersedes": []
+  }
+]

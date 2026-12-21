@@ -1,0 +1,49 @@
+PER-20261221.residue-separation
+2026-12-21 UTC. Advisory author check on Linux x86-64.
+Base f205c69000e9ea5cd27875541df472432097297a. Source inputs and commands are in proof.md.
+The two output groups have different trust boundaries.
+
+Formal calculation in the offline sandbox
+Lean 4.34.1 commit 5045d0056413266e57c625dcd7c365b10e377c52
+Official lean-4.34.1-linux.tar.zst SHA-256
+47bf4bbd78f70c2e9670598ab7124d92b6efb7330ff33e5fbb4030f6fd72e4e4
+Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612, pinned dependency revisions.
+No OpenAI or Catalan proof objects on LEAN_PATH.
+34248bc0b5aa023a801e10fd24c6c993362c526c9e5c9f8a30113f35e960b6d7  Residues.lean
+0cdf0e1e2cc56a214f9ad3e7e8f948efb0c5fecbac17cb61967eee2bbace6a1d  Residues.olean
+lean -j2 -s65536 -R /proof -o /out/Residues.olean /proof/Residues.lean
+leanchecker -v Residues
+Both exited 0. The module was replayed over its Mathlib imports.
+'PowerResidues.row_of_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerResidues.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerResidues.exclude_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerResidues.modulus_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerResidues.catalan_of_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Residues
+
+The axiom report and module replay apply only to the proved propositions.
+catalan_of_rows takes an explicit UnboundedRows parameter. That proposition
+is not instantiated by the thirteen inputs.
+
+Rational checks on the 13 input rows
+Python 3.13.5 with assertions enabled, offline. Input script from #177
+19701cfc18445a66e3969ea3c68ac2d32620a7204ddae9444744945b8dc72075  replay.py (source package)
+The original verify_witness.py reported
+Alternative path and determinant checks passed for all 13 cases.
+
+The new check produced the table in output.txt. It tests accuracy at two
+ENC-0001 endpoints with 1536 terms. Its controls change a_d by 1 and q.
+The first mutation breaks the residue, the second preserves it and breaks
+accuracy. Tested both signs of b. This check covers the 13 displayed rows
+and no asymptotic claim.
+
+Bounded comparison with #185 on the same base
+replay.py output matched that package's output.txt. Last eight lines
+Odd charge 325425013/45760 dyadic charge 2151 log(2) per N^2
+Total clearing below 2.16742762 per n^2
+Without the cell correction, decay above 2.17360120, gap above 0.00036344
+Vertices, cells, flags 23793 23552 25
+Energy, ends, total (including scalar), times 1e8, rounded up 1430182036 -1648374102 -217577333
+Seam spread per n 4580213/1000000
+Gap, degree per n and radius rate 834571/100000000 8/9 229011/50000
+Irrationality exponent bound for each fixed nonzero rational slope 1221392000/2503713
