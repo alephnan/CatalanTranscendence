@@ -11,13 +11,20 @@ Reproduction from repository root
   python3 -B "$pkg/prepare.py" "$work"
   python3 -B "$pkg/replay.py" "$work" --check --jobs 4
 
-Actual runs
-The initial download and source build were made in stages. I ran the final
-preparation command separately with a new work directory, then compared
-its graph, cache ledger and Mathlib root list with the initial build inputs.
-They were identical. I also ran prepare.py "$work" --existing on the
-initial inputs. I did not run the two reproduction commands as a single
-uninterrupted job. The verification below used the initial cold build.
+Original proof run recorded at PR head 8b15a51e3dc6a965cdab0151c3bd1af1039e4968
+I acquired the original sources, runtime, archives and unpacked Mathlib
+objects in separate steps. The following command created the first index
+in that work directory, which had no index subdirectory yet.
+  python3 -B "$pkg/prepare.py" "$work" --existing
+I also ran prepare.py without --existing in a separate empty directory.
+The graph, cache ledger and Mathlib root list matched the first inputs.
+I did not run preparation and proof replay as one uninterrupted job.
+The kernel results below used the original cold build.
+
+At that head, --existing failed on a directory previously initialized by
+prepare.py. I reproduced FileExistsError at the unconditional index mkdir.
+The original offline success below covered only the staged inputs described
+above. See the separate same-directory regression at the end of this file.
 
 Preparation in empty directory, exit 0
 Log SHA-256 73c9c9b7f16593e46613891b19091d3c5fe87934b574ebb18cf18f7bc7fb0214
@@ -153,3 +160,31 @@ exit=0 2026-12-12T23:36:50Z
 2026-12-12T23:36:50Z aws-spot-14 fresh replay lean4lean (all solution modules of schanuel) exit=0
 1305785fda03d73d6e04bf023fa2436ba57906a2882fb5f70e84a9020f4073c0  mit-log.txt
 1b2490c88109e0bf40f0b903493f4859f4783bfa7f769084292470d180387eba  mit-modules.txt
+
+Input preparation regression after the #192 review, 2026-12-21 UTC
+In one new empty directory, I ran these commands consecutively
+  python3 -B "$pkg/prepare.py" "$work"
+  python3 -B "$pkg/prepare.py" "$work" --existing
+
+Both exited 0. The first command downloaded the pinned inputs. The second
+recomputed the index offline and compared it with the saved one. The
+graph, cache ledger and Mathlib root list also matched the proof-build
+inputs. No temporary recheck directory remained. The two command logs
+matched the earlier preparation and offline pin log digests above.
+Both reported
+Source trees and blobs match. 705 OpenAI modules and 27 proof modules.
+Verified Lean, source closure and 4650 Mathlib cache files.
+
+The manifest of all 12 regular index files was unchanged. I used
+  (cd "$work" && find index -type f -exec sha256sum {} + | sort)
+SHA-256 before and after
+8b65fc2d7bbb34fa9d15e0a09c17185383c9c593cefa8cd29741fef7689f6a74
+
+A separate --existing run against the already acquired inputs without an
+index exited 0 and created the same graph. In that disposable directory
+I replaced graph.json with {}. The next --existing exited 1 with
+"Saved index mismatch in graph.json", leaving the corrupted file intact.
+
+This regression tested preparation only. The kernel replays, challenge
+comparison, controls and axiom results above are the earlier proof checks.
+No proof, checker, challenge, dependency pin or build command changed.

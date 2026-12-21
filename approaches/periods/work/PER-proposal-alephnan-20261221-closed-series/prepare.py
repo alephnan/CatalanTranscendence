@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import re
 import subprocess as sp
+import tempfile
 from proof_inputs import PINS, GIT_ENV, FETCH_ENV, SRCS, directory_digest, git, require, sandbox, sha, sources
 
 
@@ -36,11 +37,9 @@ def acquire(root):
             "--exclude=*/share/*"], cwd=root, check=True)
 
 
-def dependencies(root, existing):
+def dependencies(root, existing, tmp):
     graph, imports = sources(root)
     require(directory_digest(root / "lean-4.34.1-linux")[1] == PINS["runtime"], "Wrong Lean runtime")
-    tmp = root / "index"
-    tmp.mkdir()
     (tmp / "math-roots").write_text("\n".join(imports) + "\n")
     sandbox(root, tmp, [], dict(LEAN_SRC_PATH=SRCS, LEAN_PATH="/out"), "/bin/bash", "-eu", "-c", """
 cd /ak/.lake/packages/batteries
@@ -75,7 +74,6 @@ lean --run /tools/Hashes.lean $(cat /out/math-roots) > /out/hashes
                 "leantar", "-x", "-j", "-", input=json.dumps(unpack), text=True)
     require(directory_digest(root / "cachebuilt")[1] == PINS["objects"], "Mathlib object digest mismatch")
     (tmp / "graph.json").write_text(graph)
-    print("Verified Lean, source closure and 4650 Mathlib cache files.", flush=True)
 
 
 if __name__ == "__main__":
@@ -89,4 +87,20 @@ if __name__ == "__main__":
     work.mkdir(parents=True, exist_ok=True)
     if not args.existing:
         acquire(work)
-    dependencies(work, args.existing)
+    index = work / "index"
+    if args.existing and index.is_dir():
+        # Recompute in a clean directory. Never overwrite the index under review.
+        with tempfile.TemporaryDirectory(prefix="recheck-", dir=work) as name:
+            fresh = Path(name)
+            dependencies(work, True, fresh)
+            for file in ("math-roots", "graph.json", "cache.sha256"):
+                require((index / file).read_bytes() == (fresh / file).read_bytes(),
+                        "Saved index mismatch in " + file)
+            # Cache.Hashing enumerates a hash map, so compare the full sorted rows.
+            require(sorted((index / "hashes").read_text().splitlines()) ==
+                    sorted((fresh / "hashes").read_text().splitlines()),
+                    "Saved index mismatch in hashes")
+    else:
+        index.mkdir()
+        dependencies(work, args.existing, index)
+    print("Verified Lean, source closure and 4650 Mathlib cache files.", flush=True)

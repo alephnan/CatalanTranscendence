@@ -43,6 +43,14 @@ python3 -B "$pkg/replay.py" "$work" --check --jobs 4
 
 Choose a disk-backed directory for `work` if /tmp is RAM-backed. `prepare.py` is the only stage that needs the network. It fetches pinned public sources and the official Lean release, recomputes the dependency keys in isolation and verifies the SHA-256 of the complete list of Mathlib archive hashes before extracting them. See [all pins](pins.json). The acquisition commands never run a downloaded installer. The offline build uses Lean directly with a separate output tree and no Lake hooks. A change in any pinned digest stops the check.
 
+To verify a prepared directory offline, run this optional input check before or after the proof build.
+
+```sh
+python3 -B "$pkg/prepare.py" "$work" --existing
+```
+
+If the download and extraction were done in stages and there is no index yet, this command builds it. With an existing index it recomputes the inputs in a temporary directory, checks the saved graph, root list, cache keys and archive ledger, and leaves the saved index intact. This command verifies preparation only. It does not compile the Catalan proof, audit axioms or run a kernel replay.
+
 The replay requires a new build directory. A second reviewer with the same completed source build can rerun the following command. This mode still rebuilds the independent checker, the Mathlib challenge and the local solution, tests the controls and rechecks both proof closures from scratch.
 
 ```sh
