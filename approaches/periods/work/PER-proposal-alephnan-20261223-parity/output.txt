@@ -1,0 +1,11 @@
+n 8 N 128 b bits 593 D bits 2233 k 2 Hankel order 5 odd indices [2, 4] slack bits 288 9
+  finite log(D)/N, log(B)/N, log(B/M^n) for display: 12.09026 4.768962 276.979
+n 17 N 578 b bits 2411 D bits 10208 k 3 Hankel order 9 odd indices [1, 3, 8] slack bits 1776 9
+  finite log(D)/N, log(B)/N, log(B/M^n) for display: 12.241323 5.020712 1402.546
+n 34 N 2312 b bits 9144 D bits 41005 k 4 Hankel order 18 odd indices [2, 4, 17] slack bits 7932 8
+  finite log(D)/N, log(B)/N, log(B/M^n) for display: 12.29334 5.119378 5839.446
+Independent WZ boundary path and expanded parity sums 8 [2, 4]
+Independent WZ boundary path and expanded parity sums 17 [1, 3, 8]
+Independent WZ boundary path and expanded parity sums 34 [2, 4, 17]
+Binary polynomial divisibility through k=10 passed.
+All finite tests passed. No infinitude claim follows from this run.

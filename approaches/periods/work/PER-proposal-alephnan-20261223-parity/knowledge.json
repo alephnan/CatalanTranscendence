@@ -1,0 +1,164 @@
+[
+  {
+    "id": "PER-20261223.mixed-label-rank",
+    "family": "Parity of short signed-digit chains at a prescribed diagonal WZ cutoff",
+    "target": "M5",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "For h=n, q=n+1, N=2n² and the caps of proof.md, let D^L>2B. A pair of digit vectors in [0,H]^L with cyclic key distance <=B and unequal Q_k labels, where 2^(k+1)-2+k<=L and k<=n, gives a chain with H_k of binary rank k+1. This supplies an integer residue row for degree k with error at G tending to zero as n grows.",
+    "delta": "PER-20261212.power-residues (17) counts output rows over a union of cutoffs. A local binary difference test works at one prescribed endpoint, without a unit determinant modulo n+1.",
+    "decision": "Test a short signed difference using a single binary polynomial pairing.",
+    "next": "Find such pairs at unbounded eligible k for the actual diagonal recurrence.",
+    "sources": [
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261223-parity/proof.md",
+        "locator": "`1–2, keys, labels and transfer"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261223-parity/scope.md",
+        "locator": "Consumer and normalization"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261223-parity/README.md",
+        "locator": "Claim review, decision and limit"
+      }
+    ],
+    "depends_on": [
+      {
+        "id": "PER-20261212.power-residues",
+        "revision": "f205c69000e9ea5cd27875541df472432097297a",
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-power-residues/lattice.md",
+        "use": "Equation (8) fixes T and epsilon for comparison at h=n and N=2n^2. No all-index conclusion or lifting estimate is assumed."
+      }
+    ],
+    "supersedes": []
+  },
+  {
+    "id": "PER-20261223.parity",
+    "family": "Parity of short signed-digit chains at a prescribed diagonal WZ cutoff",
+    "target": "M5",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "Let J be the indices n with den(R_(2n²))>2B. Either a fixed minimal polynomial F of degree t vanishes at G and eventually all short chains satisfy its recurrence, realizing exactly 2^t chain parities at L=n on J, or for arbitrarily large n in J one short pair at L=n mixes all but at most two eligible k and has odd leading Hankel determinant of order floor(n/2)+1 and floor(B/M^n)<=b<=B.",
+    "delta": "Equation (17) of PER-20261212.power-residues covers unrestricted cutoffs. Here the dual cube, common divisor and first occurrence compare prescribed cutoffs at gaps of up to two, with simultaneous label and rank requirements.",
+    "decision": "Any unbounded lower bound on the number of chain patterns on J at L=n would force the mixed branch.",
+    "next": "Show such a lower bound without presupposing the absence of a fixed polynomial relation.",
+    "sources": [
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261223-parity/proof.md",
+        "locator": "Theorem 1 and `2–5"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261223-parity/comparison.md",
+        "locator": "`1–3, common factor and first occurrence"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261223-parity/scope.md",
+        "locator": "Sources and reviewer qualification"
+      }
+    ],
+    "depends_on": [
+      {
+        "id": "PER-20261212.power-residues",
+        "revision": "f205c69000e9ea5cd27875541df472432097297a",
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-power-residues/endpoints.md",
+        "use": "Equations (1) and (2) fix the diagonal normalization only. The identities used here are derived directly."
+      }
+    ],
+    "supersedes": []
+  },
+  {
+    "id": "PER-20261223.long-window",
+    "family": "Parity of short signed-digit chains at a prescribed diagonal WZ cutoff",
+    "target": "M5",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "Either a fixed irreducible polynomial vanishes at G or at arbitrarily large n in J, L=floor(4n/3)-20 and d=floor(L/2), a short chain satisfies floor(B/M^L)<=b<=B with odd leading Hankel determinant of order d+1. No label prescription in this longer window.",
+    "delta": "Theorem 1 of this package concerns length n. At a longer length the dual rank threshold can be increased when the labels are dropped.",
+    "decision": "Target degree 2n/3-O(1) in #193 via a binary determinant.",
+    "next": "Exclude the fixed branch. This does not reach the original full degree n of #177.",
+    "sources": [
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261223-parity/comparison.md",
+        "locator": "§4, Theorem 2 with the modified caps"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261223-parity/proof.md",
+        "locator": "`1–5, common definitions and cube lemma"
+      }
+    ],
+    "depends_on": [
+      {
+        "id": "PER-20261212.power-residues",
+        "revision": "f205c69000e9ea5cd27875541df472432097297a",
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-power-residues/endpoints.md",
+        "use": "Equations (1) and (2) fix the diagonal normalization only. The identities used here are derived directly."
+      }
+    ],
+    "supersedes": []
+  },
+  {
+    "id": "PER-20261223.four-patterns",
+    "family": "Parity of short signed-digit chains at a prescribed diagonal WZ cutoff",
+    "target": "M5",
+    "rung": "none",
+    "evidence": "conditional",
+    "statement": "Assuming Litsey v7 Theorem 1.1, all sufficiently large n and each n<=L<=2n admit a two-dimensional binary subspace of short-chain patterns, including a pattern with H_1 of rank two over F_2. The scalar bound is only |b|<=B.",
+    "delta": "The parity count in #177 (17) is for the union over cutoffs. This lower bound uses the actual cutoff and adjacent digit caps.",
+    "decision": "Use this as a lower bound only. The two endpoint vectors span a subspace killing every eligible label.",
+    "next": "Establish arithmetic control beyond four chain patterns, accounting for the last coordinate lost in projection.",
+    "sources": [
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261223-parity/proof.md",
+        "locator": "§6, two windows and parity descent"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261223-parity/scope.md",
+        "locator": "External rational estimate"
+      }
+    ],
+    "depends_on": [
+      {
+        "id": "PER-20261212.power-residues",
+        "revision": "f205c69000e9ea5cd27875541df472432097297a",
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-power-residues/endpoints.md",
+        "use": "Equations (1) and (2) fix the diagonal normalization only. The identities used here are derived directly."
+      }
+    ],
+    "supersedes": []
+  },
+  {
+    "id": "PER-20261223.mixed-controls",
+    "family": "Parity of short signed-digit chains at a prescribed diagonal WZ cutoff",
+    "target": "M5",
+    "rung": "none",
+    "evidence": "finite certificate",
+    "statement": "At L=n=8,17,34 respectively, the three supplied scalars give short pairs mixing every eligible label through k=2,3,4 with odd leading Hankel determinants of order 5,9,18. The odd indices are (2,4), (1,3,8), (2,4,17) respectively.",
+    "delta": "The archived examples of #177 and the 13 endpoints checked by #193 concern output residues. These controls exercise simultaneous mixing on a single pair and a binary Hankel minor.",
+    "decision": "Use the three inputs to reproduce both keys, labels, ranks and error checks independently of discovery.",
+    "next": "No extrapolation in k is justified.",
+    "sources": [
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261223-parity/replay.py",
+        "locator": "SCALARS, check_pair, independent_check, binary_control"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261223-parity/output.txt",
+        "locator": "Three scalar checks, independent boundary path and divisibility"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261223-parity/scope.md",
+        "locator": "Exact controls and limits"
+      }
+    ],
+    "depends_on": [
+      {
+        "id": "PER-20261212.power-residues",
+        "revision": "f205c69000e9ea5cd27875541df472432097297a",
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-power-residues/endpoints.md",
+        "use": "Equations (1) and (2) fix the diagonal normalization only. The identities used here are derived directly."
+      }
+    ],
+    "supersedes": []
+  }
+]
