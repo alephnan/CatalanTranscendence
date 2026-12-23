@@ -1,0 +1,130 @@
+[
+  {
+    "id": "ENC-20261223.wz-blocks",
+    "family": "Prime blocks, reduced denominator and perturbed quadratic limits on the WZ diagonal",
+    "target": "M5",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "For prime p>=5, m=(p-1)/2 and 6a-1<p with a>=0, p² R_(ap) equals (-1)^m R_a modulo p² in the p-local rationals. For fixed a and large p, p² R_(ap+r) modulo p equals (-1)^m times R_a on 0<=r<=floor(p/6), or R_a+17F_a/18 with the same sign on m<r<=floor(5p/6). The first block has the harmonic expansion (5) for 0<=j<=m.",
+    "delta": "PER-20261212.power-residues (5)–(7) counts step valuations and prefix maxima. These formulas control cancellation in sums and compare different indices.",
+    "decision": "Use the original coarse rational to distinguish a fixed prime range from the variable range.",
+    "next": "Control how the variable residues enter rounded digits at unbounded indices.",
+    "sources": [
+      {
+        "path": "approaches/enclosures/work/ENC-proposal-alephnan-20261223-wz/proof.md",
+        "locator": "`1–3, block transport (1)–(2), valuation (3), ranges (4), first strip (5)"
+      },
+      {
+        "path": "approaches/enclosures/work/ENC-proposal-alephnan-20261223-wz/scope.md",
+        "locator": "Normalization and inputs"
+      },
+      {
+        "path": "approaches/enclosures/work/ENC-proposal-alephnan-20261223-wz/README.md",
+        "locator": "Claim review, decision and limit"
+      }
+    ],
+    "depends_on": [
+      {
+        "id": "PER-20261212.power-residues",
+        "revision": "f205c69000e9ea5cd27875541df472432097297a",
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-power-residues/endpoints.md",
+        "use": "Equations (1) and (2) fix the diagonal normalization only. The identities used here are derived directly."
+      }
+    ],
+    "supersedes": []
+  },
+  {
+    "id": "ENC-20261223.wz",
+    "family": "Prime blocks, reduced denominator and perturbed quadratic limits on the WZ diagonal",
+    "target": "M5",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "For every eta>0 the number of N in [1,X] with |log den(R_N)/N-C*|>eta is O_eta(log(2X)), where C*=12+sum_(a>=0) 1/((6a+5)(a+1)). The same exception bound holds on N=2n² for 1<=n<=X. In particular D>2B and H>B there outside O(log(2X)) exceptions.",
+    "delta": "The prefix common denominator of steps in #177 (7) has rate 66/5. Here the individual reduced endpoint has a different rate outside a quantified exceptional set. #118 concerns two rows on the 5/7 ray.",
+    "decision": "Use first-digit uniqueness outside the exceptions and separate it from the existence of mixed labels.",
+    "next": "Determine the missing primes in the variable ranges or prove a rounding constraint using them.",
+    "sources": [
+      {
+        "path": "approaches/enclosures/work/ENC-proposal-alephnan-20261223-wz/proof.md",
+        "locator": "Theorem in §1 and `2–6, especially the short quotient and missing-set count"
+      },
+      {
+        "path": "approaches/enclosures/work/ENC-proposal-alephnan-20261223-wz/scope.md",
+        "locator": "Prime number theorem and predecessors"
+      }
+    ],
+    "depends_on": [
+      {
+        "id": "PER-20261212.power-residues",
+        "revision": "f205c69000e9ea5cd27875541df472432097297a",
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-power-residues/endpoints.md",
+        "use": "Equations (1) and (2) fix the diagonal normalization only. The identities used here are derived directly."
+      }
+    ],
+    "supersedes": []
+  },
+  {
+    "id": "ENC-20261223.quadratic-bands",
+    "family": "Prime blocks, reduced denominator and perturbed quadratic limits on the WZ diagonal",
+    "target": "M5",
+    "rung": "none",
+    "evidence": "obstructed",
+    "statement": "There are increasing rational sequences agreeing with arbitrarily long finite WZ prefixes, preserving the stated tail bounds, dyadic difference orders, block and fixed-range congruences with ORIGINAL coarse right sides and the reduced-denominator exception bound, but with a quadratic limit. Every eligible k>=2 eventually fails to mix. In this model self-consistent block congruences would force equality, and even five shared primes in (3j,4j) matching the two endpoint residues at every large j contradict the nonzero perturbation.",
+    "delta": "The step valuations of #177 and even the protected endpoint ranges in this package can coexist with a fixed quadratic recurrence for the short chains. A bounded second perturbation exhibits a changed first-strip residue.",
+    "decision": "Stop inferring local parity mixing solely from these shared features. Retain self-consistency or variable ranges as possible inputs.",
+    "next": "Connect the actual recurrence to the rounded digits. The altered endpoint sequence no longer satisfies the WZ recurrence.",
+    "sources": [
+      {
+        "path": "approaches/enclosures/work/ENC-proposal-alephnan-20261223-wz/model.md",
+        "locator": "`1–4, preserved data, rigidity, bounded perturbation and rounding"
+      },
+      {
+        "path": "approaches/enclosures/work/ENC-proposal-alephnan-20261223-wz/proof.md",
+        "locator": "`2–6, congruence and exceptional-set inputs"
+      }
+    ],
+    "depends_on": [
+      {
+        "id": "PER-20261212.power-residues",
+        "revision": "f205c69000e9ea5cd27875541df472432097297a",
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-power-residues/endpoints.md",
+        "use": "Equations (1) and (2) fix the diagonal normalization only. The identities used here are derived directly."
+      }
+    ],
+    "supersedes": []
+  },
+  {
+    "id": "ENC-20261223.wz-controls",
+    "family": "Prime blocks, reduced denominator and perturbed quadratic limits on the WZ diagonal",
+    "target": "M5",
+    "rung": "none",
+    "evidence": "finite certificate",
+    "statement": "For the loop ranges in replay.py, 478 prime-length congruences, 50513 valuation checks, 8907 first-range residues, 17120 unit ratios, 16482 second-range residues, 2138 first-strip and 2478 plateau checks pass. The bounded perturbation at j=803 changes the denominator exponent of 1607 from one to two.",
+    "delta": "These exercise individual endpoint residues and perturbations beyond the step controls of PER-20261212.power-residues.",
+    "decision": "Check signs, boundary exponents, and the scope of the two model constructions.",
+    "next": "The checked inputs cannot establish any infinite assertion.",
+    "sources": [
+      {
+        "path": "approaches/enclosures/work/ENC-proposal-alephnan-20261223-wz/replay.py",
+        "locator": "check_primes, strip, check_bands, countermodel, rate controls"
+      },
+      {
+        "path": "approaches/enclosures/work/ENC-proposal-alephnan-20261223-wz/output.txt",
+        "locator": "Exact counts and the two changed residues"
+      },
+      {
+        "path": "approaches/enclosures/work/ENC-proposal-alephnan-20261223-wz/scope.md",
+        "locator": "Finite ranges and environment"
+      }
+    ],
+    "depends_on": [
+      {
+        "id": "PER-20261212.power-residues",
+        "revision": "f205c69000e9ea5cd27875541df472432097297a",
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-power-residues/endpoints.md",
+        "use": "Equations (1) and (2) fix the diagonal normalization only. The identities used here are derived directly."
+      }
+    ],
+    "supersedes": []
+  }
+]

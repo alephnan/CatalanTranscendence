@@ -1,0 +1,10 @@
+Certified 12.31351 < C* < 12.31352
+n, N, log(D)/N, log(B)/N, log(H/B)/N: 8 128 12.09026 4.768962 6.976318
+n, N, log(D)/N, log(B)/N, log(H/B)/N: 17 578 12.241323 5.020712 7.063728
+n, N, log(D)/N, log(B)/N, log(H/B)/N: 34 2312 12.29334 5.119378 7.096607
+Prime identities: 2138 binomial mod p^2, 2478 plateau mod p.
+j = 801 p = 1601 original and changed p^2 R_j mod p: (1513, 1336)
+j = 803 p = 1607 original and changed p^2 R_j mod p: (0, 237)
+Checks of block, exponent, first band, unit ratio, second plateau: 478 50513 8907 17120 16482
+First three countermodel corrections m_j: 6829 1243854 226550922
+All finite controls passed. No asymptotic conclusion inferred.
