@@ -1,0 +1,134 @@
+[
+  {
+    "id": "PER-20261223.column-transfer",
+    "family": "Hankel minors of integer approximations to powers of the diagonal WZ endpoint",
+    "target": "M5",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "Let q=n+1, N=2n², Y=R_N and B,M,T,epsilon be as in proof.md §1. For an integral vector through L with |z_0|<=B and |z_i-z_0 Y^i|<1/M for all i, full rational row rank of H_d for d<=n and 2d<=L yields every residue vector modulo q, with |a_0|<=T/2 and |a_i-a_0 Y^i|<=epsilon/2. Unbounded such d give the real rows of #193.",
+    "delta": "PER-20261212.power-residues (18), (22) sets the scalar target and its controls use a unimodular basis. A single rationally independent set of shifted columns suffices, even for composite q.",
+    "decision": "Use a nonzero minor without checking invertibility modulo q.",
+    "next": "Prove growing rank for one vector at unbounded indices.",
+    "sources": [
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261223-hankel/proof.md",
+        "locator": "§1, From a Hankel minor to an actual row"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261223-hankel/scope.md",
+        "locator": "Scope and sources"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261223-hankel/README.md",
+        "locator": "Claim review, decision and limit"
+      }
+    ],
+    "depends_on": [
+      {
+        "id": "PER-20261212.power-residues",
+        "revision": "f205c69000e9ea5cd27875541df472432097297a",
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-power-residues/lattice.md",
+        "use": "Equation (8) fixes T and epsilon for comparison at h=n and N=2n^2. No all-index conclusion or lifting estimate is assumed."
+      }
+    ],
+    "supersedes": []
+  },
+  {
+    "id": "PER-20261223.adjacent-minors",
+    "family": "Hankel minors of integer approximations to powers of the diagonal WZ endpoint",
+    "target": "M5",
+    "rung": "none",
+    "evidence": "conditional",
+    "statement": "Assuming Litsey v7 Theorem 1.1 with exponent 270 for G, for every sufficiently large n and every n<=L<=2n one integral vector satisfying (1) makes z_j z_(j+2)-z_(j+1)^2 nonzero simultaneously for all 0<=j<=L-2.",
+    "delta": "The homogeneous boxes at the scalar limits from #177 do not prescribe ranks. A failed coefficient grid compresses the occupied boxes and permits a second grid.",
+    "decision": "Stop treating separate adjacent zeros as a necessary obstruction to finding one vector. The quadratic trace example limits the conclusion to local rank.",
+    "next": "Control a growing-order minor in the same vector, beyond the rank-two trace example.",
+    "sources": [
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261223-hankel/proof.md",
+        "locator": "§2, Theorem A, both grids and quadratic trace"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261223-hankel/scope.md",
+        "locator": "Litsey v7 hypothesis and challenge"
+      }
+    ],
+    "depends_on": [
+      {
+        "id": "PER-20261212.power-residues",
+        "revision": "f205c69000e9ea5cd27875541df472432097297a",
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-power-residues/endpoints.md",
+        "use": "Equations (1) and (2) fix the diagonal normalization only. The identities used here are derived directly."
+      }
+    ],
+    "supersedes": []
+  },
+  {
+    "id": "PER-20261223.hankel",
+    "family": "Hankel minors of integer approximations to powers of the diagonal WZ endpoint",
+    "target": "M5",
+    "rung": "none",
+    "evidence": "proved here",
+    "statement": "At the prescribed WZ cutoff, either one primitive irreducible F vanishes at G and eventually is the shortest recurrence of every (1) vector in each regime, or each regime has arbitrarily late intervals of good indices. For (L,d)=(n,floor(n/3)), (floor(29n/20),floor(12n/25)), (2n,d_*(n)) with d_*(n)=floor(sqrt(n log n)/4), the intervals are respectively s<n<=29s/20, s<n<=101s/100 and s<n<=s+floor(d_*(s)/2). Good means some (1) vector has H_d of rational rank d+1. The intervals need not coincide.",
+    "delta": "Unlike the prescribed single residue of PER-20261212.power-residues (22), this concerns the maximum Hankel rank among all admissible homogeneous vectors in specific windows. It does not assume Litsey's measure.",
+    "decision": "A failure on every sufficiently late interval would force a common fixed recurrence. Use this to target integer recurrence obstructions.",
+    "next": "Exclude stabilization at the actual endpoints without assuming transcendence or linear independence of all powers.",
+    "sources": [
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261223-hankel/proof.md",
+        "locator": "§1, definitions and §2, irrationality-only anchor construction"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261223-hankel/rank.md",
+        "locator": "Theorem B and `1–6"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261223-hankel/scope.md",
+        "locator": "Scope and advisory reading"
+      }
+    ],
+    "depends_on": [
+      {
+        "id": "PER-20261212.power-residues",
+        "revision": "f205c69000e9ea5cd27875541df472432097297a",
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-power-residues/endpoints.md",
+        "use": "Equations (1) and (2) fix the diagonal normalization only. The identities used here are derived directly."
+      }
+    ],
+    "supersedes": []
+  },
+  {
+    "id": "PER-20261223.hankel-controls",
+    "family": "Hankel minors of integer approximations to powers of the diagonal WZ endpoint",
+    "target": "M5",
+    "rung": "none",
+    "evidence": "finite certificate",
+    "statement": "For L=n=8,9,10 the supplied vectors from #177 meet (1). All 16,20,25 contiguous minors of orders 2 through floor(n/2)+1 respectively are nonzero modulo 157,197,251 respectively, including every valid shift.",
+    "delta": "The 13 scalar controls of #177 did not require this shifted minor profile. Only three basis rows are used.",
+    "decision": "Test the shifted-column criterion and the limits of order-two reasoning on the exact archived basis.",
+    "next": "A finite set of ranks gives no lower bound at unbounded n.",
+    "sources": [
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261223-hankel/replay.py",
+        "locator": "ROWS, controls, det_mod and margins"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261223-hankel/output.txt",
+        "locator": "All three witness rows and margin checks"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261223-hankel/scope.md",
+        "locator": "Commands and individual inputs"
+      }
+    ],
+    "depends_on": [
+      {
+        "id": "PER-20261212.power-residues",
+        "revision": "f205c69000e9ea5cd27875541df472432097297a",
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261212-power-residues/replay.py",
+        "use": "control(..., details=True) supplies the three finite input rows only. Their approximation and minor tests are repeated exactly."
+      }
+    ],
+    "supersedes": []
+  }
+]

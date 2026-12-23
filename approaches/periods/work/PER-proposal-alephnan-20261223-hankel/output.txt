@@ -1,0 +1,12 @@
+n = 8 floors of log2(T), log2(B/M^n), log2(B/M^(2n)): 887 399 -82
+n = 8 L = 8 b bits = 507 prime = 157 nonzero contiguous determinants = 16 max order = 5
+n = 9 floors of log2(T), log2(B/M^n), log2(B/M^(2n)): 1134 519 -89
+n = 9 L = 9 b bits = 637 prime = 197 nonzero contiguous determinants = 20 max order = 5
+n = 10 floors of log2(T), log2(B/M^n), log2(B/M^(2n)): 1412 654 -96
+n = 10 L = 10 b bits = 790 prime = 251 nonzero contiguous determinants = 25 max order = 6
+rho, d/n, r, r Gamma: 1 1/3 29/20 667/675
+rho, d/n, r, r Gamma: 29/20 12/25 101/100 15645708/15771875
+n = 1000 lower bound for log2(B/M^(2n)): -2256
+n = 5000 lower bound for log2(B/M^(2n)): 588
+n = 10000 lower bound for log2(B/M^(2n)): 11253
+Finite checks passed. No asymptotic claim is inferred from them.
