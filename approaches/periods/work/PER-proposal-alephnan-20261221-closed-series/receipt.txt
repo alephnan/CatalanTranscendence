@@ -1,0 +1,190 @@
+Verification record for PER-20261221.closed-series-replay
+2026-12-21 UTC. Author self-check. Scope limited to the explicit real series over ℚ.
+Base and Mathlib-only challenge revision f205c69000e9ea5cd27875541df472432097297a
+Linux x86-64, 9.7 GiB RAM, no swap, temporary disk.
+Python 3.12.16 host and 3.13.5 sandbox, Git 2.56.1, GCC 14.2.0, bubblewrap 0.12.0.
+See pins.json for source commits, tree IDs, Lean distribution and dependency digests.
+
+Reproduction from repository root
+  pkg=approaches/periods/work/PER-proposal-alephnan-20261221-closed-series
+  work=$(mktemp -d)
+  python3 -B "$pkg/prepare.py" "$work"
+  python3 -B "$pkg/replay.py" "$work" --check --jobs 4
+
+Original proof run recorded at PR head 8b15a51e3dc6a965cdab0151c3bd1af1039e4968
+I acquired the original sources, runtime, archives and unpacked Mathlib
+objects in separate steps. The following command created the first index
+in that work directory, which had no index subdirectory yet.
+  python3 -B "$pkg/prepare.py" "$work" --existing
+I also ran prepare.py without --existing in a separate empty directory.
+The graph, cache ledger and Mathlib root list matched the first inputs.
+I did not run preparation and proof replay as one uninterrupted job.
+The kernel results below used the original cold build.
+
+At that head, --existing failed on a directory previously initialized by
+prepare.py. I reproduced FileExistsError at the unconditional index mkdir.
+The original offline success below covered only the staged inputs described
+above. See the separate same-directory regression at the end of this file.
+
+Preparation in empty directory, exit 0
+Log SHA-256 73c9c9b7f16593e46613891b19091d3c5fe87934b574ebb18cf18f7bc7fb0214
+HEAD is now at 0a7d702 Merge pull request #8 from openai/codex/update-12-12
+Source trees and blobs match. 705 OpenAI modules and 27 proof modules.
+Verified Lean, source closure and 4650 Mathlib cache files.
+
+Offline pin verification on first inputs, exit 0
+Log SHA-256 1daa837258af0cb067aa8a74f3c42d6e2c1c308909ea9964fb280e2ce650287a
+Source trees and blobs match. 705 OpenAI modules and 27 proof modules.
+Verified Lean, source closure and 4650 Mathlib cache files.
+
+Initial cold proof compilation, exit 0. Four workers and topological order.
+Per module, within the isolated compiler environment
+  lean -j2 -s65536 -o /out/<module>.olean <module>.lean
+All 705 OpenAI and 27 Karthigeyan input modules were rebuilt. Excerpt
+Log SHA-256 df45bc84cd9b38a6ccea7e5048214f48539aecb385aff642aa3f351dcc0ec067
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+LEAN_PATH /out:/pkgs/LeanSearchClient/.lake/build/lib/lean:/pkgs/Qq/.lake/build/lib/lean:/pkgs/aesop/.lake/build/lib/lean:/pkgs/batteries/.lake/build/lib/lean:/pkgs/importGraph/.lake/build/lib/lean:/pkgs/mathlib/.lake/build/lib/lean:/pkgs/plausible/.lake/build/lib/lean:/pkgs/proofwidgets/.lake/build/lib/lean
+verified all 4650 Mathlib cache object paths
+[...]
+731 824.3 upstream/CatalanCurve 3.79
+CatalanProof.transcendental_catalan : Transcendental ℚ OAI.InternalCatalan.catalan
+'CatalanProof.transcendental_catalan' depends on axioms: [propext, Classical.choice, Quot.sound]
+CatalanProof.transcendental_odd_square_sum : Transcendental ℚ (∑' (j : ℕ), (-1) ^ j / ↑(2 * j + 1) ^ 2)
+'CatalanProof.transcendental_odd_square_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+732 828.9 upstream/WithOpenAI 4.65
+FINISHED 732
+
+Second cold compilation, exit 0. Same inputs and a separate empty output
+directory. Packaged compile.py ran in its sandbox with three workers and
+a 480-second per-module limit. Excerpt
+Log SHA-256 45429667f4c8acd8ce8190bd05b3e00ee6c39994174c73689cec2b86aff43860
+730 969.3 OAI/NumberTheory/Transcendence/MixedTate/Actor/Proof
+731 971.8 OAI/NumberTheory/Transcendence/Proofs/HoffmanBasis
+CatalanProof.transcendental_catalan : Transcendental ℚ OAI.InternalCatalan.catalan
+'CatalanProof.transcendental_catalan' depends on axioms: [propext, Classical.choice, Quot.sound]
+CatalanProof.transcendental_odd_square_sum : Transcendental ℚ (∑' (j : ℕ), (-1) ^ j / ↑(2 * j + 1) ^ 2)
+'CatalanProof.transcendental_odd_square_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+732 978.5 upstream/WithOpenAI
+
+build 3548 ad85bf4d8ec91902f53ae547a8c7aba121e26e9f0e71d10fcc80648b156deebe
+reproduced 3548 ad85bf4d8ec91902f53ae547a8c7aba121e26e9f0e71d10fcc80648b156deebe
+nonidentical 0 []
+missing 0 extra 0
+matching .olean files 732
+upstream/WithOpenAI.olean 5fd89030fe92b691a8d8bcebac967c2f7ac8a64bad6a248aeb83829dc465e728
+
+
+For each build, hash all regular non-log files in sorted pathlib.Path order.
+For each file append its POSIX relative path, NUL, the raw SHA-256 of
+its contents and NUL to the running SHA-256. This includes private and
+server .olean parts. Source tree and dependency pins are in pins.json.
+
+Checker run on the first build, exit 0
+  python3 -B "$pkg/replay.py" "$work" --check --recheck-built
+Log SHA-256 944359cd4a804616e96a64e6a44c82e644e67efa0d0741faff2e53ff24728edf
+Source trees and blobs match. 705 OpenAI modules and 27 proof modules.
+Lean distribution and unpacked Mathlib files match.
+Proof object paths match the 732-module source graph.
+Independent checker compiled from pinned sources.
+/statement/Challenge/Closed.lean:20:8: warning: declaration uses `sorry`
+/statement/Challenge/Closed.lean:24:8: warning: declaration uses `sorry`
+/statement/Challenge/Closed.lean:30:8: warning: declaration uses `sorry`
+/statement/Challenge/Closed.lean:34:8: warning: declaration uses `sorry`
+hypothesis REJECT wrong series or target
+standin REJECT unexpected axiom: fake
+CatalanResult.lean:9:8: warning: declaration uses `sorry`
+sorry REJECT unexpected axiom: sorryAx
+wrong_number REJECT wrong series or target
+wrong_target REJECT wrong series or target
+axiom REJECT not a theorem: CatalanFromPeriods.catalan_transcendental
+'CatalanFromPeriods.catalan_transcendental' depends on axioms: [propext, Classical.choice, Quot.sound]
+Beginning fresh kernel check.
+Audited 127277 declarations. Axioms [Quot.sound, Classical.choice, propext]
+Exact challenge and source types agree
+PASS kernel CatalanFromPeriods.catalan_transcendental
+Beginning fresh independent check.
+Audited 127277 declarations. Axioms [Quot.sound, Classical.choice, propext]
+Exact challenge and source types agree
+CatalanResult:defnDecl IsDedekindDomain.HeightOneSpectrum.adicCompletion.valueGroupEquiv: lean4lean took 4034
+CatalanResult:thmDecl IsDedekindDomain.HeightOneSpectrum.adicCompletion.valueGroupOrderIso._proof_11: lean4lean took 4108
+CatalanResult:thmDecl IsDedekindDomain.HeightOneSpectrum.adicCompletion.embedding_valueGroupOrderIso: lean4lean took 3697
+CatalanResult:thmDecl KaehlerDifferential.mvPolynomialEquiv._proof_1: lean4lean took 1481
+CatalanResult:thmDecl KaehlerDifferential.mvPolynomialEquiv._proof_2: lean4lean took 1445
+CatalanResult:thmDecl Algebra.Generators.CotangentSpace.compEquiv_symm_inr: lean4lean took 1178
+CatalanResult:thmDecl Algebra.Generators.CotangentSpace.fst_compEquiv: lean4lean took 2506
+Lean4Lean added 124429 declarations
+PASS independent CatalanFromPeriods.catalan_transcendental
+PASS: exact Catalan series over the rationals. Both fresh checks passed.
+
+The four Challenge.Closed warnings belong to the unchanged type fixture.
+The CatalanResult.lean warning belongs to the deliberate sorry control.
+Neither enters the checked solution. The axiom traversal counts named
+constants. Lean4Lean counts declarations added, combining inductive
+blocks and regenerating constructors and recursors.
+
+Measured SHA-256 on this host
+0bf48fda8a3e7ef32ed050f518a5bae1dbee997dc7a98eb2d10edd9675613505  checker/judge
+75befe5366a75da8e643258936722a292505f445323271ac79e0e78a85857d64  challenge/Challenge/Closed.olean
+1f26733a24b8e25aeff93135ca7569ee8888dea3d45b18cb124794c41c6c9b7d  result/CatalanResult.olean
+
+Additional preparation controls, separate from the Lean proof controls
+I ran replay.inputs on the new preparation with one in-memory substitution
+at a time. Replacing the challenge path with the result source gave
+"Changed Mathlib-only challenge". Replacing the OpenAI pin with #190's
+revision gave "Wrong Git revision or tree for oai-old". Replacing the
+cache ledger digest with 64 zeroes gave "Wrong cache ledger".
+
+Background comparison, no use as a proof input
+Old, pin, newer denote OpenAI revisions 0a7d702b, d8a83e95 and 25d68c07
+respectively. See proof.md for the full source links. For the graph digest,
+sort slash-separated OAI module paths without the .lean suffix, then hash
+each path, a space, its Git blob ID and a newline. The MIT files came
+from https://math.mit.edu/~drew/schanuel/logs/ under names
+fresh-lean4lean.log and modules.txt respectively.
+Proofs/CommonPeriodFields 3665 old vs pin all identical 3665 newer release changed 24
+MIT log overlap 3665 absent []
+Sorted path+blob digest e4ec587865db01f055dd11390ae9ba9427f00cd8e4db824e49b9c3ca06b9c7fc
+MixedTate/Dirichlet/Velocity 434 old vs pin all identical 434 newer release changed 0
+MIT log overlap 434 absent []
+Sorted path+blob digest 6b1bc2762b7eb3babc6fd532ce3eca335cf938662fd966a2e74381138be3196f
+smaller 705 old vs pin all identical 705 newer release changed 24
+MIT log overlap 704 absent ['OAI/NumberTheory/Catalan/Estimates/Contract']
+Sorted path+blob digest 92786a64231e7e9c2c39ec97f423c7f48b6c2a6ea45e3787a98aaac4ecd2a12f
+100644 blob 96a8aea368379c8c445bd622c6b98fde7659f45e	lean/lake-manifest.json
+100644 blob ba8ebf2dbaf6a668cd2a0e086186d6d569b69ff5	lean/lean-toolchain
+100644 blob 96a8aea368379c8c445bd622c6b98fde7659f45e	lean/lake-manifest.json
+100644 blob ba8ebf2dbaf6a668cd2a0e086186d6d569b69ff5	lean/lean-toolchain
+exit=0 2026-12-12T23:36:50Z
+2026-12-12T23:36:50Z aws-spot-14 fresh replay lean4lean (all solution modules of schanuel) exit=0
+1305785fda03d73d6e04bf023fa2436ba57906a2882fb5f70e84a9020f4073c0  mit-log.txt
+1b2490c88109e0bf40f0b903493f4859f4783bfa7f769084292470d180387eba  mit-modules.txt
+
+Input preparation regression after the #192 review, 2026-12-21 UTC
+In one new empty directory, I ran these commands consecutively
+  python3 -B "$pkg/prepare.py" "$work"
+  python3 -B "$pkg/prepare.py" "$work" --existing
+
+Both exited 0. The first command downloaded the pinned inputs. The second
+recomputed the index offline and compared it with the saved one. The
+graph, cache ledger and Mathlib root list also matched the proof-build
+inputs. No temporary recheck directory remained. The two command logs
+matched the earlier preparation and offline pin log digests above.
+Both reported
+Source trees and blobs match. 705 OpenAI modules and 27 proof modules.
+Verified Lean, source closure and 4650 Mathlib cache files.
+
+The manifest of all 12 regular index files was unchanged. I used
+  (cd "$work" && find index -type f -exec sha256sum {} + | sort)
+SHA-256 before and after
+8b65fc2d7bbb34fa9d15e0a09c17185383c9c593cefa8cd29741fef7689f6a74
+
+A separate --existing run against the already acquired inputs without an
+index exited 0 and created the same graph. In that disposable directory
+I replaced graph.json with {}. The next --existing exited 1 with
+"Saved index mismatch in graph.json", leaving the corrupted file intact.
+
+This regression tested preparation only. The kernel replays, challenge
+comparison, controls and axiom results above are the earlier proof checks.
+No proof, checker, challenge, dependency pin or build command changed.

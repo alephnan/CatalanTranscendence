@@ -1,0 +1,78 @@
+[
+  {
+    "id": "PER-20261221.closed-series-replay",
+    "family": "Independent kernel replay of an attributed closed period-comparison proof",
+    "target": "M5",
+    "rung": "none",
+    "evidence": "finite certificate",
+    "statement": "A reproducibility receipt for the Lean theorem CatalanFromPeriods.catalan_transcendental. Its type is Transcendental ℚ (∑' j : ℕ, (-1 : ℝ) ^ j / ((2 * j + 1 : ℕ) : ℝ) ^ 2) with no theorem parameters. The target is the real series at every index j ≥ 0, with a nonzero polynomial of arbitrary finite degree over ℚ excluded. The verification tests that proof against the first Mathlib-only challenge in #190 and accepts only the standard axioms propext, Classical.choice and Quot.sound.",
+    "delta": "PER-20261216.catalan-transcendence-conditional uses polylogarithm velocity as a hypothesis. This receipt checks Aravind Karthigeyan’s CatalanProof.transcendental_odd_square_sum at 875dbf5d0a8af928acdc4b7a1ef16be962d6f356 using openai/math at 0a7d702ba75db81ba09de7600adeefcd637588c1. The external verification log reused 705 OpenAI objects. Here all 732 proof modules are built from source against pinned Mathlib, and the target is separately checked. No originality claim or transfer to the stronger statement with π.",
+    "decision": "Rafael can review this scoped verification for the rational transcendence target while keeping the earlier velocity claim and its review status intact. The receipt does not change the shared ledger or assign a rung.",
+    "next": "Reproduce the pinned verification and review the challenge boundary independently. Rafael retains the admission decision. Separately, the original velocity proof and the stronger claim about π remain to be checked.",
+    "sources": [
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261221-closed-series/CatalanResult.lean",
+        "locator": "CatalanFromPeriods.catalan_transcendental"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261221-closed-series/Judge.lean",
+        "locator": "compareChallenge, traceProof and the two fresh kernel checks in main"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261221-closed-series/Hashes.lean",
+        "locator": "Transitive Mathlib import hash calculation"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261221-closed-series/proof.md",
+        "locator": "Criterion, proof attribution, replay commands and scope of verification"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261221-closed-series/receipt.txt",
+        "locator": "Source build, negative controls, transitive axioms and proof replay"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261221-closed-series/replay.py",
+        "locator": "verify and the isolated checker entry point"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261221-closed-series/prepare.py",
+        "locator": "acquire and dependencies"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261221-closed-series/pins.json",
+        "locator": "Commit, tree and content digests"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261221-closed-series/controls.py",
+        "locator": "Six negative controls"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261221-closed-series/proof_inputs.py",
+        "locator": "Source tree and byte checks, offline execution boundary"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261221-closed-series/compile.py",
+        "locator": "Clean source build in topological order"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261221-closed-series/compile_checker.py",
+        "locator": "Compiler invocation for the Lean4Lean checker"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261221-closed-series/netblock.py",
+        "locator": "Network filter used throughout the offline checks"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261221-closed-series/l4lmodules",
+        "locator": "Independent checker compilation order"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261216-polylog-velocity/lean/Challenge/Closed.lean",
+        "revision": "f205c69000e9ea5cd27875541df472432097297a",
+        "locator": "Type of CatalanVelocity.catalan_transcendental only. The proof environment cannot import the challenge."
+      }
+    ],
+    "depends_on": [],
+    "supersedes": []
+  }
+]
