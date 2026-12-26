@@ -19,7 +19,7 @@ Several authors had already reported transcendence, algebraic independence or sh
 | [PR 197](approaches/periods/work/PER-proposal-alephnan-20261225-fixed-loop/README.md) | A proof retaining $2\pi i$ in the coefficient ring. It yields transcendence over $\overline{\mathbb Q}(\pi)$. A separate action gives the independent pair, then the local derivation identities. |
 | [PR 198](approaches/periods/work/PER-proposal-alephnan-20261226-approximation/README.md) | Membership in the curve period field from Karthigeyan’s integral, followed by sharp approximation results from OpenAI’s subspace theorem. Two proofs [adapt OpenAI’s wrappers](approaches/periods/work/PER-proposal-alephnan-20261226-approximation/Approximation.lean#L14). |
 | [PR 199](https://github.com/alephnan/CatalanTranscendence/pull/199) and [PR 200](https://github.com/alephnan/CatalanTranscendence/pull/200) | [Illustrated proof and editable XeLaTeX edition](docs/proof/README.md), with the [record of the checked revisions and review limits](docs/reviews/2026-12-25-catalan.md). |
-| [PR 201](https://github.com/alephnan/CatalanTranscendence/pull/201) | [Finite sums formulation](approaches/periods/work/PER-proposal-alephnan-20261225-fixed-loop/Examples/FiniteSums.lean) of the rational result, with an explicit convergence test and a separate check of the integer coefficients. |
+| [PR 201](https://github.com/alephnan/CatalanTranscendence/pull/201) | [Finite sums formulation](approaches/periods/work/PER-proposal-alephnan-20261225-fixed-loop/Examples/FiniteSums.lean) of the rational result, with convergence in $\varepsilon$–$N$ form and a separate check of the integer coefficients. |
 
 ## Earlier research
 
