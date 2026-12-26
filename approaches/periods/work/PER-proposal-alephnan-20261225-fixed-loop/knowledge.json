@@ -15,6 +15,26 @@
         "locator": "catalan_hasSum, catalan_transcendental_over_qbar_pi, catalan_transcendental, catalan_aeval_ne_zero and the two rational-shift corollaries"
       },
       {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261225-fixed-loop/Examples/FiniteSums.lean",
+        "locator": "catalan_finite_sums, explicit convergence and nonvanishing for every finite integer coefficient list with a nonzero entry"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261225-fixed-loop/Examples/finite-check/Specification.lean",
+        "locator": "Expected.catalan_finite_sums, the isolated statement"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261225-fixed-loop/Examples/finite-check/Audit.lean",
+        "locator": "checkUses and the entry point for the two replays"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261225-fixed-loop/Examples/finite-check/verify.py",
+        "locator": "Pinned input checks, separate compilations and two endpoint controls"
+      },
+      {
+        "path": "approaches/periods/work/PER-proposal-alephnan-20261225-fixed-loop/Examples/finite-check/receipt.txt",
+        "locator": "Checks and replay counts for the finite sums statement"
+      },
+      {
         "path": "approaches/periods/work/PER-proposal-alephnan-20261225-fixed-loop/FixedLoop/Transfer.lean",
         "locator": "transcendental_of_fixed_coordinate"
       },

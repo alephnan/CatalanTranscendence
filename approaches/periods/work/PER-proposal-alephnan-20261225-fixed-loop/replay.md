@@ -110,6 +110,25 @@ LEAN
 
 For the final derivation result import `WeightTwo`. For other theorems, `import CatalanTranscendence` suffices.
 
+## Check the theorem using finite sums
+
+The theorem [`catalan_finite_sums`](Examples/FiniteSums.lean) states the conclusion using finite sums, order and real arithmetic. It gives one real number $x$ with two properties.
+
+1. Given $\varepsilon>0$, all sufficiently long partial sums of $(-1)^j/(2j+1)^2$ are within $\varepsilon$ of $x$. The sum of length $n$ runs over $0\le j<n$.
+2. For every $d\in\mathbb N$ and integers $a_0,\ldots,a_d$ with at least one nonzero entry, $\sum_{i=0}^d a_i x^i\ne 0$. The bound $d$ may exceed the degree. For $d=0$ the condition reads $a_0\ne0$.
+
+The proof takes the limit from `catalan_hasSum`. For the second part, choose a nonzero coefficient and read it back from the sum of the corresponding monomials. This makes the polynomial nonzero, so `catalan_aeval_ne_zero` applies. The [expected statement](Examples/finite-check/Specification.lean) needs only three direct Mathlib imports. It avoids the library definitions of infinite sums, polynomials and transcendence.
+
+After the [source build](#rebuild-the-library-dependencies-from-git) with `--output "$work/checked"`, run this optional check from the repository root with the same `pkg` and `work`.
+
+```sh
+python3 -B "$pkg/Examples/finite-check/verify.py" "$work" "$work/checked"
+```
+
+The [script](Examples/finite-check/verify.py) rechecks the source index, runtime, library objects, upstream build and seven saved solution files. It compiles the statement and proof separately. Two controls change one endpoint at a time. The first requires a nonzero coefficient strictly below $d$, which loses the constant case. The second omits the term at $d$ from the evaluation. The checker must reject each altered statement by name.
+
+The [audit](Examples/finite-check/Audit.lean) requires both cited theorems, the rational transcendence theorem and the fixed-coordinate lemma in the proof dependencies. The two kernels replay the proof from empty environments and compare coverage. The [receipt](Examples/finite-check/receipt.txt) records this separate run. The eleven original statements and their checks stay unchanged.
+
 ## Check the Dirichlet beta example
 
 [BetaTwo.lean](Examples/BetaTwo.lean) defines $\chi_{-4}$ by its values modulo 4 and proves $L(2,\chi_{-4})=G$ using Mathlib’s `LSeriesHasSum` and `LSeries`. It then deduces transcendence of the complex $L$-value over both fields. This is an optional application of the checked theorems. The following command compiles the example and replays its declarations with Lean's `leanchecker` against the existing imports. The eleven-statement checks do not require it.
