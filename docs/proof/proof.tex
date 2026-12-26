@@ -112,16 +112,17 @@ An odd $2$-adic integer forces $\delta\ne0$. This gives infinitely many roots.
 \pointto{velocity}{Dilogarithm identities} & \linkno{velocity} &
 \pointto{check}{Lean verification} & \linkno{check}--\linkno{verification}\\
 \pointto{encoding}{The transfer theorem} & \linkno{encoding}--\linkno{zero} &
-\pointto{sources}{Sources and attribution} & \linkno{sources}
+\pointto{sources}{Sources and related work} & \linkno{sources}--\linkno{related}
 \end{tabular*}
 \end{wideblock}
 \vfill
 \begin{wideblock}
 {\color{rulegray}\hrule height .7pt}\vspace{7pt}
 {\smallprint
-Aravind Karthigeyan \src{K} constructed the periods and proved the parity
-argument using OpenAI's results on periods \src{O}. This note follows the
-fixed-coordinate argument \src{F}. It makes no claim of priority.\par}
+Aravind Karthigeyan \src{K} proved transcendence over $\Q$ in Lean using
+OpenAI's period theorems \src{O}. We use his construction and parity argument
+over $\Qa(\pi)$ \src{F}. OpenAI also supplies the approximation theorem.
+See \pointto{related}{earlier work}.\par}
 \end{wideblock}
 
 \sectionpage{lemma}{The argument}{01\enspace Algebra}{A polynomial with too many roots}
@@ -1378,20 +1379,20 @@ the baseline and index. The proof replays run separately.}
 \sectionpage{sources}{References}{Source record}{Sources and attribution}
 
 \raggedright
-The six applications link to the revision on page \linkno{irrationality}.
-The main argument uses the revisions below.
-Select a title or file name to open its source. The first two repositories contain
-the external mathematical inputs.
+Select a title or file name to open the cited revision. The six
+applications link to their proofs on pages \linkno{minima}--\linkno{irrationality}.
+See page \linkno{related} for earlier results and other methods.
 
 \sub{[K] Aravind\\Karthigeyan}
 \href{https://github.com/aravindkarthigeyan/catalan-transcendence/tree/875dbf5d0a8af928acdc4b7a1ef16be962d6f356}{\emph{Transcendence of Catalan's constant in Lean 4}}.
-This gives the two curves, the series calculation and the sign argument.
-See \fileK{Catalan/Comparison.lean} for the progression and
-\fileK{upstream/WithOpenAI.lean} for the rational result.\\
+Karthigeyan proved the rational result in
+\fileK{upstream/WithOpenAI.lean}. We use his two curves, the series
+calculation, the sign argument and the progression. Our application of
+transfer follows \fileK{Catalan/Comparison.lean}.\\
 \code{875dbf5d0a8af928acdc4b7a1ef16be962d6f356}
 
 \sub{[O] OpenAI}
-\href{https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence}{\emph{Mathematical manuscripts and formal proofs}, family 382}.
+\href{https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence}{\emph{Arithmetic tensor geometry, periods and transcendence}, family 382}.
 All paths marked [O] are relative to the linked directory. See the three
 files in its \code{Proofs} folder named \href{\Odir/Proofs/CurvePeriodFoundations.lean}{\code{CurvePeriodFoundations}},
 \href{\Odir/Proofs/ZetaAndExponentials.lean}{\code{ZetaAndExponentials}} and \href{\Odir/Proofs/HoffmanBasis.lean}{\code{HoffmanBasis}}. The
@@ -1402,25 +1403,26 @@ is in a separate directory.\\
 For background on paths and orbits see
 \href{\Opreprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf}{\emph{Algebraic independence of odd zeta values}}, \S\S3 and 5, and
 \href{\Opreprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf}{\emph{Monodromy and algebraic relations among periods}},
-Theorem 7.3. The transfer theorem used here appears in
-\fileO{MixedTate/LoopD/Qual.lean}.
+Theorem 7.3. For transfer see \fileO{MixedTate/LoopD/Qual.lean}.
+For the approximation input see \fileO{Proofs/PolynomialApproximation.lean}.
+
+The \href{\Opreprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/build/main.tex\#L465-L474}{discussion of paths} in the first paper credits Chen's iterated
+integrals, Deligne and Goncharov's account of Beilinson's theorem
+on truncated paths, and Wojtkowiak's contribution to the
+cosimplicial description.
 
 \sub{[V] Earlier reduction}
 \href{\projecturl/tree/f205c69000e9ea5cd27875541df472432097297a/approaches/periods/work/PER-proposal-alephnan-20261216-polylog-velocity}{\emph{Polylogarithm velocity}, PR 190}.
-The conditional reduction and dilogarithm series identities were
-developed in an earlier Claude Code session. File paths start in
-its \code{lean} directory. The implication on page \linkno{velocity}
-supplies the local hypothesis used there.\\
+This earlier project note gave a conditional reduction and the two
+dilogarithm evaluations. File paths start in its \code{lean} directory.
+Page \linkno{velocity} supplies the local hypothesis used there.\\
 \code{f205c69000e9ea5cd27875541df472432097297a}
 
-\sub{[F] Fixed-coordinate argument}
+\sub{[F] Fixed loop}
 \href{\projecturl/tree/\proofrev/\proofdir}{\emph{Catalan's constant and $\pi$}}.
 The coefficient-field lemma, the independent pair, its consequences
 and the verification tools. The \href{\projecturl/pull/192}{earlier replay
-in PR 192} provides the pinned source preparation.
-\PaperAuthor{} is the author of this note and maintains the project.
-Codex and specialist agents assisted with the formalization, checks and
-exposition. No independent peer review or claim of priority is implied.\\
+in PR 192} provides the pinned source preparation.\\
 \texttt{\small\proofrev}
 
 \sub{Software}
@@ -1429,6 +1431,67 @@ and \href{https://github.com/leanprover-community/mathlib4/tree/d13f23b723b8a846
 at \code{d13f23b723b8a846827a245b89c10fc7d3f11612}.
 See the \href{\prooffile/replay.md}{checker versions} and
 \href{\prooffile/receipt.txt}{recorded outputs}.
+
+\sub{Author and tools}
+\PaperAuthor{} is the author of this note and directs the project.
+The earlier reduction used Anthropic's Claude Code. OpenAI's Codex
+and specialist agents assisted with the formalization, checks and
+exposition. Independent mathematical review remains open.
+
+\sectionpage{related}{References}{Related work}{Earlier results and other approaches}
+
+\raggedright
+Several authors reported these conclusions before this note. We
+cite their statements below. The proof checks on page \linkno{verification}
+cover our formalization. We make no claim of priority.
+
+\sub{The earlier release}
+OpenAI's September 2026 preprint \href{\Opreprints/Catalans-constant-is-irrational-September-24-2026/paper.pdf}{\emph{Catalan's constant is irrational}}
+rules out rational values. Its December library also includes $G$ in
+a \href{https://github.com/alephnan/CatalanTranscendence/blob/f205c69000e9ea5cd27875541df472432097297a/approaches/periods/work/PER-proposal-alephnan-20261216-polylog-velocity/source-audit.md\#2-what-the-source-states}{theorem on the independence of Dirichlet values}. Our proof
+uses polynomial transfer directly.
+
+\sub{Keeping a period fixed}
+\href{https://github.com/LabmemJiang/catalan-pi/blob/2fa9a4f265bce61bad1c13c9778cd6a7e34ae2ea/README.md}{Kenan Jiang} uses a nine-sheeted cover to fix one coordinate and
+move another in a proof for $\pi,G$. Our nonzero step comes from
+Karthigeyan's parity argument.
+\href{https://github.com/0xOsprey/catalan-transcendence/blob/4f6e25a53bf68cb55786c86d19aac6175a44c2e6/README.md}{0xOsprey} treats $\pi,\log 2,G$ together
+and \href{https://github.com/0xOsprey/catalan-gieseking-independence/blob/959c63423dd8d2d76db54a12713eed25464bdce8/README.md}{extends the family} to include Gieseking's constant.
+
+\sub{Larger families}
+\href{https://github.com/david44hello/paper_catalans-constant-and-its-cousins-are-transcendental/blob/1ded28fd36207d2262365aef7f10a1515bc6a9ae/README.md}{Dave Goel} treats prime logarithms and noncritical Dirichlet
+$L$-values via mixed Tate periods. \href{https://github.com/lixiang90/FourRows-Lean/blob/1ceb706016af0a764a3441417a2f0d84ed5b5110/README.md}{Li Xiang} includes a family of
+gamma values. \href{https://github.com/Chemkoishi/even-beta-periods/blob/139591f6613fee8f7918a50da0f293ddec7666a4/README.md}{Han Yuxiang and Mao Zhimou} give two arguments
+for even beta values. \href{https://github.com/Guilhermefds/gieseking-transcendence/blob/4993e4ce120c52c5717ef476dcca82c18fac25be/README.md}{Guilherme Ferreira da Silva} identifies the
+Catalan corollary in a study of Gieseking's constant.
+
+\sub{Dilogarithms}
+\href{https://github.com/siqiliu-tsinghua/Li2Transcendental/blob/9b1b8681fc28c2817712f312f75ec0d5346491e8/README.md}{Si-Qi Liu} gives both a Dirichlet argument and a proof by
+symmetric paths. \href{https://github.com/whyqqe/catalan-periods/blob/37885e130dfe6687080bb13e4e62aef84477dc36/README.md}{Hanyong Wang} derives independence of $\pi,G$
+assuming the period orbit bound and realization comparisons.
+
+\sub{Irrationality measures}
+\href{https://github.com/slitsey/catalan-irrationality-measure/blob/e4cbf974f0bcdd50df76e375e7c1ca3f3b0ccc64/README.md}{Sean Litsey} studied explicit bounds by determinant methods.
+Version 7 of his measure for Catalan's constant gives $\mu(G)\le 270$.
+Our proof of the exact exponent uses OpenAI's subspace theorem
+for curve periods.
+
+\sub{Sharp approximation}
+\href{https://github.com/MarcosCarreira/catalan-designs/blob/9ebf32fe1f875535b7be29a3509a093ee7ceba9e/independence/README.md}{Marcos Costa Santos Carreira} derives $\mu(G)=2$ and an
+independence result for $\pi,\log 2,G,\zeta(3)$ from OpenAI's release.
+\href{https://github.com/twinheterodox/dirichlet-series/blob/f126932f57fc0971d4393077ba592a2a1fb25d6b/beta-zeta-ordinary-endpoints/README.md}{twinheterodox} treats the exponent of $G$ and, with further
+assumptions, rational functions of beta and zeta values.
+\href{https://github.com/michielkosters/lean/blob/8f195c5ba2af518bd18a9307a1f874ed5be88d6b/README.md}{Michiel Kosters} derives approximation results for $G$ under
+explicit period and Diophantine hypotheses.
+
+\sub{Library and checker credits}
+\href{https://github.com/leanprover/lean4/tree/5045d0056413266e57c625dcd7c365b10e377c52}{Lean 4} is the work of Leonardo de Moura, Sebastian Ullrich and
+the Lean team. See the mathlib Community's
+\href{https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/CITATION.md}{\emph{The Lean Mathematical Library}} (CPP 2020).
+The checks use Kim Morrison's kernel
+replay, \href{https://github.com/digama0/lean4lean/tree/0985461090fdbfc0d69aaf3454bbf9fc25679431}{Mario Carneiro's Lean4Lean}, \href{https://github.com/ammkrn/nanoda_lib/tree/7aa17cf6d5aca6a298db935f5a317076db2d1e25}{Chris Bailey's nanoda}
+and the Lean FRO projects \href{https://github.com/leanprover/comparator/tree/d03acab154d269c06e60e4de7e4cc85deebff94b}{Comparator} and \href{https://github.com/leanprover/lean4export/tree/076e8e57707e813375e8f9da8bf989799ace9680}{lean4export}.
+We thank their contributors, including Henrik~Böving.
 
 \vfill
 \begin{wideblock}

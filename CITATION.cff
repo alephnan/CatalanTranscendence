@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+type: software
+title: CatalanTranscendence
+message: >-
+  Cite the repository at the commit used. For the exposition, cite Rafael
+  Guevara, The transcendence of Catalan's constant, with the version and date
+  on the title page. Credit Aravind Karthigeyan's rational proof and OpenAI's
+  mathematical library when using the period argument.
+authors:
+  - family-names: Guevara
+    given-names: Rafael
+    website: "https://github.com/alephnan"
+repository-code: "https://github.com/alephnan/CatalanTranscendence"
+references:
+  - type: software
+    title: "Transcendence of Catalan’s constant in Lean 4"
+    authors:
+      - family-names: Karthigeyan
+        given-names: Aravind
+    repository-code: "https://github.com/aravindkarthigeyan/catalan-transcendence"
+    commit: "875dbf5d0a8af928acdc4b7a1ef16be962d6f356"
+    year: 2026
+    scope: "Comparison data, nonzero displacement and the theorem over the rationals."
+  - type: software
+    title: "Arithmetic tensor geometry, periods and transcendence"
+    authors:
+      - name: OpenAI
+    repository-code: "https://github.com/openai/math"
+    commit: "0a7d702ba75db81ba09de7600adeefcd637588c1"
+    url: "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/382.md"
+    year: 2026
+    scope: "Curve and transfer theorems, field derivations and approximation laws."
+  - type: report
+    title: "Catalan's constant is irrational"
+    authors:
+      - name: OpenAI
+    year: 2026
+    url: "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Catalans-constant-is-irrational-September-24-2026/paper.pdf"
+    scope: "Earlier irrationality result. The proof uses the series definition from family 005."
+  - type: conference-paper
+    title: "The Lean Mathematical Library"
+    authors:
+      - name: The mathlib Community
+    year: 2020
+    doi: "10.1145/3372885.3373824"
+    scope: "Definitions, formal statements and library lemmas."

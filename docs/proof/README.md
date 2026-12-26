@@ -2,6 +2,12 @@
 
 [Open the paper](Catalan-transcendence.pdf) · [Manuscript](proof.tex) · [Author, date and version](edition.tex) · [Figures](figures.tex) · [Typography](layout.tex)
 
+## How to cite the work
+
+Cite Rafael Guevara, *The transcendence of Catalan’s constant*, with the version and date on the title page. For the mathematical argument, also credit [Aravind Karthigeyan](https://github.com/aravindkarthigeyan/catalan-transcendence/tree/875dbf5d0a8af928acdc4b7a1ef16be962d6f356) for the proof over the rationals, the period blocks and the parity argument, and [OpenAI](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/382.md) for the period and approximation theorems. Pages 25–26 describe the sources, other authors’ results, verification tools and AI assistance.
+
+The optional [BibTeX file](references.bib) contains 19 references for reuse. It includes OpenAI’s preprint entries with pinned links and the mathlib Community’s citation. Use `hyperref` for the links. The paper itself uses direct links and compiles without a BibTeX pass.
+
 ## Revise the paper
 
 Keep the four TeX files and the [fonts directory](fonts/README.md) together. Set **`proof.tex` as the main document** and **XeLaTeX as the compiler**. In Overleaf you can upload the source ZIP as a new project and select those settings. For a local build with a full TeX Live installation, run these commands from the directory containing the manuscript.
@@ -28,4 +34,4 @@ The first command compares the rebuild byte for byte with `Catalan-transcendence
 
 ## Scope
 
-Pages 2–10 prove the theorem using polynomial transfer. Page 11 gives two dilogarithm identities. Pages 12–19 derive transfer from finite rigidity and outline the deeper estimates. Pages 20–22 treat approximation separately. Pages 23–25 identify the formal statements, checks and sources. The [Lean replay](https://github.com/alephnan/CatalanTranscendence/blob/c3e3f0c123f2e5ba6c215ac8fb819fdca48aa0b3/approaches/periods/work/PER-proposal-alephnan-20261225-fixed-loop/replay.md) and [approximation checks](https://github.com/alephnan/CatalanTranscendence/blob/a52d0c84638d47e8d4e77162ba2ff784de14c533/approaches/periods/work/PER-proposal-alephnan-20261226-approximation/replay.md) run separately and require repository access.
+Pages 2–10 prove the theorem using polynomial transfer. Page 11 gives two dilogarithm identities. Pages 12–19 derive transfer from finite rigidity and outline the deeper estimates. Pages 20–22 treat approximation separately. Pages 23–24 identify the formal statements and checks. The [Lean replay](https://github.com/alephnan/CatalanTranscendence/blob/c3e3f0c123f2e5ba6c215ac8fb819fdca48aa0b3/approaches/periods/work/PER-proposal-alephnan-20261225-fixed-loop/replay.md) and [approximation checks](https://github.com/alephnan/CatalanTranscendence/blob/a52d0c84638d47e8d4e77162ba2ff784de14c533/approaches/periods/work/PER-proposal-alephnan-20261226-approximation/replay.md) run separately and require repository access.

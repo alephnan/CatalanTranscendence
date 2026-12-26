@@ -2,6 +2,8 @@
 
 [Read the illustrated proof](docs/proof/Catalan-transcendence.pdf) · [Edit the paper in LaTeX](docs/proof/README.md) · [Lean theorems](approaches/periods/work/PER-proposal-alephnan-20261225-fixed-loop/CatalanTranscendence.lean) · [Reproduce the checks](approaches/periods/work/PER-proposal-alephnan-20261225-fixed-loop/replay.md) · [Review record](docs/reviews/2026-12-25-catalan.md)
 
+The paper is by **[Rafael Guevara](CONTRIBUTORS.md)**. See [how to cite the work](docs/proof/README.md#how-to-cite-the-work) and the [bibliography](BIBLIOGRAPHY.md).
+
 This repository contains a Lean 4 proof that Catalan's constant
 
 $$G=\beta(2)=L(2,\chi_{-4})=\sum_{j=0}^{\infty}\frac{(-1)^j}{(2j+1)^2}$$
@@ -11,6 +13,8 @@ is **transcendental over $\mathbb Q$**. Every nonzero $P\in\mathbb Z[X]$ satisfi
 The main result is stronger. Viewed in $\mathbb C$, $G$ is transcendental over $\overline{\mathbb Q}(\pi)$. A separate argument for $\pi$ gives algebraic independence of $\pi,G$ over the algebraic numbers. In particular $1,\pi^2,G$ are linearly independent over $\mathbb Q$, and $G-c\pi^2$ is transcendental for every rational $c$.
 
 A [separate approximation theorem](approaches/periods/work/PER-proposal-alephnan-20261226-approximation/README.md) gives **irrationality exponent 2** for $G$ and every $G-c\pi^2$ with $c\in\mathbb Q$. For fixed $d\ge1$, the smallest $|P(G)|$ for $0\ne P\in\mathbb Z[X]$ of degree at most $d$ and maximum absolute coefficient at most $H$ is $H^{-d+o(1)}$. The theorem does not give an effective height threshold.
+
+**Provenance.** [Aravind Karthigeyan](https://github.com/aravindkarthigeyan/catalan-transcendence/blob/875dbf5d0a8af928acdc4b7a1ef16be962d6f356/upstream/WithOpenAI.lean) proved transcendence over $\mathbb Q$ in Lean using [OpenAI’s period theorems](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/382.md). This project checks his proof and uses his construction for the larger field. See [prior and parallel work](BIBLIOGRAPHY.md#related-work-on-transcendence-and-approximation), including earlier results on the independent pair and the exponent. We make no priority claim.
 
 ## Find the theorem
 
@@ -23,13 +27,15 @@ theorem catalan_transcendental :
 
 `catalan_hasSum` proves convergence of this series. `catalan_aeval_ne_zero` gives the integer polynomial statement directly. The [eleven statement specifications](approaches/periods/work/PER-proposal-alephnan-20261225-fixed-loop/Specification.lean) import only Mathlib. The formalization uses the standard Lean axioms `propext`, `Classical.choice` and `Quot.sound`. Independent mathematical review remains open.
 
+An [alternative statement](approaches/periods/work/PER-proposal-alephnan-20261225-fixed-loop/Examples/FiniteSums.lean) uses only finite sums, order and arithmetic. It states convergence with explicit $\varepsilon$ bounds and nonvanishing for every finite sequence of integer coefficients with a nonzero entry. [Separate proof check](approaches/periods/work/PER-proposal-alephnan-20261225-fixed-loop/replay.md#check-the-theorem-using-finite-sums)
+
 The [Dirichlet beta example](approaches/periods/work/PER-proposal-alephnan-20261225-fixed-loop/Examples/BetaTwo.lean) identifies the same sum with Mathlib’s `LSeries` at 2. The [character proof](approaches/periods/work/PER-proposal-alephnan-20261225-fixed-loop/Examples/Character.lean) identifies $\chi_{-4}$ with the complex-valued version of Mathlib’s `ZMod.χ₄` and proves primitivity, oddness and transcendence of the L-series value over both fields.
 
 ## Proof idea
 
 A relation at a period matrix transfers to a sequence of other matrices. One entry stays equal to $2\pi i$. A polynomial in three entries starts at $4iG$ and changes by the same nonzero amount at every step. A nonzero polynomial over $\mathbb Q(2\pi i)$ that vanished at $4iG$ would therefore have infinitely many distinct roots. [Proof note](approaches/periods/work/PER-proposal-alephnan-20261225-fixed-loop/proof.md)
 
-[Aravind Karthigeyan](https://github.com/aravindkarthigeyan/catalan-transcendence/tree/875dbf5d0a8af928acdc4b7a1ef16be962d6f356) constructed the period matrices and proved the nonzero step using [OpenAI's transfer theorem](https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence). [PR 192](approaches/periods/work/PER-proposal-alephnan-20261221-closed-series/README.md) checks his rational theorem. The [fixed-coordinate argument](approaches/periods/work/PER-proposal-alephnan-20261225-fixed-loop/README.md) keeps the loop period in the coefficient ring. It also proves the [two local dilogarithm identities](approaches/periods/work/PER-proposal-alephnan-20261225-fixed-loop/WeightTwo.lean) used in [PR 190](approaches/periods/work/PER-proposal-alephnan-20261216-polylog-velocity/README.md) as a consequence of independence.
+[Aravind Karthigeyan](https://github.com/aravindkarthigeyan/catalan-transcendence/tree/875dbf5d0a8af928acdc4b7a1ef16be962d6f356) constructed the period matrices and proved the step is nonzero by a parity argument. [OpenAI’s transfer theorem](https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence) preserves the polynomial relations for this sequence. [PR 192](approaches/periods/work/PER-proposal-alephnan-20261221-closed-series/README.md) checks his rational theorem. The [fixed-coordinate argument](approaches/periods/work/PER-proposal-alephnan-20261225-fixed-loop/README.md) keeps the loop period in the coefficient ring. It also proves the [two local dilogarithm identities](approaches/periods/work/PER-proposal-alephnan-20261225-fixed-loop/WeightTwo.lean) used in [PR 190](approaches/periods/work/PER-proposal-alephnan-20261216-polylog-velocity/README.md) as a consequence of independence.
 
 ## Check the proof
 
@@ -95,4 +101,4 @@ These settings are recommendations, not requirements. Use the current model and 
 
 ## License
 
-Original project material is licensed under the [MIT License](LICENSE). Preserve copyright notices and applicable third-party notices, including the [Apache 2.0 license](approaches/periods/work/PER-proposal-alephnan-20261226-approximation/OPENAI-LICENSE.txt) for adapted parts of the OpenAI approximation wrappers. The GitHub repository remains private. Access settings are separate from the permissions granted by these licenses.
+Original project material is licensed under the [MIT License](LICENSE). See the [third-party notices](THIRD_PARTY.md) for OpenAI’s Apache-licensed statement and proof excerpts, font licenses, software credits and externally fetched sources. The repository remains private.

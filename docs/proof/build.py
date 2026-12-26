@@ -124,7 +124,8 @@ def pack(dest, files, date, generated):
     if not license_file.is_file():
         license_file = HERE.parent.parent / "LICENSE"
     entries = {**files, "README.md": HERE / "README.md", "build.py": HERE / "build.py",
-               "LICENSE": license_file, PDF.name: generated}
+               "references.bib": HERE / "references.bib", "LICENSE": license_file,
+               PDF.name: generated}
     with ZipFile(dest, "x") as archive:
         for name, path in sorted(entries.items()):
             info = ZipInfo(name, date.timetuple()[:6])
