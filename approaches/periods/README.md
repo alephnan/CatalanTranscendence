@@ -1,6 +1,16 @@
 # Analytic identities and periods
 
-This track studies exact identities that could prove algebraicity of $G$ or transfer a transcendence theorem to $G$. It owns `approaches/periods/`. Its first target has an explicit relation to both possible outcomes.
+This track uses exact identities and periods to study Catalan's constant $G$. It owns `approaches/periods/`. The original reduction PER-0001 identifies a single integral generating the same field. The proof below uses two paths and a fixed period.
+
+## PER-20261225 · A period proof of transcendence
+
+[PER-20261225.fixed-loop](work/PER-proposal-alephnan-20261225-fixed-loop/README.md) proves in Lean that Catalan's constant is transcendental over $\overline{\mathbb Q}(\pi)$. The same file proves algebraic independence of $\pi,G$ and linear independence of $1,\pi^2,G$. The [proof](../../docs/proof/Catalan-transcendence.pdf) uses a logarithm and an iterated integral on two punctured lines. It does not require the earlier integral reduction below.
+
+[PR 192](work/PER-proposal-alephnan-20261221-closed-series/README.md) checks the rational result of Aravind Karthigeyan. The [PR 190 conditional reduction](work/PER-proposal-alephnan-20261216-polylog-velocity/README.md) now has its weight-two hypothesis as a separate corollary. [Detailed review and limits](../../docs/reviews/2026-12-25-catalan.md)
+
+## PER-20261226 · Sharp approximation
+
+[PER-20261226.irrationality-exponent](work/PER-proposal-alephnan-20261226-approximation/README.md) proves $\mu(G-c\pi^2)=2$ for every rational $c$. [PER-20261226.polynomial-minima](work/PER-proposal-alephnan-20261226-approximation/proof.md) gives the least size of integer polynomials at $G$ and at $(\pi,G)$ for each fixed degree, up to a height factor $H^{o(1)}$. This application also needs the curve-period subspace theorem.
 
 ## PER-0001 · A period equivalent to the original question
 
