@@ -7,7 +7,7 @@ objects = []
 for name in files + ["Judge"]:
     relative = name.replace(".", "/")
     if name == "Judge":
-        base = "/tools"
+        base = "/legacy"
     elif name.startswith("Batteries."):
         base = "/ak/.lake/packages/batteries"
     else:

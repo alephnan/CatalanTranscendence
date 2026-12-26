@@ -1,6 +1,8 @@
 ## What changes for the next researcher?
 
-For a new family, open with its criterion, normalized rate margin and stopping decision. For a review, correction or infrastructure change, open with the specific research decision or capability affected.
+For a Lean change, start with the file and theorem under review. State which hypotheses, conclusions or external dependencies change. Report the Lake targets, statement comparisons and replays actually run. For a dependency reduction, give the before and after counts for the same theorem.
+
+For a review, correction or infrastructure change, open with the specific decision or capability affected. For a new research family, give the criterion, normalized rate margin and stopping decision.
 
 | Question | Answer |
 | --- | --- |

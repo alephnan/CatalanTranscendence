@@ -2,6 +2,8 @@
 
 [Open the paper](Catalan-transcendence.pdf) · [Manuscript](proof.tex) · [Author, date and version](edition.tex) · [Figures](figures.tex) · [Typography](layout.tex)
 
+For the maintained sources, see the [Lean file guide](../../lean/README.md) and [current proof guide](../fixed-loop.md). The paper’s pinned links and verification figures describe the edition cited in the manuscript. The maintained code now proves [transcendence of π](../lindemann.md), the [dilogarithm evaluations](../../lean/WeightTwo/Dilogarithm.lean) and the [derivation lemma](../../lean/WeightTwo/Derivation.lean) using Mathlib alone.
+
 ## How to cite the work
 
 Cite Rafael Guevara, *The transcendence of Catalan’s constant*, with the version and date on the title page. For the mathematical argument, also credit [Aravind Karthigeyan](https://github.com/aravindkarthigeyan/catalan-transcendence/tree/875dbf5d0a8af928acdc4b7a1ef16be962d6f356) for the proof over the rationals, the period blocks and the parity argument, and [OpenAI](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/382.md) for the period and approximation theorems. Pages 25–26 describe the sources, other authors’ results, verification tools and AI assistance.

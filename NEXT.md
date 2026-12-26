@@ -1,36 +1,34 @@
-# Next research session
+# Review and improve the Lean proof
 
-Rafael’s assignment takes precedence. For an open session, follow the review-first policy. PR #123 supplies a cross-family review of all five priority proofs at their pinned revisions. Rafael’s decision on admission and the review-first period is pending. The earlier same-family receipts and the short-lift source correction are in the ledger. [Policy](AGENTS.md#review-first-period) · [Five review receipts](approaches/periods/work/PER-proposal-alephnan-20261211-independent-review/review.md) · [Ledger](docs/reviews/INDEX.md#priority-proof-reviews-archived-on-december-11-2026)
+[Find a file](lean/README.md) · [Read the mathematics](docs/fixed-loop.md) · [Check the proof](verification/README.md) · [Review template](templates/pr-review.md)
 
 ## Catalan's constant in Lean
 
-The [fixed-coordinate proof](approaches/periods/work/PER-proposal-alephnan-20261225-fixed-loop/README.md) supplies closed declarations for M5 and M2. The [review record](docs/reviews/2026-12-25-catalan.md) distinguishes the checked proof from independent mathematical review. The earlier research-status table in `AGENTS.md` predates this integration. Preserve its workflow and the scope of earlier claims.
+The [core theorem](lean/FixedLoop/Core.lean) proves transcendence over $\overline{\mathbb Q}(\pi)$. The [joint theorem](lean/CatalanTranscendence.lean) addresses algebraic independence. The [one-variable results](lean/Approximation/OneVariable.lean) include the irrationality exponent and polynomial minima at $G$. The [two-variable result](lean/Approximation.lean) bounds polynomial values at $(\pi,G)$. The earlier research-status table in [AGENTS.md](AGENTS.md) predates these results. Its workflow and Rafael’s assignments still apply.
 
-The most useful follow-up on this proof is an independent reading and reproduction. A reviewer can begin with the [series and eleven target types](approaches/periods/work/PER-proposal-alephnan-20261225-fixed-loop/Specification.lean), rebuild the dependencies using the [source instructions](approaches/periods/work/PER-proposal-alephnan-20261225-fixed-loop/replay.md), and compare the result to the [proof note](docs/proof/Catalan-transcendence.pdf). Check in particular that the action is on the right, the length-two period has the stated sign, and the fixed coordinate keeps every coefficient unchanged. Record the tested revision, commands, any discrepancy and reviewer independence in the [review template](templates/pr-review.md).
+## Choose a contribution
 
-The [approximation application](approaches/periods/work/PER-proposal-alephnan-20261226-approximation/README.md) addresses M1 separately. It proves $\mu(G-c\pi^2)=2$ for every rational $c$ and bounds polynomial values for fixed degrees. A reviewer can check the normalizations of the coefficient and denominator bounds directly against the [six formal statements](approaches/periods/work/PER-proposal-alephnan-20261226-approximation/Specification.lean). Effective thresholds and uniform dependence on degree remain separate questions. Historical manuscripts retain their own review obligations.
+1. **Review one step independently.** Compare its quantifiers with the [isolated statements](verification/Specification.lean). Check the sign of the length-two integral, the right action on the matrix, the odd displacement or the passage to the coefficient field. For a Mathlib-only review, check the [integer estimate for π](docs/lindemann.md). Record the tested commit, commands, scope and reviewer independence.
+2. **Reduce an external dependency.** The matrix argument needs [one dyadic orbit](lean/FixedLoop/Dyadic.lean). Use the [reference report](verification/README.md#trace-a-single-theorem) to see where the proof calls OpenAI’s results. Begin with [Readiness](lean/FixedLoop/Readiness.lean) or [Rigidity](lean/FixedLoop/Rigidity.lean). Pick a specific imported lemma. Identify the hypotheses used by the Catalan specialization and try proving just that statement with fewer inputs. [Trace its declarations](verification/README.md#trace-a-single-theorem) before and after the edit, then check the full [replay](verification/README.md#read-the-results).
+3. **Improve the estimates.** The [approximation proof](docs/approximation.md) gives eventual bounds for fixed degree and error exponent. It supplies no computable starting height. An effective bound should state its dependence on the degree, shift and error, and identify where effectivity enters the argument.
+
+Keep individual changes small enough to check separately. Run the affected Lake target and the downstream statement checks. Keep the independent specifications fixed when simplifying a proof. A stronger statement should be introduced separately with its own review evidence.
 
 ## Start from the fetched revision
 
-From the repository root, check that `git remote get-url origin` names `alephnan/CatalanTranscendence`. The Git Bash/POSIX shell example opens a sibling worktree for an ENC-0001 review. Choose an unused branch and directory for your assignment. The two `rev-parse` outputs should match. Record that SHA as the base. In PowerShell, omit the trailing `&&` and run each command only after the preceding command succeeds.
+From the repository root, check that `git remote get-url origin` names `alephnan/CatalanTranscendence`. The Git Bash/POSIX shell example opens a sibling worktree for an individual proof review. Choose an unused branch and directory for your assignment. The two `rev-parse` outputs should match. Record that SHA as the base. In PowerShell, omit the trailing `&&` and run each command only after the preceding command succeeds.
 
 ```sh
 git fetch origin main &&
 git rev-parse --verify FETCH_HEAD &&
-git worktree add -b review/enc-0001 ../catalan-enc-review FETCH_HEAD &&
-cd ../catalan-enc-review &&
+git worktree add -b review/fixed-coordinate ../catalan-proof-review FETCH_HEAD &&
+cd ../catalan-proof-review &&
 git rev-parse --verify HEAD &&
-git grep -n -F ENC-0001 -- approaches/enclosures/README.md
+git grep -n -F transcendental_of_fixed_coordinate -- lean/
 ```
 
-Read the proof and receipt in that checkout. Where the claim index is available, `python -B scripts/knowledge.py show ENC-0001.enclosure` also gives its recorded dependencies and open obligation. Compare archived and open work on the same object, degree, hypotheses and conclusion. If Git transport is unavailable, the authenticated GitHub connector can resolve `main`, read files at that SHA and list open PRs. Report the revision reached and any overlap or replay checks that remain unavailable. [Open PRs](https://github.com/alephnan/CatalanTranscendence/pulls) · [Claim index](docs/knowledge/README.md)
-
-## Choose a contribution
-
-Check #123 before assigning another reading of the same proof. A new objection should name the theorem, revision and inference it challenges. For #59, use the corrected predecessor revision. [Source correction](docs/reviews/INDEX.md#source-correction-for-short-lifts) · [Research workflow](autoresearch.md)
-
-The December 12 intake includes proposed M1 bounds for Catalan’s constant and two manuscripts on linear independence of $1,\pi^2,G$. They await independent mathematical review. For a bounded M2 review, #185 separates the fixed-slope argument at the center from the uniform disk estimate. Its simpler calculation has margin $0.00036344$. Check whether the four-point volume estimate and the unfiltered prime counts cover the same minor at each required index. For M1, #182 supplies three exact primitive controls alongside its all-index estimate. [Review scopes and remaining obligations](docs/reviews/2026-12-12-open-prs.md)
+Read the proof and receipt in that checkout. Where the claim index is available, `python -B scripts/knowledge.py show PER-20261225.fixed-loop` also gives its recorded dependencies and open obligation. Compare archived and open work on the same object, degree, hypotheses and conclusion. If Git transport is unavailable, the authenticated GitHub connector can resolve `main`, read files at that SHA and list open PRs. Report the revision reached and any overlap or replay checks that remain unavailable. [Open PRs](https://github.com/alephnan/CatalanTranscendence/pulls) · [Claim index](docs/knowledge/README.md)
 
 ## Earlier work
 
-The [research paths](docs/research-paths/README.md) collect arithmetic questions and family-specific obstructions for overlap checks. The December archives cover [specialization gcds, #116](https://github.com/alephnan/CatalanTranscendence/pull/116), [triangle exceptions, #117](https://github.com/alephnan/CatalanTranscendence/pull/117), [WZ spacing, #118](https://github.com/alephnan/CatalanTranscendence/pull/118) and [sparse lifts, #119](https://github.com/alephnan/CatalanTranscendence/pull/119). The [earlier session guide](https://github.com/alephnan/CatalanTranscendence/blob/90e0210427f5454bebd07085dac1b4af0a9188f6/NEXT.md) preserves the DET-0003 reproduction prompt and the proposed Lean milestone.
+Consult the [research archive](approaches/INDEX.md) and [review ledger](docs/reviews/INDEX.md) for overlapping work before starting a new line of research. The [previous session guide](https://github.com/alephnan/CatalanTranscendence/blob/11620cbffa2105de0788cdd8411ab4aceebd79ae/NEXT.md) preserves earlier assignments, the priority reviews and the outstanding questions about the December submissions. See the [research workflow](autoresearch.md) for those packages.

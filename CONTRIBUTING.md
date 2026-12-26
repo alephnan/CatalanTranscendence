@@ -1,8 +1,15 @@
-# Contributing research
+# Contributing to the proof
 
-The project aims to prove or disprove transcendence of Catalan's constant over $\mathbb Q$. A contribution can address one degree, establish a lemma, produce a finite certificate, audit a dependency, falsify a construction or identify a precise missing step. State that contribution without inflating it to the final goal.
+The main goal is to review, simplify and strengthen the [Lean proof](lean/README.md) of transcendence and its applications. [NEXT.md](NEXT.md) lists concrete review questions. Keep the mathematical statement, verification method and scope of each change explicit.
 
 Rafael Guevara ([@alephnan](https://github.com/alephnan)) is the maintainer. See [GOVERNANCE.md](GOVERNANCE.md) for decision authority. GitHub access is limited to authorized collaborators. The project uses the [MIT License](LICENSE); repository access settings are separate from the rights granted by that license.
+
+## Review or simplify a Lean file
+
+- Locate the theorem in the [file guide](lean/README.md). Edit its source under `lean/`. Keep application imports out of the central proof. Add a new result as a separate theorem so reviewers can still check the earlier claim.
+- Run `lake build` with the affected module name. For a dependency change, explain which mathematical lemma was removed, what remains external and how to reproduce the [module reports](verification/README.md#read-the-results).
+- Keep the isolated propositions under `verification/` independent of the proof. Run the relevant [replay](verification/README.md) before claiming that the statement and axiom checks pass. Identify any checks that remain outstanding.
+- Keep earlier receipts attached to their tested revision. Record review scope, assumptions, credits and the exact revision in the PR. The assignment and review rules below apply to research packages.
 
 ## Choose and reserve work
 

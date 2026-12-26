@@ -37,16 +37,16 @@ The tested host was Linux x86-64 with 9.7 GiB RAM, no swap and a separate tempor
 ```sh
 pkg=approaches/periods/work/PER-proposal-alephnan-20261221-closed-series
 work=$(mktemp -d)
-python3 -B "$pkg/prepare.py" "$work"
+python3 -B verification/upstream/prepare.py "$work"
 python3 -B "$pkg/replay.py" "$work" --check --jobs 4
 ```
 
-Choose a disk-backed directory for `work` if /tmp is RAM-backed. `prepare.py` is the only stage that needs the network. It fetches pinned public sources and the official Lean release, recomputes the dependency keys in isolation and verifies the SHA-256 of the complete list of Mathlib archive hashes before extracting them. See [all pins](pins.json). The acquisition commands never run a downloaded installer. The offline build uses Lean directly with a separate output tree and no Lake hooks. A change in any pinned digest stops the check.
+This historical replay uses the shared verifier inputs and writes its 732 objects under `$work/historical-build`, separately from the current proof. Choose a disk-backed directory for `work` if /tmp is RAM-backed. `prepare.py` is the only stage that needs the network. It fetches pinned public sources and the official Lean release, recomputes the dependency keys in isolation and verifies the SHA-256 of the complete list of Mathlib archive hashes before extracting them. See [all pins](https://github.com/alephnan/CatalanTranscendence/blob/11620cbffa2105de0788cdd8411ab4aceebd79ae/approaches/periods/work/PER-proposal-alephnan-20261221-closed-series/pins.json). The acquisition commands never run a downloaded installer. The offline build uses Lean directly with a separate output tree and no Lake hooks. A change in any pinned digest stops the check.
 
 To verify a prepared directory offline, run this optional input check before or after the proof build.
 
 ```sh
-python3 -B "$pkg/prepare.py" "$work" --existing
+python3 -B verification/upstream/prepare.py "$work" --existing
 ```
 
 If the download and extraction were done in stages and there is no index yet, this command builds it. With an existing index it recomputes the inputs in a temporary directory, checks the saved graph, root list, cache keys and archive ledger, and leaves the saved index intact. This command verifies preparation only. It does not compile the Catalan proof, audit axioms or run a kernel replay.
@@ -60,7 +60,7 @@ python3 -B "$pkg/replay.py" "$work" --check --recheck-built
 ## Verification boundary
 
 - The exact [OpenAI](https://github.com/openai/math/commit/0a7d702ba75db81ba09de7600adeefcd637588c1) and [Karthigeyan](https://github.com/aravindkarthigeyan/catalan-transcendence/commit/875dbf5d0a8af928acdc4b7a1ef16be962d6f356) source trees are locked alongside Mathlib and all eight of its dependencies. The build selects OpenAI's sources from its own tree. It also compares the 16 vendored files against that source.
-- [The Linux sandbox](proof_inputs.py) clears the environment and read-only mounts the toolchain and inputs. [The syscall filter](netblock.py) denies sockets before starting compilers or verifiers. The proof build never puts the challenge or checker on the Lean search path.
+- [The Linux sandbox](https://github.com/alephnan/CatalanTranscendence/blob/11620cbffa2105de0788cdd8411ab4aceebd79ae/approaches/periods/work/PER-proposal-alephnan-20261221-closed-series/proof_inputs.py) clears the environment and read-only mounts the toolchain and inputs. [The syscall filter](https://github.com/alephnan/CatalanTranscendence/blob/11620cbffa2105de0788cdd8411ab4aceebd79ae/approaches/periods/work/PER-proposal-alephnan-20261221-closed-series/netblock.py) denies sockets before starting compilers or verifiers. The proof build never puts the challenge or checker on the Lean search path.
 - The challenge is the original #190 file at Git blob `eb05b5e5a819ff7adf6d7cf03e47aa570f44059a`. It imports only Mathlib. All four challenge placeholders remain in that separate file. Only the first declaration supplies a type. [Judge.lean](Judge.lean) compares the actual kernel expressions, requires a theorem without parameters, checks constants occurring in the type, and also requires the external theorem with the same expanded type in the proof.
 - The axiom walk follows kernel declaration types and proof bodies, including opaque values, inductive blocks and constructors. It rejects unsafe and partial declarations in the traversed set. An axiom outside the explicit allowlist is fatal. Printed axiom reports alone cannot satisfy this check.
 - One fresh check uses Lean's kernel replay API. The second uses the [Lean4Lean implementation](https://github.com/digama0/lean4lean/blob/0985461090fdbfc0d69aaf3454bbf9fc25679431/Lean4Lean/Replay.lean) on the target declaration starting from its own empty environment. Lean4Lean's project requests Lean 4.34.0. Its unchanged source compiled under the target’s 4.34.1 with the identical Batteries revision. The two checkers share Lean’s object format, runtime and elaboration of the challenge. Each checks the declarations needed for the target, without replaying every unrelated theorem in the imported libraries.

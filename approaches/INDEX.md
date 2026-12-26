@@ -1,4 +1,6 @@
-# Master approach registry
+# Research archive and approach registry
+
+The current [Lean proof](../lean/README.md), [mathematical guide](../docs/fixed-loop.md) and [checks](../verification/README.md) live outside this tree. Dated packages here preserve the questions, evidence and review status of earlier work. Their original identifiers remain searchable in the [claim index](../docs/knowledge/README.md).
 
 Every approach serves the same decision about $G$ over $\mathbb Q$. Transcendence requires excluding every nonzero integer polynomial. A disproof requires proving algebraicity. Rafael Guevara (@alephnan) maintains this registry, or explicitly delegates a steward to integrate changes through PRs. The steward coordinates ID allocation and cross-track dependency review; Rafael owns final acceptance. See [governance](../GOVERNANCE.md) and [contribution procedure](../CONTRIBUTING.md).
 
