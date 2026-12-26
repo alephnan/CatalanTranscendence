@@ -1,0 +1,117 @@
+% The vector drawings use the paper's text and math fonts.
+\tikzset{
+  direction/.style={-{Stealth[length=5pt,width=4pt]},line width=.85pt},
+  axis/.style={slate,line width=.55pt,-{Stealth[length=4pt,width=3pt]}},
+  note/.style={font=\fontsize{10}{12.3}\selectfont,text=ash,align=left,anchor=west},
+  caption/.style={font=\headingfont\fontsize{11.3}{13}\selectfont,text=ink,anchor=west}
+}
+
+% A symbolic table of the first three values, with no scale on C.
+\newcommand{\orbitfigure}{%
+\begin{tikzpicture}[x=1pt,y=1pt,inner sep=0pt,outer sep=0pt]
+  \node[caption] at (0,63) {Matrix};
+  \node[caption] at (0,35) {Fixed value $T$};
+  \node[caption,text=blueink] at (0,4) {Distinct values $F$};
+  \foreach \x/\k in {143/0,274/1,405/2}{
+    \node[text=ink] at (\x,63) {$M_{\k}\ifnum\k=0 =P\fi$};
+    \node[text=body] at (\x,35) {$2\pi\ii$};
+  }
+  \foreach \i/\j in {143/274,274/405}{
+    \draw[slate,dashed,line width=.65pt] (\i+26,35)--(\j-26,35);
+    \node[text=body] at (\i/2+\j/2,35) {\colorbox{white}{$=$}};
+  }
+  \node[text=blueink] at (143,4) {$4\ii G$};
+  \node[text=blueink] at (274,4) {$4\ii G+\delta$};
+  \node[text=blueink] at (405,4) {$4\ii G+2\delta$};
+  \foreach \i/\j in {171/238,309/367,446/478}{
+    \draw[direction,blueink] (\i,4)--(\j,4);
+  }
+  \draw[slate,dashed,line width=.65pt] (431,35)--(478,35);
+  \foreach \y in {63,35,4}{\node[text=ash] at (491,\y) {$\cdots$};}
+  \draw[rulegray,line width=.65pt] (0,50)--(500,50);
+\end{tikzpicture}}
+
+% The two Bézier control points give the exact parabola, expressed as a cubic.
+\newcommand{\pathfigure}{%
+\begin{tikzpicture}[x=71pt,y=71pt,inner sep=1.5pt,font=\fontsize{10.3}{12}\selectfont]
+  \fill[papergray] (0,0) circle[radius=1];
+  \draw[slate,dashed,line width=.6pt] (0,0) circle[radius=1];
+  \draw[axis] (-1.16,0)--(1.34,0) node[above left=2pt,text=ash] {$\operatorname{Re}$};
+  \draw[axis] (0,-1.19)--(0,1.22) node[above right=1pt,text=ash] {$\operatorname{Im}$};
+  \draw[blueink,line width=1.75pt,postaction={decorate},
+    decoration={markings,mark=at position .28 with {\arrow{Stealth[length=7pt,width=6pt]}},
+                          mark=at position .77 with {\arrow{Stealth[length=7pt,width=6pt]}}}]
+    (0,-1)..controls (2/3,-1/3) and (2/3,1/3)..(0,1);
+  \foreach \x in {0,1}{
+    \draw[ink,fill=white,line width=1.1pt] (\x,0) circle[radius=2.8pt];}
+  \foreach \x/\y in {0/-1,0/1,.5/0}{\fill[blueink] (\x,\y) circle[radius=2.7pt];}
+  \node[above left=4pt,text=blueink] at (0,1) {$\ii$};
+  \node[below left=4pt,text=blueink] at (0,-1) {$-\ii$};
+  \node[below left=4pt,text=ink] at (0,0) {$0$};
+  \node[below right=4pt,text=ink] at (1,0) {$1$};
+  \node[above right=5pt,text=blueink] at (.5,0) {$\frac12$};
+\end{tikzpicture}}
+
+% Nine labels index both axes. The blank word is the reference path.
+\newcommand{\matrixfigure}{%
+\begin{tikzpicture}[x=25pt,y=-25pt,inner sep=0pt,outer sep=0pt,
+                    font=\fontsize{10.5}{13}\selectfont]
+  \foreach \i/\sym in {1/\ell,2/b,3/\varnothing,4/\alpha,5/\beta,
+      6/\alpha\alpha,7/\alpha\beta,8/\beta\alpha,9/\beta\beta}{
+    \node[text=ink] at (\i,0) {$\sym$};
+    \node[text=ink] at (0,\i) {$\sym$};}
+  \foreach \r in {1,...,9}{
+    \foreach \c in {1,...,9}{
+      \def\entry{0}\def\fg{slate}\def\bg{white}
+      \ifnum\r=\c
+        \def\fg{ink}\def\bg{papergray}
+        \ifnum\r=1 \def\entry{\tau}\else
+          \ifnum\r<4 \def\entry{1}\else
+            \ifnum\r<6 \def\entry{\tau}\else \def\entry{\tau^2}\fi
+          \fi
+        \fi
+      \fi
+      \ifnum\r>5 \ifnum\c>2 \ifnum\c<6 \def\entry{\ast}\def\fg{ash}\fi\fi\fi
+      \ifnum\c=3 \ifnum\r=4 \def\entry{\tau/4}\def\fg{ink}\def\bg{papergray}\fi
+                  \ifnum\r=5 \def\entry{\tau/2}\def\fg{ink}\def\bg{papergray}\fi\fi
+      \ifnum\r=1 \ifnum\c=1 \def\entry{\tau}\def\fg{white}\def\bg{blueink}\fi
+                  \ifnum\c=2 \def\entry{L}\def\fg{blueink}\def\bg{paleblue}\fi\fi
+      \ifnum\r=8 \ifnum\c=3 \def\entry{W}\def\fg{blueink}\def\bg{paleblue}\fi\fi
+      \fill[\bg] (\c-.5,\r-.5) rectangle (\c+.5,\r+.5);
+      \node[text=\fg] at (\c,\r) {$\entry$};
+    }
+  }
+  \foreach \a/\b in {2/1,3/8}{
+    \draw[blueink,line width=.85pt] (\a-.46,\b-.46) rectangle (\a+.46,\b+.46);}
+  \foreach \k/\col in {2.5/ash,5.5/rulegray}{
+    \draw[\col,line width=.65pt] (\k,.5)--(\k,9.5);
+    \draw[\col,line width=.65pt] (.5,\k)--(9.5,\k);}
+  \draw[ink,line width=1pt] (.64,.5)--(.44,.5)--(.44,9.5)--(.64,9.5);
+  \draw[ink,line width=1pt] (9.36,.5)--(9.56,.5)--(9.56,9.5)--(9.36,9.5);
+  \node[caption] at (10.8,.75) {Logarithm block};
+  \node[note] at (10.8,1.62) {$\ell$ records winding about $0$.\\$b$ labels the path to $1+\ii$.};
+  \node[caption] at (10.8,3.17) {Path block};
+  \node[note] at (10.8,4.26) {$\varnothing$ labels the reference arc.\\The four words of length two\\index the final four rows.};
+  \node[caption] at (10.8,6.1) {Entries used in the proof};
+  \node[note,text=blueink] at (10.8,6.96) {$\tau$};
+  \node[note] at (12.2,6.96) {fixed loop period};
+  \node[note,text=blueink] at (10.8,7.73) {$L,W$};
+  \node[note] at (12.2,7.73) {terms in $2W-\tau L$};
+  \node[note] at (10.8,8.50) {$\ast$};
+  \node[note] at (12.2,8.50) {unused entry};
+\end{tikzpicture}}
+
+% g sends a to epsilon a while negating the product c(a) a.
+\newcommand{\signfigure}{%
+\begin{tikzpicture}[x=1pt,y=1pt,baseline=28pt,inner sep=1pt,font=\fontsize{11.25}{14}\selectfont]
+  \foreach \y/\first/\second in {31/c/g,0/g/c}{
+    \node[ink] at (0,\y) {$a$};
+    \draw[direction,ash] (11,\y)--(67,\y) node[midway,above=2pt] {$\first$};
+    \draw[direction,ash] (103,\y)--(159,\y) node[midway,above=2pt] {$\second$};}
+  \node[ink] at (85,31) {$c(a)$};
+  \node[ink] at (85,0) {$\varepsilon a$};
+  \node[blueink] at (189,31) {$-\varepsilon\,c(a)$};
+  \node[blueink] at (189,0) {$+\varepsilon\,c(a)$};
+  \node[ash,anchor=west] at (227,31) {$=(g\circ c)(a)$};
+  \node[ash,anchor=west] at (227,0) {$=(c\circ g)(a)$};
+\end{tikzpicture}}

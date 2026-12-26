@@ -1,42 +1,10 @@
+% !TeX program = xelatex
+% Main manuscript. The author, date and version are in edition.tex.
 \documentclass[11pt,letterpaper]{article}
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage[letterpaper,left=1.04in,right=1.04in,top=1.02in,bottom=1.00in,
-  headheight=21pt,headsep=20pt,footskip=31pt]{geometry}
-\usepackage{amsmath,amssymb,mathtools,fix-cm}
-\usepackage[sc]{mathpazo}
-\usepackage[scaled=.91]{helvet}
-\renewcommand{\ttdefault}{lmtt}
-\usepackage{microtype,graphicx,booktabs,array,fancyhdr,enumitem}
-\usepackage[table]{xcolor}
-\definecolor{ink}{HTML}{152B3A}
-\definecolor{sea}{HTML}{006B67}
-\definecolor{rust}{HTML}{A7411C}
-\definecolor{ash}{HTML}{506472}
-\definecolor{rulegray}{HTML}{B9C9CF}
-\usepackage[colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
-  pdfauthor={CatalanTranscendence project},
-  pdftitle={The transcendence of Catalan's constant},
-  pdfsubject={Polynomial transfer, two period matrices and algebraic independence},
-  pdfdisplaydoctitle=true,bookmarksnumbered=false]{hyperref}
-\usepackage{bookmark}
-\input{glyphtounicode}
-\pdfgentounicode=1
-\pdfinfoomitdate=1
-\pdftrailerid{}
-\pdfsuppressptexinfo=15
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{6.1pt plus 0.6pt minus 0.5pt}
-\setlength{\abovedisplayskip}{8pt plus 1pt minus 1pt}
-\setlength{\belowdisplayskip}{8pt plus 1pt minus 1pt}
-\setlength{\abovedisplayshortskip}{5pt}
-\setlength{\belowdisplayshortskip}{6pt}
-\renewcommand{\baselinestretch}{1.08}
-\setlength{\emergencystretch}{1em}
-\setlist{nosep,leftmargin=1.65em,topsep=3pt,itemsep=5pt}
-\allowdisplaybreaks[1]
-\raggedbottom
-\setlength{\fboxsep}{4pt}
+\input{edition}
+\input{layout}
+
+% Mathematical notation.
 \newcommand{\Q}{\mathbb{Q}}
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\R}{\mathbb{R}}
@@ -52,21 +20,8 @@
 \newcommand{\Gal}{\operatorname{Gal}}
 \newcommand{\wt}[1]{\widetilde{#1}}
 \newcommand{\st}{\mathord\ast}
-\newcommand{\markend}{\hfill{\color{sea}\ensuremath{\blacksquare}}}
-\newcommand{\labeltext}[1]{{\sffamily\bfseries\color{sea}#1}}
-\newcommand{\sub}[1]{\par\vspace{3pt}{\sffamily\bfseries\fontsize{12.2}{15}\selectfont\color{ink}#1}\par\nobreak}
-\newcommand{\key}[1]{{\color{sea}\bfseries #1}}
-\newcommand{\code}[1]{{\ttfamily\small\detokenize{#1}}}
-\newcommand{\source}[1]{\par\vfill\noindent{\color{rulegray}\rule{\linewidth}{.45pt}}\par
-  \vspace{-3pt}{\sffamily\fontsize{8.8}{11.5}\selectfont\color{ash}\raggedright
-  \textbf{\color{sea}Sources}\quad #1\par}}
-\newcommand{\src}[1]{\hyperlink{sources}{\textsf{\bfseries\color{sea}[#1]}}}
-\newcommand{\sectionpage}[4]{\clearpage\def\region{#2}%
-  \pdfbookmark[1]{#4}{#1}\hypertarget{#1}{}\label{#1}%
-  {\sffamily\bfseries\color{sea}\fontsize{9.2}{12}\selectfont\textls[115]{#3}\par}%
-  \vspace{2pt}{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont#4\par}\vspace{3pt}}
-\newcommand{\pointto}[2]{\hyperlink{#1}{#2}}
-\newcommand{\linkno}[1]{\hyperlink{#1}{\pageref*{#1}}}
+
+% Pinned source references.
 \def\projecturl{https://github.com/alephnan/CatalanTranscendence}
 \def\proofrev{c3e3f0c123f2e5ba6c215ac8fb819fdca48aa0b3}
 \def\proofdir{approaches/periods/work/PER-proposal-alephnan-20261225-fixed-loop}
@@ -75,8 +30,7 @@
 \def\quantdir{approaches/periods/work/PER-proposal-alephnan-20261226-approximation}
 \def\quantfile{\projecturl/blob/\quantrev/\quantdir}
 \newcommand{\fileQ}[1]{\href{\quantfile/#1}{\code{#1}}}
-\newcommand{\quantref}[2]{\href{\quantfile/Approximation.lean\#L#1}{%
-  \texttt{\fontsize{9.1}{11}\selectfont\detokenize{#2}}}}
+\newcommand{\quantref}[2]{\href{\quantfile/Approximation.lean\#L#1}{\code{#2}}}
 \def\Kdir{https://github.com/aravindkarthigeyan/catalan-transcendence/blob/875dbf5d0a8af928acdc4b7a1ef16be962d6f356}
 \def\Odir{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence}
 \def\Opreprints{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints}
@@ -85,70 +39,92 @@
 \newcommand{\fileO}[1]{\href{\Odir/#1}{\code{#1}}}
 \newcommand{\fileV}[1]{\href{\Vdir/#1}{\code{#1}}}
 \newcommand{\fileF}[1]{\href{\prooffile/#1}{\code{#1}}}
-\newcommand{\target}[3]{\href{\prooffile/#1.lean\#L#2}{%
-  \texttt{\fontsize{9.1}{11}\selectfont\detokenize{#3}}}}
+\newcommand{\target}[3]{\href{\prooffile/#1.lean\#L#2}{\code{#3}}}
 \newcommand{\thmref}[2]{\target{CatalanTranscendence}{#1}{#2}}
-\def\region{THE RESULT}
-\pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\sffamily\bfseries\color{ink}\fontsize{8.6}{10}\selectfont\textls[90]{CATALAN'S CONSTANT}}
-\fancyhead[R]{\sffamily\color{ash}\fontsize{8.3}{10}\selectfont\textls[90]{\region}}
-\fancyfoot[L]{\sffamily\color{ash}\fontsize{8.6}{11}\selectfont\hyperlink{start}{Overview}\hspace{15pt}\hyperlink{check}{Lean verification}\hspace{15pt}\hyperlink{sources}{Sources}}
-\fancyfoot[R]{\sffamily\bfseries\color{sea}\fontsize{10.4}{12}\selectfont\thepage}
-\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height .5pt\hfill}}
-\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}\renewcommand{\headrule}{}}
-\begin{document}
-\color{ink}
-\thispagestyle{first}
-\pdfbookmark[0]{The transcendence of Catalan's constant}{front}\hypertarget{start}{}
-{\sffamily\color{sea}\bfseries\fontsize{9.5}{12}\selectfont\textls[100]{NUMBER THEORY}\hfill DECEMBER 2026\par}
-\vspace{2pt}
-{\color{sea}\rule{\linewidth}{1.1pt}}\par
-\vspace{5pt}
-{\bfseries\fontsize{29.5}{33}\selectfont The transcendence of\\Catalan's constant\par}
-\vspace{4pt}
-{\sffamily\color{ash}\fontsize{13}{16}\selectfont A proof using two period matrices and one fixed entry\par}
-\vspace{14pt}
 
-\key{Theorem.} Let $\Qa$ be the field of algebraic numbers in $\C$. The real number
+\input{figures}
+\begin{document}
+\reading
+\thispagestyle{first}
+\begin{wideblock}
+\hypertarget{start}{}\pdfbookmark[0]{\PaperTitle}{front}
+{\labelfont\color{blueink}\fontsize{9.6}{12}\selectfont NUMBER THEORY\par}
+\vspace{3pt}
+{\titlefont\fontsize{26.3}{31}\selectfont\color{ink}\PaperTitle\par}
+\vspace{4pt}
+{\headingfont\color{ink}\fontsize{14}{17}\selectfont\PaperAuthor}%
+\hfill{\fontsize{11.25}{14}\selectfont\color{ash}\PaperDate\quad\textbar\quad Version \PaperVersion}
+\par\vspace{9pt}
+{\color{blueink}\hrule height 1.1pt}\vspace{15pt}
+
+\noindent
+\begin{minipage}[t]{\dimexpr\rail-18pt\relax}
+{\headingfont\color{ink}\fontsize{13}{15}\selectfont Theorem}
+\end{minipage}%
+\hspace{18pt}%
+\begin{minipage}[t]{\dimexpr\measure-\rail\relax}
+\reading
+Write $\Qa$ for the field of algebraic numbers in $\C$. Catalan's constant
 \[
   G=\beta(2)=\sum_{j=0}^{\infty}\frac{(-1)^j}{(2j+1)^2}
    =1-\frac{1}{3^2}+\frac{1}{5^2}-\frac{1}{7^2}+\cdots
 \]
-is transcendental over $\Qa(\pi)$. In particular, $P(G)\ne0$ for \emph{every}
-nonzero polynomial $P\in\Z[X]$. Moreover, $\pi$ and $G$ are algebraically
-independent over $\Qa$. This means there is no nonzero polynomial in
-two variables with algebraic coefficients that vanishes at $(\pi,G)$.
-It follows, for example, that $1,\pi^2,G$ are linearly independent over $\Q$.
+is \textbf{\color{ink}transcendental over $\Qa(\pi)$}. In particular, $P(G)\ne0$ for
+every nonzero integer polynomial $P$. We also prove that $\pi$ and $G$ are
+algebraically independent over $\Qa$. No nonzero polynomial in two
+variables with algebraic coefficients vanishes at $(\pi,G)$. For example,
+$1,\pi^2,G$ are linearly independent over $\Q$.
+\end{minipage}
 
-\sub{The idea in one equation}
-A nonzero polynomial in one complex variable has only finitely many roots.
-The challenge is to obtain all those roots from just one proposed relation.
-A theorem about periods of algebraic curves supplies the link. It lets us
-transfer rational polynomial relations to a sequence of matrices $M_n$.
-For two explicit polynomial expressions $T$ and $F$ we will find
-\[
-  \color{sea}T(M_n)=2\pi\ii,\qquad
-  F(M_n)=4\ii G+n\delta,\qquad \delta\ne0.
-\]
-The first equality keeps the coefficients fixed. The second produces the
-distinct roots. An odd 2-adic integer is the reason the step cannot vanish.
+\vspace{16pt}
+{\headingfont\color{ink}\fontsize{16.5}{19}\selectfont One fixed period and infinitely many roots\par}
+\vspace{4pt}
+A nonzero polynomial in one variable has only finitely many roots.
+Starting with a matrix $P$ of integrals, we construct matrices $M_n$ that
+preserve every rational polynomial relation among the entries of $P$.
+Track two polynomials $T$ and $F$ in these entries.
 
-\sub{Reading the proof}
-The main argument occupies pages \linkno{lemma}--\linkno{joint}.
-Page \linkno{velocity} derives a consequence for dilogarithms. The appendix
-explains the transfer theorem and its inputs. A separate application on
-pages \linkno{quality}--\linkno{irrationality} gives sharp approximation bounds.
-The final pages map the proof to its Lean declarations and sources.
+\vspace{10pt}
+\noindent\orbitfigure\par
+\vspace{11pt}
 
+\noindent
+\begin{minipage}[t]{\dimexpr\rail-18pt\relax}
+{\headingfont\color{ink}\fontsize{11.4}{14}\selectfont The decisive step}
+\end{minipage}%
+\hspace{18pt}%
+\begin{minipage}[t]{\dimexpr\measure-\rail\relax}
+\reading
+Suppose $4\ii G$ is a root of a nonzero polynomial over $\Q(2\pi\ii)$.
+The fixed value $T(M_n)=2\pi\ii$ keeps its coefficients unchanged.
+So every $F(M_n)=4\ii G+n\delta$ is a root of the same polynomial.
+An odd $2$-adic integer forces $\delta\ne0$. This gives infinitely many roots.
+\end{minipage}
+
+\vspace{18pt}
+{\color{rulegray}\hrule height .7pt}\vspace{9pt}
+{\headingfont\color{ink}\fontsize{11.4}{14}\selectfont Reading guide}\par
+\setlength{\tabcolsep}{0pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular*}{\measure}{@{}l@{\extracolsep{\fill}}ll@{\extracolsep{\fill}}l@{}}
+\pointto{lemma}{The proof} & \linkno{lemma}--\linkno{joint} &
+\pointto{quality}{Sharp approximation} & \linkno{quality}--\linkno{irrationality}\\
+\pointto{velocity}{Dilogarithm identities} & \linkno{velocity} &
+\pointto{check}{Lean verification} & \linkno{check}--\linkno{verification}\\
+\pointto{encoding}{The transfer theorem} & \linkno{encoding}--\linkno{zero} &
+\pointto{sources}{Sources and attribution} & \linkno{sources}
+\end{tabular*}
+\end{wideblock}
 \vfill
-{\color{rulegray}\rule{\linewidth}{.45pt}}\par
-{\sffamily\fontsize{9.2}{12}\selectfont\color{ash}
-The period construction and parity argument are due to Aravind Karthigeyan
-\src{K}, using OpenAI's formal results on periods \src{O}. This exposition
-follows the fixed-coordinate proof in the CatalanTranscendence project \src{F}.
-It makes no claim of priority.\par}
+\begin{wideblock}
+{\color{rulegray}\hrule height .7pt}\vspace{7pt}
+{\smallprint
+Aravind Karthigeyan \src{K} constructed the periods and proved the parity
+argument using OpenAI's results on periods \src{O}. This note follows the
+fixed-coordinate argument \src{F}. It makes no claim of priority.\par}
+\end{wideblock}
 
-\sectionpage{lemma}{THE ARGUMENT}{01 \quad ALGEBRA}{A polynomial with too many roots}
+\sectionpage{lemma}{The argument}{01\enspace Algebra}{A polynomial with too many roots}
 
 Suppose that a point $x$ has complex coordinates and that a sequence
 $y_0,y_1,\ldots$ preserves every rational polynomial relation among them.
@@ -195,7 +171,7 @@ $q_j$ nor a prior transcendence result about $t$.
 \code{transcendental_of_fixed_coordinate}. Lean works directly over the subring
 $\Q[t]$ and uses finiteness of the root set in $\C$.}
 
-\sectionpage{transfer}{THE ARGUMENT}{02 \quad THE MAIN INPUT}{Which relations are preserved?}
+\sectionpage{transfer}{The argument}{02\enspace Transfer}{Which relations are preserved?}
 
 A \emph{period} here is an integral, or an iterated integral, of algebraic
 differential forms along a path. There are two ways to describe a path.
@@ -222,7 +198,7 @@ resulting comparison matrices, and their direct sum over $K$, the
 following implication holds for every $s\in G_K$, unital ring map
 $e:\Z_2\to\C$ and rational polynomial $h$ in the entries.
 \begin{equation}
-  \color{sea}h(P)=0\quad\Longrightarrow\quad
+  \color{blueink}h(P)=0\quad\Longrightarrow\quad
             h\bigl(P\,e(\Gamma_2(s))\bigr)=0 .
   \label{eq:main}
 \end{equation}
@@ -234,21 +210,21 @@ Galois automorphism of $\C$ sending a period to another period.
 The field $\Q(\ii)$ is dense in $\C$. Each curve is the identity cover
 of a punctured affine line, hence finite étale. Pages \linkno{path}--\linkno{matrix}
 give the endpoints, forms and bases. The framed-curve results supply the
-comparison, continuity and approximation estimates. Closure under direct
-sums lets one Galois element act on both blocks at once.
+comparison, continuity and approximation estimates. Direct sums let the
+same Galois element act on both blocks.
 
 To obtain $e$, embed $\Q_2$ into $\C$ abstractly and restrict. Such an
 embedding exists by extending a transcendence basis in characteristic
 zero, since $|\Q_2|=|\C|$ and $\C$ has that transcendence degree over $\Q$.
 The map cannot be continuous. Indeed $2^n\to0$ in $\Z_2$, but
-$e(2^n)=2^n$ in $\C$. The appendix explains why this causes no problem.
+$e(2^n)=2^n$ in $\C$. Page \linkno{exact} explains why transfer still works.
 
 \source{\src{O} \fileO{MixedTate/LoopD/Qual.lean}, \fileO{Curves/Integrals/Frame.lean}
 and \fileO{Drive/Operations.lean}. See also \src{K} \fileK{Catalan/Embedding.lean}.
 Equation \eqref{eq:main} is the substantive theorem invoked in the main argument.}
 
 
-\sectionpage{path}{THE ARGUMENT}{03 \quad ANALYSIS}{Finding the series in a path integral}
+\sectionpage{path}{The argument}{03\enspace Analysis}{Finding the series in a path integral}
 
 Use the principal logarithm $\Log$ and write
 $\tau=2\pi\ii$ and $L=\Log(1+\ii)$. On the complex line with $0$ and
@@ -256,8 +232,9 @@ $1$ removed, take the arc from $-\ii$ to $\ii$ given by
 \[
  z(r)=\tfrac12(1-r^2)+\ii r,\qquad -1\le r\le1.
 \]
-\noindent\begin{minipage}[c]{.39\linewidth}
-\includegraphics[width=\linewidth]{arc.pdf}
+\begin{wideblock}
+\begin{minipage}[c]{.40\linewidth}
+\centering\pathfigure
 \end{minipage}\hfill
 \begin{minipage}[c]{.575\linewidth}
 A direct calculation gives
@@ -277,6 +254,7 @@ The primitives vanishing at $r=-1$ are
  \end{aligned}
 \]
 \end{minipage}
+\end{wideblock}
 
 Indeed $\dd A=\alpha$ and $\dd B=\beta$. At the other endpoint $A(1)=\tau/4$ and $B(1)=\tau/2$. Integrate first
 $\alpha$ and then $\beta$. This gives the iterated integral
@@ -295,17 +273,16 @@ The even terms cancel in the difference. At $k=2j+1$ the numerator is
 $2\ii(-1)^j$. Absolute convergence justifies the separation and shows
 that the real series defining $G$ converges. We obtain
 \begin{equation}
- \Li(\ii)-\Li(-\ii)=2\ii G,\qquad \color{sea}2W-\tau L=4\ii G.
+ \Li(\ii)-\Li(-\ii)=2\ii G,\qquad \color{blueink}2W-\tau L=4\ii G.
  \label{eq:correction}
 \end{equation}
-The second identity has the advantage that its left side is a polynomial
-with \emph{integer} coefficients in three periods.
+The expression $2W-\tau L$ has \emph{integer} coefficients in the three periods.
 
 \source{\src{K} \fileK{Catalan/Series.lean}, \fileK{Catalan/Orbit.lean},
 \fileK{Catalan/Derivative.lean}, \fileK{Catalan/Holonomy.lean} and
 \fileK{upstream/ArcPath.lean}. The formal path uses $r=2t-1$, $0\le t\le1$.}
 
-\sectionpage{words}{THE ARGUMENT}{04 \quad PATH COORDINATES}{How paths give a triangular matrix}
+\sectionpage{words}{The argument}{04\enspace Paths}{How paths give a triangular matrix}
 
 On the twice-punctured line, choose a free pair of based meridians at $-\ii$,
 one positively around each puncture. Reverse the loop around 1.
@@ -319,7 +296,7 @@ show that polynomial terms and poles of order at least two have rational
 primitives regular on the punctured line. Only the two simple-pole terms
 remain. Residues vanish on exact forms, so the two classes are independent.
 
-\sub{Two descriptions of a path}
+\sub{Two ways to record a path}
 A path to $\ii$ can be written up to homotopy as a based loop followed by
 the reference arc. Record that loop as a word in the free generators.
 For Betti coordinates, replace each \emph{chosen} generator by $1+X_j$
@@ -347,20 +324,20 @@ In these conventions the comparison takes a Betti polynomial $f$ to
 Each substituted expression starts in degree one, with linear part
 $\tau X_j$. The comparison is therefore lower triangular by length.
 In degree two its diagonal block is $\tau^2 I_4$. A product of two
-linear terms contributes $\tau^2$ with coefficient $1$, with no factorial
-in the denominator. We will use this coefficient when reducing modulo 2.
+linear terms contributes $\tau^2$ with coefficient $1$. There is no
+factorial to divide out when we reduce modulo~2.
 
 Modulo any $N$, the series with constant term 1 form a finite group
 under truncated multiplication. Thus the integral coordinates extend
 to profinite paths. The curve comparison theorem supplies the compatible
-linear Galois actions on these coordinates. This last step uses that
-finite algebraic covers detect profinite paths.
+linear Galois actions, using the fact that finite algebraic covers
+detect profinite paths.
 
 \source{\src{O} \fileO{Curves/Paths/PathBasis.lean} and
 \fileO{Curves/Integrals/Comparison.lean}. \src{K} \fileK{upstream/Basis.lean},
 \fileK{upstream/Orientation.lean} and \fileK{Catalan/Words.lean}.}
 
-\sectionpage{matrix}{THE ARGUMENT}{05 \quad THE TWO BLOCKS}{The nine coordinates}
+\sectionpage{matrix}{The argument}{05\enspace Period matrices}{The nine coordinates}
 
 For the first block use $\C^\times$, the form $\dd z/z$, the positive loop
 about 0 based at 1, and the path $t\mapsto\exp(tL)$ from 1 to $1+\ii$.
@@ -373,9 +350,11 @@ For the second block keep the empty word, the two single letters and the
 four words of length two. The empty word picks out the reference arc.
 Using the three integrals on page \linkno{path}, the direct sum
 $P=P_{\log}\oplus P_{\rm path}$ takes the following form.
-\begin{center}
-\includegraphics[width=.966\linewidth]{matrix.pdf}
-\end{center}
+\par\vspace{8pt}
+\begin{wideblock}
+\centering\matrixfigure
+\end{wideblock}
+\vspace{8pt}
 Define coordinate polynomials on matrices $M$ by
 \[
  T(M)=M_{\ell,\ell},\qquad L_*(M)=M_{\ell,b},\qquad
@@ -388,14 +367,14 @@ Equation \eqref{eq:correction} now gives
 \end{equation}
 The two blocks have the \emph{same} base field $K$. We can apply
 \eqref{eq:main} to the whole matrix, including relations between entries
-of different blocks. This lets us use $F$ on the whole orbit.
+of different blocks. In particular, this applies to relations involving $F$.
 
 \source{\src{K} \fileK{upstream/Frames.lean}, \fileK{upstream/CatalanCurve.lean}
 and \fileK{Catalan/Blocks.lean}. The ordering is a simultaneous choice of
 row and column labels. A star denotes an entry whose value the proof never needs.}
 
 
-\sectionpage{sign}{THE ARGUMENT}{06 \quad THE GALOIS ELEMENT}{Why a sign forces an odd displacement}
+\sectionpage{sign}{The argument}{06\enspace Galois action}{Why a sign forces an odd displacement}
 
 We need an element that fixes all roots of unity but changes the sign of
 a square root of $1+\ii$. First see how to read its effect on the
@@ -432,14 +411,20 @@ The element $\sigma=(c\circ g)^{-1}\circ(g\circ c)$ fixes every root
 of unity because the automorphisms of each finite group of roots are
 commuting power maps. In particular $\sigma\in G_K$.
 
-Take $a=a_2$. We have $g(a)=\pm a$ and $(c(a)a)^2=2$. Hence
+Take $a=a_2$. Since $a^2=1+\ii$ is fixed by $g$, write
+$g(a)=\varepsilon a$ with $\varepsilon=\pm1$.
+The product $c(a)a=|a|^2=\sqrt2$ changes sign under $g$.
+Dividing $g(c(a))\,g(a)=-c(a)a$ by $\varepsilon a$ gives the first row below.
+
+\sub{Two orders of composition}
+\hspace*{30pt}\signfigure\par
+\vspace{6pt}
+The two results are negatives of each other. Applying $(c\circ g)^{-1}$
+gives $\sigma(a)=-a$. Fixing all roots of unity determines the full
+cyclotomic character of $\sigma$. The sign change at $a$ determines the
+Kummer coordinate modulo~2, since $\zeta_2=-1$. Thus by \eqref{eq:kummer},
 \[
- g(c(a))\,g(a)=-c(a)a=-c(g(a))\,g(a).
-\]
-Cancel $g(a)\ne0$ to obtain $\sigma(a)=-a$. Since $\zeta_2=-1$,
-\eqref{eq:kummer} gives
-\[
- \color{sea}\chi_{2^\infty}(\sigma)=1,\qquad
+ \color{blueink}\chi_{2^\infty}(\sigma)=1,\qquad
  u:=\kappa_{2^\infty}(\sigma)\equiv1\pmod2 .
 \]
 
@@ -448,14 +433,13 @@ Cancel $g(a)\ne0$ to obtain $\sigma(a)=-a$. Since $\zeta_2=-1$,
 \fileK{Catalan/Bridge.lean}. One can equivalently extend $g$ to $\C$ and then
 restrict the commutator to $\Qa$, as in the formal construction.}
 
-\sectionpage{step}{THE ARGUMENT}{07 \quad THE ORBIT}{The nonzero step}
+\sectionpage{step}{The argument}{07\enspace The orbit}{The nonzero step}
 
 Fix $e$ as on page \linkno{transfer}. Write $A=\Gamma_2(\sigma)$,
 $D=A-I$, $E=e(D)$ and $M_n=P\,e(A^n)$. Because $\Gamma_2$ is a
-representation, equation \eqref{eq:main} applies to $\sigma^n$ and $M_n$.
-We have $M_0=P$ and
+representation, \eqref{eq:main} applies to every $\sigma^n$. From $A=I+D$ we get
 \[
- M_{n+1}=M_n+M_nE .
+ M_0=P,\qquad M_{n+1}=M_n+M_nE .
 \]
 The logarithm block of $D$ has a single possible nonzero entry, $u$ in
 the loop row of the reference column. The blocks are disjoint, so
@@ -464,8 +448,8 @@ the loop row of the reference column. The blocks are disjoint, so
   \label{eq:fixed}
 \end{equation}
 
-\sub{The path action need not be computed}
-In the path block write
+\sub{The path block}
+Separate words of length two from the shorter words. This gives
 \[
  P_{\rm path}=\begin{pmatrix}U&0\\ H&\tau^2 I_4\end{pmatrix},\qquad
  U=\begin{pmatrix}
@@ -488,22 +472,22 @@ $\tau^2 I_4$. With $m=D_{\beta\alpha,\varnothing}\in\Z_2$ this gives
  W_*(M_{n+1})-W_*(M_n)=\tau^2e(m).
 \]
 
-\sub{Apply parity before mapping into the complex numbers}
+\sub{Parity in the $2$-adic integers}
 Substitute the two increments in $F=2W_*-TL_*$. By \eqref{eq:select},
 \begin{equation}
- \color{sea}
+ \color{blueink}
  F(M_n)=4\ii G+n\,\underbrace{\tau^2e(2m-u)}_{\delta}.
  \label{eq:step}
 \end{equation}
 The element $2m-u$ is odd, hence a unit of $\Z_2$. A unital ring map
-sends units to units. Thus $\delta\ne0$, and characteristic zero makes
-the values in \eqref{eq:step} pairwise distinct.
+sends units to units. Thus $\delta\ne0$. In characteristic zero the
+values in \eqref{eq:step} are pairwise distinct.
 
 \source{\src{K} \fileK{Catalan/Comparison.lean}, theorem \code{PeriodRows.moves},
 and \fileK{Catalan/Force.lean}. \src{F} \fileF{FixedLoop/Periods.lean}.
 No assertion about the square of $D$ is needed.}
 
-\sectionpage{field}{THE ARGUMENT}{08 \quad THE CONCLUSION FOR CATALAN'S CONSTANT}{From the loop to the coefficient field}
+\sectionpage{field}{The argument}{08\enspace Transcendence}{From the loop to the coefficient field}
 
 We now have all the hypotheses of the lemma on page \linkno{lemma}.
 Take $x=P$ and $y_n=M_n$. Equation \eqref{eq:main} preserves every
@@ -515,7 +499,7 @@ rational polynomial relation, \eqref{eq:fixed} fixes $T$ and
    \label{eq:smallfield}
 \end{equation}
 
-\sub{Allow every algebraic number and the number \texorpdfstring{$\pi$}{pi}}
+\sub{Adjoin $\pi$ and the algebraic numbers}
 The extension from $\Q(\tau)$ to $\Qa(\pi)$ is algebraic. Indeed, $\ii$
 satisfies $X^2+1=0$, and $\pi=\tau/(2\ii)$. All elements of $\Qa$ are
 algebraic over $\Q(\tau)$. A field generated by algebraic elements is
@@ -526,7 +510,7 @@ If $G$ were algebraic over $\Qa(\pi)$, transitivity would make $G$
 algebraic over $\Q(\tau)$. Multiplying by the algebraic element $4\ii$
 would contradict \eqref{eq:smallfield}. We have proved
 \[
-  \color{sea}\boxed{\ G\text{ is transcendental over }\Qa(\pi).\ }
+  \color{blueink}\boxed{\ G\text{ is transcendental over }\Qa(\pi).\ }
 \]
 In particular $G$ is transcendental over $\Q$. We have used no arithmetic
 property of $\pi$ beyond what is needed to identify the nonzero period
@@ -552,7 +536,7 @@ Hence $G-c\pi^2$ is transcendental and therefore irrational.
 and \code{shift}, and \fileF{CatalanTranscendence.lean}, theorems
 \code{catalan_transcendental_over_qbar_pi} and \code{catalan_aeval_ne_zero}.}
 
-\sectionpage{joint}{THE ARGUMENT}{09 \quad A SECOND ORBIT}{Algebraic independence with \texorpdfstring{$\pi$}{pi}}
+\sectionpage{joint}{The argument}{09\enspace A second orbit}{Algebraic independence with \texorpdfstring{$\pi$}{pi}}
 
 The result on page \linkno{field} rules out polynomial relations involving
 $G$ whose specialized coefficients do not all vanish. To exclude every
@@ -567,13 +551,12 @@ act on the primitive root by the corresponding power.
 These finite actions have compatible lifts by compactness of the absolute
 Galois group. In particular choose $s$ with character 3.
 
-The subgroup $G_K$ has finite index in $G_\Q$. Some positive power
-$g=s^k$ belongs to $G_K$. Its character is the integer $b=3^k>1$.
+The subgroup $G_K$ has finite index in $G_{\Q}$. Some positive power
+$h=s^k$ belongs to $G_K$. Its character is the integer $b=3^k>1$.
 Here one can even take $k=2$, since $3^2\equiv1\bmod 4$ and $\ii$
-is a fourth root of unity.
-The first column in \eqref{eq:kummer}, now for $g^n$, gives
+is a fourth root of unity. Apply \eqref{eq:kummer} to $h^n$ and read the first column.
 \[
- \bigl(P_{\log}\,e(\Gamma_{\log,2}(g^n))\bigr)_{11}
+ \bigl(P_{\log}\,e(\Gamma_{\log,2}(h^n))\bigr)_{11}
       =\tau\, b^n,\qquad n=0,1,2,\ldots .
 \]
 The subscript $11$ refers to the top left entry. Any rational polynomial
@@ -586,13 +569,33 @@ $\pi$ transcendental over $\Q$, since $2\ii$ is algebraic and nonzero.
 Let $R(X,Y)=\sum_j r_j(X)Y^j$ with coefficients in $\Qa$ and suppose
 $R(\pi,G)=0$. Transcendence over $\Qa(\pi)$ forces every $r_j(\pi)$ to
 vanish. Since $\Qa/\Q$ is algebraic, $\pi$ is transcendental over $\Qa$
-as well. Therefore each $r_j$ is identically zero. We conclude that
+as well. Thus each $r_j$ is identically zero, which proves
 \[
- \color{sea}\pi\text{ and }G\text{ are algebraically independent over }\Qa .
+ \color{blueink}\pi\text{ and }G\text{ are algebraically independent over }\Qa .
 \]
-In particular if $a+b\pi^2+cG=0$ with $a,b,c\in\Q$, apply this to
-$a+bX^2+cY$. Its three coefficients vanish. This includes the case
-$c=0$ and proves the linear independence of $1,\pi^2,G$.\markend
+In particular if $A+B\pi^2+CG=0$ with $A,B,C\in\Q$, apply this to
+$A+BX^2+CY$. Its three coefficients vanish. This includes the case
+$C=0$ and proves the linear independence of $1,\pi^2,G$.\markend
+
+\par\vspace{16pt}
+\begin{wideblock}
+{\headingfont\color{ink}\fontsize{11.4}{14}\selectfont Two uses of the same lemma\par}
+\setlength{\tabcolsep}{0pt}
+\renewcommand{\arraystretch}{1.42}
+\fontsize{10.8}{13.3}\selectfont
+\arrayrulecolor{rulegray}
+\begin{tabular*}{\measure}{@{}l@{\extracolsep{\fill}}llll@{}}
+\toprule
+\labeltext{Matrix} & \labeltext{Action} & \labeltext{Fixed value} &
+  \labeltext{Distinct values} & \labeltext{Coefficient field}\\
+\midrule
+Both blocks & $\sigma^n$ & $\tau$ & {\color{blueink}$4\ii G+n\delta$} & $\Q(\tau)$\\
+Logarithm block & $h^n$ & $0$ & {\color{blueink}$\tau b^n$} & $\Q$\\
+\bottomrule
+\end{tabular*}
+\par\vspace{2pt}
+The first row proves transcendence of $4\ii G$ over $\Q(\tau)$. The second proves transcendence of $\tau$ over $\Q$.
+\end{wideblock}
 
 \source{\src{F} \fileF{FixedLoop/Cyclotomic.lean}, \code{pi_of_log}, and
 \fileF{FixedLoop/Coefficients.lean}, \code{independent_complex} and
@@ -600,17 +603,16 @@ $c=0$ and proves the linear independence of $1,\pi^2,G$.\markend
 \src{O} \fileO{Arith/Local/ModCyc.lean}.}
 
 
-\sectionpage{velocity}{A CONSEQUENCE}{10 \quad DERIVATIONS}{Two identities for the dilogarithm}
+\sectionpage{velocity}{A consequence}{10\enspace Derivations}{Two identities for the dilogarithm}
 
-An earlier approach to the problem \src{V} started with a hypothesis
-about the dilogarithm at $\ii$ and $-\ii$. The independence theorem now
-proves this hypothesis as a consequence.
+The independence theorem settles a hypothesis about the dilogarithm
+at $\ii$ and $-\ii$ from an earlier approach to the problem \src{V}.
 
 A $\Q$-derivation on $\C$ is a $\Q$-linear map $D:\C\to\C$ satisfying
 $D(xy)=xD(y)+yD(x)$. There is no continuity condition. We claim that
 one such $D$ satisfies, for \emph{both} $\xi=\ii$ and $\xi=-\ii$,
 \begin{equation}
-  \color{sea}
+  \color{blueink}
   D(\Li(\xi))=4\bigl(\Li(\xi)-\overline{\Li(\xi)}\bigr).
   \label{eq:velocity}
 \end{equation}
@@ -654,7 +656,7 @@ two points and only weight two.\markend
 $k=0$, where Lean's convention for division by zero makes that term zero.}
 
 
-\sectionpage{encoding}{TRANSFER IN MORE DETAIL}{APPENDIX A \quad REPRESENTATIONS}{Turning polynomials into linear equations}
+\sectionpage{encoding}{Transfer in detail}{A\enspace Representations}{Turning polynomials into linear equations}
 
 The main proof cites \eqref{eq:main}. This appendix explains its deduction
 from a finite rigidity theorem of OpenAI \src{O}. We give the deduction
@@ -689,9 +691,11 @@ Reading the coefficient vector with the row $f$ gives
 \end{equation}
 
 \sub{Clear the inverse}
-For a proposed relation $p$ over $K$, choose $r$ large enough that
-$Q(X)=\det(X)^r p(X^{-1})$ is a polynomial. This is possible by the
-adjugate formula. Take $d$ at least its degree. Then
+For a proposed relation $p$ over $K$, the adjugate formula makes
+\[
+  Q(X)=\det(X)^r p(X^{-1})
+\]
+a polynomial for large enough $r$. Choose $d\ge\deg Q$. Then
 \[
   f\rho_d(g)w=\det(g)^{-r}p(g).
 \]
@@ -705,7 +709,7 @@ for the action. See \fileO{MixedTate/LoopD/Transfer.lean}, lines 40--125 and
 194--255, for the trace vector, coefficient calculation and clearing of
 inverses. The first matrix index labels the row.}
 
-\sectionpage{rigidity}{TRANSFER IN MORE DETAIL}{APPENDIX B \quad FINITE RIGIDITY}{A finite test for an exact relation}
+\sectionpage{rigidity}{Transfer in detail}{B\enspace Finite rigidity}{A finite test for an exact relation}
 
 Write $b$ for the dimension of the representation on page \linkno{encoding}.
 Here we state the finite input in the 2-adic case used in this proof.
@@ -724,7 +728,7 @@ These are parameters in a proof. They never have to be evaluated.
 \sub{The rigidity theorem used here}
 Let $f$ be a row of length $b$ over $K$ and $w,v\in\Z^b$ be columns.
 Assume $b^2\le s$, $2\le s$, $[K:\Q]\le 2^s$, $B\ge1$ and the joint
-logarithmic affine height of $f$ is at most $B$. Suppose
+logarithmic affine height of $f$ is at most $B$. Assume also the four inequalities
 \begin{align*}
   \|w\|_\infty&\le 2^s,&
   |fP'w|&\le \exp(-\Lambda B),\\
@@ -759,7 +763,7 @@ and \fileO{MixedTate/Kalman.lean}, \code{Test}, \code{reachable} and
 and \fileO{Proofs/HoffmanBasis.lean}, lines 24--35. This imported result is outlined
 on pages \linkno{approximation}--\linkno{zero}.}
 
-\sectionpage{exact}{TRANSFER IN MORE DETAIL}{APPENDIX C \quad EXACT TRANSFER}{Why continuity of the embedding is unnecessary}
+\sectionpage{exact}{Transfer in detail}{C\enspace Exact transfer}{Why the embedding need not be continuous}
 
 Fix $\sigma\in G_K$ and $a=\Gamma'_2(\sigma)w\in\Z_2^b$.
 We must show $fP'e(a)=0$. A small congruence representative for a
@@ -806,7 +810,7 @@ took place in the module $M$. We took no limit in the complex topology.\markend
 63--99, 112--157 and 178--227. The formal proof uses the vanishing
 intersection of powers of the maximal ideal on a finitely generated module.}
 
-\sectionpage{approximation}{TRANSFER IN MORE DETAIL}{APPENDIX D \quad THE ANALYTIC INPUT}{Approximating translations by algebraic matrices}
+\sectionpage{approximation}{Transfer in detail}{D\enspace Analytic estimates}{Approximating translations algebraically}
 
 Here is the property of $(P,\Gamma)$ used on page \linkno{rigidity}.
 The parameters below are local to this definition.
@@ -846,8 +850,7 @@ Here the height of a finite tuple $x$ in a number field $E$ is
  \frac{1}{[E:\Q]}\sum_{\nu}[E_\nu:\Q_{\nu|_{\Q}}]\,
        \log\max\big(\{1\}\cup\{|x_i|_\nu:i\}\big),
 \]
-where the sum runs over places and the absolute values extend the
-usual ones on $\Q$.
+where $\nu$ runs over places with the usual normalization over $\Q$.
 
 \begin{enumerate}
 \item To entrywise error $\exp(-km)$, $C_a$ takes label $h$ to
@@ -868,11 +871,11 @@ The scalar vanishes unless the two centers agree at scale $R$.
 For heights see \fileO{Arith/AlgHeight/Basic.lean}, lines 89--92, and
 \fileO{Arith/Place/Budget.lean}, lines 114--120.}
 
-\sectionpage{covers}{TRANSFER IN MORE DETAIL}{APPENDIX E \quad GEOMETRY}{Where the approximations come from}
+\sectionpage{covers}{Transfer in detail}{E\enspace Geometry}{Where the approximations come from}
 
 The curve theorem on page \linkno{transfer} produces the matrices of
 page \linkno{approximation} by analytic continuation of finite Taylor
-expansions. We outline how it controls height and local frames.
+expansions. Here is how it controls height and frames.
 
 \sub{A finite cover supplies algebraic labels}
 In Betti coordinates a path acts by an integral matrix on words of bounded
@@ -921,7 +924,7 @@ fixed number of steps.
 \fileO{Arc/RouteAvailable.lean}, \fileO{Arc/Cyclic.lean}, \fileO{Drive/Fixed.lean},
 \fileO{Curves/Continuation/Conclusion.lean}, \fileO{Drive/Primitive.lean} and
 \fileO{Drive/Closure.lean}. See \fileO{Drive/Path.lean}, lines 102--121.}
-\sectionpage{residues}{TRANSFER IN MORE DETAIL}{APPENDIX F \quad FINITE ORBITS}{How the finite test is proved}
+\sectionpage{residues}{Transfer in detail}{F\enspace Finite orbits}{How the finite test is proved}
 
 We outline the proof of the rigidity theorem on page \linkno{rigidity}.
 The argument compares two statements about sets of labels in
@@ -952,7 +955,7 @@ sees by counting the kernel of multiplication by 2 on $2^j L_s$.
 Translates of $2^j w$ span the layer. On a set of Galois elements of the
 required measure, one direction can be brought to $2^j w$ modulo the
 next layer and canceled by the individual corrections. The measure
-estimate uses the finite action on the layer and $[G_\Q:G_K]=[K:\Q]$.
+estimate uses the finite action on the layer and $[G_{\Q}:G_K]=[K:\Q]$.
 One can take at most $N2^b$ moves, each with mass at least
 $1/(2^b[K:\Q])$. For large $s$ these satisfy the two bounds above.
 After the last layer, all labels are in the kernel of reduction to
@@ -971,13 +974,13 @@ definitions \code{Win} and \code{Obstacle}, \fileO{MixedTate/Kalman/Game.lean}
 and \fileO{MixedTate/Kalman/Reach.lean}. The last deduction is
 \code{ControlLaw.assemblyStep}.}
 
-\sectionpage{control}{TRANSFER IN MORE DETAIL}{APPENDIX G \quad THE OBSTRUCTION}{Why a separated grid cannot collapse}
+\sectionpage{control}{Transfer in detail}{G\enspace The obstruction}{Why a separated grid cannot collapse}
 
 This page and the next outline the obstruction theorem of \src{O}.
 We give the geometric construction explicitly and state where it uses
 the deeper bounds. Use the notation of page \linkno{rigidity}.
 
-\sub{The starting labels give a full grid}
+\sub{A full grid at the start}
 In comparison coordinates take samples of the form
 \[
     Y=\eta+P'x/n,\qquad f\eta=0,\qquad x\in\Z^b.
@@ -1028,7 +1031,7 @@ at many embeddings.
 See \fileO{Mobile/Basic.lean}, \fileO{Mobile/Graph.lean},
 \fileO{Mobile/Spec.lean} and \fileO{Mobile/Transfer.lean}.}
 
-\sectionpage{zero}{TRANSFER IN MORE DETAIL}{APPENDIX H \quad THE ARITHMETIC STEP}{How a small value becomes zero}
+\sectionpage{zero}{Transfer in detail}{H\enspace Arithmetic}{How a small value becomes zero}
 
 The proof runs backwards through the moves. After restriction to a
 fixed size, write $a$ for the vector of matrix entries. An integral
@@ -1081,9 +1084,8 @@ The estimates in \src{O} allow this loss of multiplicity at every round.
 At the initial grid the test would force a nonzero integer to have
 absolute value below 1. The existence of the test uses lattice
 transference and a lower bound on the cost of representing tensor
-powers. That lower bound ultimately uses a diagonal contradiction
-modulo 2. Two successive errors at most $1/4$ cannot cover a discrepancy
-of 1.
+powers. That bound uses a diagonal contradiction modulo~2. Two errors
+of size at most $1/4$ cannot add up to~1.
 
 \source{\src{O} \fileO{Compiler/Spec.lean}, \fileO{Tensor/Sensor/Transfer.lean},
 \fileO{Tensor/Dual/SplitPower.lean}, \fileO{Tensor/Dual/SplitPowerLocal.lean},
@@ -1092,7 +1094,7 @@ of 1.
 \fileO{Tensor/Dual/Separation.lean}, \fileO{Tensor/Dual/LaurentSpec.lean},
 \fileO{Tensor/Robust/Spec.lean} and \fileO{Tensor/Diagonal/Final.lean}.
 See also \fileO{PadicLogarithms/Theorems.lean}.}
-\sectionpage{quality}{APPLICATIONS}{01 \quad APPROXIMATION}{How close can a fraction get?}
+\sectionpage{quality}{Applications}{01\enspace A fraction}{How close can a fraction get?}
 
 A single fraction can be surprisingly accurate. For example,
 \[
@@ -1103,12 +1105,12 @@ $1{,}024$ and $1{,}025$. They bracket an error $119^3(109/119-G)$
 between $1.13$ and $1.54$ by rational arithmetic. Can such good
 approximations persist as the denominator grows?
 
-\sub{The answer for rational approximations}
+\sub{Rational approximation}
 The irrationality exponent $\mu(x)$ is the supremum of real $s$ for
 which arbitrarily large positive integers $b$ each admit some $a\in\Z$
 with $0<|x-a/b|<b^{-s}$. We will prove
 \[
- \color{sea}\mu(G)=2,\qquad \mu(G-c\pi^2)=2\quad(c\in\Q).
+ \color{blueink}\mu(G)=2,\qquad \mu(G-c\pi^2)=2\quad(c\in\Q).
 \]
 In particular, $|G-a/b|<2/b^3$ holds for only finitely many positive
 denominators. We also give sharp bounds for polynomials.
@@ -1142,7 +1144,7 @@ See \src{O} \fileO{Curves/PeriodDefs.lean},
 \fileO{CurvePeriods/Geometry/Local.lean} and \fileO{CurvePeriods/Projective/Spec.lean}.
 See \code{IQReal.assembled} in \fileO{Proofs/PolynomialApproximation.lean}.}
 
-\sectionpage{minima}{APPLICATIONS}{02 \quad POLYNOMIAL APPROXIMATION}{Small values of integer polynomials}
+\sectionpage{minima}{Applications}{02\enspace Polynomials}{Small values of integer polynomials}
 
 For a nonzero integer polynomial $P$, write $\operatorname{ht}(P)$
 for its largest absolute coefficient. With degree at most $d$ and
@@ -1161,7 +1163,7 @@ nonzero linear polynomials $a+bX+cY$ with coefficients of size at most
 $H$, the minimum of $|a+b\pi+cG|$ is $H^{-2+o(1)}$.
 
 \sub{A lower bound for a list of coefficients}
-Let $a=(a_1,\ldots,a_k)$ be a list in $E_\R$ independent over $\Q$.
+Let $a=(a_1,\ldots,a_k)$ be a list in $E_{\R}$ independent over $\Q$.
 We prove by induction on $k$ that only finitely many nonzero $x\in\Z^k$
 satisfy
 \[
@@ -1196,7 +1198,7 @@ specializes the general rank formula in \src{O}
 The proofs in Lean for one variable and simultaneous approximation adapt
 \src{O} \fileO{CurvePeriods/ApproximationAndSubspace.lean}.}
 
-\sectionpage{irrationality}{APPLICATIONS}{03 \quad RATIONAL APPROXIMATION}{One denominator for several powers}
+\sectionpage{irrationality}{Applications}{03\enspace Powers of $G$}{One denominator for several powers}
 
 For fixed $d\ge1$ take the minimum
 \[
@@ -1214,15 +1216,15 @@ with $1\le q\le H$, their product including $q$ has absolute value at
 most $H^{-d\varepsilon}$. Since $\|(q,p)\|_\infty\le C_d H$, the theorem
 on page \linkno{quality} applies for large $H$ with $\delta=d\varepsilon/2$.
 
-If such approximations existed for arbitrarily large $H$, a single
-nonzero rational linear equation would hold on a sequence with
-$H\to\infty$. Divide by $q$ and pass to the limit. The equation would
-hold at $(1,G,\ldots,G^d)$, contradicting transcendence.
+If this happened for arbitrarily large $H$, one nonzero rational linear
+equation would hold along a sequence with $H\to\infty$. Divide by $q$
+and pass to the limit. The equation would hold at $(1,G,\ldots,G^d)$,
+contradicting the transcendence of $G$.
 
 \sub{Constructing approximations}
 Put $N=\lfloor H^{1/d}\rfloor$. Divide $[0,1)^d$ into $N^d$ equal
-half-open cubes. Take the fractional parts of $l(G,\ldots,G^d)$ for
-$0\le l\le N^d$. Two points share a cube. Subtract to obtain
+half-open cubes. Take the fractional parts of $\ell(G,\ldots,G^d)$ for
+$0\le\ell\le N^d$. Two points share a cube. Subtract to obtain
 $1\le q\le N^d\le H$ and maximum error less than $1/N$. For large $H$,
 $1/N\le 2H^{-1/d}\le H^{-1/d+\varepsilon}$.
 
@@ -1243,7 +1245,7 @@ With 123 more library modules and 324 from \src{O}, the checker matched
 all six \href{\quantfile/Specification.lean}{statements}. Lean and Lean4Lean
 replayed 140,671 declarations including recursors.
 \href{\quantfile/nanoda.json}{Nanoda} checked the export with six additional
-statement wrappers. \href{\quantfile/comparator.txt}{Comparator} accepted the
+statement wrappers. \href{\quantfile/comparator.txt}{\mbox{Comparator}} accepted the
 six proofs by name. The
 \href{\projecturl/tree/\quantrev/\quantdir}{approximation package} is at\\
 \texttt{\small\quantrev}
@@ -1256,15 +1258,16 @@ See \src{O} \fileO{CurvePeriods/PolynomialApproximation.lean},
 \fileO{CurvePeriods/Approx/Defs.lean}, \fileQ{Specification.lean}
 and the \href{\quantfile/receipt.txt}{separate verification record}.}
 
-\sectionpage{check}{VERIFICATION}{THE STATEMENTS}{What Lean proves}
+\sectionpage{check}{Verification}{Lean declarations}{What Lean proves}
 
 These eleven links open the proofs in the \code{CatalanTranscendence}
 namespace. Each occurrence of $G$ is written as the actual real series.
 Lean casts $2j+1$ from $\N$ to $\R$ before squaring.
 
-\begingroup
+\begin{wideblock}
 \setlength{\tabcolsep}{0pt}
-\renewcommand{\arraystretch}{1.25}
+\renewcommand{\arraystretch}{1.38}
+\fontsize{10.5}{13}\selectfont
 \arrayrulecolor{rulegray}
 \begin{tabular}{@{}p{.552\linewidth}p{.448\linewidth}@{}}
 \toprule
@@ -1285,7 +1288,7 @@ Lean casts $2j+1$ from $\N$ to $\R$ before squaring.
 \target{WeightTwo}{20}{weight_two_at_i} & One derivation works at $\ii,-\ii$.\\
 \bottomrule
 \end{tabular}
-\endgroup
+\end{wideblock}
 
 Both assertions about $c$ hold for every rational number. Independence
 of the pair means algebraic independence. The linear independence of
@@ -1316,14 +1319,14 @@ them with Mathlib's primitive quadratic character modulo 4.
 \fileF{Specification.lean}. Project links require repository access.
 See page \linkno{sources} for external inputs.}
 
-\sectionpage{verification}{VERIFICATION}{THE EVIDENCE}{From source code to checked proof terms}
+\sectionpage{verification}{Verification}{Proof checks}{From source code to checked proof terms}
 
 \sub{Build the dependencies}
 With Lean 4.34.1 we compile 4,650 library modules, 705 from OpenAI
 and 27 from Karthigeyan. We check his rational result separately.
 The proof on page \linkno{field} uses his construction and displacement
 of the matrices. His final theorem is absent from its dependencies.
-Seven assembled results from OpenAI supply \code{CurveTopo}, \code{Perfect}, \code{FreeLine},
+The seven inputs from \src{O} are \code{CurveTopo}, \code{Perfect}, \code{FreeLine},
 \code{ProGalois}, \code{CoverReadyQual}, \code{Drive.Closure} and
 \code{LoopD.DQual}.
 
@@ -1372,21 +1375,22 @@ statements and this exposition remains open.
 \href{\prooffile/receipt.txt}{verification record}. Repository CI checks
 the baseline and index. The proof replays run separately.}
 
-\sectionpage{sources}{REFERENCES}{SOURCE RECORD}{Sources and attribution}
+\sectionpage{sources}{References}{Source record}{Sources and attribution}
 
+\raggedright
 The six applications link to the revision on page \linkno{irrationality}.
 The main argument uses the revisions below.
 Select a title or file name to open its source. The first two repositories contain
 the external mathematical inputs.
 
-\sub{[K] \quad Aravind Karthigeyan}
+\sub{[K] Aravind\\Karthigeyan}
 \href{https://github.com/aravindkarthigeyan/catalan-transcendence/tree/875dbf5d0a8af928acdc4b7a1ef16be962d6f356}{\emph{Transcendence of Catalan's constant in Lean 4}}.
-The two curves, the series calculation, the sign argument and the
-period displacement. See \fileK{Catalan/Comparison.lean} for the
-progression and \fileK{upstream/WithOpenAI.lean} for the rational result.\\
+This gives the two curves, the series calculation and the sign argument.
+See \fileK{Catalan/Comparison.lean} for the progression and
+\fileK{upstream/WithOpenAI.lean} for the rational result.\\
 \code{875dbf5d0a8af928acdc4b7a1ef16be962d6f356}
 
-\sub{[O] \quad OpenAI}
+\sub{[O] OpenAI}
 \href{https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence}{\emph{Mathematical manuscripts and formal proofs}, family 382}.
 All paths marked [O] are relative to the linked directory. See the three
 files in its \code{Proofs} folder named \href{\Odir/Proofs/CurvePeriodFoundations.lean}{\code{CurvePeriodFoundations}},
@@ -1398,10 +1402,10 @@ is in a separate directory.\\
 For background on paths and orbits see
 \href{\Opreprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf}{\emph{Algebraic independence of odd zeta values}}, \S\S3 and 5, and
 \href{\Opreprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf}{\emph{Monodromy and algebraic relations among periods}},
-Theorem 7.3. Our precise transfer input is the Lean statement
+Theorem 7.3. The transfer theorem used here appears in
 \fileO{MixedTate/LoopD/Qual.lean}.
 
-\sub{[V] \quad CatalanTranscendence, earlier reduction}
+\sub{[V] Earlier reduction}
 \href{\projecturl/tree/f205c69000e9ea5cd27875541df472432097297a/approaches/periods/work/PER-proposal-alephnan-20261216-polylog-velocity}{\emph{Polylogarithm velocity}, PR 190}.
 The conditional reduction and dilogarithm series identities were
 developed in an earlier Claude Code session. File paths start in
@@ -1409,25 +1413,27 @@ its \code{lean} directory. The implication on page \linkno{velocity}
 supplies the local hypothesis used there.\\
 \code{f205c69000e9ea5cd27875541df472432097297a}
 
-\sub{[F] \quad CatalanTranscendence, fixed-coordinate argument}
+\sub{[F] Fixed-coordinate argument}
 \href{\projecturl/tree/\proofrev/\proofdir}{\emph{Catalan's constant and $\pi$}}.
 The coefficient-field lemma, the independent pair, its consequences
 and the verification tools. The \href{\projecturl/pull/192}{earlier replay
 in PR 192} provides the pinned source preparation.
-Rafael Guevara maintains the project. Codex and specialist agents
-prepared the fixed-coordinate formalization and this exposition.
-This note makes no claim of priority or independent peer review.\\
+\PaperAuthor{} is the author of this note and maintains the project.
+Codex and specialist agents assisted with the formalization, checks and
+exposition. No independent peer review or claim of priority is implied.\\
 \texttt{\small\proofrev}
 
 \sub{Software}
 \href{https://github.com/leanprover/lean4/tree/5045d0056413266e57c625dcd7c365b10e377c52}{Lean 4.34.1}
 and \href{https://github.com/leanprover-community/mathlib4/tree/d13f23b723b8a846827a245b89c10fc7d3f11612}{Mathlib}
 at \code{d13f23b723b8a846827a245b89c10fc7d3f11612}.
-The \href{\prooffile/replay.md}{replay instructions} include the versions
-of the checkers and the \href{\prooffile/receipt.txt}{recorded outputs}.
+See the \href{\prooffile/replay.md}{checker versions} and
+\href{\prooffile/receipt.txt}{recorded outputs}.
 
 \vfill
-{\sffamily\small\color{sea}\hyperlink{start}{Return to the theorem}\quad
-\hyperlink{lemma}{Fixed-coordinate lemma}\quad
-\hyperlink{check}{Lean declarations}\par}
+\begin{wideblock}
+{\color{rulegray}\hrule height .7pt}\vspace{8pt}
+{\smallprint\textbf{\color{ink}\PaperAuthor.} \emph{\PaperTitle.} Version \PaperVersion, \PaperDate.
+\hfill\hyperlink{start}{Return to the theorem}\par}
+\end{wideblock}
 \end{document}
