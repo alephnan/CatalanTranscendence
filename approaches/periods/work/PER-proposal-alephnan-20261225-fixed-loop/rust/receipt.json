@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "format": {
+      "version": "3.1.0"
+    },
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "lean": {
+      "version": "4.34.1",
+      "githash": "5045d0056413266e57c625dcd7c365b10e377c52"
+    }
+  },
+  "inputs": {
+    "solution/WeightTwo.olean": "76a644de4d70758f90dd7db1a751ae78b529c789e015ba7f97469a78335495a2",
+    "solution/CatalanTranscendence.olean": "598b214c814e2094cd86ea332e851d1e4d44127e2ab7c13681cb86fa0a767ba4",
+    "solution/FixedLoop/Cyclotomic.olean": "1acf045f6763d87462a5672545dfd23a0fae938468bc986ddefdebb2f24ea8ce",
+    "solution/FixedLoop/Coefficients.olean": "9726df19d4e044e941bea2187bdc2a60e8d4e57e6a30b2abbf7c1c3be550b82c",
+    "solution/FixedLoop/Periods.olean": "a9c27684b737dc49be5a050bd4e9b271955f17e0c6664253c3b6fa3a6a85d160",
+    "solution/FixedLoop/Transfer.olean": "5535858d1d518d2db642ff78e895618bc0ceabd2e26153a9715b3a56882f0096",
+    "solution/CatalanVelocity/Dilogarithm.olean": "22a17d4595bece552e5e36a6bc08bf40cd9976e3069613a00b4b56fdb7402273",
+    "statement/Specification.olean": "4f34aa25a91b30394559765d6be0e4760657d332ecec95021245fda4df3df4a3",
+    "declarations.jsonl": "e275ae08bfcbc6a2f032943d9ff0239a4b0c18e2ce5c674c28a1f1cd23573d10"
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "from_source": true,
+  "sha256": {
+    "lean4export": "9c57fb8908fe0e01588884606aaaa02b041d65fb413f0e34263de70dd3124c53",
+    "nanoda_bin": "a2b475a7aa00c6b34488de876ecd228ad94d1bddb59d0f81779aa45f69effc47",
+    "export_names_and_kinds": "6f3a080f5e2ddf099cd20027be0eb16b7edcb56065dda304663c23cfb5a423f2",
+    "proof.ndjson": "25b68ac55070a01f473425b38477905df1909128e3f11716092d9a23391c1096",
+    "config.json": "4b79ee94b101f906c1065e9d4f2caa04e7f586e310695865720affbd984205a1",
+    "nanoda.log": "23b2f5940d2c1b16c7757ef067794821b94c168a24a781876a7e7602327fcee4"
+  },
+  "lean4export_seconds": 168.85,
+  "declarations": 132184,
+  "export_bytes": 1391071973,
+  "matched_expression_ids": {
+    "CatalanTranscendence.catalan_transcendental_over_qbar_pi": 23966744,
+    "CatalanTranscendence.catalan_transcendental": 23966812,
+    "CatalanTranscendence.catalan_hasSum": 23967105,
+    "CatalanTranscendence.catalan_aeval_ne_zero": 23967236,
+    "CatalanTranscendence.catalan_sub_rat_mul_pi_sq_transcendental": 23967746,
+    "CatalanTranscendence.catalan_sub_rat_mul_pi_sq_irrational": 23967787,
+    "CatalanTranscendence.pi_transcendental": 24165515,
+    "CatalanTranscendence.pi_catalan_algebraicIndependent": 24168687,
+    "CatalanTranscendence.pi_catalan_algebraicIndependent_over_qbar": 24173639,
+    "CatalanTranscendence.one_pi_sq_catalan_linearIndependent": 24175368,
+    "CatalanTranscendence.weight_two_at_i": 24553258
+  },
+  "nanoda_bin_seconds": 217.81,
+  "peak_child_rss_kib_linux": 6375552
+}

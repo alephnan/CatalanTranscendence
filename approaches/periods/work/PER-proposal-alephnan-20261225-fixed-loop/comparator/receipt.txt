@@ -1,0 +1,147 @@
+Historical four-statement Comparator run
+
+PASS on 2026-12-25. The upstream Comparator accepted these aliases.
+
+CatalanVelocity.catalan_transcendental
+CatalanVelocity.catalan_transcendental_over_qbar_pi
+CatalanVelocity.catalan_sub_rat_mul_pi_sq_irrational
+CatalanVelocity.one_pi_sq_catalan_linearIndependent
+
+Exit code 0. Wall time 2543.784 seconds with one CPU under contention.
+The run used the pinned library cache, 732 upstream proof objects and the
+five solution objects below. The saved development copies matched the
+separately compiled proof by SHA-256. See transcript.txt for the full
+stdout and stderr including the Landlock warning.
+
+a6790b9c70f9cbac8a7f0a4010bff5c48b7ba573e4103a83caf38d8c97d6135d  transcript.txt
+f7fdc2924e712ab3f301fd9b468cae775d04c0e9775239dfff729b2f0abebbb9  predecessor netblock.py
+ad85bf4d8ec91902f53ae547a8c7aba121e26e9f0e71d10fcc80648b156deebe  upstream manifest (check.py)
+
+Fixture commit b9637b379ae77d47d34a77b9303990af17f07fd6
+Path approaches/periods/work/PER-proposal-alephnan-20261216-polylog-velocity/lean/Challenge
+Closed.lean Git blob eb05b5e5a819ff7adf6d7cf03e47aa570f44059a
+Closed.json Git blob 59ae788d5ca80ee231bc64ecd0ddba2303683ff6
+
+The generated solution imports CatalanTranscendence and applies the corresponding
+new theorems, passing c for the third. It keeps the old fourth hypothesis hπ
+unchanged. That argument is unused in the new proof. The original velocity
+solution was not imported. Only the challenge side contains four placeholders.
+
+Compiler and inputs
+Linux 6.18.64 x86_64, GCC 14.2.0 (Debian 14.2.0-19), Bubblewrap 0.12.0
+Lean 4.34.1 x86_64 release 5045d0056413266e57c625dcd7c365b10e377c52
+https://github.com/leanprover/comparator d03acab154d269c06e60e4de7e4cc85deebff94b (v4.34.0)
+https://github.com/leanprover/lean4export 076e8e57707e813375e8f9da8bf989799ace9680
+https://github.com/Zouuup/landrun 69e763080fda1da648f19f3c427fa9321f532e7b
+https://go.dev/dl/go1.26.12.linux-amd64.tar.gz
+SHA-256 625e6b3f7170876645a980a9c5813c1bba8b3182ba2d06f002b8dcbb599b9f1f
+
+No source patches. Comparator and lean4export were compiled with Lean 4.34.1,
+GCC -fPIC -O2 and a relative runtime library search path. The first run linked
+the two exporter object files already built by the Rust replay preparation.
+The standalone recipe compiles those modules itself. Landrun used CGO_ENABLED=0
+and go build -p=1 -trimpath -mod=readonly.
+
+Local binary SHA-256
+f986e32eef1b1ee8e3b7e1003d4b70dd6dcf4d08497ad01f93390f066e03857f  comparator
+f46270da857582c6ea0f84c18ba8a1a5b106bd52cdc3f94fd53be529aeff8c5d  landrun
+c743fa3c43dbf05381ea40c16040f6183fc486a71f83f366905c65a150f0ef76  lean4export
+
+Standalone build SHA-256
+
+d79c1cb24571c72ee51fd52d4f00fce020d620d2343a2f44ffa3f1f74fd19373  comparator
+14c3b6422440b7af3d8dbcb5b2d01747d23e347f54e9ab38d7caa89d929f5523  lean4export
+f46270da857582c6ea0f84c18ba8a1a5b106bd52cdc3f94fd53be529aeff8c5d  landrun
+
+The fresh build.sh run used the source-layout links. The separate local
+Lean 4.34.1 compiler and lean.h matched byte-for-byte. The build took
+943 seconds on one low-priority CPU and used 436 MiB of disk. Landrun matched
+exactly. All eight Lean object files and generated C files matched exactly.
+GCC embedded the different absolute path of the same lean.h in assertion
+diagnostics. The two native Lean executables therefore have different hashes.
+The eight object disassemblies agreed after excluding the file-name headers.
+The object strings agreed after normalizing that one header path.
+
+An early staging test verified the three read-only mount paths. The full
+replays using dependencies built from source are recorded at the end.
+
+Fixture, generated solution and imported solution object SHA-256
+598b214c814e2094cd86ea332e851d1e4d44127e2ab7c13681cb86fa0a767ba4 selected/CatalanTranscendence.olean
+9726df19d4e044e941bea2187bdc2a60e8d4e57e6a30b2abbf7c1c3be550b82c selected/FixedLoop/Coefficients.olean
+1acf045f6763d87462a5672545dfd23a0fae938468bc986ddefdebb2f24ea8ce selected/FixedLoop/Cyclotomic.olean
+a9c27684b737dc49be5a050bd4e9b271955f17e0c6664253c3b6fa3a6a85d160 selected/FixedLoop/Periods.olean
+5535858d1d518d2db642ff78e895618bc0ceabd2e26153a9715b3a56882f0096 selected/FixedLoop/Transfer.olean
+fd384ce4d9cac6f23d695faca7a54d4af9246c55297022b26f0a78867fc9065c project/CatalanVelocityOAI/Closed.lean
+164cd37db6822e44be8d41bded07d34738e1beae80f6bd55d2dce84e23196448 project/Challenge/Closed.json
+69f3874e4fb681449290f89f423781dc1cee1e99a82031b4789d71fe6ab5642b project/Challenge/Closed.lean
+0dfbde2b10f476cde1f23b51658012fafd96929490c0135982e7b2275b62128d project/lake-manifest.json
+52ea5b45941e4c46e0afea1e19056dabd269e0119317afa3f84967bc77200511 project/lakefile.toml
+d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b project/lean-toolchain
+
+Controls passed with both builds. The standalone run used the fresh
+source-layout links and completed all three cases in 118 seconds.
+
+Accepted a proof of True.
+Rejected adding an extra True hypothesis to the theorem type.
+Rejected an extra axiom named additional.
+
+Trust boundary
+The configured allowlist is propext, Quot.sound and Classical.choice. The
+historical JSON disables external kernels. Comparator uses Lean's built-in
+kernel for this check. Landrun reported ABI 0 and disabled its own sandbox
+under --best-effort. The independent Bubblewrap filesystem isolation and
+seccomp socket filter remained active. This host cannot provide the upstream
+Landlock sandbox guarantee. The pinned build inputs and compiled imports,
+exporter, checker, Lean kernel, compiler, host and OS are trusted.
+
+Direct comparison of all eleven fixed-loop results
+
+PASS on 2026-12-26 UTC, exit code 0. Wall time 4,316.969 seconds, while
+other checks were running. This check used the pinned cache and the
+standalone build listed above. See current.txt for the complete output.
+SHA-256 05eb722246bb9d34187775100cc0b97ddf3840b06d269be97bcc48d7a514eb7d
+
+The temporary challenge was generated from Specification.lean
+SHA-256 b6e4cfad05d3d4359c013cb77cb87483525cb9828467005a732b350ba693bcc2
+
+All eleven expected propositions became statements with placeholders
+in the challenge. The solution source was the single line
+    import WeightTwo
+The check used the actual names in the CatalanTranscendence namespace.
+It included the result about 1, π² and G without any hypothesis on π².
+The isolation limits were the same as for the historical comparison.
+
+The seven objects below match those saved by check.py and those in the
+Rust check. After refactoring the staging code, both the historical and
+the eleven-statement re-staging runs produced identical file manifests.
+
+598b214c814e2094cd86ea332e851d1e4d44127e2ab7c13681cb86fa0a767ba4 selected/CatalanTranscendence.olean
+22a17d4595bece552e5e36a6bc08bf40cd9976e3069613a00b4b56fdb7402273 selected/CatalanVelocity/Dilogarithm.olean
+9726df19d4e044e941bea2187bdc2a60e8d4e57e6a30b2abbf7c1c3be550b82c selected/FixedLoop/Coefficients.olean
+1acf045f6763d87462a5672545dfd23a0fae938468bc986ddefdebb2f24ea8ce selected/FixedLoop/Cyclotomic.olean
+a9c27684b737dc49be5a050bd4e9b271955f17e0c6664253c3b6fa3a6a85d160 selected/FixedLoop/Periods.olean
+5535858d1d518d2db642ff78e895618bc0ceabd2e26153a9715b3a56882f0096 selected/FixedLoop/Transfer.olean
+76a644de4d70758f90dd7db1a751ae78b529c789e015ba7f97469a78335495a2 selected/WeightTwo.olean
+39cfbaf174b7bfcb317728b0d69298cdbbf15d6626347448fa68c607f24c147f project/CatalanVelocityOAI/Closed.lean
+7944f35b58701a9a2e83b39c731514f99875c6153042538383d274e355207f90 project/Challenge/Closed.json
+4825879893152269a5a6c01db2b5bfd4cd3a9586aca1558e0d779e624bbe31bb project/Challenge/Closed.lean
+0dfbde2b10f476cde1f23b51658012fafd96929490c0135982e7b2275b62128d project/lake-manifest.json
+52ea5b45941e4c46e0afea1e19056dabd269e0119317afa3f84967bc77200511 project/lakefile.toml
+d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b project/lean-toolchain
+
+Repeat with dependencies built from Git
+
+PASS on 2026-12-26 UTC, exit code 0 for each check. The source build
+matched the library release and the upstream proof manifest. Both sets
+of staged Comparator inputs matched the lists above exactly. The three
+controls passed again. See ../receipt.txt, sections 2 and 4, for details
+of the source build, proof inputs and axiom audit.
+
+With the standalone tools, the four historical targets took 1,096.540
+seconds and the eleven current theorems took 1,092.109 seconds.
+Both transcripts matched the recorded cache runs after removing only
+timestamps and build durations. The same outer sandbox was active and
+Landlock was still unavailable. SHA-256 before normalizing times
+
+8c131cdcb58cf6cde9d625b025c99e6e2eb97bda3cd48b0685a3a637f146a0fc  historical run
+d445d95b42f5ca8b83fc6d1639b5edc4bbb20949ef8d56ff93a73c2af6e4ae48  eleven theorem run

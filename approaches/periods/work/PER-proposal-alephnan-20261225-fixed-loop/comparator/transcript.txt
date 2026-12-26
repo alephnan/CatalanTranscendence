@@ -1,0 +1,33 @@
+Building Challenge.Closed
+[landrun:warn] 2026/12/25 22:22:45 not enforced: filesystem restrictions needs ABI v1 (kernel has v0)
+[landrun:warn] 2026/12/25 22:22:45 not enforced: --rw/--rwx on a directory (rename/link across directories) needs ABI v2 (kernel has v0)
+[landrun:warn] 2026/12/25 22:22:45 Landlock is not available on this kernel: the sandbox is disabled entirely
+⚠ [2/2] Built Challenge.Closed (5.2s)
+warning: Challenge/Closed.lean:20:8: declaration uses `sorry`
+warning: Challenge/Closed.lean:24:8: declaration uses `sorry`
+warning: Challenge/Closed.lean:30:8: declaration uses `sorry`
+warning: Challenge/Closed.lean:34:8: declaration uses `sorry`
+Build completed successfully (2 jobs).
+[landrun:warn] 2026/12/25 22:22:51 not enforced: filesystem restrictions needs ABI v1 (kernel has v0)
+[landrun:warn] 2026/12/25 22:22:51 not enforced: --rw/--rwx on a directory (rename/link across directories) needs ABI v2 (kernel has v0)
+[landrun:warn] 2026/12/25 22:22:51 Landlock is not available on this kernel: the sandbox is disabled entirely
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, CatalanVelocity.catalan_transcendental, CatalanVelocity.catalan_transcendental_over_qbar_pi, CatalanVelocity.catalan_sub_rat_mul_pi_sq_irrational, CatalanVelocity.one_pi_sq_catalan_linearIndependent, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge.Closed
+Building CatalanVelocityOAI.Closed
+[landrun:warn] 2026/12/25 22:23:19 not enforced: filesystem restrictions needs ABI v1 (kernel has v0)
+[landrun:warn] 2026/12/25 22:23:19 not enforced: --rw/--rwx on a directory (rename/link across directories) needs ABI v2 (kernel has v0)
+[landrun:warn] 2026/12/25 22:23:19 Landlock is not available on this kernel: the sandbox is disabled entirely
+⚠ [2/2] Built CatalanVelocityOAI.Closed (9.8s)
+warning: CatalanVelocityOAI/Closed.lean:20:45: Variable name `hπ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hπ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Build completed successfully (2 jobs).
+[landrun:warn] 2026/12/25 22:23:29 not enforced: filesystem restrictions needs ABI v1 (kernel has v0)
+[landrun:warn] 2026/12/25 22:23:29 not enforced: --rw/--rwx on a directory (rename/link across directories) needs ABI v2 (kernel has v0)
+[landrun:warn] 2026/12/25 22:23:29 Landlock is not available on this kernel: the sandbox is disabled entirely
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, CatalanVelocity.catalan_transcendental, CatalanVelocity.catalan_transcendental_over_qbar_pi, CatalanVelocity.catalan_sub_rat_mul_pi_sq_irrational, CatalanVelocity.one_pi_sq_catalan_linearIndependent, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from CatalanVelocityOAI.Closed
+Running Lean default kernel on solution.
+Lean default kernel accepts the solution
+Your solution is okay!

@@ -1,0 +1,264 @@
+Verification of the eleven theorems for Catalan's constant and π
+2026-12-25 through 2026-12-26 UTC. Author and same-family advisory checks.
+Result IDs PER-20261225.fixed-loop, .joint-independence and .weight-two-at-i.
+No independent mathematical review is asserted.
+
+Scope
+  See Specification.lean for the eleven propositions in Mathlib language.
+  See CatalanTranscendence.lean and WeightTwo.lean for the closed proofs.
+  See replay.md for prerequisites, commands, controls and trust assumptions.
+  The four historical statement fixtures are separate from these proofs.
+
+Environment and pins
+  Linux 6.18.64 x86-64, four CPUs, 16 GiB cgroup memory limit
+  Python 3.12.14 host and 3.13.5 sandbox, Git 2.56.1, GCC 14.2.0
+  Bubblewrap 0.12.0 and libseccomp.so.2
+  Lean 4.34.1       5045d0056413266e57c625dcd7c365b10e377c52
+  Mathlib           d13f23b723b8a846827a245b89c10fc7d3f11612
+  Karthigeyan       875dbf5d0a8af928acdc4b7a1ef16be962d6f356
+  OpenAI math       0a7d702ba75db81ba09de7600adeefcd637588c1
+  Lean4Lean         0985461090fdbfc0d69aaf3454bbf9fc25679431
+  PR 190            f205c69000e9ea5cd27875541df472432097297a
+  PR 192 head       b9637b379ae77d47d34a77b9303990af17f07fd6
+  PR 192 merged     235ffc5c706300a65156b1f1e7a9c159e5835038
+  See the sibling PR 192 pins.json for the release hash, all Git tree
+  IDs, package commits and cache hashes. The Git blobs used for the
+  source build were checked before compilation.
+
+Command conventions
+  W was an empty private work directory. S was a separate private work
+  directory with verified Git inputs and the pinned Lean distribution,
+  with no library cache or pre-existing library or proof objects. C, F
+  and R are new paths for saved objects. Commands are shown from the
+  relevant package directory. Some checks ran concurrently on separate
+  trees.
+
+1. Recreate the earlier rational theorem with the pinned library cache
+
+  In ../PER-proposal-alephnan-20261221-closed-series at the head above
+    python3 -B prepare.py "$W"
+    python3 -B prepare.py "$W" --existing
+    python3 -B replay.py "$W" --check --jobs 4
+
+  The pinned preparation passed online and on the same directory with
+  --existing. The cold upstream build took 1,789.7 s. All six controls
+  were rejected. Both kernels replayed the proof in fresh environments.
+  The proof audit covered 127,277 declarations. Lean4Lean reported
+  124,429 additions. Exit status 0.
+  The saved index of 12 regular files did not change on the offline
+  --existing run. SHA-256 of the sorted sha256sum lines from the work root
+    8b65fc2d7bbb34fa9d15e0a09c17185383c9c593cefa8cd29741fef7689f6a74
+  This is the earlier rational theorem. The new proofs use Karthigeyan's
+  construction directly. Audit.lean rejects the previous conclusions
+  as dependencies.
+
+2. Rebuild the libraries and proofs without a precompiled Mathlib
+
+  In this package
+    nice -n 6 python3 -B check.py "$S" --from-source --jobs 4 --output "$F"
+    python3 -B check.py "$S" --resume-source --jobs 4 --output "$R"
+
+  Both commands exited 0. The strict source build compiled the entire
+  library graph and all 732 upstream modules. The upstream stage took
+  1,606.1 seconds and reproduced the manifest in section 3. The resume
+  run validated all 4,650 completed library modules and compiled zero
+  of them. It rechecked the full upstream manifest. Each run rebuilt
+  the checker, statement and solution, rejected all three controls
+  and passed both replays. The two sets of saved outputs, including
+  the lists of names and kinds, were byte-identical to the saved
+  cache-based run in sections 3 and 4.
+
+  A development run in an empty directory downloaded Lean and the Git
+  sources. The commands above reuse those inputs after validation.
+  Lean parsed the library headers. The index lists 4,650 modules
+  reachable from 518 direct imports, with five ProofWidgets resources.
+  Mathlib 4,389 / Aesop 132 / Batteries 78 / Qq 14 / Plausible 13 /
+  ImportGraph 10 / ProofWidgets 10 / LeanSearchClient 4.
+  Source index of four files, SHA-256
+    22778d73e45883200f71bf64d20d8e34d5ca3fd9e67f10d480a519e876a4bce8
+  Library object parts, 23,250 files, SHA-256
+    39ec1f7e539f2dadbaeecd9822a3dcbc82109e3278274c71627856ef767c1a16
+  Clean library build time 15,453.9 seconds. All files matched. After
+  compilation a separate comparison read each file and the corresponding
+  release file directly. All 23,250 were byte-identical. The proof
+  compiler received only the newly built files, mounted read-only.
+
+  A separate development build without CI=true took 18,843.1 seconds
+  for the 4,650 modules. Of 23,250 object parts, 23,247 matched. Its
+  digest was not accepted as the reference for this submission.
+    61a23d48b84652018e048213df85476982f9b3369bf1dc5c853a08d4db4dc471
+  This test showed the effect of Mathlib/Tactic/Says.lean, which
+  rechecks tactic suggestions in CI.
+  In private proof files we found different generated binder names
+  in the first two modules below. The third had different auxiliary
+  simp proofs in MonomialOrder.sPolynomial_decomposition. Its theorem
+  type was unchanged and the proof is absent from the traced names.
+  Rebuilding each module with CI=true restored the exact release files.
+  The submitted compiler sets this for all of Mathlib.
+    Mathlib.Analysis.Normed.Module.Alternating.Basic
+    Mathlib.Analysis.Calculus.ContDiff.FaaDiBruno
+    Mathlib.RingTheory.MvPolynomial.MonomialOrder
+  The development checker compiled these libraries directly from Git
+  without loading the Mathlib cache. It continued after reporting
+  the mismatch. The 732 upstream modules took 3,509.1 seconds and
+  reproduced the full manifest in section 3. The specification and
+  seven solution objects matched byte for byte. Both kernels accepted
+  the eleven closed proofs. This earlier checker predates the comparison
+  of the two reconstructed declaration lists. It used the same Lean
+  proof and specification sources. Only the clean run with the strict
+  library check supplies the final source-build receipt.
+
+  In separate development tests a 12-module prefix of this library
+  graph reproduced the same 60 files after truncating the last journal
+  line and its uncommitted IR output. The source compiler rejected a
+  duplicate receipt, a missing dependency record, a modified private
+  output, an unexpected object and a symlink in the output tree.
+
+3. Use the cache-based upstream build for the eleven theorems
+
+    python3 -B check.py "$W" --recheck-built --output "$C"
+
+  The verifier matched the full upstream object manifest before reuse,
+  built each solution module in isolation, rejected all three controls
+  and passed both replays with the coverage comparison in section 4.
+  The 705 OpenAI and 27 Karthigeyan modules produce 3,548 non-log
+  files, including private and server parts. The enforced SHA-256 is
+    ad85bf4d8ec91902f53ae547a8c7aba121e26e9f0e71d10fcc80648b156deebe
+  These manifests hash sorted relative paths, NUL, binary file hashes
+  and NUL. They cover more than the primary .olean files.
+  A second, independent work directory used the same preparation and
+  check.py with --jobs 3, no reuse. This earlier development run rebuilt
+  the 732 modules in 3,511.5 s. The full upstream manifest, the statement
+  object and the seven solution objects matched. Both kernels passed.
+  This earlier checker predates the extra comparison of every declaration
+  and the separate read-only mounts for previously built local modules.
+
+4. Statement, rejection tests and two replays
+
+  SHA-256 of the unchanged PR 190 CatalanVelocity/Dilogarithm.lean
+    c3e39ae5bc4133ea74cdf8fb23fefc156ccb9398747f544b3e39bc4fd7af9e7a
+  SHA-256 of Specification.olean
+    4f34aa25a91b30394559765d6be0e4760657d332ecec95021245fda4df3df4a3
+  Manifest of seven solution objects, SHA-256
+    257e49b363ea320c808f6f84b3c15af364420de3c041bede9a5b7f62370644fb
+  The solution was compiled with warnings as errors. Each invocation
+  received earlier outputs read-only. The Mathlib-only specification
+  was outside the solution search path. The checker was built separately.
+
+  Rejected the three invalid solutions
+    Shifted denominator     wrong statement: catalan_transcendental
+    Extra premise on π²     wrong statement: one_pi_sq_catalan_linearIndependent
+    Opaque new assumption   unexpected axiom: CatalanTranscendence.counterfeit
+
+  Actual declaration comparison and replay results
+    Matched 11 theorem types and 24,969 transitive statement declarations
+    Catalan over ℚ alone used 127,302 declarations
+    Audited 130,664 declarations, axioms propext, Classical.choice, Quot.sound
+    Kernel compared 130,664 declarations and 1,509 additional recursors
+    PASS kernel 11 theorems
+    Lean4Lean added 127,775 declarations
+    Lean4Lean compared 130,664 declarations and 1,509 additional recursors
+    PASS lean4lean 11 theorems
+    Both replays agreed on the list of 132,173 names and kinds, SHA-256
+      e275ae08bfcbc6a2f032943d9ff0239a4b0c18e2ce5c674c28a1f1cd23573d10
+    PASS: eleven closed statements, both replays.
+
+  Lean4Lean reports additions. It adds mutual inductive blocks as units.
+  Both checkers regenerate constructors and recursors. The coverage
+  manifest sorts JSON lines of [declaration kind, name components].
+  Components distinguish strings from numbers. The regenerated recursors
+  include 1,509 beyond those named by the proof terms.
+
+  In separate development controls, copies of the upstream build with a
+  changed bit in a private object, a missing private part, an extra .ir,
+  or a symlink with a .log suffix were all rejected. The original passed
+  the digest check before and after these tests.
+
+5. Additional checks
+
+  An initial nanoda check with the library cache and one worker passed
+  on 132,184 declarations, including eleven specification wrappers.
+  Its eight input objects matched the current ones. We compared the
+  export to the replay manifest separately after this first run.
+  The export took 354.02 seconds. Nanoda took 1,721.34 seconds.
+  Export size 1,391,071,973 bytes, SHA-256
+    25b68ac55070a01f473425b38477905df1909128e3f11716092d9a23391c1096
+  Names and kinds including the wrappers, SHA-256
+    6f3a080f5e2ddf099cd20027be0eb16b7edcb56065dda304663c23cfb5a423f2
+
+  With the tools in T from rust/build.sh and a fresh output N
+    python3 -B rust/controls.py "$S" "$T" --from-source
+    python3 -B rust/replay.py "$S" "$F" "$T" "$N" --from-source --jobs 2
+
+  The controls accepted three matched pairs and rejected an altered
+  declaration kind, a wrong statement, a new axiom, a missing target
+  and a corrupted proof. The export relative to the source build
+  matched all eleven statements, 132,173 replayed names and kinds
+  and eleven additional wrappers. Nanoda checked all 132,184
+  declarations with no errors. Exit status 0.
+  This run exported in 168.85 seconds and checked in 217.81 seconds.
+  The two export streams and the two nanoda logs matched byte for
+  byte. See rust/receipt.json for the input files, matched expression
+  IDs, tool hashes and resource use. These checks trust the exporter.
+
+  Comparator accepted the eleven current statements by name, importing
+  WeightTwo as the entire solution. See comparator/current.txt.
+  Comparator also accepted the four PR 190 closed statements using
+  aliases for the new proofs. The unused argument in the fourth alias
+  retains the old type. The outer Bubblewrap and seccomp restrictions
+  were active. Landlock was unavailable. See comparator/receipt.txt and
+  comparator/transcript.txt for the historical check and its limits.
+
+  Examples
+    python3 -B Examples/check_examples.py "$S" "$F" --from-source
+
+  The example input manifest covered 150 additional Lean modules, ten
+  embedded resources and the original three PR 190 solution sources.
+  The 163 files have combined SHA-256
+    8dd1a04c93b043c88789cc89232bff9d4c9fa89d1d12a31ac1665ae19fd5a975
+  The beta series gave four axiom reports, the character identification
+  nine and the use of the earlier reduction six. All 19 reported exactly
+  the three allowed axioms. Lean's leanchecker replayed Examples.BetaTwo,
+  Examples.Character, CatalanVelocity.Derivation, CatalanVelocity.Main
+  and Examples.Check190 against their earlier imports. Exit status 0.
+  The full output matched the earlier run against the cold cache-based
+  solution, with SHA-256
+    436ef173d127c1863894e5f8584a69596b8b1fec15223976d8d6dbd0e3a59728
+  We also checked both downstream snippets in replay.md with S and F.
+  The first imported only CatalanTranscendence, printed the three
+  axioms and proved irrationality and exclusion of any rational shift
+  value. The second compiled and replayed Examples.BetaTwo alone.
+  These examples are separate from the eleven statements in section 4.
+
+6. Input files of the main check, SHA-256
+
+2d22ddeed53764fc2cb178a29dab49590f86fdbd96473073ac7804bb503fa8d2  Audit.lean
+4c0ad9cdf97dbb7f8be2a0427f467ef7dd5a172e12925edc11a5b45f73eaa1f9  CatalanTranscendence.lean
+b188467aeecc78e396d725be41dd4c1775aa6a3c16522a524f51c83e69af4503  Examples/BetaTwo.lean
+c86d43b6b8f42ad3b538f571a55b993c2f5ef085c15359388aa6d8b237b6bc50  Examples/Character.lean
+3754f254096df2344afc5f0a5c97e96c47dec161fc23c9f38305ddcdbb33cdde  Examples/Check190.lean
+854d115221e4a78987aa6b769438be15f508088e6f1c1c15c081f6a28a1e7604  Examples/check_examples.py
+3636b442526e30f69fbcc54c2bf80cd75d00126fda54fc7a2190f049c026dd83  FixedLoop/Coefficients.lean
+f6fbb888fe0e53d54cb46bfa8e74024bb8702b7a33df0d5a63780de9f21d7c08  FixedLoop/Cyclotomic.lean
+5ccbce9759b8f302c49d2635407723dda93da3e0c62050c956bde1837b28f82c  FixedLoop/Periods.lean
+a8dd6eae5b8ea7e297ae5df89418ca1252a132bee680f9af9d83e84ba5fe1473  FixedLoop/Transfer.lean
+b726136733c67a92a0cc2a66374e2650317b75b9c736a7c938e3405467094293  ProofAudit.lean
+b6e4cfad05d3d4359c013cb77cb87483525cb9828467005a732b350ba693bcc2  Specification.lean
+0bf78470720cd8a555cafe3665a1e37f80b36f8d1d72bc0d1e1da7ee2cdffde6  WeightTwo.lean
+29eaa0456d055bb41483e6544af981abc6ad97f24c4c87561e519b511e270ef7  build_checker.py
+0a8a6c83883f845fe74dd3cb1ca89542ae2ee6d54a6ed83296a99744747bacad  check.py
+3dab8e66ebdb901e59ae0c6d6569d8b6f4cbe7974aafa1e93f60ccfe4c64df5e  comparator/build.sh
+78dfa225862cb889319a08fdbfe3f24d592ba64c40d8e71d4cfbc4af832132b6  comparator/controls.py
+4289d81584de8a6fd308af78cfe3e11905a86e7ef776b85d90858f9c0e82acc2  comparator/run.sh
+08c63e69c455132ac7a5d2faf40c43b8cf729d007ad6f231d561b0b7ab09b662  comparator/stage.py
+dd0f80dba50a4725fda52301735d51732e93f426c514ea38bcf1accc1fef4af9  compile_libraries.py
+72f65e4e05aaab68d924ce7fba39fc8c20c0c678afb5bbd815562e6dcec96f6d  controls.py
+cc1b387441e71704e624e3072d7a6e6a40dc3a4b661093e84ffb036c34c39ff3  rust/build.sh
+7b97925644b5489be79d55fc985ecffb1d03c685562e5a9cf6be1885cd3e0e24  rust/controls.py
+232b609eaf31c308f390b78acae26119dd3c26072ca2f33316243f101387207d  rust/replay.py
+68ce5795a9e2648c38062a10d0ef63d8f9fd23b08dfbecbcc9672847d9fd1e4f  sourcebuild.py
+
+A successful check applies to the indicated propositions relative to
+the trusted computing base described in replay.md. It does not certify
+every claim in either upstream library, the prose, independent review
+or an effective irrationality exponent.
