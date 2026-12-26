@@ -1,0 +1,53 @@
+{
+  "meta": {
+    "format": {
+      "version": "3.1.0"
+    },
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "lean": {
+      "version": "4.34.1",
+      "githash": "5045d0056413266e57c625dcd7c365b10e377c52"
+    }
+  },
+  "inputs": {
+    "solution/Membership.olean": "54f6798554c25424c25422d41472017f2f275a5003d487ddba06b487b02b16ae",
+    "solution/Approximation.olean": "11688b6e5e08fa32d6a601f8e828d01bf52e534251d80dd2f780ee200910f0de",
+    "solution/CatalanTranscendence.olean": "598b214c814e2094cd86ea332e851d1e4d44127e2ab7c13681cb86fa0a767ba4",
+    "solution/FixedLoop/Cyclotomic.olean": "1acf045f6763d87462a5672545dfd23a0fae938468bc986ddefdebb2f24ea8ce",
+    "solution/FixedLoop/Coefficients.olean": "9726df19d4e044e941bea2187bdc2a60e8d4e57e6a30b2abbf7c1c3be550b82c",
+    "solution/FixedLoop/Periods.olean": "a9c27684b737dc49be5a050bd4e9b271955f17e0c6664253c3b6fa3a6a85d160",
+    "solution/FixedLoop/Transfer.olean": "5535858d1d518d2db642ff78e895618bc0ceabd2e26153a9715b3a56882f0096",
+    "statement/Specification.olean": "d9364e927def1e2fa40032109785b9c84517f34b3fdccd39fe423987f3409707",
+    "declarations.jsonl": "9933cc169cbacd13a051c3c32bff6f98464320b813b54f7b2546937d4c388117"
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "from_source": true,
+  "sha256": {
+    "lean4export": "9c57fb8908fe0e01588884606aaaa02b041d65fb413f0e34263de70dd3124c53",
+    "nanoda_bin": "a2b475a7aa00c6b34488de876ecd228ad94d1bddb59d0f81779aa45f69effc47",
+    "export_names_and_kinds": "e58a9cca13497464a87f9a30403ca13493cd2ecaec59fd06d4d5e55dc79f49ae",
+    "proof.ndjson": "93c0779d5b0a7a4fde28c788b54a6e516ad36a9af3bb069e701eaa5d6d8d370a",
+    "config.json": "28ed355766679d2974a0633f6f49524b69daf858c174ffe15c503a4fcd96e109",
+    "nanoda.log": "95acc633c3fcf7d551807f79dbc246811058428faed007d4b6526fa05977408e"
+  },
+  "lean4export_seconds": 198.0,
+  "declarations": 140677,
+  "export_bytes": 1536820086,
+  "matched_expression_ids": {
+    "CatalanTranscendence.catalan_irrationality_exponent": 26916331,
+    "CatalanTranscendence.catalan_shift_irrationality_exponent": 26917085,
+    "CatalanTranscendence.catalan_shift_rational_lower_bound": 26917156,
+    "CatalanTranscendence.catalan_polynomial_approximation": 26917872,
+    "CatalanTranscendence.catalan_simultaneous_approximation": 26918695,
+    "CatalanTranscendence.pi_catalan_polynomial_approximation": 27125858
+  },
+  "nanoda_bin_seconds": 302.31,
+  "peak_child_rss_kib_linux": 7232548
+}
