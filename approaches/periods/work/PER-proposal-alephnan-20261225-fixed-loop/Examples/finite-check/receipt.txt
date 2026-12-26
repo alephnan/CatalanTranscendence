@@ -1,0 +1,65 @@
+Finite sums formulation of PER-20261225.fixed-loop
+26 December 2026 UTC. Base 0bd75e62e4fc0f15ec62539c4610d9c25c639691.
+Rafael Guevara commissioned the formalization. OpenAI Codex (GPT-6,
+effort not exposed) assisted. Author check, advisory.
+
+Scope
+  CatalanTranscendence.catalan_finite_sums asserts convergence of the real
+  partial sums and nonvanishing for every nonzero finite list of integer
+  coefficients, with the sum and nonzero test both including the last index.
+  This is an additional formulation of the rational result in PR 197.
+  It does not change the mathematical claim or its review standing.
+
+Inputs and reproduction
+  The proof uses Aravind Karthigeyan's period construction and OpenAI's
+  polynomial transfer theorem through the main Lean proof. Use the Linux
+  setup, Lean 4.34.1, repository pins and trust assumptions recorded in
+  receipt.txt and replay.md at the proof package root. Reuse the library
+  and upstream trees from the source build and the seven saved solution
+  objects from its successful --resume-source check. From the package root,
+  with W the source build directory and R the saved --output directory, run
+
+    python3 -B Examples/finite-check/verify.py "$W" "$R"
+
+  The isolated specification has only three direct Mathlib imports.
+  It stores the expected proposition in the domain of a proved wrapper.
+  The proof builds separately. Both replays require the dependencies
+  specified in Audit.lean. The coverage digest is over sorted name and
+  declaration kind records, including the additional recursors.
+
+  In two further local tests on copies of the saved solution, changing the
+  last byte of WeightTwo.olean or removing the object caused rejection
+  before compilation. The original solution remained unchanged.
+
+Run output, omitting timing diagnostics
+  Source trees and blobs match. 705 OpenAI modules and 27 proof modules.
+  Library sources Counter({'Mathlib': 4389, 'Aesop': 132, 'Batteries': 78, 'Qq': 14, 'Plausible': 13, 'ImportGraph': 10, 'ProofWidgets': 10, 'LeanSearchClient': 4})
+  Verified 732 modules, 3548 files, ad85bf4d8ec91902f53ae547a8c7aba121e26e9f0e71d10fcc80648b156deebe
+  Specification a4918409680058ffc3efdba70e848de64ff169e8c8be695b109b851715107861
+  'CatalanTranscendence.catalan_finite_sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+  FiniteSums 563768c22be5ca38ecb3d861d6044f144cbce805e60f2810db02a0a9085c98df
+  Specification 18fa9cdc869ba79a58347593849acafbf9cbc266da2bafa60eb194cbf17d819c
+  Rejected strict coefficient bound
+  Specification d8e18a3623be530313455bf6c47eeedf1a541ae32cb3a4e2d8bab200be3878e2
+  Rejected missing highest term
+  Starting kernel
+  Matched CatalanTranscendence.catalan_finite_sums
+  Matched 6632 transitive declarations including the allowed axioms
+  Audited 127307 declarations. Axioms #[propext, Classical.choice, Quot.sound]
+  Compared 127307 replayed declarations and 1499 additional recursors
+  PASS kernel 1 theorems
+  Starting lean4lean
+  Matched CatalanTranscendence.catalan_finite_sums
+  Matched 6632 transitive declarations including the allowed axioms
+  Audited 127307 declarations. Axioms #[propext, Classical.choice, Quot.sound]
+  Lean4Lean added 124458 declarations
+  Compared 127307 replayed declarations and 1499 additional recursors
+  PASS lean4lean 1 theorems
+  Both replays: 128806 names and kinds, 0b60bf1dec6e7e78529ce43598eadb9c6ea1f9d730470b2f1f6c1c5e1ae8d2b2
+  PASS finite sums, Mathlib-only statement and both replays.
+
+SHA-256 of the additional code, relative to the proof package
+1cb67c055bebb9d6fe6d7598b128648e04eb8c95131ce1a27c726d3763c2e2ab  Examples/FiniteSums.lean
+1f3e0aa6afa2bd35f9eb99004a17d541618960cb7aa9ce0af3060f70916b70c1  Examples/finite-check/Audit.lean
+4b95d94d4fef3fb370cd8dc771c526104d8d608915ea5051b9d616a457ccfc5e  Examples/finite-check/Specification.lean
+9fac32a7e167141c20984f79039bd14c3bd92f5852586a7e056b19b12f133013  Examples/finite-check/verify.py
