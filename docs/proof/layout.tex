@@ -1,0 +1,104 @@
+% Page design for the mathematical note. Compile proof.tex with XeLaTeX.
+\usepackage[letterpaper,left=66mm,right=19mm,top=26mm,bottom=25mm,
+  headheight=23pt,headsep=15pt,footskip=33pt]{geometry}
+\usepackage[table]{xcolor}
+\definecolor{ink}{HTML}{0E2038}
+\definecolor{body}{HTML}{3A3F46}
+\definecolor{blueink}{HTML}{2F59B8}
+\definecolor{ash}{HTML}{5C636D}
+\definecolor{slate}{HTML}{6B7280}
+\definecolor{rulegray}{HTML}{E6E9EF}
+\definecolor{papergray}{HTML}{F5F7FB}
+\definecolor{paleblue}{HTML}{E8EEFB}
+
+\usepackage{amsmath}
+\usepackage[no-math]{fontspec}
+\usepackage{unicode-math}
+\defaultfontfeatures{Ligatures=TeX}
+\setmainfont{SourceSans3}[
+  Path=fonts/, Extension=.otf, UprightFont=*-Regular, ItalicFont=*-It,
+  BoldFont=*-Semibold, Numbers=Lining]
+\renewcommand{\sfdefault}{\rmdefault}
+\newfontfamily\headingfont{InstrumentSans-SemiBold.otf}[Path=fonts/,LetterSpace=-1.6]
+\newfontfamily\titlefont{InstrumentSans-SemiBold.otf}[Path=fonts/,LetterSpace=-2.5]
+\newfontfamily\labelfont{SourceSans3-Semibold.otf}[Path=fonts/,LetterSpace=7.0]
+\setmonofont{JetBrainsMono-Regular.ttf}[Path=fonts/,Ligatures=NoCommon]
+\setmathfont{latinmodern-math.otf}[Scale=.99]
+
+\usepackage{microtype,graphicx,booktabs,array,fancyhdr,enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.markings}
+\usepackage[colorlinks=true,linkcolor=blueink,urlcolor=blueink,citecolor=blueink,
+  pdfdisplaydoctitle=true,bookmarksnumbered=false,unicode=true]{hyperref}
+\usepackage{bookmark}
+\hypersetup{
+  pdfauthor={\PaperAuthor},
+  pdftitle={\PaperTitle},
+  pdfsubject={Version \PaperVersion, \PaperDate. Period matrices and algebraic independence.},
+  pdfkeywords={Catalan's constant, transcendence, periods, algebraic independence, Lean 4},
+  pdflang={en}}
+\title{\PaperTitle}
+\author{\PaperAuthor}
+\date{\PaperDate}
+
+% The main column carries the argument. The margin carries its subheadings.
+\newlength{\rail}
+\newlength{\measure}
+\setlength{\rail}{47mm}
+\setlength{\measure}{\dimexpr\rail+\textwidth\relax}
+\newenvironment{wideblock}
+  {\par\noindent\hspace*{-\rail}\begin{minipage}{\measure}\setlength{\parskip}{6pt}}
+  {\end{minipage}\par}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus .5pt minus .5pt}
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\fboxsep}{5pt}
+\setlist{nosep,leftmargin=1.5em,topsep=3pt,itemsep=5pt}
+\setlength{\jot}{4pt}
+\raggedbottom
+\newcommand{\reading}{\fontsize{11.25}{14.2}\selectfont\color{body}}
+\newcommand{\smallprint}{\fontsize{9.4}{11.7}\selectfont\color{ash}}
+\newcommand{\markend}{\unskip\nobreak\hfill{\color{blueink}\rule{5.3pt}{5.3pt}}}
+\newcommand{\labeltext}[1]{{\bfseries\color{ink}#1}}
+\newcommand{\key}[1]{{\bfseries\color{blueink}#1}}
+% Keep file names and theorem names intact when copying from the PDF.
+\newcommand{\code}[1]{\mbox{\ttfamily\fontsize{9}{11.6}\selectfont\detokenize{#1}}}
+\newcommand{\sub}[1]{%
+  \par\addvspace{11pt}\noindent
+  \makebox[0pt][r]{\color{ink}\smash{\parbox[t]{\dimexpr\rail-22pt\relax}{%
+      \headingfont\fontsize{11.4}{13.3}\selectfont\raggedright#1}}%
+    \hspace{22pt}}\ignorespaces}
+\newcommand{\source}[1]{\par\vfill
+  \begin{wideblock}%
+    \setlength{\parskip}{0pt}
+    {\color{rulegray}\hrule height .7pt}\vspace{7pt}
+    {\smallprint\raggedright\textbf{\color{ink}Sources}\quad #1\par}
+  \end{wideblock}}
+\newcommand{\src}[1]{\hyperlink{sources}{\textbf{[#1]}}}
+\newcommand{\sectionpage}[4]{%
+  \clearpage\def\region{#2}\reading
+  \pdfbookmark[1]{#4}{#1}\hypertarget{#1}{}\label{#1}%
+  \noindent\makebox[0pt][r]{\color{blueink}\parbox[t]{\dimexpr\rail-18pt\relax}{%
+    \bfseries\fontsize{10.4}{12.4}\selectfont\raggedright#3\par}%
+    \hspace{18pt}}%
+  {\headingfont\fontsize{17.5}{20.5}\selectfont\color{ink}\raggedright#4\par}%
+  \nobreak\vspace{6pt}\nobreak}
+\newcommand{\pointto}[2]{\hyperlink{#1}{#2}}
+\newcommand{\linkno}[1]{\hyperlink{#1}{\pageref*{#1}}}
+\newcommand{\region}{The result}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhfoffset[L]{\rail}
+\fancyhead[L]{\smallprint\textbf{\color{ink}Catalan's constant}\quad\region}
+\fancyhead[R]{\smallprint\PaperAuthor\quad\textbar\quad Version \PaperVersion}
+\fancyfoot[L]{\smallprint\hyperlink{start}{Overview}\hspace{14pt}%
+  \hyperlink{check}{Lean statements}\hspace{14pt}\hyperlink{sources}{Sources}}
+\fancyfoot[R]{\smallprint\PaperDate\hspace{19pt}{\bfseries\color{ink}\thepage}%
+  \hspace{3pt}/\hspace{3pt}\pageref*{sources}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height .65pt\hfill}}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrule}{}%
+  \fancyfoot[R]{\smallprint{\bfseries\color{ink}\thepage}\hspace{3pt}/\hspace{3pt}\pageref*{sources}}}

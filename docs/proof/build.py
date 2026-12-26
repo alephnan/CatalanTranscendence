@@ -1,5 +1,6 @@
-"""Build the illustrated proof twice through pdfTeX and check the navigation."""
+"""Typeset the paper with XeLaTeX, check its links and optionally package the sources."""
 import argparse
+from datetime import datetime, timezone
 from fractions import Fraction
 import hashlib
 import os
@@ -8,13 +9,17 @@ import re
 import shutil
 import subprocess
 import tempfile
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from pypdf import PdfReader
 
-from figures import draw
-
 HERE = Path(__file__).resolve().parent
 PDF = HERE / "Catalan-transcendence.pdf"
+SOURCES = ("proof.tex", "figures.tex", "layout.tex", "edition.tex")
+FONTS = ("InstrumentSans-SemiBold.otf", "InstrumentSans-OFL.txt",
+         "JetBrainsMono-Regular.ttf", "JetBrainsMono-OFL.txt",
+         "SourceSans3-Regular.otf", "SourceSans3-It.otf", "SourceSans3-Semibold.otf",
+         "SourceSans3-OFL.txt", "README.md")
 
 
 def require(condition, message):
@@ -22,16 +27,35 @@ def require(condition, message):
         raise SystemExit(message)
 
 
-def audit(pdf, tex):
+def edition():
+    source = (HERE / "edition.tex").read_text(encoding="utf-8")
+    fields = dict(re.findall(r"^\\newcommand\{\\Paper(\w+)\}\{([^{}]+)\}", source, re.M))
+    require(fields.keys() >= {"Title", "Author", "Date", "Version"},
+            "Check the four plain-text fields in edition.tex")
+    date = datetime.strptime(fields["Date"], "%d %B %Y").replace(tzinfo=timezone.utc)
+    return fields, date
+
+
+def audit(pdf, tex, fields, date):
     document = PdfReader(pdf, strict=True)
+    meta = document.metadata
+    label = f"Version {fields['Version']}"
+    require(meta.author == fields["Author"] and meta.title == fields["Title"]
+            and meta.subject.startswith(f"{label}, {fields['Date']}.")
+            and meta.creation_date == date, "PDF metadata does not match edition.tex")
     dests = document.named_destinations
-    pages = len(document.pages)
-    require(pages == 25, f"Expected 25 pages, found {pages}")
     sections = ["start"] + re.findall(r"^\\sectionpage\{([^}]+)\}", tex, re.M)
     actual = [document.get_destination_page_number(dests[tag]) for tag in sections]
+    pages = len(document.pages)
     require(actual == list(range(pages)), "A section moved off its intended page")
     links = set()
+    names = set(re.findall(r"\\(?:thmref|quantref|target\{\w+\})\{\d+\}\{(\w+)\}", tex))
+    require(len(names) == 17, f"Found {len(names)} theorem names in the manuscript")
     for i, page in enumerate(document.pages, 1):
+        text = page.extract_text()
+        compact = "".join(text.split())
+        for value in (fields["Author"], fields["Date"], label):
+            require("".join(value.split()) in compact, f"Missing {value} on page {i}")
         for ref in page.get("/Annots", []):
             action = ref.get_object()["/A"]
             if action["/S"] == "/GoTo":
@@ -40,6 +64,8 @@ def audit(pdf, tex):
                 require(action["/S"] == "/URI" and action["/URI"].startswith("https://github.com/"),
                         f"Unexpected link on page {i}")
                 links.add(action["/URI"])
+        names = {name for name in names if name not in text}
+    require(not names, f"Missing or split theorem names: {names}")
     sources = {url.partition("#")[0] for url in links if ".lean" in url}
     require(len(sources) == 98, f"Found {len(sources)} Lean source files")
     require(all(re.fullmatch(r"https://github.com/[^/]+/[^/]+/blob/[a-f0-9]{40}/.+\.lean", url)
@@ -47,8 +73,8 @@ def audit(pdf, tex):
     targets = {url for url in links if ".lean#L" in url}
     require(len(targets) == 17, f"Found {len(targets)} theorem links")
     require(all("0" * 40 not in url for url in links), "Missing proof revision")
-    print(f"Verified {pages} sections, internal links and {len(links)} distinct GitHub links, "
-          f"including {len(sources)} Lean files and {len(targets)} theorem anchors.")
+    print(f"Verified {pages} sections, edition details, internal links and {len(links)} "
+          f"distinct GitHub links, including {len(sources)} Lean files and {len(targets)} theorem anchors.")
 
 
 def check_fraction():
@@ -60,13 +86,22 @@ def check_fraction():
             "The numerical illustration does not follow from the partial sums")
 
 
-def build(folder):
+def inputs():
+    files = {name: HERE / name for name in SOURCES}
+    for name in FONTS:
+        files["fonts/" + name] = HERE / "fonts" / name
+    return files
+
+
+def build(folder, files, fields, date):
     check_fraction()
-    draw(folder)
-    tex = (HERE / "proof.tex").read_text(encoding="utf-8")
-    (folder / "proof.tex").write_text(tex, encoding="utf-8")
-    env = dict(os.environ, TZ="UTC", SOURCE_DATE_EPOCH="1798156800")
-    command = ["pdflatex", "-halt-on-error", "-interaction=nonstopmode",
+    (folder / "fonts").mkdir()
+    for name, path in files.items():
+        shutil.copyfile(path, folder / name)
+    env = dict(os.environ, TZ="UTC", SOURCE_DATE_EPOCH=str(int(date.timestamp())),
+               FORCE_SOURCE_DATE="1", XDG_CACHE_HOME=str(folder / "cache"),
+               TEXMFVAR=str(folder / "texmf"))
+    command = ["xelatex", "-halt-on-error", "-interaction=nonstopmode",
                "-no-shell-escape", "proof.tex"]
     for _ in range(2):
         step = subprocess.run(command, cwd=folder, env=env, stdout=subprocess.PIPE,
@@ -74,13 +109,28 @@ def build(folder):
         log = step.stdout.decode("utf-8", errors="replace")
         require(step.returncode == 0, log[-2400:])
     errors = ("Overfull", "undefined references", "has been referenced but does not exist",
-              "Rerun to get", "multiply defined", "Missing character:")
+              "Rerun to get", "multiply defined", "Missing character:", "LaTeX Font Warning:")
     for line in (folder / "proof.log").read_text(errors="replace").splitlines():
         require(not any(msg in line for msg in errors), line)
     pdf = folder / "proof.pdf"
-    audit(pdf, tex)
+    audit(pdf, (folder / "proof.tex").read_text(encoding="utf-8"), fields, date)
     print("SHA-256", hashlib.sha256(pdf.read_bytes()).hexdigest())
     return pdf
+
+
+def pack(dest, files, date, generated):
+    """Put the root document and its inputs at the top level for a LaTeX editor."""
+    license_file = HERE / "LICENSE"
+    if not license_file.is_file():
+        license_file = HERE.parent.parent / "LICENSE"
+    entries = {**files, "README.md": HERE / "README.md", "build.py": HERE / "build.py",
+               "LICENSE": license_file, PDF.name: generated}
+    with ZipFile(dest, "x") as archive:
+        for name, path in sorted(entries.items()):
+            info = ZipInfo(name, date.timetuple()[:6])
+            info.external_attr = 0o100644 << 16
+            archive.writestr(info, path.read_bytes(), compress_type=ZIP_DEFLATED, compresslevel=9)
+    print("Wrote", dest)
 
 
 def main():
@@ -88,9 +138,12 @@ def main():
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--check", action="store_true", help="compare bytes with the tracked PDF")
     mode.add_argument("--output", type=Path, help="write a new PDF at this path")
+    parser.add_argument("--source-zip", type=Path, help="also write a new editable LaTeX archive")
     args = parser.parse_args()
+    fields, date = edition()
+    files = inputs()
     with tempfile.TemporaryDirectory(prefix="catalan-pdf-") as tmp:
-        generated = build(Path(tmp))
+        generated = build(Path(tmp), files, fields, date)
         if args.check:
             require(generated.read_bytes() == PDF.read_bytes(),
                     "The rebuilt PDF differs. Check the fonts and software versions in README.md.")
@@ -99,6 +152,8 @@ def main():
             with generated.open("rb") as src, args.output.open("xb") as dst:
                 shutil.copyfileobj(src, dst)
             print("Wrote", args.output)
+        if args.source_zip:
+            pack(args.source_zip, files, date, generated)
 
 
 if __name__ == "__main__":

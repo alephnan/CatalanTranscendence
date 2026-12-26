@@ -1,6 +1,6 @@
 # The transcendence of Catalan's constant
 
-[Read the illustrated proof](docs/proof/Catalan-transcendence.pdf) · [Lean theorems](approaches/periods/work/PER-proposal-alephnan-20261225-fixed-loop/CatalanTranscendence.lean) · [Reproduce the checks](approaches/periods/work/PER-proposal-alephnan-20261225-fixed-loop/replay.md) · [Review record](docs/reviews/2026-12-25-catalan.md)
+[Read the illustrated proof](docs/proof/Catalan-transcendence.pdf) · [Edit the paper in LaTeX](docs/proof/README.md) · [Lean theorems](approaches/periods/work/PER-proposal-alephnan-20261225-fixed-loop/CatalanTranscendence.lean) · [Reproduce the checks](approaches/periods/work/PER-proposal-alephnan-20261225-fixed-loop/replay.md) · [Review record](docs/reviews/2026-12-25-catalan.md)
 
 This repository contains a Lean 4 proof that Catalan's constant
 
@@ -27,7 +27,7 @@ The [Dirichlet beta example](approaches/periods/work/PER-proposal-alephnan-20261
 
 ## Proof idea
 
-A relation at a period matrix transfers to a sequence of other matrices. One entry stays equal to $2\pi i$. A polynomial in three entries starts at $4iG$ and changes by the same nonzero amount at every step. A nonzero polynomial over $\mathbb Q(2\pi i)$ that vanished at $4iG$ would therefore have infinitely many distinct roots. [Proof note](approaches/periods/work/PER-proposal-alephnan-20261225-fixed-loop/proof.md) · [PDF source](docs/proof/README.md)
+A relation at a period matrix transfers to a sequence of other matrices. One entry stays equal to $2\pi i$. A polynomial in three entries starts at $4iG$ and changes by the same nonzero amount at every step. A nonzero polynomial over $\mathbb Q(2\pi i)$ that vanished at $4iG$ would therefore have infinitely many distinct roots. [Proof note](approaches/periods/work/PER-proposal-alephnan-20261225-fixed-loop/proof.md)
 
 [Aravind Karthigeyan](https://github.com/aravindkarthigeyan/catalan-transcendence/tree/875dbf5d0a8af928acdc4b7a1ef16be962d6f356) constructed the period matrices and proved the nonzero step using [OpenAI's transfer theorem](https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence). [PR 192](approaches/periods/work/PER-proposal-alephnan-20261221-closed-series/README.md) checks his rational theorem. The [fixed-coordinate argument](approaches/periods/work/PER-proposal-alephnan-20261225-fixed-loop/README.md) keeps the loop period in the coefficient ring. It also proves the [two local dilogarithm identities](approaches/periods/work/PER-proposal-alephnan-20261225-fixed-loop/WeightTwo.lean) used in [PR 190](approaches/periods/work/PER-proposal-alephnan-20261216-polylog-velocity/README.md) as a consequence of independence.
 
