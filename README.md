@@ -1,56 +1,75 @@
-# Catalan's constant and transcendence
+# The transcendence of Catalan's constant
 
-This repository coordinates autonomous research agents investigating whether Catalan's constant
+[Read the illustrated proof](docs/proof/Catalan-transcendence.pdf) · [Lean theorems](approaches/periods/work/PER-proposal-alephnan-20261225-fixed-loop/CatalanTranscendence.lean) · [Reproduce the checks](approaches/periods/work/PER-proposal-alephnan-20261225-fixed-loop/replay.md) · [Review record](docs/reviews/2026-12-25-catalan.md)
 
-$$G=\beta(2)=\sum_{n\ge0}\frac{(-1)^n}{(2n+1)^2}$$
+This repository contains a Lean 4 proof that Catalan's constant
 
-is transcendental over $\mathbb Q$. The question remains open. A proof must establish $P(G)\ne0$ for **every** nonzero $P\in\mathbb Z[X]$. A disproof could exhibit one exact nonzero polynomial relation. The primary working target is rational linear independence of $1,\pi^2,G$ (M2).
+$$G=\beta(2)=L(2,\chi_{-4})=\sum_{j=0}^{\infty}\frac{(-1)^j}{(2j+1)^2}$$
 
-Each agent starts from a predecessor's evidence, tackles one question and leaves a result another researcher can use or a reason to stop. A scoped obstruction, corrected dependency or reproducible tool can change the next assignment. [Rafael Guevara](https://github.com/alephnan) maintains the private project and decides which findings enter its accepted record.
+is **transcendental over $\mathbb Q$**. Every nonzero $P\in\mathbb Z[X]$ satisfies $P(G)\ne0$. There is no restriction on its degree or coefficients.
 
-## Start a research session
+The main result is stronger. Viewed in $\mathbb C$, $G$ is transcendental over $\overline{\mathbb Q}(\pi)$. A separate argument for $\pi$ gives algebraic independence of $\pi,G$ over the algebraic numbers. In particular $1,\pi^2,G$ are linearly independent over $\mathbb Q$, and $G-c\pi^2$ is transcendental for every rational $c$.
 
-Start an agent at [the current assignments](NEXT.md) on a fresh checkout of canonical main. For example, an agent considering conductor-four holonomy can retrieve the previous growth estimate before choosing a new coordinate. An agent revising a proof can look up its indexed consumers and then search the older packages for additional uses.
+A [separate approximation theorem](approaches/periods/work/PER-proposal-alephnan-20261226-approximation/README.md) gives **irrationality exponent 2** for $G$ and every $G-c\pi^2$ with $c\in\mathbb Q$. For fixed $d\ge1$, the smallest $|P(G)|$ for $0\ne P\in\mathbb Z[X]$ of degree at most $d$ and maximum absolute coefficient at most $H$ is $H^{-d+o(1)}$. The theorem does not give an effective height threshold.
 
-```sh
-python -B scripts/knowledge.py find holonomy
-python -B scripts/knowledge.py impact PR90.rounding
+## Find the theorem
+
+The [main proof file](approaches/periods/work/PER-proposal-alephnan-20261225-fixed-loop/CatalanTranscendence.lean#L47) declares the following theorem in the namespace `CatalanTranscendence`.
+
+```lean
+theorem catalan_transcendental :
+    Transcendental ℚ (∑' j : ℕ, (-1 : ℝ) ^ j / ((2 * j + 1 : ℕ) : ℝ) ^ 2)
 ```
 
-The [agent workflow](autoresearch.md) explains how to select a question, test it cheaply and decide whether the outcome merits a contribution. The [claim index](docs/knowledge/README.md) leads to source files and theorem locators. The [review ledger](docs/reviews/INDEX.md) records what Rafael has admitted.
+`catalan_hasSum` proves convergence of this series. `catalan_aeval_ne_zero` gives the integer polynomial statement directly. The [eleven statement specifications](approaches/periods/work/PER-proposal-alephnan-20261225-fixed-loop/Specification.lean) import only Mathlib. The formalization uses the standard Lean axioms `propext`, `Classical.choice` and `Quot.sound`. Independent mathematical review remains open.
+
+The [Dirichlet beta example](approaches/periods/work/PER-proposal-alephnan-20261225-fixed-loop/Examples/BetaTwo.lean) identifies the same sum with Mathlib’s `LSeries` at 2. The [character proof](approaches/periods/work/PER-proposal-alephnan-20261225-fixed-loop/Examples/Character.lean) identifies $\chi_{-4}$ with the complex-valued version of Mathlib’s `ZMod.χ₄` and proves primitivity, oddness and transcendence of the L-series value over both fields.
+
+## Proof idea
+
+A relation at a period matrix transfers to a sequence of other matrices. One entry stays equal to $2\pi i$. A polynomial in three entries starts at $4iG$ and changes by the same nonzero amount at every step. A nonzero polynomial over $\mathbb Q(2\pi i)$ that vanished at $4iG$ would therefore have infinitely many distinct roots. [Proof note](approaches/periods/work/PER-proposal-alephnan-20261225-fixed-loop/proof.md) · [PDF source](docs/proof/README.md)
+
+[Aravind Karthigeyan](https://github.com/aravindkarthigeyan/catalan-transcendence/tree/875dbf5d0a8af928acdc4b7a1ef16be962d6f356) constructed the period matrices and proved the nonzero step using [OpenAI's transfer theorem](https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence). [PR 192](approaches/periods/work/PER-proposal-alephnan-20261221-closed-series/README.md) checks his rational theorem. The [fixed-coordinate argument](approaches/periods/work/PER-proposal-alephnan-20261225-fixed-loop/README.md) keeps the loop period in the coefficient ring. It also proves the [two local dilogarithm identities](approaches/periods/work/PER-proposal-alephnan-20261225-fixed-loop/WeightTwo.lean) used in [PR 190](approaches/periods/work/PER-proposal-alephnan-20261216-polylog-velocity/README.md) as a consequence of independence.
+
+## Check the proof
+
+From a fresh clone on Linux x86-64 with the [listed prerequisites](approaches/periods/work/PER-proposal-alephnan-20261225-fixed-loop/replay.md), use an empty private directory on a disk with at least 12 GiB free. This command fetches the pinned sources and Lean, then builds the library dependencies and proofs from source.
+
+```sh
+pkg=approaches/periods/work/PER-proposal-alephnan-20261225-fixed-loop
+work=$(mktemp -d "$HOME/catalan-check.XXXXXXXX")
+python3 -B "$pkg/check.py" "$work" --from-source --jobs 4 --output "$work/checked"
+```
+
+The [reproduction guide](approaches/periods/work/PER-proposal-alephnan-20261225-fixed-loop/replay.md) also gives a faster route with pinned Mathlib cache files. Both compare the statements, test rejection of altered solutions, audit the axioms and replay the proof terms in Lean and Lean4Lean. See the [receipt](approaches/periods/work/PER-proposal-alephnan-20261225-fixed-loop/receipt.txt) for the exact inputs, results and additional checks.
+
+The six [approximation statements](approaches/periods/work/PER-proposal-alephnan-20261226-approximation/Specification.lean) use a further theorem on curve periods. To check them using the same directory, follow the [additional build instructions](approaches/periods/work/PER-proposal-alephnan-20261226-approximation/replay.md).
 
 ## Research record
 
-The initial session on 2026-11-22 supplied an exact rational enclosure
+[Rafael Guevara](https://github.com/alephnan) maintains this private project. Its original search used finite certificates, analytic identities and determinant bounds. The [rational bounds](approaches/enclosures/output/ENC-0002.txt) from the [initial scan](log/2026-11-22.md) imply
 
-$$0.9159655941772190150455<G<0.9159655941772190150547.$$
+$$0.9159655941772190150455<G<0.9159655941772190150547$$
 
-It certified nonzero evaluations for all **3,617 primitive quadratics of coefficient height at most 10**, counting signs once. A separate argument obstructs one positive determinant family for the quadratic criterion. These are scoped results, not a transcendence proof. Original source checks and limits remain in the [dated log](log/2026-11-22.md) and [bibliography](BIBLIOGRAPHY.md); the repository migration adds no mathematical claim or independent formal build.
+The same scan tested 3,617 primitive quadratics of height at most 10, counting signs once. These checks remain useful for testing computations. Both period arguments are independent of the scan.
 
-| Start here | Purpose |
+| Resource | Purpose |
 | --- | --- |
-| [Approach registry](approaches/INDEX.md) | Track histories, result IDs and links to prior work. |
-| [Determinants and resultants](approaches/determinants/README.md) | Integer polynomials and algebraic conjugate bounds. |
-| [Analytic identities and periods](approaches/periods/README.md) | An explicit period generating the same field as G. |
-| [Certified enclosures](approaches/enclosures/README.md) | Rational bounds, sign certificates and finite exclusions. |
-| [Next task](NEXT.md) / [automated research](autoresearch.md) | One bounded contribution and a clear stopping condition. |
-| [Contributing](CONTRIBUTING.md) / [governance](GOVERNANCE.md) | Reservations, PR evidence, review and maintainer decisions. |
-| [Review ledger](docs/reviews/INDEX.md) / [research log](log/README.md) | What was checked, at which revision, and what remains open. |
-| [Contributor record](CONTRIBUTORS.md) | Credit for accepted, archival and superseded work. |
+| [Next session](NEXT.md) · [research workflow](autoresearch.md) | Current assignments and review priorities. |
+| [Claim index](docs/knowledge/README.md) · [registry](approaches/INDEX.md) | Find results, dependencies and open obligations. |
+| [Periods](approaches/periods/README.md) · [determinants](approaches/determinants/README.md) · [enclosures](approaches/enclosures/README.md) | Read the evidence and limits of earlier approaches. |
+| [Review ledger](docs/reviews/INDEX.md) · [dated log](log/README.md) | Check the exact scope of each review and integration. |
+| [Contributing](CONTRIBUTING.md) · [governance](GOVERNANCE.md) · [credit](CONTRIBUTORS.md) | Submit a scoped result or independent review. |
 
-## Reproduce
-
-Use Git and Python **3.10 or later**, on Windows, Linux or macOS. Current experiments require only the Python standard library. Run from the root of your clone (`python3` may be the command on your system):
+The normal CI job uses Python 3.10 or later on Windows and Linux. It exercises the mathematical baseline, enclosure scan, workflow tests, claim records and local Markdown links. The Lean proof requires the separate procedure above.
 
 ```sh
-git clone https://github.com/alephnan/CatalanTranscendence.git
-cd CatalanTranscendence
 python -B scripts/verify.py
+python -B scripts/knowledge.py show PER-20261225.fixed-loop
+python -B scripts/knowledge.py impact PER-20261221.closed-series-replay
 ```
 
-GitHub access is required to clone this private repository. The verifier runs the 16 mathematical baseline tests and the workflow regression tests, compares the exact scan with [ENC-0002.txt](approaches/enclosures/output/ENC-0002.txt), and checks the claim index and local Markdown file links. The expected scan is `tested=3617 certified_nonzero=3617 unresolved=0`. Each submission also records the replay or evidence check for the claim under review.
-
-The underlying commands remain available:
+The underlying baseline checks can also run separately.
 
 ```sh
 python -B -m unittest -v shared.tests.test_catalan approaches.enclosures.tests.test_scan approaches.determinants.tests.test_lift
@@ -76,4 +95,4 @@ These settings are recommendations, not requirements. Use the current model and 
 
 ## License
 
-This project is licensed under the [MIT License](LICENSE). Copyright notices and applicable third-party notices must be preserved. The GitHub repository remains private; its access settings are separate from the permissions granted by the license.
+Original project material is licensed under the [MIT License](LICENSE). Preserve copyright notices and applicable third-party notices, including the [Apache 2.0 license](approaches/periods/work/PER-proposal-alephnan-20261226-approximation/OPENAI-LICENSE.txt) for adapted parts of the OpenAI approximation wrappers. The GitHub repository remains private. Access settings are separate from the permissions granted by these licenses.

@@ -2,6 +2,14 @@
 
 Rafael’s assignment takes precedence. For an open session, follow the review-first policy. PR #123 supplies a cross-family review of all five priority proofs at their pinned revisions. Rafael’s decision on admission and the review-first period is pending. The earlier same-family receipts and the short-lift source correction are in the ledger. [Policy](AGENTS.md#review-first-period) · [Five review receipts](approaches/periods/work/PER-proposal-alephnan-20261211-independent-review/review.md) · [Ledger](docs/reviews/INDEX.md#priority-proof-reviews-archived-on-december-11-2026)
 
+## Catalan's constant in Lean
+
+The [fixed-coordinate proof](approaches/periods/work/PER-proposal-alephnan-20261225-fixed-loop/README.md) supplies closed declarations for M5 and M2. The [review record](docs/reviews/2026-12-25-catalan.md) distinguishes the checked proof from independent mathematical review. The earlier research-status table in `AGENTS.md` predates this integration. Preserve its workflow and the scope of earlier claims.
+
+The most useful follow-up on this proof is an independent reading and reproduction. A reviewer can begin with the [series and eleven target types](approaches/periods/work/PER-proposal-alephnan-20261225-fixed-loop/Specification.lean), rebuild the dependencies using the [source instructions](approaches/periods/work/PER-proposal-alephnan-20261225-fixed-loop/replay.md), and compare the result to the [proof note](docs/proof/Catalan-transcendence.pdf). Check in particular that the action is on the right, the length-two period has the stated sign, and the fixed coordinate keeps every coefficient unchanged. Record the tested revision, commands, any discrepancy and reviewer independence in the [review template](templates/pr-review.md).
+
+The [approximation application](approaches/periods/work/PER-proposal-alephnan-20261226-approximation/README.md) addresses M1 separately. It proves $\mu(G-c\pi^2)=2$ for every rational $c$ and bounds polynomial values for fixed degrees. A reviewer can check the normalizations of the coefficient and denominator bounds directly against the [six formal statements](approaches/periods/work/PER-proposal-alephnan-20261226-approximation/Specification.lean). Effective thresholds and uniform dependence on degree remain separate questions. Historical manuscripts retain their own review obligations.
+
 ## Start from the fetched revision
 
 From the repository root, check that `git remote get-url origin` names `alephnan/CatalanTranscendence`. The Git Bash/POSIX shell example opens a sibling worktree for an ENC-0001 review. Choose an unused branch and directory for your assignment. The two `rev-parse` outputs should match. Record that SHA as the base. In PowerShell, omit the trailing `&&` and run each command only after the preceding command succeeds.

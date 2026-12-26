@@ -2,6 +2,10 @@
 
 Record the proof revision, checked scope, reviewer’s independence and scientific verdict. Preserve both the submitted head and the archival squash. Rafael records the admission decision against the reviewed revision. When a dependency changes, identify the claims that use it and reopen the affected reviews. [Assignment policy](../../AGENTS.md#review-first-period) · [Review template](../../templates/pr-review.md) · [Claim index](../knowledge/README.md)
 
+## Catalan's constant in Lean
+
+[Formal proof review](2026-12-25-catalan.md) covers PRs [192](https://github.com/alephnan/CatalanTranscendence/pull/192), [197](https://github.com/alephnan/CatalanTranscendence/pull/197) and [198](https://github.com/alephnan/CatalanTranscendence/pull/198). The merged scope includes the real-series theorem over $\mathbb Q$, its extension to $\overline{\mathbb Q}(\pi)$, algebraic independence, the two local weight-two identities and sharp approximation bounds for fixed degree. The verdict is validated to the checked formal scope, with author and same-family review only. The review records the submitted and merged revisions. Independent mathematical review remains open.
+
 ## December 12 research manuscripts
 
 Rafael delegated review and merge of PRs #177–188. All twelve entered main as archival intake following same-family advisory review. Three received corrections. The dossier records the scoped verdicts, consumers, remaining obligations, reviewed heads, squash commits and replay results. The proposed M1 bounds and M2 conclusions await independent mathematical review. [December 12 review dossier](2026-12-12-open-prs.md)
