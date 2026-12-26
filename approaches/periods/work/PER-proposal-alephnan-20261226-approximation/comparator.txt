@@ -1,0 +1,29 @@
+Building Challenge.Closed
+[landrun:warn] 2026/12/26 01:43:38 not enforced: filesystem restrictions needs ABI v1 (kernel has v0)
+[landrun:warn] 2026/12/26 01:43:38 not enforced: --rw/--rwx on a directory (rename/link across directories) needs ABI v2 (kernel has v0)
+[landrun:warn] 2026/12/26 01:43:38 Landlock is not available on this kernel: the sandbox is disabled entirely
+⚠ [2/2] Built Challenge.Closed (10s)
+warning: Challenge/Closed.lean:18:8: declaration uses `sorry`
+warning: Challenge/Closed.lean:22:8: declaration uses `sorry`
+warning: Challenge/Closed.lean:26:8: declaration uses `sorry`
+warning: Challenge/Closed.lean:29:8: declaration uses `sorry`
+warning: Challenge/Closed.lean:36:8: declaration uses `sorry`
+warning: Challenge/Closed.lean:43:8: declaration uses `sorry`
+Build completed successfully (2 jobs).
+[landrun:warn] 2026/12/26 01:43:49 not enforced: filesystem restrictions needs ABI v1 (kernel has v0)
+[landrun:warn] 2026/12/26 01:43:49 not enforced: --rw/--rwx on a directory (rename/link across directories) needs ABI v2 (kernel has v0)
+[landrun:warn] 2026/12/26 01:43:49 Landlock is not available on this kernel: the sandbox is disabled entirely
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, CatalanTranscendence.catalan_irrationality_exponent, CatalanTranscendence.catalan_shift_irrationality_exponent, CatalanTranscendence.catalan_shift_rational_lower_bound, CatalanTranscendence.catalan_polynomial_approximation, CatalanTranscendence.catalan_simultaneous_approximation, CatalanTranscendence.pi_catalan_polynomial_approximation, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge.Closed
+Building CatalanVelocityOAI.Closed
+[landrun:warn] 2026/12/26 01:44:13 not enforced: filesystem restrictions needs ABI v1 (kernel has v0)
+[landrun:warn] 2026/12/26 01:44:13 not enforced: --rw/--rwx on a directory (rename/link across directories) needs ABI v2 (kernel has v0)
+[landrun:warn] 2026/12/26 01:44:13 Landlock is not available on this kernel: the sandbox is disabled entirely
+✔ [2/2] Built CatalanVelocityOAI.Closed (13s)
+Build completed successfully (2 jobs).
+[landrun:warn] 2026/12/26 01:44:27 not enforced: filesystem restrictions needs ABI v1 (kernel has v0)
+[landrun:warn] 2026/12/26 01:44:27 not enforced: --rw/--rwx on a directory (rename/link across directories) needs ABI v2 (kernel has v0)
+[landrun:warn] 2026/12/26 01:44:27 Landlock is not available on this kernel: the sandbox is disabled entirely
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, CatalanTranscendence.catalan_irrationality_exponent, CatalanTranscendence.catalan_shift_irrationality_exponent, CatalanTranscendence.catalan_shift_rational_lower_bound, CatalanTranscendence.catalan_polynomial_approximation, CatalanTranscendence.catalan_simultaneous_approximation, CatalanTranscendence.pi_catalan_polynomial_approximation, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from CatalanVelocityOAI.Closed
+Running Lean default kernel on solution.
+Lean default kernel accepts the solution
+Your solution is okay!

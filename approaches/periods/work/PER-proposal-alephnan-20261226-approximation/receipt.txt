@@ -1,0 +1,157 @@
+Sharp approximation of Catalan's constant
+2026-12-25 through 2026-12-26 UTC. Author and same-family advisory checks.
+Result IDs PER-20261226.irrationality-exponent and .polynomial-minima.
+
+Scope
+  The six conclusions are the premises of the Mathlib-only wrappers
+  in Specification.lean. The proof is in Membership.lean and
+  Approximation.lean. The example NearFraction.lean is separate.
+  The verification relies on the software and trust assumptions in
+  replay.md and the earlier fixed-coordinate receipt.
+
+Base
+  Git revision          c3e3f0c123f2e5ba6c215ac8fb819fdca48aa0b3
+  Fixed-coordinate proof at the revision above
+  Lean 4.34.1           5045d0056413266e57c625dcd7c365b10e377c52
+  Mathlib               d13f23b723b8a846827a245b89c10fc7d3f11612
+  Karthigeyan           875dbf5d0a8af928acdc4b7a1ef16be962d6f356
+  OpenAI math           0a7d702ba75db81ba09de7600adeefcd637588c1
+  Lean4Lean             0985461090fdbfc0d69aaf3454bbf9fc25679431
+  Base library inputs   4,650 modules
+  Base proof imports    705 OpenAI modules and 27 Karthigeyan modules
+  Base proof objects    SHA-256 of 3,548 output parts
+    ad85bf4d8ec91902f53ae547a8c7aba121e26e9f0e71d10fcc80648b156deebe
+  Fixed-loop solution   SHA-256 of seven outputs, five used here
+    257e49b363ea320c808f6f84b3c15af364420de3c041bede9a5b7f62370644fb
+
+Reproduction
+  The code was exercised with the checked objects of the fixed-coordinate
+  proof. The Git tree of that proof was compared before integration.
+  W, C refer to the previous work directory and its checked objects.
+  A, B and N are new paths for the source check. R is the tool directory
+  from rust/build.sh. Use a separate set of paths for the cache check.
+  The relative paths start at this package.
+
+    python3 -B prove.py "$W" "$C" "$A" --from-source --jobs 2 --output "$B"
+    python3 -B rustcheck.py "$W" "$A" "$B" "$R" "$N" --from-source --jobs 2
+
+  On the clean source tree the base index, library journal, 23,250
+  library files and 3,548 upstream proof files passed validation. The
+  447 additional modules compiled from Git in 1,841.0 seconds.
+
+  On the cache tree the development build compiled the same 447 modules
+  in 8,210.5 seconds. The initial link layout also exposed metadata and
+  compiler output logs. For the reuse test we built a fresh link
+  layout without that metadata or those logs, checked the targets,
+  copied the 2,235 compiled files into it and ran
+    python3 -B prove.py "$W" "$C" "$A" --recheck-built --output "$B"
+
+  A direct file and link comparison against the source build gave the
+  same supplementary tree. Both replays used the clean layout.
+  The statement, all seven solution objects and the list of names
+  and declaration kinds agreed byte for byte. The source and cache
+  checks passed the same controls and dependency tests.
+
+Additional inputs and outputs
+  Extra sources         123 Mathlib and 324 OpenAI modules
+  One extra Git blob from openai/math, lean/OAI/NumberTheory/Approximation/Weak.lean
+    a7095a92e56272e9835e9d6be61c8d2b40c3f0b76ae7ef5e23df2c49091eb74b
+  All 447 module names and contents, SHA-256
+    5b19192cbdd62ffcaa3847de0c151c96c2ff8c2b0fc6860f5a0762bdaafd88c6
+  Supplementary object manifest, 7,953 entries, SHA-256
+    5b7c0366f78447775df1c5a7880f9ddef4c29f63785742186dbfde8fe9c855ae
+  The 447 modules supplied 2,235 new files and the overlay linked
+  5,718 previously verified inputs or subtrees. Its link names and
+  targets were checked against the expected base object paths.
+  SHA-256 of the links alone
+    bb0defa70b44685da25d1e2126417642ffedab6db2bedd2995f0978954587ef6
+  The directory manifest hashes relative paths, a zero byte, the raw
+  SHA-256 of each file or 'link:' plus its target, and a zero byte.
+  The link targets refer to /built or /pkgs inside the offline sandbox.
+
+Results
+  Statement object, SHA-256
+    d9364e927def1e2fa40032109785b9c84517f34b3fdccd39fe423987f3409707
+  Solution manifest, five base and two application objects, SHA-256
+    a86e83a1fa14823716044f0635cdaa7ee28ce4ac9fea11e1b4989a9b6d102137
+  Matched the six types and 17,680 declarations used in the statements
+  and in the allowed axioms.
+  Period-field membership used 82,235 declarations.
+  The six results together used 139,023 declarations.
+  Axioms propext, Classical.choice, Quot.sound
+  Each kernel compared 139,023 declarations and 1,648 further recursors.
+  PASS kernel 6 theorems
+  Lean4Lean added 135,976 declarations counting mutual blocks together.
+  PASS lean4lean 6 theorems
+  The 140,671 names and kinds agreed, SHA-256
+    9933cc169cbacd13a051c3c32bff6f98464320b813b54f7b2546937d4c388117
+  PASS: six closed statements, both replays.
+
+  The checker uses the earlier ProofAudit.lean and this Audit.lean.
+  The required declarations include the assembled real subspace theorem
+  and the rank law for period lists. A separate trace for membership
+  excludes the fixed-coordinate comparison theorem, the final rational
+  transcendence theorem and the real curve-period approximation theorem.
+
+  The four controls failed as expected. Replacing 2 by 3, changing
+  “eventually” to “frequently” and changing the count in the bivariate
+  exponent failed the statement comparison. An opaque dependence on a
+  new axiom failed the proof audit. The example at denominator 119
+  compiled and leanchecker replayed NearFraction against its imports.
+
+  Rust verification on the pinned library cache
+    python3 -B rustcheck.py "$W" "$A" "$B" "$R" "$N" --jobs 1
+    The verifier matched all six exported theorem types and all
+    140,671 names and kinds plus the six Expected wrappers.
+    nanoda checked 140,677 declarations with no errors.
+    Export 1,536,820,086 bytes, SHA-256
+      93c0779d5b0a7a4fde28c788b54a6e516ad36a9af3bb069e701eaa5d6d8d370a
+    Names and kinds including the wrappers, SHA-256
+      e58a9cca13497464a87f9a30403ca13493cd2ecaec59fd06d4d5e55dc79f49ae
+    Time 662.33 seconds to export and 2,008.07 seconds in nanoda.
+
+  Rust verification on the library build from source
+    The source run used --jobs 2 for the Rust verifier.
+    The uncompressed exports, type expression IDs, lists of names and
+    declaration kinds and nanoda output matched the cache run.
+    Time 198.00 seconds to export and 302.31 seconds in nanoda.
+    See nanoda.json for the input hashes, tool hashes and counts.
+
+  Lean Comparator, 2026-12-26 UTC, exit status 0, 3,654.603 seconds
+    Used the standalone tool build described in the fixed-loop
+    comparator/receipt.txt and the pinned Mathlib cache. The seven
+    solution objects, built before the two replays finished, were
+    compared byte for byte with the objects saved by prove.py.
+    The temporary challenge had six statement placeholders. Its
+    solution contained only the line "import Approximation".
+    The Lean kernel accepted all six declarations by their real names.
+    The Landlock ABI was unavailable. The outer Bubblewrap and seccomp
+    restrictions were active. See comparator.txt for the transcript.
+    SHA-256, temporary challenge
+      819008668052371f14e3800e572ef68b917c5d5e865b736a056b8a9e1b191536
+    SHA-256, transcript
+      fa6b5521a4339174f056303f01334dd6995a632ab19f4c9f55b0f1693a0aeeef
+
+  Lean Comparator with libraries built from Git
+    Exit status 0, 1,191.733 seconds. The staged files matched the
+    cache run. The transcript matched after removing timestamps and
+    build durations. The same isolation limits applied.
+    SHA-256 before removing the times
+      ad79712cbee916e9567bf5bce6162325e7ee01d2136120d927695cf06de5ec39
+
+Local check and proof inputs, SHA-256
+db1cbbfb84fc9da29f0d195c9bc6dfce36696d98420266062335681d13b04c8e  Approximation.lean
+08fd2c693d3229bd13e7f7228d66c9d0d316ea45ae73dd40abc08ac15d567a15  Audit.lean
+414a117c003db484f8754fd0510464e0aef535de4e5659c02884df2eabf40426  Membership.lean
+e7feaad0f4c3fd6471e96b242ea3ba8c34bb0824e53e2c9e96c12f2bc254fc4c  NearFraction.lean
+5bcffacf1cd448a7846b2feb62bfb9e554e980e080265f88f7d4d8ed982ccc60  Specification.lean
+0ab1dd515354169b6693a68d9f59033369aa2e5787e033814b3d34c1c9c26be6  compare.py
+0454cd2d7f78549c2c1ae62a1a228f434f5c22972eb1b9d4b93e8da6e26c2305  compile_extra.py
+f54525c741a91c37fd0cdacfdbc5d1077c659b3c6b61fc8bf8628e0170dd1e09  controls.py
+3a7e32a154b614f251efe0251d3ec1d17780a6fa6dcd5880e15bf47fb6e8394e  extra.py
+153ed400b25dbffcec23f0e605b1e0b471a894010bcd3a1a076a2fa58ce4dd2a  prove.py
+b54deab859eead03f1e8cb34c8385912de7df833d3f494f8b5b8915aac9a65c3  rustcheck.py
+
+This result fixes d before sending H to infinity. The first threshold
+may depend on the real error exponent and the fixed degree or rational
+slope. No effective threshold or independent review is claimed.
