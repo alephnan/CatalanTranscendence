@@ -59,16 +59,6 @@ private def pieces : Name → List Json
   | .str n s => toJson s :: pieces n
   | .num n k => toJson k :: pieces n
 
-private def kindOf : ConstantInfo → String
-  | .axiomInfo _ => "axiom"
-  | .defnInfo _ => "def"
-  | .thmInfo _ => "thm"
-  | .opaqueInfo _ => "opaque"
-  | .quotInfo _ => "quot"
-  | .inductInfo _ => "types"
-  | .ctorInfo _ => "ctors"
-  | .recInfo _ => "recs"
-
 /-- Match the replayed declarations against the imported ones. The kernel also
 generates recursors for the inductive families even when no proof used them. -/
 private def compareReplay (sol fresh : Kernel.Environment)

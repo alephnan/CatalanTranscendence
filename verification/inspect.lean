@@ -11,17 +11,20 @@ private def listDeclarations (env : Kernel.Environment) (roots : Array Name)
   let names := env.header.moduleNames
   let selected := names.map prefixName.isPrefixOf
   let rows ← IO.mkRef (#[] : Array String)
-  discard <| traceConstants env roots fun n deps => do
+  discard <| traceConstants env roots fun ci deps => do
+    let n := ci.name
     let i := (← sourceIndex env n).toNat
     if selected[i]! then
-      unless references do rows.modify (·.push s!"{names[i]!}\t{n}")
+      unless references do rows.modify (·.push s!"{names[i]!}\t{n}\t{kindOf ci}")
     else if references then
       for dep in deps do
         let j := (← sourceIndex env dep).toNat
         if selected[j]! then
-          rows.modify (·.push s!"{names[i]!}\t{n}\t{names[j]!}\t{dep}")
-  IO.println (if references then "source_module\tsource_declaration\ttarget_module\ttarget_declaration"
-    else "module\tdeclaration")
+          let some target := env.find? dep | throw (IO.userError s!"missing constant: {dep}")
+          rows.modify (·.push s!"{names[i]!}\t{n}\t{names[j]!}\t{dep}\t{kindOf target}")
+  IO.println (if references then
+      "source_module\tsource_declaration\ttarget_module\ttarget_declaration\ttarget_kind"
+    else "module\tdeclaration\tkind")
   for row in (← rows.get).qsort (· < ·) do IO.println row
 
 unsafe def main (args : List String) : IO Unit := do

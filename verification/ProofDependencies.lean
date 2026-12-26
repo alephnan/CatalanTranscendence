@@ -13,11 +13,22 @@ namespace ProofAudit
 
 def allowed := #[`propext, `Classical.choice, `Quot.sound]
 
+/-- Use the same declaration kinds in review reports and replay manifests. -/
+def kindOf : ConstantInfo → String
+  | .axiomInfo _ => "axiom"
+  | .defnInfo _ => "def"
+  | .thmInfo _ => "thm"
+  | .opaqueInfo _ => "opaque"
+  | .quotInfo _ => "quot"
+  | .inductInfo _ => "types"
+  | .ctorInfo _ => "ctors"
+  | .recInfo _ => "recs"
+
 /-- Follow values, including opaque proofs, and whole inductive families.
 The additional implicit edges mirror the replay implementations. The optional
 visitor receives direct references only, after all edges have been queued. -/
 def traceConstants (env : Kernel.Environment) (roots : Array Name)
-    (visit : Name → NameSet → IO Unit := fun _ _ => pure ()) :
+    (visit : ConstantInfo → NameSet → IO Unit := fun _ _ => pure ()) :
     IO (Std.HashMap Name ConstantInfo) := do
   let usesString (e : Expr) := (e.find? Expr.isStringLit).isSome
   let mut hasStrings := false
@@ -41,7 +52,7 @@ def traceConstants (env : Kernel.Environment) (roots : Array Name)
         (usesString ci.type || (ci.value? (allowOpaque := true)).any usesString) then
       hasStrings := true
       todo := (todo.push `String.ofList).push `Char.ofNat
-    visit n deps
+    visit ci deps
   return seen
 
 def sourceIndex (env : Kernel.Environment) (n : Name) : IO ModuleIdx := do

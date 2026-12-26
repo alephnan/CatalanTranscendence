@@ -16,8 +16,9 @@ def compile_file(root, name, obj, *, options=(), env=None, timeout=None, log=Non
     msg = proc.stdout.decode(errors="replace")
     if log is not None:
         log.write_text(msg)
-    placeholders = ("sorryAx", "declaration uses `sorry`", "declaration uses 'sorry'")
-    if proc.returncode or obj.is_symlink() or not obj.is_file() or any(w in msg for w in placeholders):
+    # With pp.sorrySource, Lean includes a location inside the quoted expression.
+    placeholder = "sorryAx" in msg or ("declaration uses" in msg and "sorry" in msg)
+    if proc.returncode or obj.is_symlink() or not obj.is_file() or placeholder:
         raise SystemExit(f"Failure in {name}\n{msg[-3000:]}")
     return msg
 

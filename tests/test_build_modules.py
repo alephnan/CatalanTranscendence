@@ -39,7 +39,8 @@ class DependencyBuild(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             obj = Path(tmp) / "Proof.olean"
             obj.touch()
-            for msg in (b"warning: declaration uses `sorry`", b"declaration uses 'sorry'", b"sorryAx"):
+            for msg in (b"warning: declaration uses `sorry`", b"declaration uses 'sorry'",
+                        "warning: declaration uses `sorry `«Proof:2:36»`".encode(), b"sorryAx"):
                 with self.subTest(message=msg), self.assertRaisesRegex(SystemExit, "Failure in Proof"):
                     run.return_value = subprocess.CompletedProcess([], 0, msg)
                     compile_file(tmp, "Proof", obj)

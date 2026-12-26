@@ -7,7 +7,7 @@ The scoped notation `G` expands to the sum in [Series.lean](FixedLoop/Series.lea
 To find the proof and the independently written statement side by side, search by theorem name from the repository root.
 
 ```sh
-git grep -n 'theorem catalan_transcendental ' -- lean verification
+git grep -n '^theorem catalan_transcendental ' -- lean verification
 ```
 
 ## Which branch to review

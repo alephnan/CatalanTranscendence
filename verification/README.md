@@ -89,7 +89,16 @@ lake env lean --run verification/inspect.lean --references OAI FixedLoop.Core \
   CatalanTranscendence.catalan_transcendental > .lake/calls.tsv
 ```
 
-For a shorter list of places to investigate, `--references OAI` prints direct references from outside the `OAI` modules into them. Each row names the source module, source declaration, target module and target declaration. These references occur in the types and bodies reached from the theorem. Filter the first column to distinguish local proofs from Karthigeyan’s definitions. The same option shows where the proof of transcendence of π uses Mathlib’s exponential estimate. This example needs only Mathlib.
+The last column of `--from` gives the declaration kind used in the replay. For example, `thm` includes private lemmas and generated proofs. The `--references` report lists each direct reference from a declaration outside the selected modules to one inside them. Its columns give the source module, source declaration, target module, target declaration and target kind.
+
+The first command counts all OpenAI theorem declarations used transitively. The second lists distinct OpenAI theorems referenced directly in the local `FixedLoop` modules. It omits calls from Karthigeyan’s modules.
+
+```sh
+awk -F '\t' '$3 == "thm" {n++} END {print n+0}' .lake/openai.tsv
+awk -F '\t' '$5 == "thm" && $1 ~ /^FixedLoop\./ {print $4}' .lake/calls.tsv | sort -u
+```
+
+The `--references` option also shows where the proof of transcendence of π uses Mathlib’s exponential estimate. This example needs only Mathlib.
 
 ```sh
 lake build ProofDependencies Lindemann
