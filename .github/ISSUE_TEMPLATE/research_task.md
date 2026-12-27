@@ -1,30 +1,29 @@
 ---
-name: Research task or handoff
-about: Coordinate a broader research question, discuss a proposal or hand off an open obligation.
-title: "[Research] "
+name: Proof review or research task
+about: Coordinate the review of a Lean theorem, reduce a dependency or propose a stronger result.
 ---
 
-This template is optional. For a bounded, already assigned contribution, record the scope in its PR instead of opening a duplicate issue. Use this issue for discussion before a proposal, coordination across contributions or an unresolved handoff. Reuse an existing issue for the same question.
+Reuse an existing issue for the same question. For a bounded, already assigned contribution, the PR can record the scope.
 
 ## Question and relevance
 
-State one bounded question and its implication toward transcendence or algebraicity of G. Include degree, family, quantifiers and hypotheses.
+Name the file, theorem and revision. State the mathematical step to check or the result to improve. Include the hypotheses and quantifiers that matter.
 
-Explain the coordination or follow-up purpose that requires a separate issue, and what would resolve its scope.
+For a dependency change, name the external input and the weaker statement that would suffice. Compare the same theorem before and after the change. For a new research question, give its relation to the existing results.
 
 ## Coordination
 
-- Track / proposed result ID:
-- Proposed owner and write directory:
-- Related issues/PRs, predecessor IDs and exact versions:
-- Overlap checked and access limitations:
+- Which module or research track and result ID does this affect?
+- Who would take the task and which files would they change?
+- Which issues, PRs and earlier results overlap? Give IDs and exact versions.
+- Did any access limits prevent you from checking related work?
 
 ## First step and stopping rule
 
-- First calculation, lemma or counterexample test:
-- Success criterion or useful obstruction:
-- Time / compute budget:
-- Expected evidence and replay command:
+- Which calculation, lemma or boundary case will you test first?
+- What would count as success or a useful obstruction?
+- How much time and computing capacity will you need?
+- Which evidence, Lake target or replay command can a reviewer use?
 
 ## Maintainer assignment
 

@@ -1,0 +1,59 @@
+name = "catalanTranscendence"
+version = "0.1.0"
+defaultTargets = ["CatalanTranscendence"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "d13f23b723b8a846827a245b89c10fc7d3f11612"
+
+# Prepared by python3 -B verification/upstream/prepare.py --lake.
+# Keep the two sets of sources separate. Lake follows only the imports we use.
+[[lean_lib]]
+name = "OAI"
+srcDir = ".lake/upstream/oai-old/lean"
+moreLeanArgs = ["-s65536"]
+
+[[lean_lib]]
+name = "Catalan"
+srcDir = ".lake/upstream/ak"
+roots = ["Catalan", "upstream"]
+moreLeanArgs = ["-s65536"]
+
+[[lean_lib]]
+name = "FixedLoop"
+srcDir = "lean"
+globs = ["FixedLoop.+"]
+moreLeanArgs = ["-s65536", "-DautoImplicit=false", "-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "Lindemann"
+srcDir = "lean"
+moreLeanArgs = ["-s65536", "-DautoImplicit=false", "-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "CatalanTranscendence"
+srcDir = "lean"
+moreLeanArgs = ["-s65536", "-DautoImplicit=false", "-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "WeightTwo"
+srcDir = "lean"
+moreLeanArgs = ["-s65536", "-DautoImplicit=false", "-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "Approximation"
+srcDir = "lean"
+moreLeanArgs = ["-s65536", "-DautoImplicit=false", "-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "Examples"
+srcDir = "lean"
+globs = ["Examples.+"]
+moreLeanArgs = ["-s65536", "-DautoImplicit=false", "-DwarningAsError=true"]
+
+# Optional theorem inspection. The proof libraries do not import this tool.
+[[lean_lib]]
+name = "ProofDependencies"
+srcDir = "verification"
+moreLeanArgs = ["-DautoImplicit=false", "-DwarningAsError=true"]

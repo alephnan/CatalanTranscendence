@@ -1,5 +1,7 @@
 # Running a research session
 
+For proof maintenance, start at the [Lean file guide](lean/README.md) and the [verification instructions](verification/README.md). The workflow below covers the research archive and new research packages.
+
 Start at [NEXT.md](NEXT.md) for assignments and [AGENTS.md](AGENTS.md) for mathematical priorities, rate thresholds and authority. The session succeeds when the next researcher can make a better decision. Sometimes the entire handoff is the ID of an earlier result and the reason it already answers the question.
 
 ## Select one question

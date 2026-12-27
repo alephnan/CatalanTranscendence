@@ -6,56 +6,77 @@
     "rung": "M1",
     "evidence": "proved here",
     "statement": "For G = ∑ j≥0 (−1)^j/(2j+1)^2 and every rational c, μ(G − cπ²) = 2. This includes μ(G) = 2. The exponent is the supremum of s for which 0 < |G − cπ² − a/b| < b^(−s) for arbitrarily large positive integers b and some integer a. For every ε > 0 and fixed c, b^(−2−ε) < |G − cπ² − a/b| for all sufficiently large b and all a ∈ ℤ. There is no effective denominator threshold in the statement.",
-    "delta": "PR 190 §9 pointed to membership in the curve period field as the missing hypothesis for M1. The logarithms and the signed length-two iterated integral give membership, and OpenAI’s assembled subspace and approximation laws apply. The fixed-coordinate proof supplies irrationality at every rational slope.",
+    "delta": "PR 190 §9 pointed to membership in the curve period field as the missing hypothesis for M1. Logarithms and the signed length-two iterated integral give membership. Approximation.Paths obtains generators one pointed cover at a time. Approximation.Laws uses them in OpenAI’s curve-period subspace argument to derive a list estimate for real periods. FixedLoop.Core supplies irrationality at every rational slope.",
     "decision": "The exact exponent determines the asymptotic M1 target. A new quantitative improvement should specify the effective constants, exceptional denominators or uniformity it supplies.",
-    "next": "Independently check the field, analytic path, strict inequalities, denominator quantifiers and the replay of the subspace theorem. Author and same-family checks are advisory.",
+    "next": "Independently check the field, analytic path, descent of the cover and its base point, strict inequalities, denominator quantifiers and the replay of the subspace theorem. Author and same-family checks are advisory.",
     "sources": [
       {
-        "path": "approaches/periods/work/PER-proposal-alephnan-20261226-approximation/Approximation.lean",
+        "path": "verification/receipt.md",
+        "locator": "Current proof dependencies and replay results"
+      },
+      {
+        "path": "lean/Approximation/OneVariable.lean",
         "locator": "catalan_irrationality_exponent, catalan_shift_irrationality_exponent and catalan_shift_rational_lower_bound"
       },
       {
-        "path": "approaches/periods/work/PER-proposal-alephnan-20261226-approximation/NearFraction.lean",
+        "path": "lean/Approximation/Exponent.lean",
+        "locator": "FixedLoop.Approximation.exponent_eq_add_one"
+      },
+      {
+        "path": "lean/Examples/NearFraction.lean",
         "locator": "Illustration only. catalan_109_119 and catalan_109_119_scaled"
       },
       {
         "path": "approaches/periods/work/PER-proposal-alephnan-20261226-approximation/proof.md",
+        "revision": "11620cbffa2105de0788cdd8411ab4aceebd79ae",
         "locator": "The curve period field, the arithmetic input and the rational approximation argument"
       },
       {
-        "path": "approaches/periods/work/PER-proposal-alephnan-20261226-approximation/Membership.lean",
+        "path": "docs/approximation.md",
+        "locator": "The curve period field, the arithmetic input and the rational approximation argument"
+      },
+      {
+        "path": "lean/Approximation/Paths.lean",
+        "locator": "loopFrames and generators, descent of one pointed cover and its comparison rows"
+      },
+      {
+        "path": "lean/Approximation/Laws.lean",
+        "locator": "realSubspace and periodLists"
+      },
+      {
+        "path": "lean/Approximation/Membership.lean",
         "locator": "catalan_mem_periodField and the signed length-two pole integral"
       },
       {
-        "path": "approaches/periods/work/PER-proposal-alephnan-20261226-approximation/Specification.lean",
+        "path": "verification/approximation/Specification.lean",
         "locator": "The six independent target types, in Mathlib language"
       },
       {
-        "path": "approaches/periods/work/PER-proposal-alephnan-20261226-approximation/Audit.lean",
-        "locator": "All six targets and checks on membership and the subspace theorem"
+        "path": "verification/approximation/Audit.lean",
+        "locator": "All six targets, the separate membership proof, the pointed-cover generators and the dependence of the joint bound on independence"
       },
       {
-        "path": "approaches/periods/work/PER-proposal-alephnan-20261226-approximation/prove.py",
+        "path": "verification/approximation/prove.py",
         "locator": "Base checks, isolated compilation, proof replay and comparison of coverage"
       },
       {
-        "path": "approaches/periods/work/PER-proposal-alephnan-20261226-approximation/controls.py",
+        "path": "verification/controls.py",
         "locator": "Changed exponent, weakened quantifier, changed dimension and an opaque axiom"
       },
       {
-        "path": "approaches/periods/work/PER-proposal-alephnan-20261226-approximation/extra.py",
-        "locator": "Recursive selection and Git blob checks for the 447 additional sources"
+        "path": "verification/approximation/extra.py",
+        "locator": "Recursive selection and Git blob checks for the supplementary inputs"
       },
       {
-        "path": "approaches/periods/work/PER-proposal-alephnan-20261226-approximation/compile_extra.py",
+        "path": "verification/approximation/compile_extra.py",
         "locator": "Build the additional modules against read-only copies of earlier inputs"
       },
       {
-        "path": "approaches/periods/work/PER-proposal-alephnan-20261226-approximation/rustcheck.py",
+        "path": "verification/approximation/rustcheck.py",
         "locator": "Export all six proofs with the checked statement wrappers and run nanoda"
       },
       {
-        "path": "approaches/periods/work/PER-proposal-alephnan-20261226-approximation/compare.py",
+        "path": "verification/approximation/compare.py",
         "locator": "Stage a direct check of the six theorem names for Lean's Comparator"
       },
       {
@@ -63,7 +84,7 @@
         "locator": "Transcript of the six direct comparisons, including the isolation warning"
       },
       {
-        "path": "approaches/periods/work/PER-proposal-alephnan-20261226-approximation/replay.md",
+        "path": "verification/approximation/README.md",
         "locator": "Commands, inputs and trust assumptions"
       },
       {
@@ -79,7 +100,7 @@
         "locator": "Scope, quantitative conclusions and attribution of the adapted proofs"
       },
       {
-        "path": "approaches/periods/work/PER-proposal-alephnan-20261226-approximation/OPENAI-LICENSE.txt",
+        "path": "lean/OPENAI-LICENSE.txt",
         "locator": "Apache License 2.0 for the adapted parts of the OpenAI proofs"
       }
     ],
@@ -100,24 +121,45 @@
     "rung": "M5",
     "evidence": "proved here",
     "statement": "For G = ∑ j≥0 (−1)^j/(2j+1)^2, fixed d ≥ 1 and maximum absolute coefficient ≤ H, the least |P(G)| over nonzero integer polynomials of degree ≤ d is H^(−d+o(1)). In two variables the least |P(π,G)| with total degree ≤ d has exponent binom(d+2,2) − 1, also for d = 0. For d ≥ 1 the least max_{1≤j≤d}|qG^j − p_j| for 1 ≤ q ≤ H and q,p_j integers is H^(−1/d+o(1)). Each estimate with exponent w means upper and lower bounds H^(−w±ε) for every ε > 0 and all sufficiently large real H with fixed d.",
-    "delta": "PER-20261225.fixed-loop and PER-20261225.joint-independence give nonvanishing without a bound on size. Membership in the period field and the rank formula give matching upper and lower exponents over the full coefficient box.",
+    "delta": "PER-20261225.fixed-loop and PER-20261225.joint-independence give nonvanishing without a bound on size. Period-field membership and the list estimate in Approximation.Laws give matching upper and lower exponents. The one-variable and simultaneous bounds use the fixed-loop result. Only the two-variable bound uses joint independence.",
     "decision": "For fixed degree, use the stated exponents as sharp asymptotic tests for polynomial constructions. The proof uses the earlier independence results as inputs and does not give uniform bounds as the degree grows.",
     "next": "Independently check the coefficient norm, total degree count, common denominator and o(1) quantifiers against the Lean types. An effective threshold would require additional work.",
     "sources": [
       {
-        "path": "approaches/periods/work/PER-proposal-alephnan-20261226-approximation/Membership.lean",
+        "path": "verification/receipt.md",
+        "locator": "Current proof dependencies and replay results"
+      },
+      {
+        "path": "lean/Approximation/Paths.lean",
+        "locator": "loopFrames and generators, descent of one pointed cover and its comparison rows"
+      },
+      {
+        "path": "lean/Approximation/Laws.lean",
+        "locator": "realSubspace and periodLists"
+      },
+      {
+        "path": "lean/Approximation/Membership.lean",
         "locator": "catalan_mem_periodField and the signed length-two pole integral"
       },
       {
-        "path": "approaches/periods/work/PER-proposal-alephnan-20261226-approximation/Approximation.lean",
-        "locator": "catalan_polynomial_approximation, pi_catalan_polynomial_approximation and catalan_simultaneous_approximation"
+        "path": "lean/Approximation/OneVariable.lean",
+        "locator": "catalan_polynomial_approximation and catalan_simultaneous_approximation"
       },
       {
-        "path": "approaches/periods/work/PER-proposal-alephnan-20261226-approximation/Specification.lean",
+        "path": "lean/Approximation.lean",
+        "locator": "pi_catalan_polynomial_approximation"
+      },
+      {
+        "path": "verification/approximation/Specification.lean",
         "locator": "Maximum coefficient norms, total degree and finite function norm"
       },
       {
         "path": "approaches/periods/work/PER-proposal-alephnan-20261226-approximation/proof.md",
+        "revision": "11620cbffa2105de0788cdd8411ab4aceebd79ae",
+        "locator": "One linear form and simultaneous approximation"
+      },
+      {
+        "path": "docs/approximation.md",
         "locator": "One linear form and simultaneous approximation"
       },
       {

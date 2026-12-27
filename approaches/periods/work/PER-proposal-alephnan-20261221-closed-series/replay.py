@@ -4,37 +4,48 @@ import json
 import os
 from pathlib import Path
 import resource
+import sys
 import tempfile
-from proof_inputs import CHALLENGE, PINS, LIBS, directory_digest, require, sandbox, sha, sources
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[3] / "verification/upstream"))
+CHALLENGE = HERE.parent / "PER-proposal-alephnan-20261216-polylog-velocity/lean/Challenge/Closed.lean"
+from proof_inputs import (PINS, LIBS, check_cache, check_upstream, directory_digest, require,
+                          sandbox, sha, sources)
+
+# Both cold builds in receipt.txt produced these exact object parts.
+UPSTREAM = (3548, "ad85bf4d8ec91902f53ae547a8c7aba121e26e9f0e71d10fcc80648b156deebe")
 
 
 def inputs(root):
-    graph, _ = sources(root)
-    require((root / "index/graph.json").read_text() == graph, "Index differs from source graph")
-    require(sha(root / "index/cache.sha256") == PINS["cache"], "Wrong cache ledger")
-    for name, key in (("lean-4.34.1-linux", "runtime"), ("cachebuilt", "objects")):
-        require(directory_digest(root / name)[1] == PINS[key], "Wrong input bytes in " + name)
+    require(sha(CHALLENGE) == PINS["historical"]["challenge"], "Changed PR 190 challenge")
+    graph, _ = sources(root, historical=True)
+    check_cache(root)
+    require(directory_digest(root / "lean-4.34.1-linux")[1] == PINS["runtime"], "Lean toolchain mismatch")
     print("Lean distribution and unpacked Mathlib files match.", flush=True)
-    return set(json.loads(graph))
+    return graph
 
 
 def verify(root, out, jobs, cold):
-    expected = inputs(root)
+    graph = inputs(root)
+    expected = set(json.loads(graph))
     libs = [(root / "cachebuilt/.lake/packages", "/pkgs")]
-    build = root / "build"
+    build = root / "historical-build"
     if cold:
         require(not build.exists(), "Use a new work directory for a clean source build")
-        sandbox(root, build, libs + [(root / "index", "/index")], {},
+        index = out / "index"
+        index.mkdir()
+        (index / "graph.json").write_text(graph)
+        (index / "hashes").write_bytes((root / "index/hashes").read_bytes())
+        sandbox(root, build, libs + [(index, "/index")], {},
                 "python3", "-I", "-B", "/tools/compile.py", str(jobs))
-    observed = {f.relative_to(build).as_posix()[:-6] for f in build.rglob("*.olean")}
-    require(observed == expected and not any(f.is_symlink() for f in build.rglob("*")),
-            "Expected exactly 732 proof modules")
-    print("Proof object paths match the 732-module source graph.", flush=True)
+    check_upstream(build, expected, UPSTREAM)
 
     # No proof or challenge modules on the checker's compilation path.
     checker = out / "checker"
-    sandbox(root, checker, [(root / "checker", "/checker")], dict(LEAN_PATH="/out"),
-            "python3", "-I", "-B", "/tools/compile_checker.py")
+    legacy = [(HERE, "/legacy")]
+    sandbox(root, checker, legacy + [(root / "checker", "/checker")], dict(LEAN_PATH="/out"),
+            "python3", "-I", "-B", "/legacy/compile_checker.py")
     print("Independent checker compiled from pinned sources.", flush=True)
     challenge = out / "challenge"
     (challenge / "Challenge").mkdir(parents=True)
@@ -42,13 +53,13 @@ def verify(root, out, jobs, cold):
     sandbox(root, challenge, libs + statement, dict(LEAN_PATH=LIBS), "lean", "-j2", "-s65536",
             "-R", "/statement", "-o", "/out/Challenge/Closed.olean", "/statement/Challenge/Closed.lean")
     checkers = [(checker / "judge", "/judge"), (challenge, "/challenge")]
-    sandbox(root, out / "controls", libs + statement + checkers, dict(LEAN_PATH=LIBS),
-            "python3", "-I", "-B", "/tools/controls.py")
+    sandbox(root, out / "controls", libs + statement + checkers + legacy, dict(LEAN_PATH=LIBS),
+            "python3", "-I", "-B", "/legacy/controls.py")
 
     # The proof compiler cannot resolve or load the isolated challenge module.
     proof = libs + [(build, "/built")]
-    sandbox(root, out / "result", proof, dict(LEAN_PATH="/built:" + LIBS), "lean", "-j2",
-            "-s65536", "-R", "/tools", "-o", "/out/CatalanResult.olean", "/tools/CatalanResult.lean")
+    sandbox(root, out / "result", proof + legacy, dict(LEAN_PATH="/built:" + LIBS), "lean", "-j2",
+            "-s65536", "-R", "/legacy", "-o", "/out/CatalanResult.olean", "/legacy/CatalanResult.lean")
     paths = dict(LEAN_PATH="/solution:/built:/challenge:" + LIBS)
     mounts = proof + checkers + [(out / "result", "/solution")]
     for mode in ("kernel", "independent"):

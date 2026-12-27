@@ -26,3 +26,6 @@ Thumbs.db
 # Disposable scratch; never keep the sole copy of evidence here.
 scratch/
 tmp/
+
+# Lean dependencies, build outputs and editor data.
+.lake/

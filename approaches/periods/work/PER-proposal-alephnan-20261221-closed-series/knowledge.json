@@ -19,7 +19,7 @@
         "locator": "compareChallenge, traceProof and the two fresh kernel checks in main"
       },
       {
-        "path": "approaches/periods/work/PER-proposal-alephnan-20261221-closed-series/Hashes.lean",
+        "path": "verification/upstream/Hashes.lean",
         "locator": "Transitive Mathlib import hash calculation"
       },
       {
@@ -35,11 +35,11 @@
         "locator": "verify and the isolated checker entry point"
       },
       {
-        "path": "approaches/periods/work/PER-proposal-alephnan-20261221-closed-series/prepare.py",
+        "path": "verification/upstream/prepare.py",
         "locator": "acquire and dependencies"
       },
       {
-        "path": "approaches/periods/work/PER-proposal-alephnan-20261221-closed-series/pins.json",
+        "path": "verification/upstream/pins.json",
         "locator": "Commit, tree and content digests"
       },
       {
@@ -47,11 +47,11 @@
         "locator": "Six negative controls"
       },
       {
-        "path": "approaches/periods/work/PER-proposal-alephnan-20261221-closed-series/proof_inputs.py",
+        "path": "verification/upstream/proof_inputs.py",
         "locator": "Source tree and byte checks, offline execution boundary"
       },
       {
-        "path": "approaches/periods/work/PER-proposal-alephnan-20261221-closed-series/compile.py",
+        "path": "verification/upstream/compile.py",
         "locator": "Clean source build in topological order"
       },
       {
@@ -59,11 +59,11 @@
         "locator": "Compiler invocation for the Lean4Lean checker"
       },
       {
-        "path": "approaches/periods/work/PER-proposal-alephnan-20261221-closed-series/netblock.py",
+        "path": "verification/upstream/netblock.py",
         "locator": "Network filter used throughout the offline checks"
       },
       {
-        "path": "approaches/periods/work/PER-proposal-alephnan-20261221-closed-series/l4lmodules",
+        "path": "verification/upstream/l4lmodules",
         "locator": "Independent checker compilation order"
       },
       {

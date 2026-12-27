@@ -29,14 +29,14 @@ references:
     commit: "0a7d702ba75db81ba09de7600adeefcd637588c1"
     url: "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/382.md"
     year: 2026
-    scope: "Curve and transfer theorems, field derivations and approximation laws."
+    scope: "Curve and transfer theorems, the smoothness argument for derivations and approximation laws."
   - type: report
     title: "Catalan's constant is irrational"
     authors:
       - name: OpenAI
     year: 2026
     url: "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Catalans-constant-is-irrational-September-24-2026/paper.pdf"
-    scope: "Earlier irrationality result. The proof uses the series definition from family 005."
+    scope: "Earlier irrationality result. The current proof states the series directly."
   - type: conference-paper
     title: "The Lean Mathematical Library"
     authors:

@@ -1,5 +1,6 @@
-"""Replay the mathematical baseline and check the research records (stdlib)."""
+"""Check Lean layout, the mathematical baseline and research records using the standard library."""
 
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -27,10 +28,12 @@ def check_links() -> int:
     """Check inline Markdown file links, not URL availability or anchor names."""
     count = 0
     failures = []
-    ignored = {".git", ".venv", "venv", "scratch", "tmp", "node_modules"}
-    for source in sorted(ROOT.rglob("*.md")):
-        if ignored.intersection(source.relative_to(ROOT).parts):
-            continue
+    ignored = {".git", ".lake", ".venv", "venv", "scratch", "tmp", "node_modules"}
+    sources = []
+    for folder, dirs, files in os.walk(ROOT):
+        dirs[:] = [d for d in dirs if d not in ignored]
+        sources.extend(Path(folder) / f for f in files if f.endswith(".md"))
+    for source in sorted(sources):
         contents = source.read_text(encoding="utf-8")
         for match in re.finditer(r"\]\(([^\s)]+)(?:\s+\"[^\"]*\")?\)", contents):
             target = match.group(1).strip("<>")
@@ -49,8 +52,8 @@ def check_links() -> int:
 def main() -> int:
     print(f"Python {sys.version.split()[0]}; platform={sys.platform}", flush=True)
     for arguments in (
+        ("-m", "unittest", "discover", "-s", "tests", "-v"),
         ("-m", "unittest", "-v", *BASELINE_TESTS),
-        ("-m", "unittest", "discover", "-s", "tests", "-p", "test_knowledge.py", "-v"),
         ("scripts/knowledge.py", "check"),
     ):
         checked = run(*arguments)
@@ -70,7 +73,7 @@ def main() -> int:
 
     print("Saved ENC-0002 certificate: exact text match (line endings normalized)")
     print(f"Local Markdown file links: {check_links()} resolved")
-    print("PASS: baseline replay, claim-index structure and local file links.")
+    print("PASS: proof layout, baseline replay, claim-index structure and local file links.")
     return 0
 
 
