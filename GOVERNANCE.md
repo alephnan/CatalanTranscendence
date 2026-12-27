@@ -1,6 +1,6 @@
 # Project governance
 
-**Maintainer: Rafael Guevara, [@alephnan](https://github.com/alephnan).** The project welcomes human and AI-assisted community research to review and improve the [Lean proof](lean/README.md) of transcendence of Catalan’s constant and extend its consequences. It remains private unless Rafael explicitly changes that decision.
+**Maintainer: Rafael Guevara, [@alephnan](https://github.com/alephnan).** The project welcomes human and AI-assisted community research to review and improve the [Lean proof](lean/README.md) of transcendence of Catalan’s constant and extend its consequences. The repository has been public since 2026-12-26. Rafael controls its visibility and official publication.
 
 ## Roles
 
