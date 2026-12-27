@@ -74,7 +74,7 @@ class ProofLayout(unittest.TestCase):
     def test_mathlib_only_modules(self):
         for mod in modules("FixedLoop/Series", "FixedLoop/Transfer", "FixedLoop/Coefficients",
                            "Lindemann", "WeightTwo/Derivation", "WeightTwo/Dilogarithm",
-                           "Examples/NearFraction", "Examples/Character"):
+                           "Approximation/Exponent", "Examples/NearFraction", "Examples/Character"):
             for imported in IMPORT.findall(source(mod)):
                 self.assertNotIn(imported.split(".")[0], EXTERNAL, f"{mod} imports {imported}")
 

@@ -16,13 +16,18 @@ private def checkUses (sol : Kernel.Environment) (closure : Std.HashMap Name Con
       `CatalanTranscendence.catalan_transcendental,
       `CatalanTranscendence.pi_catalan_algebraicIndependent,
       `FixedLoop.Approximation.generators, `FixedLoop.Approximation.realSubspace,
-      `FixedLoop.Approximation.periodLists] do
+      `FixedLoop.Approximation.periodLists, `FixedLoop.Approximation.exponent_eq_add_one,
+      `OAI.NumberTheory.Transcendence.CurvePeriods.Approx.ListLaw.powers_result] do
     unless closure.contains n do throw (IO.userError s!"proof dependency absent: {n}")
-  for n in [`OAI.NumberTheory.Transcendence.CurvePeriods.real_curve_period_approximation,
+  for n in [`OAI.NumberTheory.Transcendence.Arith.irrationalityExponent,
+      `OAI.NumberTheory.Transcendence.Arith.mahlerExponent,
+      `OAI.NumberTheory.Transcendence.CurvePeriods.real_curve_period_approximation,
       `OAI.NumberTheory.Transcendence.CurvePeriods.RPInteger.assemblyStep,
       `OAI.NumberTheory.Transcendence.CurvePeriods.IQReal.assemblyStep,
       `OAI.NumberTheory.Transcendence.CurvePeriods.Approx.RealCore.assemblyStep,
       `OAI.NumberTheory.Transcendence.CurvePeriods.Approx.ListLaw.headline,
+      `OAI.NumberTheory.Transcendence.CurvePeriods.Approx.ListLaw.irrExp,
+      `OAI.NumberTheory.Transcendence.CurvePeriods.Approx.ListLaw.poly,
       `OAI.NumberTheory.Transcendence.CurvePeriods.Approx.MVCore.assemblyStep,
       `OAI.NumberTheory.Transcendence.CurvePeriods.Approx.PiTranscendental.assembled,
       `OAI.NumberTheory.Transcendence.CurvePeriods.Approx.PiHeadline.assembled] do

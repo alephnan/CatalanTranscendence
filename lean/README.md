@@ -22,6 +22,7 @@ flowchart LR
   Y["Lindemann"] --> J
   C --> W["WeightTwo"]
   C --> A["Approximation.OneVariable"]
+  E["Exponent"] --> A
   L["Membership and Laws"] --> A
   A --> B["Approximation"]
   J --> B
@@ -62,9 +63,10 @@ The first three files use Mathlib alone. Run `lake build Lindemann` or read the 
 | [WeightTwo/Dilogarithm.lean](WeightTwo/Dilogarithm.lean) | Mathlib and the series. The even and odd parts give $\mathrm{Li}_2(\pm i)=-\pi^2/48\pm iG$. |
 | [WeightTwo.lean](WeightTwo.lean) | `weight_two_at_i` uses the core result directly. The proof of transcendence of $\pi$ is unnecessary. |
 | [Approximation/Membership.lean](Approximation/Membership.lean) | `catalan_mem_periodField` uses the signed path integral independently of the transcendence proof. |
+| [Approximation/Exponent.lean](Approximation/Exponent.lean) | Mathlib alone. `exponent_eq_add_one` converts approximation of multiples into approximation by fractions. Check positive denominators and strict inequalities before the change of exponent. |
 | [Approximation/Paths.lean](Approximation/Paths.lean) | `generators` descends a single pointed cover and uses the comparison rows of its loop frame. Check the change of field and the base point. |
 | [Approximation/Laws.lean](Approximation/Laws.lean) | `realSubspace` and `periodLists` assemble the list estimates over the real period field from OpenAI’s subspace argument. |
-| [Approximation/OneVariable.lean](Approximation/OneVariable.lean) | The first five [statements](../verification/approximation/Specification.lean) use the core result and the list estimates over the real period field. Check the eventual quantifier, degree and coefficient norm. |
+| [Approximation/OneVariable.lean](Approximation/OneVariable.lean) | The first five [statements](../verification/approximation/Specification.lean) use the real list estimates. Check the rank of the powers of $G$ and the specialization to one coordinate for each shift. |
 | [Approximation.lean](Approximation.lean) | The polynomial bound on the pair also uses algebraic independence. Count the monomials of total degree at most $d$. |
 
 ## Alternate formulations and examples

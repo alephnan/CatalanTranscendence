@@ -1,3 +1,4 @@
+import Approximation.Exponent
 import Approximation.Laws
 import Approximation.Membership
 import FixedLoop.Core
@@ -6,13 +7,14 @@ import OAI.NumberTheory.Transcendence.CurvePeriods.Approx.Results
 /-!
 # Approximation of Catalan’s constant and its rational shifts
 
-The same iterated integral puts the real series in the curve period field.
-Apply the real list estimate before the separate argument for π.
+The period field contains the real series and all its rational shifts by π².
+For the exponent, apply simultaneous approximation in dimension one.
+For polynomial values, use the real list of powers directly.
 The degree and positive error exponent are fixed. The bounds give no
 effective height threshold.
 
-The proofs for one polynomial variable and simultaneous approximation
-adapt the wrappers in OpenAI's CurvePeriods/ApproximationAndSubspace.lean
+The simultaneous approximation proof adapts the wrapper in OpenAI's
+CurvePeriods/ApproximationAndSubspace.lean
 at 0a7d702ba75db81ba09de7600adeefcd637588c1, under Apache-2.0
 (OPENAI-LICENSE.txt). Here the period, transcendence and coefficient
 height are explicit, and we use only the imported approximation laws.
@@ -21,7 +23,7 @@ height are explicit, and we use only the imported approximation laws.
 namespace CatalanTranscendence
 
 open Filter Polynomial OAI.NumberTheory.Transcendence CurvePeriods
-open FixedLoop.Approximation (periodLists)
+open FixedLoop.Approximation (exponent_eq_add_one periodLists)
 
 open scoped CatalanSeries
 
@@ -29,14 +31,40 @@ theorem catalan_mem_periodReal : G ∈ PeriodReal := mem_periodReal.mpr catalan_
 
 theorem pi_mem_periodReal : Real.pi ∈ PeriodReal := mem_periodReal.mpr Curves.pi_mem_periodField
 
+/-- Simultaneous approximation of the positive powers of a transcendental real period. -/
+private theorem powers_simultaneous {x : ℝ} (hx : x ∈ PeriodReal) (ht : Transcendental ℚ x)
+    (d : ℕ) (hd : 1 ≤ d) :
+    Approx.Simultaneous (fun i : Fin d => x ^ (i.val + 1)) (1 / (d : ℝ)) := by
+  -- Adjoining 1 to the list gives all powers from zero through d.
+  refine periodLists.simultaneous _ (fun _ => pow_mem hx _) d hd ?_
+  rw [Approx.rationalRank_independent, Fintype.card_option, Fintype.card_fin]
+  refine (linearIndependent_equiv' (finSuccEquiv d) ?_).mp (Approx.powers_independent ht d)
+  funext i
+  cases i using Fin.cases <;> simp [Approx.powers]
+
 /-- The exponent is two for every rational translate by π². -/
 theorem catalan_shift_irrationality_exponent (c : ℚ) :
     (⨆ w : ℝ, ⨆ (_ : ∃ᶠ n : ℕ in atTop, ∃ m : ℤ,
-      G - c * Real.pi ^ 2 ≠ m / n ∧ |G - c * Real.pi ^ 2 - m / n| < n ^ (-w)), (w : EReal)) = 2 := by
-  refine periodLists.irrExp ?_ (catalan_sub_rat_mul_pi_sq_irrational c)
+      G - c * Real.pi ^ 2 ≠ m / n ∧
+      |G - c * Real.pi ^ 2 - m / n| < n ^ (-w)), (w : EReal)) = 2 := by
+  let x := G - c * Real.pi ^ 2
   have hc : (c : ℝ) ∈ PeriodReal := by simp
-  exact PeriodReal.sub_mem catalan_mem_periodReal (PeriodReal.mul_mem hc
+  have hx : x ∈ PeriodReal := PeriodReal.sub_mem catalan_mem_periodReal (PeriodReal.mul_mem hc
     (PeriodReal.pow_mem pi_mem_periodReal 2))
+  have h : Approx.Simultaneous (fun _ : Fin 1 => x) 1 := by
+    simpa [x] using powers_simultaneous hx (catalan_sub_rat_mul_pi_sq_transcendental c) 1 le_rfl
+  -- For one coordinate the sup norm is absolute value.
+  have least (q : ℤ) : IsLeast (Set.range fun m : ℤ => |q * x - m|)
+      (Approx.simError (fun _ : Fin 1 => x) q) := by
+    have onto : Function.Surjective (fun m : ℤ => fun _ : Fin 1 => m) :=
+      fun p => ⟨p 0, (eq_const_of_subsingleton p 0).symm⟩
+    have hq := h.least q
+    rw [← onto.range_comp] at hq
+    simpa only [Function.comp_def, pi_norm_const, Real.norm_eq_abs] using hq
+  have ordinary := h.minResult.ordinary zero_lt_one
+  rw [Arith.ordinaryExponent] at ordinary
+  rw [exponent_eq_add_one (catalan_sub_rat_mul_pi_sq_irrational c) least, ordinary]
+  exact one_add_one_eq_two
 
 /-- The supremum is over strict approximations at arbitrarily large denominators. -/
 theorem catalan_irrationality_exponent :
@@ -59,7 +87,7 @@ theorem catalan_shift_rational_lower_bound (c : ℚ) (ε : ℝ) (hε : 0 < ε) :
     intro b hb
     obtain ⟨a, ha⟩ := not_forall.mp hb
     refine ⟨a, ?_, lt_of_not_ge ha⟩
-    exact fun e => catalan_sub_rat_mul_pi_sq_irrational c ⟨(a : ℚ) / b, by simpa using e.symm⟩
+    simpa using (catalan_sub_rat_mul_pi_sq_irrational c).ne_rational a b
   filter_upwards [lower, eventually_gt_atTop (1 : ℕ)] with b h hb
   intro a
   exact lt_of_lt_of_le (Real.rpow_lt_rpow_of_exponent_lt (Nat.one_lt_cast.mpr hb)
@@ -72,18 +100,14 @@ theorem catalan_polynomial_approximation (d : ℕ) (hd : 1 ≤ d) (ε : ℝ) (h�
         H ^ (-(d : ℝ) - ε) ≤ |aeval G P|) ∧
       ∃ P : ℤ[X], P ≠ 0 ∧ P.natDegree ≤ d ∧ (⨆ j, ‖P.coeff j‖) ≤ H ∧
         |aeval G P| ≤ H ^ (-(d : ℝ) + ε) := by
-  have he (P : ℤ[X]) : ‖aeval (G : ℂ) P‖ = |aeval G P| := by
-    have h : aeval (G : ℂ) P = (aeval G P : ℝ) :=
-      aeval_algHom_apply (IsScalarTower.toAlgHom ℤ ℝ ℂ) G P
-    rw [h, Complex.norm_real, Real.norm_eq_abs]
-  have h := periodLists.poly catalan_mem_periodReal catalan_transcendental hd
-  filter_upwards [h.minResult.asymptotic ε hε] with H bounds
-  obtain ⟨lo, P, ⟨hP, hdeg⟩, hheight, hhi⟩ := bounds
-  refine ⟨fun Q hQ hQd hQH => ?_, P, hP, hdeg, ?_, ?_⟩
-  · rw [← he]
-    exact lo Q ⟨hQ, hQd⟩ (by rwa [Polynomial.supNorm_eq_iSup])
-  · rwa [← Polynomial.supNorm_eq_iSup]
-  · rwa [← he]
+  have nonzero (P : ℤ[X]) : aeval G P ≠ 0 ↔ P ≠ 0 :=
+    ⟨fun h hP => h (by rw [hP, map_zero]), catalan_aeval_ne_zero P⟩
+  have rank : (Approx.rationalRank (Approx.powers G d) : ℝ) - 1 = d := by
+    rw [Approx.rationalRank_independent (Approx.powers_independent catalan_transcendental d),
+      Fintype.card_fin, ← Nat.cast_one (R := ℝ), ← Nat.cast_sub (hd.trans (Nat.le_succ d)),
+      Nat.succ_sub_one]
+  simpa only [rank, nonzero, Polynomial.supNorm_eq_iSup, and_imp, and_assoc] using
+    (periodLists.powers_result catalan_mem_periodReal d).asymptotic ε hε
 
 /-- Simultaneous approximation of the first d powers, after multiplying by q. -/
 theorem catalan_simultaneous_approximation (d : ℕ) (hd : 1 ≤ d) (ε : ℝ) (hε : 0 < ε) :
@@ -92,15 +116,7 @@ theorem catalan_simultaneous_approximation (d : ℕ) (hd : 1 ≤ d) (ε : ℝ) (
         H ^ (-(1 / (d : ℝ)) - ε) ≤ ‖fun i : Fin d => (q : ℝ) * G ^ (i.val + 1) - p i‖) ∧
       ∃ (q : ℤ) (p : Fin d → ℤ), 1 ≤ q ∧ (q : ℝ) ≤ H ∧
         ‖fun i : Fin d => (q : ℝ) * G ^ (i.val + 1) - p i‖ ≤ H ^ (-(1 / (d : ℝ)) + ε) := by
-  let θ (i : Fin d) := G ^ (i.val + 1)
-  -- Adjoining 1 to the list gives all powers from zero through d.
-  have rank : Approx.rationalRank (fun i : Option (Fin d) => i.elim 1 θ) = d + 1 := by
-    rw [Approx.rationalRank_independent, Fintype.card_option, Fintype.card_fin]
-    refine (linearIndependent_equiv' (finSuccEquiv d) ?_).mp
-      (Approx.powers_independent catalan_transcendental d)
-    funext i
-    cases i using Fin.cases <;> simp [Approx.powers, θ]
-  have h := periodLists.simultaneous θ (fun _ => pow_mem catalan_mem_periodReal _) d hd rank
+  have h := powers_simultaneous catalan_mem_periodReal catalan_transcendental d hd
   filter_upwards [h.minResult.asymptotic ε hε] with H bounds
   obtain ⟨lo, q, hq, hqH, hhi⟩ := bounds
   refine ⟨fun r hr hrH p => ?_, ?_⟩

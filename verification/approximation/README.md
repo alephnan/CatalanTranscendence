@@ -2,7 +2,7 @@
 
 [Six Mathlib statements](Specification.lean) · [One variable](../../lean/Approximation/OneVariable.lean) · [Two variables](../../lean/Approximation.lean) · [Mathematical guide](../../docs/approximation.md) · [Dependency checks](Audit.lean)
 
-For ordinary development, `lake build Approximation` checks this branch after the [Lake preparation](../README.md#development-with-lake). The isolated procedure below starts from a completed [main verification](../README.md). Keep `work` and the saved `$work/checked` directory. Run all commands from the repository root.
+Run `lake build Approximation.Exponent` to check the [change of exponent](../../lean/Approximation/Exponent.lean) with Mathlib alone. For the entire branch run `lake build Approximation` after the [Lake preparation](../README.md#development-with-lake). The isolated procedure below starts from a completed [main verification](../README.md). Keep `work` and the saved `$work/checked` directory. Run all commands from the repository root.
 
 ## Check from source
 
