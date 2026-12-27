@@ -11,8 +11,16 @@
     "next": "Independently check the field, analytic path, descent of the cover and its base point, strict inequalities, denominator quantifiers and the replay of the subspace theorem. Author and same-family checks are advisory.",
     "sources": [
       {
+        "path": "verification/receipt.md",
+        "locator": "Current proof dependencies and replay results"
+      },
+      {
         "path": "lean/Approximation/OneVariable.lean",
         "locator": "catalan_irrationality_exponent, catalan_shift_irrationality_exponent and catalan_shift_rational_lower_bound"
+      },
+      {
+        "path": "lean/Approximation/Exponent.lean",
+        "locator": "FixedLoop.Approximation.exponent_eq_add_one"
       },
       {
         "path": "lean/Examples/NearFraction.lean",
@@ -117,6 +125,10 @@
     "decision": "For fixed degree, use the stated exponents as sharp asymptotic tests for polynomial constructions. The proof uses the earlier independence results as inputs and does not give uniform bounds as the degree grows.",
     "next": "Independently check the coefficient norm, total degree count, common denominator and o(1) quantifiers against the Lean types. An effective threshold would require additional work.",
     "sources": [
+      {
+        "path": "verification/receipt.md",
+        "locator": "Current proof dependencies and replay results"
+      },
       {
         "path": "lean/Approximation/Paths.lean",
         "locator": "loopFrames and generators, descent of one pointed cover and its comparison rows"

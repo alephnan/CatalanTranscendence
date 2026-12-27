@@ -1,6 +1,6 @@
 # Check the proof
 
-For individual review use Lake. To compare the closed theorems against isolated Mathlib statements, use the Linux replay below. All commands start at the repository root.
+For individual review use Lake. To compare the closed theorems against isolated Mathlib statements, use the Linux replay below. All commands start at the repository root. See the [verification record](receipt.md) for measured dependency counts and checks on the current proof.
 
 | Scope | Read the statements | Read the checker |
 | --- | --- | --- |
@@ -15,7 +15,7 @@ For a new checkout devoted to the proof, Git can leave the research packages and
 ```sh
 git clone --sparse --filter=blob:none https://github.com/alephnan/CatalanTranscendence.git
 cd CatalanTranscendence
-git sparse-checkout set lean verification docs/proof
+git sparse-checkout set lean verification docs/proof templates
 ```
 
 This keeps the Lean project, verification tools, proof guides and illustrated paper. Use a full checkout for the claim index, repository-wide tests and optional PR 190 compatibility checks. In a sparse clone, `git sparse-checkout disable` restores those files.
@@ -24,12 +24,12 @@ This keeps the Lean project, verification tools, proof guides and illustrated pa
 
 Use Python 3.10+, a recent Git with sparse checkout, and [Elan](https://github.com/leanprover/elan) to select [Lean 4.34.1](../lean-toolchain). [Lake](../lakefile.toml) locks Mathlib in [lake-manifest.json](../lake-manifest.json). The optional command `lake exe cache get` downloads prebuilt library files when the Mathlib cache is accessible.
 
-The algebra, series, proof of π’s transcendence, derivation, dilogarithm, Dirichlet character and numerical example can be reviewed before downloading either external proof repository.
+These targets need only Lean and Mathlib. You can check them before downloading either external proof repository.
 
 ```sh
 lake build FixedLoop.Transfer FixedLoop.Series FixedLoop.Coefficients
 lake build Lindemann WeightTwo.Derivation WeightTwo.Dilogarithm
-lake build Examples.Character Examples.NearFraction
+lake build Approximation.Exponent Examples.Character Examples.NearFraction
 ```
 
 For a module-level kernel replay, run `lake env leanchecker -v FixedLoop.Transfer` after building that module. This checks its local declarations against the imported libraries. The full replay below also checks the declarations used from those libraries.
@@ -44,6 +44,12 @@ lake build WeightTwo Approximation Examples
 ```
 
 [prepare.py](upstream/prepare.py) fetches Karthigeyan’s construction and a sparse checkout of OpenAI’s library into `.lake/upstream/`. It checks their pinned revisions, the main import graph and the source bytes. Rerunning the command verifies the existing checkouts. Lake uses these as source directories and follows the actual imports. Neither external project’s Lake configuration runs.
+
+After building the default and optional targets, replay every local proof module against its imports with
+
+```sh
+LEAN_NUM_THREADS=1 lake env leanchecker -v FixedLoop Lindemann CatalanTranscendence WeightTwo Approximation Examples
+```
 
 To use the result, save the following in a Lean file and run `lake env lean path/to/file.lean` after `lake build`.
 
@@ -77,6 +83,13 @@ lake env lean --run verification/inspect.lean --references OAI FixedLoop.Dyadic 
 
 The first trace prints just its column headings. The criterion uses no OpenAI declarations. The second trace shows how the construction applies `LoopD.DQual.rat` to transport rational relations.
 
+To open an external lemma, use its module name. Replace the dots by slashes and append `.lean`. Look under `.lake/upstream/ak/` for `Catalan` and `upstream` modules, or `.lake/upstream/oai-old/lean/` for `OAI`. For example, compare [the pinned transfer theorem](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/MixedTate/LoopD/Qual.lean#L24-L42) with [its use at the prime 2](../lean/FixedLoop/Dyadic.lean).
+
+```sh
+git -C .lake/upstream/oai-old grep -n -F 'theorem DQual.rat ' -- \
+  lean/OAI/NumberTheory/Transcendence/MixedTate/LoopD/Qual.lean
+```
+
 To trace the closed theorem, run
 
 ```sh
@@ -91,11 +104,11 @@ lake env lean --run verification/inspect.lean --references OAI FixedLoop.Core \
 
 The last column of `--from` gives the declaration kind used in the replay. For example, `thm` includes private lemmas and generated proofs. The `--references` report lists each direct reference from a declaration outside the selected modules to one inside them. Its columns give the source module, source declaration, target module, target declaration and target kind.
 
-The first command counts all OpenAI theorem declarations used transitively. The second lists distinct OpenAI theorems referenced directly in the local `FixedLoop` modules. It omits calls from Karthigeyan’s modules.
+The first command counts all OpenAI theorem declarations used transitively. The second lists distinct OpenAI theorems referenced directly from this repository. It omits calls from Karthigeyan’s modules.
 
 ```sh
 awk -F '\t' '$3 == "thm" {n++} END {print n+0}' .lake/openai.tsv
-awk -F '\t' '$5 == "thm" && $1 ~ /^FixedLoop\./ {print $4}' .lake/calls.tsv | sort -u
+awk -F '\t' '$5 == "thm" && $1 !~ /^(Catalan|upstream)\./ {print $4}' .lake/calls.tsv | sort -u
 ```
 
 The `--references` option also shows where the proof of transcendence of π uses Mathlib’s exponential estimate. This example needs only Mathlib.
@@ -160,7 +173,7 @@ The output directory contains `statement/`, `solution/`, the agreed `declaration
 awk -F '\t' '$1 ~ /^OAI\./ && $2 > 0' "$work/checked/core.tsv" | sort -k2,2nr
 ```
 
-These counts distinguish import cost from use in the formal argument. A module with no reached declarations may still be needed by a tactic, by elaboration or by another upstream source file.
+These counts distinguish import cost from use in the formal argument. A module with no reached declarations may still be needed by a tactic, by elaboration or by another upstream source file. The isolated `core.tsv` is computed in `Results`, so it includes additional zero rows for modules loaded by the other branches. Its positive counts agree with the trace from `FixedLoop.Core` alone.
 
 ## Check the theorem using finite sums
 
@@ -185,7 +198,8 @@ The script compiles the four additional library modules for [the character](../l
 1. Edit the relevant file in [lean/](../lean/README.md) and build that module. Compare the [individual dependency reports](#trace-a-single-theorem). Keep the independent specifications fixed for a refactor.
 2. When main proof imports change, run `python3 -B verification/upstream/prepare.py --lake`. [The script](upstream/prepare.py) checks the fetched Git blobs and reports the observed module counts and hashes if the graph differs. For changes confined to approximation, [prove.py](approximation/prove.py) reports the additional inputs. Inspect the changed imports before revising the `proof` section of [pins.json](upstream/pins.json). Preserve the `historical` section for the earlier rational proof. The strict source and cache checks also fix the reference library set.
 3. Rebuild changed upstream inputs in a fresh work directory. The main check prints the upstream and solution object manifests. [check.py](check.py) uses `UPSTREAM` for the verified external graph and `SOLUTION` to identify the saved objects accepted by downstream checks. The approximation check has its own [input](approximation/extra.py) and [object](approximation/prove.py) manifests. Investigate any change to the digests before updating them.
-4. Repeat the affected replays and controls. Record which propositions, proof dependencies, axiom sets and output hashes you checked. An import count alone cannot establish that the theorem still holds.
+4. The checks in [Audit.lean](Audit.lean) and [approximation/Audit.lean](approximation/Audit.lean) require certain lemmas in the proof terms. When replacing one, document the new argument and update the corresponding required name in `checkUses`. Keep the statement and exclusion checks intact.
+5. Repeat the affected replays and controls. Record which propositions, proof dependencies, axiom sets and output hashes you checked. An import count alone cannot establish that the theorem still holds.
 
 ## Independent checks and limits
 

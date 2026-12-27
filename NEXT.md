@@ -27,7 +27,7 @@ git rev-parse --verify HEAD &&
 git grep -n -F transcendental_of_fixed_coordinate -- lean/
 ```
 
-Read the proof and receipt in that checkout. Where the claim index is available, `python -B scripts/knowledge.py show PER-20261225.fixed-loop` also gives its recorded dependencies and open obligation. Compare archived and open work on the same object, degree, hypotheses and conclusion. If Git transport is unavailable, the authenticated GitHub connector can resolve `main`, read files at that SHA and list open PRs. Report the revision reached and any overlap or replay checks that remain unavailable. [Open PRs](https://github.com/alephnan/CatalanTranscendence/pulls) · [Claim index](docs/knowledge/README.md)
+Read the proof and [verification record](verification/receipt.md) in that checkout. Where the claim index is available, `python -B scripts/knowledge.py show PER-20261225.fixed-loop` also gives its recorded dependencies and open obligation. Compare archived and open work on the same object, degree, hypotheses and conclusion. If Git transport is unavailable, the authenticated GitHub connector can resolve `main`, read files at that SHA and list open PRs. Report the revision reached and any overlap or replay checks that remain unavailable. [Open PRs](https://github.com/alephnan/CatalanTranscendence/pulls) · [Claim index](docs/knowledge/README.md)
 
 ## Earlier work
 

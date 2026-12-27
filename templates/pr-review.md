@@ -4,7 +4,9 @@
 
 **Statement fidelity.** Restate the intended claim, hypotheses, quantifiers and rung. Compare it with the proof, its nearest existing result and the cited theorem in each dependency. Name the new decision it supports.
 
-**Challenge.** Record the strongest counterexample attempt or alternative derivation, boundary cases and the specific inference inspected. Identify which evidence you produced, which the author supplied and which checks remain open. For a formal result, also compare the compiled statement against the intended mathematics.
+**Lean review.** For a formal proof, name the declaration and its module. Compare the compiled statement with the intended mathematics and any [independent specification](../verification/README.md). For a dependency change, [trace the same theorem](../verification/README.md#trace-a-single-theorem) on both revisions. Distinguish imports, direct references and the declarations used transitively.
+
+**Challenge.** Record the strongest counterexample attempt or alternative derivation, boundary cases and the specific inference inspected. Identify which evidence you produced, which the author supplied and which checks remain open.
 
 **Changes and consumers.** Pin earlier reviewed versions. For a correction identify the changed premise and each affected consumer, including what evidence still applies. For a squash record both SHAs and inspect the affected files.
 

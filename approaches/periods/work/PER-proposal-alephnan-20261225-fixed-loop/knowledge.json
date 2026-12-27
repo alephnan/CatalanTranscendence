@@ -11,6 +11,10 @@
     "next": "Obtain an independent mathematical reading of the statement and transfer hypotheses and an independent repeat of the isolated checks. The reported author and same-family checks are advisory.",
     "sources": [
       {
+        "path": "verification/receipt.md",
+        "locator": "Current proof dependencies and replay results"
+      },
+      {
         "path": "lean/FixedLoop/Series.lean",
         "locator": "catalan_hasSum and the denominator cast in catalan_eq_real_denominators"
       },
@@ -222,6 +226,10 @@
     "next": "Independently check multiplicities in the sum over subsets, the common denominator, the prime and factorial bounds, and the passage to algebraic independence over the algebraic numbers.",
     "sources": [
       {
+        "path": "verification/receipt.md",
+        "locator": "Current proof dependencies and replay results"
+      },
+      {
         "path": "lean/Lindemann/Conjugates.lean",
         "locator": "conjugate_sums and clear_denominators"
       },
@@ -286,6 +294,10 @@
     "next": "Independently compare the two expanded series identities to the antecedent of Theorem A of PR 190. The separate full velocity library remains outside this check.",
     "sources": [
       {
+        "path": "verification/receipt.md",
+        "locator": "Current proof dependencies and replay results"
+      },
+      {
         "path": "lean/WeightTwo/Derivation.lean",
         "locator": "exists_derivation over a field of constants"
       },
@@ -308,7 +320,7 @@
       },
       {
         "path": "docs/fixed-loop.md",
-        "locator": "The local hypothesis from PR 190"
+        "locator": "A common derivation at i and −i"
       },
       {
         "path": "verification/legacy/Check190.lean",
